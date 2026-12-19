@@ -42,6 +42,7 @@ namespace Ghomash.GameKit.Editor
             ConfigureAdConfig(adTest, AdProviderKind.Mock, AdEnvironment.Test, "test");
             AdProviderConfig adProd = CreateOrLoad<AdProviderConfig>(StageData + "/AdConfig_Production.asset");
             ConfigureAdConfig(adProd, AdProviderKind.Adivery, AdEnvironment.Production, string.Empty);
+            ConfigureAudioFeedback();
 
             GameKitProjectDefinition project = AssetDatabase.LoadAssetAtPath<GameKitProjectDefinition>(Data + "/GameProject.asset");
             if (project != null)
@@ -322,18 +323,106 @@ namespace Ghomash.GameKit.Editor
         private static void ConfigureSceneRegistry(SceneRegistry registry)
         {
             registry.scenes = new List<SceneRegistryEntry>();
+            var scenePaths = new List<string>();
             string[] guids = AssetDatabase.FindAssets("t:Scene", new[] { "Assets/GameKit/Scenes" });
             for (int i = 0; i < guids.Length && i < 8; i++)
             {
                 string path = AssetDatabase.GUIDToAssetPath(guids[i]);
                 string name = Path.GetFileNameWithoutExtension(path);
                 registry.scenes.Add(new SceneRegistryEntry { id = name.ToLowerInvariant(), scenePath = path, mode = SceneLoadMode.Single });
+                scenePaths.Add(path);
             }
+            Stage11AuthoringTools.EnsureScenePathsInBuildSettings(scenePaths);
             EditorUtility.SetDirty(registry);
         }
 
-        private static void ConfigureAdConfig(AdProviderConfig config, AdProviderKind kind, AdEnvironment environment, string appId)
+        private static void ConfigureAudioFeedback()
         {
+            string audioCues = "Assets/GameKit/Audio/Cues";
+            string feedbackCues = "Assets/GameKit/Feedback/Cues";
+            AudioCue click = EnsureAudioCue(audioCues + "/ui_click.asset", "ui_click", "Assets/GDK/Plugins/Feel v5/NiceVibrations/HapticSamples/ApplicationUX/Button1.wav", "sfx", false, 0.8f);
+            AudioCue success = EnsureAudioCue(audioCues + "/success.asset", "success", "Assets/GDK/Plugins/Feel v5/NiceVibrations/HapticSamples/Objects/Coins2.wav", "sfx", false, 0.8f);
+            AudioCue error = EnsureAudioCue(audioCues + "/ui_error.asset", "ui_error", "Assets/GDK/Plugins/Feel v5/NiceVibrations/HapticSamples/ApplicationUX/Alert1.wav", "sfx", false, 0.75f);
+            AudioCue ambient = EnsureAudioCue(audioCues + "/ambient_nature.asset", "ambient_nature", "Assets/GDK/Plugins/Feel v5/NiceVibrations/HapticSamples/Nature/Rain1.wav", "ambient", true, 0.35f);
+            if (ambient != null && ambient.bus != "ambient") { ambient.bus = "ambient"; EditorUtility.SetDirty(ambient); }
+            AudioCue loop = EnsureAudioCue(audioCues + "/ui_loop.asset", "ui_loop", "Assets/GDK/Plugins/Feel v5/NiceVibrations/HapticSamples/ApplicationUX/Button1.wav", "sfx", true, 0.5f);
+
+            AudioCatalog catalog = CreateOrLoad<AudioCatalog>(Data + "/AudioCatalog.asset");
+            if (catalog.cues == null) catalog.cues = new List<AudioCue>();
+            for (int i = catalog.cues.Count - 1; i >= 0; i--) if (catalog.cues[i] == null) catalog.cues.RemoveAt(i);
+            AddUnique(catalog.cues, click);
+            AddUnique(catalog.cues, success);
+            AddUnique(catalog.cues, error);
+            AddUnique(catalog.cues, ambient);
+            AddUnique(catalog.cues, loop);
+            EditorUtility.SetDirty(catalog);
+
+            FeedbackCue clickFeedback = EnsureFeedbackCue(feedbackCues + "/ui_button_click.asset", "ui_button_click", FeedbackType.Click, click, HapticType.Light, false, 1.04f);
+            FeedbackCue successFeedback = EnsureFeedbackCue(feedbackCues + "/success.asset", "success", FeedbackType.Success, success, HapticType.Light, false, 1.08f);
+            FeedbackCue errorFeedback = EnsureFeedbackCue(feedbackCues + "/ui_error.asset", "ui_error", FeedbackType.Error, error, HapticType.Medium, false, 1.02f);
+            FeedbackCue rewardFeedback = EnsureFeedbackCue(feedbackCues + "/reward.asset", "reward", FeedbackType.Reward, success, HapticType.Light, false, 1.12f);
+            FeedbackCue warningFeedback = EnsureFeedbackCue(feedbackCues + "/warning.asset", "warning", FeedbackType.Warning, error, HapticType.Medium, false, 1.02f);
+            FeedbackCue damageFeedback = EnsureFeedbackCue(feedbackCues + "/damage.asset", "damage", FeedbackType.Damage, error, HapticType.Heavy, true, 0.94f);
+
+            FeedbackLibrary library = CreateOrLoad<FeedbackLibrary>(Data + "/FeedbackLibrary.asset");
+            if (library.cues == null) library.cues = new List<FeedbackCue>();
+            AddUnique(library.cues, clickFeedback);
+            AddUnique(library.cues, successFeedback);
+            AddUnique(library.cues, errorFeedback);
+            AddUnique(library.cues, rewardFeedback);
+            AddUnique(library.cues, warningFeedback);
+            AddUnique(library.cues, damageFeedback);
+            EditorUtility.SetDirty(library);
+
+            GameKitProjectDefinition project = AssetDatabase.LoadAssetAtPath<GameKitProjectDefinition>(Data + "/GameProject.asset");
+            if (project != null && project.feedbackLibrary == null)
+            {
+                SerializedObject so = new SerializedObject(project);
+                SetRef(so, "feedbackLibrary", library);
+                so.ApplyModifiedPropertiesWithoutUndo();
+                EditorUtility.SetDirty(project);
+            }
+        }
+
+        private static AudioCue EnsureAudioCue(string path, string id, string clipPath, string bus, bool loop, float volume)
+        {
+            bool exists = AssetDatabase.LoadAssetAtPath<AudioCue>(path) != null;
+            AudioCue cue = CreateOrLoad<AudioCue>(path);
+            if (cue.clip == null) cue.clip = AssetDatabase.LoadAssetAtPath<AudioClip>(clipPath);
+            if (string.IsNullOrEmpty(cue.id)) cue.id = id;
+            if (!exists && !string.IsNullOrEmpty(bus)) cue.bus = bus;
+            else if (string.IsNullOrEmpty(cue.bus)) cue.bus = bus;
+            if (loop) cue.loop = true;
+            if (cue.tags == null) cue.tags = new List<string>();
+            if (!exists && volume > 0f) cue.volume = volume;
+            EditorUtility.SetDirty(cue);
+            return cue;
+        }
+
+        private static FeedbackCue EnsureFeedbackCue(string path, string id, FeedbackType type, AudioCue sound, HapticType haptic, bool cameraShake, float targetScale)
+        {
+            bool exists = AssetDatabase.LoadAssetAtPath<FeedbackCue>(path) != null;
+            FeedbackCue cue = CreateOrLoad<FeedbackCue>(path);
+            if (string.IsNullOrEmpty(cue.id)) cue.id = id;
+            if (cue.sound == null) cue.sound = sound;
+            if (exists) { EditorUtility.SetDirty(cue); return cue; }
+            cue.type = type;
+            cue.haptic = haptic;
+            cue.cameraShake = cameraShake;
+            cue.targetScale = targetScale;
+            cue.targetAnimationDuration = 0.12f;
+            cue.effectLifetime = 2f;
+            EditorUtility.SetDirty(cue);
+            return cue;
+        }
+
+        private static void AddUnique<T>(List<T> list, T value) where T : Object
+        {
+            if (value == null || list.Contains(value)) return;
+            list.Add(value);
+        }
+
+        private static void ConfigureAdConfig(AdProviderConfig config, AdProviderKind kind, AdEnvironment environment, string appId)        {
             config.providerKind = kind;
             config.environment = environment;
             config.appId = appId;

@@ -1,12 +1,12 @@
 {
     "stage": "stage11",
-    "title": "Stage 11 UI Flow, Scene Loading & Input",
-    "executedUtc": "2026-12-18T23:52:55.5916829Z",
-    "passed": 33,
+    "title": "Stage 11 UI Flow & Scene Management",
+    "executedUtc": "2026-12-19T18:25:54.4535991Z",
+    "passed": 90,
     "failed": 0,
     "failures": [],
     "notes": [
-        "UI flow, registry, pause ownership and invalid-load path verified in Edit Mode. Real async scene loading/busy/cancel and loading overlay rendering need Play Mode/build verification and were not run here. Existing generated scenes must be rebuilt to pick up InputSystemUIInputModule."
+        "Stage 11 Edit Mode checks cover navigation stack/push/pop/replace, presentation ordering, modal priority/input blocking/focus capture+restore, singleton reuse, missing prefab/service diagnostics, rapid/reentrant transitions, lifecycle failure fallback, deterministic async loading state machine (success/busy/failure/retry/cancel/additive/unscaled), pause/audio consistency, Input System Back navigation, demo controller flow and editor authoring validation. Real SceneManager.LoadSceneAsync execution, Play Mode UI/loading overlay visuals, real keyboard/gamepad device input and mobile lifecycle callbacks were NOT run and require Play Mode/device verification."
     ],
     "adiveryNativeSdkInstalled": false,
     "adiveryDeviceTested": false

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Stage 10: added tutorial steps, dialogue runner, and localization validation with Edit Mode checks, authoring assets, and documentation (`Stage10_TutorialDialogueLocalizationReport.json`).
+- Stage 11: added UI Flow screens, `UIFlowManager` navigation/modal/focus handling, `GameSceneManager`, `GameStateManager`, panel-aware `AudioManager` pause sync, UI authoring tools, and the additive `Stage11UIFlowDemo` scene (`Stage11_UIFlowSceneManagementReport.json`).
+- Stage 12: hardened `AudioManager` pooled voices/music crossfade/ambient/optional mixer fallback and diagnostics; `PlayerSettingsSystem` validation/restore/reduced-motion; `FeedbackManager` fallback cues, recursion guard, reduced motion, pooled VFX and tween cleanup; `HapticService` safe provider fallback; `ObjectPoolService` generation/release/lifecycle/teardown safety; Stage 12 authoring/validation tools and the additive `Stage12AudioFeedbackDemo` scene. Edit Mode verification passed 62 checks (`Stage12_AudioFeedbackPerformanceReport.json`); real audio listening, device haptics/vibration, Play Mode and VFX visuals remain unverified.
 - Stage 09: repaired typed missions/achievements, UTC/ISO-week schedules, activation and state validation, idempotent event processing, transactional reward claims with failure rollback, save schema v2 migration, Editor validation/preview window, and comprehensive Edit Mode verification (`Stage09_MissionsAchievementsReport.json`).
 
 ## 1.3.0

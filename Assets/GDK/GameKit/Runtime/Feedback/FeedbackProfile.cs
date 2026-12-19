@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Ghomash.GameKit
 {
-    public enum FeedbackType { Click, Success, Error, Hit, Collect, Open, LevelUp, Custom }
+    public enum FeedbackType { Click, Success, Error, Hit, Collect, Open, LevelUp, Custom, Failure, Reward, Warning, Damage }
 
     [CreateAssetMenu(menuName = "Ghomash/GameKit/Feedback Profile")]
     public class FeedbackProfile : ScriptableObject

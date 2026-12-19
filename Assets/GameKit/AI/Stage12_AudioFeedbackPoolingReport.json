@@ -1,12 +1,12 @@
 {
     "stage": "stage12",
-    "title": "Stage 12 Audio, Feedback & Pooling",
-    "executedUtc": "2026-12-18T23:52:58.7231524Z",
-    "passed": 25,
+    "title": "Stage 12 Audio, Feedback & Performance",
+    "executedUtc": "2026-12-19T18:25:54.6683161Z",
+    "passed": 62,
     "failed": 0,
     "failures": [],
     "notes": [
-        "Audio validation/cooldown/mute, haptics abstraction, reduced-motion/recursion guard and bounded pool generation/double-release were verified in Edit Mode. Actual playback sound and Feel/VFX visual/audio quality were not listened to or viewed. No AudioMixer .mixer asset was created; AudioManager supports optional mixer parameters and falls back to AudioSource volumes."
+        "Edit Mode checks covered audio cue validation, settings persistence/bounds/NaN, missing clip/cue and null-mixer-group fallback, pooled voice limits/stealing, loop/stop, mute/volume sync, pause/resume/focus/application-pause handlers, haptics fallback/disabled/throwing providers, reduced motion/recursion guard, feedback library fallback, tween cleanup on disable/destroy and the scene-unload handler, pool lifecycle/reuse/generation/wrong-pool/double-release/external destroy/overflow/clear/owner teardown, deterministic hot-path reuse smoke tests (1000 pool cycles, 400 audio plays) and authored asset validation. Actual sound playback was not listened to, physical device haptics/vibration was not tested, Feel/VFX visuals and Play Mode were not viewed or run, no AudioMixer .mixer asset exists (null mixer/group falls back to AudioSource volumes), and real Unity scene unload / OS focus callbacks / audio-device reset callbacks were not exercised in Play Mode; their handlers were invoked directly in Edit Mode. Adivery SDK/device flags remain false."
     ],
     "adiveryNativeSdkInstalled": false,
     "adiveryDeviceTested": false

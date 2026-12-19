@@ -1,10 +1,12 @@
-#if UNITY_EDITOR
+﻿#if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
+using DG.Tweening;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Ghomash.GameKit.Editor
@@ -141,8 +143,540 @@ namespace Ghomash.GameKit.Editor
                 }
                 h.Check("scene builders use InputSystemUIInputModule (no StandaloneInputModule)", buildersUseInputSystem);
                 h.Check("UIInputNavigator uses Input System API", typeof(UIInputNavigator) != null && File.Exists("Assets/GDK/GameKit/Runtime/UI/Flow/UIInputNavigator.cs") && File.ReadAllText("Assets/GDK/GameKit/Runtime/UI/Flow/UIInputNavigator.cs").Contains("UnityEngine.InputSystem"));
-                h.Note("UI flow, registry, pause ownership and invalid-load path verified in Edit Mode. Real async scene loading/busy/cancel and loading overlay rendering need Play Mode/build verification and were not run here. Existing generated scenes must be rebuilt to pick up InputSystemUIInputModule.");
-                h.WriteReport("Stage11_UIFlowSceneInputReport.json", "Stage 11 UI Flow, Scene Loading & Input");
+
+                RunStage11Extended(h, flow, registry, scenes, sceneRegistry, state);
+            }
+        }
+
+        private static void RunStage11Extended(StageCheckHarness h, UIFlowManager flow, UIScreenRegistry registry, GameSceneManager scenes, SceneRegistry sceneRegistry, GameStateManager state)
+        {
+            Time.timeScale = 1f;
+            UIScreen homePrefab = registry.screens[0].prefab;
+            var tempDefs = new List<UIScreenDefinition>();
+            var tempRegistry = ScriptableObject.CreateInstance<UIScreenRegistry>();
+            tempRegistry.screens = new List<UIScreenDefinition>(registry.screens);
+
+            UIScreenDefinition hud = MakeScreen("stage11.hud", homePrefab, UIScreenKind.Hud, false, 0, false, false, 0f, tempDefs);
+            UIScreenDefinition toast = MakeScreen("stage11.toast", homePrefab, UIScreenKind.Toast, false, 100, true, false, 0f, tempDefs);
+            UIScreenDefinition modalHigh = MakeScreen("stage11.modal.high", homePrefab, UIScreenKind.Modal, true, 50, true, true, 0f, tempDefs);
+            UIScreenDefinition second = MakeScreen("stage11.second", homePrefab, UIScreenKind.FullScreen, true, 0, true, true, 0f, tempDefs);
+            UIScreenDefinition third = MakeScreen("stage11.third", homePrefab, UIScreenKind.FullScreen, true, 0, true, true, 0f, tempDefs);
+            second.modal = false; third.modal = false;
+            tempRegistry.screens.Add(hud);
+            tempRegistry.screens.Add(toast);
+            tempRegistry.screens.Add(modalHigh);
+            tempRegistry.screens.Add(second);
+            tempRegistry.screens.Add(third);
+
+            // ---- Presentation types, ordering, modal priority and focus/input blocking -------------
+            CloseAllScreens(flow);
+            flow.SetRegistry(tempRegistry);
+            UIScreen homeOpen = flow.Show("stage11.home");
+            UIScreen openHud = flow.Show("stage11.hud");
+            h.Check("HUD opens without replacing current full screen", homeOpen != null && openHud != null && homeOpen.IsOpen && openHud.IsOpen && flow.Current == homeOpen);
+            UIScreen openToast = flow.Show("stage11.toast");
+            h.Check("toast opens without becoming current full screen", openToast != null && openToast.IsOpen && flow.Current == homeOpen);
+            bool toastBack = flow.Back();
+            h.Check("Back closes a closable toast", toastBack && !openToast.IsOpen && flow.Current == homeOpen);
+            UIScreen openPopup = flow.Show("stage11.popup");
+            UIScreen openModalLow = flow.Show("stage11.modal");
+            UIScreen openModalHigh = flow.Show("stage11.modal.high");
+            h.Check("modal priority follows sorting order and becomes current", openModalHigh != null && openModalLow != null && flow.Current == openModalHigh &&
+                flow.OpenScreens.Count > 0 && ReferenceEquals(flow.OpenScreens[flow.OpenScreens.Count - 1], openModalHigh));
+            CanvasGroup homeGroup2 = homeOpen.GetComponent<CanvasGroup>();
+            CanvasGroup popupGroup2 = openPopup.GetComponent<CanvasGroup>();
+            h.Check("modal blocks input on popup and underlying full screen", !homeGroup2.blocksRaycasts && !popupGroup2.blocksRaycasts && openModalHigh.IsInputEnabled);
+            bool backHigh = flow.Back();
+            h.Check("Back closes top modal and reveals lower modal", backHigh && !openModalHigh.IsOpen && openModalLow.IsOpen && flow.Current == openModalLow);
+            bool backLow = flow.Back();
+            h.Check("second Back closes lower modal and returns to popup", backLow && !openModalLow.IsOpen && openPopup.IsOpen && flow.Current == openPopup);
+            bool backPopup = flow.Back();
+            h.Check("Back closes popup and restores home input", backPopup && !openPopup.IsOpen && flow.Current == homeOpen && homeGroup2.blocksRaycasts && homeGroup2.interactable);
+            h.Check("closing non-back-closable HUD ignored and explicit close works", !flow.Back() && flow.Close("stage11.hud") && !flow.IsOpen("stage11.hud"));
+
+            // ---- Invalid/missing prefab and required-service diagnostics ---------------------------
+            UIScreenDefinition missingPrefabDef = MakeScreen("stage11.missingprefab", null, UIScreenKind.Popup, false, 0, true, true, 0f, tempDefs);
+            tempRegistry.screens.Add(missingPrefabDef);
+            UIScreenDefinition missingServiceDef = MakeScreen("stage11.missingservice", homePrefab, UIScreenKind.Popup, false, 0, true, true, 0f, tempDefs);
+            missingServiceDef.requiredServices = new List<string> { "Stage11MissingService" };
+            tempRegistry.screens.Add(missingServiceDef);
+            var failedIds = new List<string>();
+            Action<string> failedCapture = delegate(string id) { failedIds.Add(id); };
+            flow.ShowFailed += failedCapture;
+            UIScreen missingPrefabScreen = flow.Show("stage11.missingprefab");
+            h.Check("missing prefab is rejected with actionable diagnostic", missingPrefabScreen == null && failedIds.Contains("stage11.missingprefab") && flow.LastDiagnostic != null && flow.LastDiagnostic.Contains("prefab"));
+            UIScreen missingServiceScreen = flow.Show("stage11.missingservice");
+            h.Check("missing required service is rejected with actionable diagnostic", missingServiceScreen == null && failedIds.Contains("stage11.missingservice") && flow.LastDiagnostic.Contains("Required UI service is missing"));
+            flow.ShowFailed -= failedCapture;
+
+            UIScreenDefinition badSort = MakeScreen("stage11.badsort", homePrefab, UIScreenKind.Popup, false, 40000, true, true, 0f, tempDefs);
+            UIScreenDefinition conflictModal = ScriptableObject.CreateInstance<UIScreenDefinition>();
+            conflictModal.id = "stage11.conflictmodal"; conflictModal.prefab = homePrefab; conflictModal.kind = UIScreenKind.Modal; conflictModal.modal = false; conflictModal.blocksInputUnderneath = true; conflictModal.animationDuration = 0f;
+            tempDefs.Add(conflictModal);
+            List<ValidationIssue> extraUiIssues = UIScreenValidator.Validate(new[] { badSort, conflictModal });
+            h.Check("UI validator catches sorting range and conflicting modal flag", HasCode(extraUiIssues, "invalid_sorting_order") && HasCode(extraUiIssues, "conflicting_modal_flag"));
+
+            // ---- Rapid requests, transition failure, event safety and replace/history -------------
+            CloseAllScreens(flow);
+            UIScreen baseHome = flow.Show("stage11.home");
+            int baselineOpen = flow.OpenScreens.Count;
+            for (int i = 0; i < 15; i++)
+            {
+                UIScreen rapid = flow.Show("stage11.popup");
+                if (rapid != null) flow.Close("stage11.popup");
+            }
+            h.Check("rapid open/close requests remain balanced", flow.OpenScreens.Count == baselineOpen && flow.Current == baseHome && flow.IsOpen("stage11.home"));
+
+            Action<UIScreen> throwingScreenChanged = delegate(UIScreen s) { throw new InvalidOperationException("screen event boom"); };
+            flow.ScreenChanged += throwingScreenChanged;
+            UIScreen resilientPopup = flow.Show("stage11.popup");
+            flow.ScreenChanged -= throwingScreenChanged;
+            h.Check("throwing ScreenChanged listener does not break navigation", resilientPopup != null && resilientPopup.IsOpen && flow.Current == resilientPopup);
+            flow.Close("stage11.popup");
+
+            bool closedOnce = false;
+            Action<UIScreen> selfClosing = delegate(UIScreen s)
+            {
+                if (!closedOnce && s != null && s.name == "stage11.popup")
+                {
+                    closedOnce = true;
+                    flow.Close("stage11.popup");
+                }
+            };
+            flow.ScreenChanged += selfClosing;
+            UIScreen reentrantClosed = flow.Show("stage11.popup");
+            flow.ScreenChanged -= selfClosing;
+            h.Check("reentrant close during show returns null and leaves consistent state", reentrantClosed == null && !flow.IsOpen("stage11.popup") && flow.Current == baseHome);
+
+            CloseAllScreens(flow);
+            UIScreen homeForHistory = flow.Show("stage11.home");
+            UIScreen secondScreen = flow.Show("stage11.second");
+            h.Check("second full screen pushes previous full screen into history", secondScreen != null && flow.Current == secondScreen && flow.HistoryCount == 1 && !homeForHistory.IsOpen);
+            UIScreen thirdScreen = flow.Replace("stage11.third");
+            h.Check("replace swaps current full screen without growing history", thirdScreen != null && thirdScreen.IsOpen && flow.Current == thirdScreen && !secondScreen.IsOpen && flow.HistoryCount == 1);
+            bool historyBack2 = flow.Back();
+            h.Check("Back from replaced screen still restores earlier history", historyBack2 && !thirdScreen.IsOpen && homeForHistory.IsOpen && flow.Current == homeForHistory && flow.HistoryCount == 0);
+            CloseAllScreens(flow);
+
+            // ---- Focus capture/restore for modal ---------------------------------------------------
+            string focusPrefabPath = "Assets/GameKit/Prefabs/UI/_Stage11FocusTest.prefab";
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(focusPrefabPath) != null) AssetDatabase.DeleteAsset(focusPrefabPath);
+            GameObject focusRoot = new GameObject("Stage11FocusModal", typeof(RectTransform), typeof(CanvasGroup), typeof(UIScreen));
+            GameObject focusButtonGo = new GameObject("FirstButton", typeof(RectTransform), typeof(Image), typeof(Button));
+            focusButtonGo.transform.SetParent(focusRoot.transform, false);
+            GameObject focusPrefabAsset = PrefabUtility.SaveAsPrefabAsset(focusRoot, focusPrefabPath);
+            UnityEngine.Object.DestroyImmediate(focusRoot);
+            UIScreen focusPrefab = focusPrefabAsset == null ? null : focusPrefabAsset.GetComponent<UIScreen>();
+            UIScreenDefinition focusDef = MakeScreen("stage11.focus.modal", focusPrefab, UIScreenKind.Modal, false, 60, true, true, 0f, tempDefs);
+            tempRegistry.screens.Add(focusDef);
+            tempRegistry.screens.Remove(missingPrefabDef);
+            tempRegistry.screens.Remove(missingServiceDef);
+
+            GameObject eventSystemGo = new GameObject("Stage11EventSystem", typeof(EventSystem));
+            GameObject backgroundGo = new GameObject("BackgroundButton", typeof(RectTransform), typeof(Image), typeof(Button));
+            EventSystem eventSystem = eventSystemGo.GetComponent<EventSystem>();
+            SetEventSystemEnabled(eventSystem, true);
+            bool hasEventSystem = EventSystem.current == eventSystem;
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(backgroundGo);
+            flow.SetRegistry(tempRegistry);
+            flow.Show("stage11.home");
+            UIScreen focusModal = flow.Show("stage11.focus.modal");
+            bool modalFocused = EventSystem.current != null && EventSystem.current.currentSelectedGameObject != null &&
+                EventSystem.current.currentSelectedGameObject != backgroundGo &&
+                EventSystem.current.currentSelectedGameObject.transform.IsChildOf(focusModal.transform);
+            h.Check("modal captures input focus into its first selectable", hasEventSystem && focusModal != null && modalFocused,
+                "eventSystem=" + hasEventSystem + " modal=" + (focusModal != null) + " selected=" + (EventSystem.current == null || EventSystem.current.currentSelectedGameObject == null ? "null" : EventSystem.current.currentSelectedGameObject.name));
+            bool focusBack = flow.Back();
+            h.Check("closing modal restores previous input focus", focusBack && EventSystem.current != null && EventSystem.current.currentSelectedGameObject == backgroundGo);
+            SetEventSystemEnabled(eventSystem, false);
+            UnityEngine.Object.DestroyImmediate(eventSystemGo);
+            UnityEngine.Object.DestroyImmediate(backgroundGo);
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(focusPrefabPath) != null) AssetDatabase.DeleteAsset(focusPrefabPath);
+
+            // ---- Lifecycle failure safety and immediate no-animation fallback ---------------------
+            GameObject lifeGo = new GameObject("Stage11LifecycleScreen", typeof(RectTransform), typeof(CanvasGroup), typeof(UIScreen));
+            UIScreen lifeScreen = lifeGo.GetComponent<UIScreen>();
+            UIScreenDefinition lifeDef = ScriptableObject.CreateInstance<UIScreenDefinition>();
+            lifeDef.id = "stage11.lifecycle"; lifeDef.kind = UIScreenKind.FullScreen; lifeDef.blocksInputUnderneath = true; lifeDef.animationDuration = 0f;
+            lifeScreen.Configure(lifeDef);
+            lifeScreen.SetAnimationDuration(float.NaN);
+            bool nanFallback = Mathf.Approximately(lifeScreen.AnimationDuration, 0f);
+            lifeScreen.Open();
+            bool openedNoAnim = lifeScreen.IsOpen && lifeScreen.IsInputEnabled && lifeScreen.CreatedCount == 1 && lifeScreen.ShownCount == 1 && Mathf.Approximately(lifeScreen.GetComponent<CanvasGroup>().alpha, 1f);
+            h.Check("screen open uses immediate fallback for invalid/no animation", nanFallback && openedNoAnim);
+            lifeScreen.TestLifecycleHook = delegate(string method) { throw new InvalidOperationException("lifecycle hook boom"); };
+            lifeScreen.Close();
+            bool closeSafe = !lifeScreen.IsOpen && !lifeScreen.IsInputEnabled && lifeScreen.LifecycleErrorCount >= 1 && Mathf.Approximately(lifeScreen.GetComponent<CanvasGroup>().alpha, 0f);
+            lifeScreen.Open();
+            bool openSafeAfterError = lifeScreen.IsOpen && lifeScreen.LifecycleErrorCount >= 2 && Mathf.Approximately(lifeScreen.GetComponent<CanvasGroup>().alpha, 1f);
+            lifeScreen.TestLifecycleHook = null;
+            h.Check("lifecycle callback failure leaves consistent screen state", closeSafe && openSafeAfterExceptionNote(openSafeAfterError));
+            lifeScreen.Dispose();
+            UnityEngine.Object.DestroyImmediate(lifeDef);
+
+            // ---- Scene loading state machine with fake backend (Edit Mode deterministic) ----------
+            FakeSceneBackend fakeBackend = new FakeSceneBackend();
+            scenes.SetRegistry(sceneRegistry);
+            scenes.SetBackend(fakeBackend);
+            GameObject overlayGo = new GameObject("Stage11LoadingOverlay", typeof(RectTransform), typeof(CanvasGroup));
+            CanvasGroup overlayGroup = overlayGo.GetComponent<CanvasGroup>();
+            overlayGroup.alpha = 0f;
+            scenes.ConfigureTransition(overlayGroup, 0.5f);
+
+            int loadStarted = 0, loadFinished = 0, loadedEvents = 0, loadedEvents2 = 0;
+            float lastProgress = -1f;
+            SceneLoadResult completedPrimary = null;
+            SceneLoadResult completedBusy = null;
+            var listeners = new SceneEventCounter();
+            Action loadingStartedHandler = delegate { loadStarted++; };
+            Action loadingFinishedHandler = delegate { loadFinished++; };
+            Action<string> loadedHandler = delegate { loadedEvents++; };
+            Action<string> loadedHandler2 = delegate { loadedEvents2++; };
+            Action<float> progressHandler = delegate(float value) { lastProgress = value; };
+            scenes.LoadingStarted += loadingStartedHandler;
+            scenes.LoadingFinished += loadingFinishedHandler;
+            scenes.SceneLoaded += loadedHandler;
+            scenes.SceneLoadedEvent += loadedHandler2;
+            scenes.LoadingProgress += progressHandler;
+
+            bool transitionRequested = scenes.RequestLoad("gamekitdemo", delegate(SceneLoadResult result) { completedPrimary = result; });
+            h.Check("async load request starts in unscaled fade-out phase", transitionRequested && scenes.IsLoading && scenes.PhaseName == "FadeOut" && loadStarted == 1 && fakeBackend.LoadCalls == 0);
+            bool busySecond = scenes.RequestLoad("gemrush", delegate(SceneLoadResult result) { completedBusy = result; });
+            h.Check("single-flight guard rejects concurrent load as Busy", !busySecond && completedBusy != null && completedBusy.status == SceneLoadStatus.Busy && scenes.IsLoading);
+            scenes.TickLoad(0.25f);
+            h.Check("loading overlay fades in using unscaled delta", Mathf.Approximately(overlayGroup.alpha, 0.5f) && fakeBackend.LoadCalls == 0);
+            scenes.TickLoad(0.25f);
+            h.Check("fade completes and starts backend load", Mathf.Approximately(overlayGroup.alpha, 1f) && scenes.PhaseName == "Loading" && fakeBackend.LoadCalls == 1 &&
+                fakeBackend.LastPath == sceneRegistry.Find("gamekitdemo").scenePath && fakeBackend.LastMode == SceneLoadMode.Single);
+            fakeBackend.Operation.Progress = 0.45f;
+            scenes.TickLoad(0.1f);
+            h.Check("loading progress reports normalized progress", Mathf.Approximately(lastProgress, 0.5f) && Mathf.Approximately(scenes.LastProgress, 0.5f));
+            fakeBackend.Operation.IsDone = true;
+            scenes.TickLoad(0.1f);
+            h.Check("completed operation begins fade-out before events", scenes.PhaseName == "FadeIn" && scenes.IsLoading && loadedEvents == 0);
+            scenes.TickLoad(0.25f);
+            h.Check("loading overlay fades out after completion", Mathf.Approximately(overlayGroup.alpha, 0.5f));
+            scenes.TickLoad(0.25f);
+            h.Check("successful async load finalizes once with events and callback",
+                !scenes.IsLoading && scenes.PhaseName == "Idle" && completedPrimary != null && completedPrimary.status == SceneLoadStatus.Loaded &&
+                scenes.LastResult == completedPrimary && loadedEvents == 1 && loadedEvents2 == 1 && loadFinished == 1 && Mathf.Approximately(overlayGroup.alpha, 0f));
+
+            // Additive mode and unscaled behavior while Time.timeScale is zero.
+            Time.timeScale = 0f;
+            SceneRegistry additiveRegistry = ScriptableObject.CreateInstance<SceneRegistry>();
+            additiveRegistry.scenes = new List<SceneRegistryEntry>
+            {
+                new SceneRegistryEntry { id = "gamekitdemo", scenePath = "Assets/GameKit/Scenes/GameKitDemo.unity", mode = SceneLoadMode.Single },
+                new SceneRegistryEntry { id = "additivelevel", scenePath = "Assets/GameKit/Scenes/GemRush.unity", mode = SceneLoadMode.Additive }
+            };
+            scenes.SetRegistry(additiveRegistry);
+            scenes.ConfigureTransition(null, 0f);
+            fakeBackend.Operation = new FakeSceneLoadOperation { IsDone = true, Progress = 1f };
+            SceneLoadResult pausedLoadResult = null;
+            bool additiveRequested = scenes.RequestLoad("additivelevel", delegate(SceneLoadResult result) { pausedLoadResult = result; });
+            scenes.TickLoad(0.016f);
+            h.Check("load progresses with scaled time paused and reports Additive backend mode", additiveRequested && pausedLoadResult != null && pausedLoadResult.status == SceneLoadStatus.Loaded &&
+                fakeBackend.LastMode == SceneLoadMode.Additive && Mathf.Approximately(Time.timeScale, 0f));
+            scenes.SetRegistry(sceneRegistry);
+            UnityEngine.Object.DestroyImmediate(additiveRegistry);
+            Time.timeScale = 1f;
+
+            // Failure, retry and backend null/throw handling.
+            int failedEvents = 0;
+            Action<SceneLoadResult> failedHandler = delegate { failedEvents++; };
+            scenes.LoadFailed += failedHandler;
+            fakeBackend.ThrowOnLoad = true;
+            SceneLoadResult throwResult = null;
+            bool throwRequested = scenes.RequestLoad("gamekitdemo", delegate(SceneLoadResult result) { throwResult = result; });
+            h.Check("backend exception surfaces Failed result without leaving loading stuck",
+                throwRequested && throwResult != null && throwResult.status == SceneLoadStatus.Failed && throwResult.error.Contains("backend boom") && !scenes.IsLoading && failedEvents == 1);
+            fakeBackend.ThrowOnLoad = false;
+            fakeBackend.Operation = null;
+            SceneLoadResult nullResult = null;
+            bool nullRequested = scenes.RequestLoad("gamekitdemo", delegate(SceneLoadResult result) { nullResult = result; });
+            h.Check("null backend operation surfaces Failed result", nullRequested && nullResult != null && nullResult.status == SceneLoadStatus.Failed && !scenes.IsLoading);
+            fakeBackend.Operation = new FakeSceneLoadOperation { IsDone = true, Progress = 1f };
+            SceneLoadResult retryResult = null;
+            bool retryRequested = scenes.RequestLoad("gamekitdemo", delegate(SceneLoadResult result) { retryResult = result; });
+            scenes.TickLoad(0.05f);
+            h.Check("failed load can be retried successfully", retryRequested && retryResult != null && retryResult.status == SceneLoadStatus.Loaded && !scenes.IsLoading);
+
+            // Cancellation before scene operation starts (during fade).
+            scenes.ConfigureTransition(overlayGroup, 0.5f);
+            overlayGroup.alpha = 0f;
+            int loadCallsBeforeCancel = fakeBackend.LoadCalls;
+            SceneLoadResult cancelBeforeResult = null;
+            bool cancelBeforeRequested = scenes.RequestLoad("gamekitdemo", delegate(SceneLoadResult result) { cancelBeforeResult = result; });
+            scenes.CancelLoad();
+            scenes.TickLoad(0.5f);
+            scenes.TickLoad(0.5f);
+            h.Check("cancel during fade-out completes Cancelled without starting backend", cancelBeforeRequested && cancelBeforeResult != null &&
+                cancelBeforeResult.status == SceneLoadStatus.Cancelled && fakeBackend.LoadCalls == loadCallsBeforeCancel && !scenes.IsLoading && Mathf.Approximately(overlayGroup.alpha, 0f));
+
+            // Cancellation once backend supports cooperative cancellation.
+            scenes.ConfigureTransition(null, 0f);
+            fakeBackend.Operation = new FakeSceneLoadOperation { IsDone = false, Progress = 0.2f, CancelSucceeds = true };
+            SceneLoadResult cancelBackendResult = null;
+            scenes.RequestLoad("gamekitdemo", delegate(SceneLoadResult result) { cancelBackendResult = result; });
+            scenes.CancelLoad();
+            scenes.TickLoad(0.1f);
+            h.Check("cancel during active backend load reports Cancelled when supported", cancelBackendResult != null && cancelBackendResult.status == SceneLoadStatus.Cancelled &&
+                fakeBackend.Operation != null && fakeBackend.Operation.Cancelled && !scenes.IsLoading);
+
+            // Cancellation when backend cannot abort: load finishes as Cancelled.
+            FakeSceneLoadOperation nonCancelableOperation = new FakeSceneLoadOperation { IsDone = false, Progress = 0.2f, CancelSucceeds = false };
+            fakeBackend.Operation = nonCancelableOperation;
+            SceneLoadResult cooperativeCancelResult = null;
+            scenes.RequestLoad("gamekitdemo", delegate(SceneLoadResult result) { cooperativeCancelResult = result; });
+            scenes.CancelLoad();
+            scenes.TickLoad(0.1f);
+            bool stillLoadingAfterCancel = scenes.IsLoading;
+            fakeBackend.Operation.IsDone = true;
+            scenes.TickLoad(0.1f);
+            h.Check("non-abortable backend load finishes as Cancelled without hanging", stillLoadingAfterCancel && cooperativeCancelResult != null &&
+                cooperativeCancelResult.status == SceneLoadStatus.Cancelled && !scenes.IsLoading);
+            h.Check("invalid request with registry uses InvalidRequest even if backend can load", RequestInvalidOnRegistry(scenes));
+
+            // Scene manager unload cleanup.
+            GameObject tempManagerGo = new GameObject("Stage11TempSceneManager", typeof(CanvasGroup));
+            CanvasGroup tempGroup = tempManagerGo.GetComponent<CanvasGroup>();
+            tempGroup.alpha = 0f;
+            GameSceneManager tempManager = tempManagerGo.AddComponent<GameSceneManager>();
+            tempManager.SetRegistry(sceneRegistry);
+            tempManager.SetBackend(new FakeSceneBackend());
+            tempManager.ConfigureTransition(tempGroup, 1f);
+            tempManager.RequestLoad("gamekitdemo", null);
+            tempManager.TickLoad(0.5f);
+            bool tempLoading = tempManager.IsLoading && tempGroup.alpha > 0f;
+            tempManager.CleanupOnDestroy();
+            h.Check("destroy cleanup clears loading state and overlay alpha", tempLoading && Mathf.Approximately(tempGroup.alpha, 0f) && !tempManager.IsLoading,
+                "tempLoading=" + tempLoading + " alpha=" + tempGroup.alpha + " stillLoading=" + tempManager.IsLoading);
+            UnityEngine.Object.DestroyImmediate(tempManager);
+            UnityEngine.Object.DestroyImmediate(tempManagerGo);
+
+            scenes.LoadingStarted -= loadingStartedHandler;
+            scenes.LoadingFinished -= loadingFinishedHandler;
+            scenes.SceneLoaded -= loadedHandler;
+            scenes.SceneLoadedEvent -= loadedHandler2;
+            scenes.LoadingProgress -= progressHandler;
+            scenes.LoadFailed -= failedHandler;
+            UnityEngine.Object.DestroyImmediate(overlayGo);
+
+            // Validator for bad load mode.
+            SceneRegistry invalidModeRegistry = ScriptableObject.CreateInstance<SceneRegistry>();
+            invalidModeRegistry.scenes = new List<SceneRegistryEntry> { new SceneRegistryEntry { id = "badmode", scenePath = "Assets/GameKit/Scenes/GameKitDemo.unity", mode = (SceneLoadMode)7 } };
+            h.Check("scene validator catches unsupported load mode", HasCode(SceneRegistryValidator.Validate(invalidModeRegistry, p => true), "invalid_scene_mode"));
+            UnityEngine.Object.DestroyImmediate(invalidModeRegistry);
+
+            // ---- Pause/audio consistency, repeated lifecycle callbacks and input navigator ---------
+            Time.timeScale = 1f;
+            state.SetApplicationPaused(false);
+            state.SetFocus(true);
+            state.SetPaused(false);
+            AudioManager audioManager = h.Add<AudioManager>();
+            h.Check("audio manager starts unpaused with state owner", !audioManager.IsManagerPaused && !AudioListener.pause);
+            int pauseEvents = 0;
+            Action<bool> pauseHandler = delegate(bool paused) { pauseEvents++; };
+            state.PauseChanged += pauseHandler;
+            Time.timeScale = 0.75f;
+            state.SetPaused(true);
+            state.SetPaused(true);
+            state.SetApplicationPaused(true);
+            state.SetPaused(false);
+            bool pausedByApplication = state.IsPaused && !state.IsUserPaused && Mathf.Approximately(Time.timeScale, 0f) && audioManager.IsManagerPaused && AudioListener.pause;
+            state.SetApplicationPaused(true);
+            state.SetApplicationPaused(false);
+            h.Check("pause/resume keeps audio listener consistent and ignores duplicate callbacks",
+                pausedByApplication && !state.IsPaused && Mathf.Approximately(Time.timeScale, 0.75f) && !audioManager.IsManagerPaused && !AudioListener.pause && pauseEvents == 2);
+            state.PauseChanged -= pauseHandler;
+            state.SetFocus(false);
+            state.SetFocus(false);
+            state.SetFocus(true);
+            state.SetPaused(false);
+            Time.timeScale = 1f;
+            h.Check("repeated focus loss/resume leaves scale stable", !state.IsPaused && Mathf.Approximately(Time.timeScale, 1f) && !AudioListener.pause);
+
+            UIInputNavigator navigator = new GameObject("Stage11InputNavigator").AddComponent<UIInputNavigator>();
+            navigator.EnsureBackBinding();
+            h.Check("input navigator registers Input System keyboard/gamepad back bindings", navigator.HasBackActionBinding && navigator.BackBindingCount == 3,
+                "bound=" + navigator.HasBackActionBinding + " count=" + navigator.BackBindingCount);
+            CloseAllScreens(flow);
+            flow.SetRegistry(tempRegistry);
+            flow.Show("stage11.home");
+            flow.Show("stage11.popup");
+            navigator.Bind(flow);
+            bool navigatorBack = navigator.HandleBackPressed();
+            h.Check("input navigator Back closes top popup", navigatorBack && !flow.IsOpen("stage11.popup") && flow.IsOpen("stage11.home"));
+            bool navigatorNoop = navigator.HandleBackPressed();
+            h.Check("input navigator Back at root is a safe no-op", !navigatorNoop);
+            navigator.ReleaseBackBinding();
+            h.Check("input navigator dispose releases back action bindings", !navigator.HasBackActionBinding && navigator.BackBindingCount == 0);
+            UnityEngine.Object.DestroyImmediate(navigator.gameObject);
+            CloseAllScreens(flow);
+
+            string[] flowRuntimeFiles =
+            {
+                "Assets/GDK/GameKit/Runtime/UI/Flow/UIFlowManager.cs",
+                "Assets/GDK/GameKit/Runtime/UI/Flow/UIScreen.cs",
+                "Assets/GDK/GameKit/Runtime/UI/Flow/UIInputNavigator.cs",
+                "Assets/GDK/GameKit/Runtime/UI/UIFactory.cs",
+                "Assets/GDK/GameKit/Runtime/Game/GameSceneManager.cs",
+                "Assets/GDK/GameKit/Runtime/Game/GameStateManager.cs"
+            };
+            bool noGlobalScan = true, noLegacyInput = true, noEditorReference = true, usesDOTween = false;
+            for (int i = 0; i < flowRuntimeFiles.Length; i++)
+            {
+                string source = File.Exists(flowRuntimeFiles[i]) ? File.ReadAllText(flowRuntimeFiles[i]) : string.Empty;
+                if (source.Contains("FindObjectOfType") || source.Contains("FindObjectsOfType") || source.Contains("FindFirstObjectByType") || source.Contains("FindAnyObjectByType")) noGlobalScan = false;
+                if (source.Contains("Input.GetKey") || source.Contains("StandaloneInputModule") || source.Contains("UnityEngine.Input;")) noLegacyInput = false;
+                if (source.Contains("UnityEditor")) noEditorReference = false;
+                if (source.Contains("DOTween")) usesDOTween = true;
+            }
+            h.Check("UI/scene runtime avoids global scene scans", noGlobalScan);
+            h.Check("UI/scene runtime uses New Input System only", noLegacyInput);
+            h.Check("UI/scene runtime stays free of UnityEditor references", noEditorReference);
+            h.Check("UI transitions use DOTween with immediate Edit Mode fallback", usesDOTween);
+
+            // ---- Demo controller flow behavior -----------------------------------------------------
+            flow.SetRegistry(registry);
+            CloseAllScreens(flow);
+            scenes.SetRegistry(sceneRegistry);
+            scenes.SetBackend(fakeBackend);
+            scenes.ConfigureTransition(null, 0f);
+            GameObject controllerGo = new GameObject("Stage11DemoControllerTest");
+            Stage11UIFlowDemoController controller = controllerGo.AddComponent<Stage11UIFlowDemoController>();
+            controller.Bind(flow, scenes, null);
+            controller.ShowMenu();
+            bool menuStep = controller.CurrentStep == "menu" && flow.IsOpen("stage11.home") && flow.Current == flow.FindOpen("stage11.home");
+            controller.OpenPopup();
+            bool popupStep = controller.CurrentStep == "popup" && flow.IsOpen("stage11.popup");
+            controller.Back();
+            bool backStep = controller.CurrentStep == "menu" && !flow.IsOpen("stage11.popup");
+            controller.OpenModal();
+            bool modalStep = controller.CurrentStep == "modal" && flow.IsOpen("stage11.modal");
+            controller.Back();
+            fakeBackend.Operation = new FakeSceneLoadOperation { IsDone = true, Progress = 1f };
+            controller.LoadGameplay();
+            bool loadingStep = controller.CurrentStep == "loading" && scenes.IsLoading;
+            scenes.TickLoad(0.1f);
+            bool gameplayStep = controller.CurrentStep == "gameplay" && controller.LastMessage != null && controller.LastMessage.Contains("gamekitdemo") && !scenes.IsLoading;
+            h.Check("demo controller drives boot/menu/popup/modal/back/loading flow", menuStep && popupStep && backStep && modalStep && loadingStep && gameplayStep);
+            UnityEngine.Object.DestroyImmediate(controllerGo);
+            CloseAllScreens(flow);
+
+            // ---- Editor authoring/validation tools and demo scene
+            Stage11ValidationReport authoringReport = Stage11AuthoringTools.ValidateAll();
+            h.Check("stage11 editor validator finds screen and scene registries", authoringReport != null && authoringReport.screenRegistryCount >= 1 &&
+                authoringReport.screenDefinitionCount >= 4 && authoringReport.sceneRegistryCount >= 1 && authoringReport.buildSceneCount > 0);
+            h.Check("stage11 authored screen/scene registries validate cleanly against build settings", authoringReport != null && authoringReport.issueCount == 0,
+                authoringReport == null ? "null" : JoinStage11Issues(authoringReport));
+            h.Check("stage11 authoring window and sample creators exist", typeof(Stage11AuthoringWindow) != null && typeof(Stage11AuthoringTools) != null &&
+                !string.IsNullOrEmpty(Stage11AuthoringTools.ValidationReportPath));
+            h.Check("stage11 demo scene exists, is in build settings and is registered", File.Exists(Stage11DemoBuilder.ScenePath) &&
+                AssetDatabase.LoadAssetAtPath<SceneAsset>(Stage11DemoBuilder.ScenePath) != null && Stage11AuthoringTools.IsSceneInBuildSettings(Stage11DemoBuilder.ScenePath) &&
+                sceneRegistry != null && sceneRegistry.Find(Stage11DemoBuilder.SceneId) != null);
+            h.Check("stage11 demo controller type exists in runtime", typeof(Stage11UIFlowDemoController) != null);
+
+            for (int i = 0; i < tempDefs.Count; i++) if (tempDefs[i] != null) UnityEngine.Object.DestroyImmediate(tempDefs[i]);
+            UnityEngine.Object.DestroyImmediate(tempRegistry);
+            Time.timeScale = 1f;
+            AudioListener.pause = false;
+
+            h.Note("Stage 11 Edit Mode checks cover navigation stack/push/pop/replace, presentation ordering, modal priority/input blocking/focus capture+restore, singleton reuse, missing prefab/service diagnostics, rapid/reentrant transitions, lifecycle failure fallback, deterministic async loading state machine (success/busy/failure/retry/cancel/additive/unscaled), pause/audio consistency, Input System Back navigation, demo controller flow and editor authoring validation. Real SceneManager.LoadSceneAsync execution, Play Mode UI/loading overlay visuals, real keyboard/gamepad device input and mobile lifecycle callbacks were NOT run and require Play Mode/device verification.");
+            StageReportData stage11Data = h.WriteReport("Stage11_UIFlowSceneManagementReport.json", "Stage 11 UI Flow & Scene Management");
+            string legacyPath = "Assets/GameKit/AI/Stage11_UIFlowSceneInputReport.json";
+            File.WriteAllText(legacyPath, JsonUtility.ToJson(stage11Data, true));
+            AssetDatabase.ImportAsset("Assets/GameKit/AI/Stage11_UIFlowSceneManagementReport.json");
+            AssetDatabase.ImportAsset(legacyPath);
+        }
+
+        private static void SetEventSystemEnabled(EventSystem system, bool enabled)
+        {
+            if (system == null) return;
+            MethodInfo method = typeof(EventSystem).GetMethod(enabled ? "OnEnable" : "OnDisable", BindingFlags.Instance | BindingFlags.NonPublic);
+            if (method != null) method.Invoke(system, null);
+        }
+
+        private static bool openSafeAfterExceptionNote(bool value) { return value; }
+
+        private static string JoinStage11Issues(Stage11ValidationReport report)
+        {
+            if (report.issues == null || report.issues.Count == 0) return string.Empty;
+            var parts = new List<string>();
+            for (int i = 0; i < report.issues.Count && i < 6; i++) parts.Add(report.issues[i].code + "@" + report.issues[i].assetPath);
+            return string.Join(", ", parts.ToArray());
+        }
+
+        private static UIScreenDefinition MakeScreen(string id, UIScreen prefab, UIScreenKind kind, bool singleton, int order, bool closeOnBack, bool blocksInputUnderneath, float animation, List<UIScreenDefinition> collector)
+        {
+            UIScreenDefinition definition = ScriptableObject.CreateInstance<UIScreenDefinition>();
+            definition.id = id;
+            definition.prefab = prefab;
+            definition.kind = kind;
+            definition.singleton = singleton;
+            definition.sortingOrder = order;
+            definition.closeOnBack = closeOnBack;
+            definition.blocksInputUnderneath = blocksInputUnderneath;
+            definition.modal = kind == UIScreenKind.Modal;
+            definition.animationDuration = animation;
+            collector.Add(definition);
+            return definition;
+        }
+
+        private static void CloseAllScreens(UIFlowManager flow)
+        {
+            if (flow == null) return;
+            int guard = 0;
+            while (flow.OpenScreens.Count > 0 && guard++ < 128) flow.CloseTop();
+        }
+
+        private static bool RequestInvalidOnRegistry(GameSceneManager scenes)
+        {
+            SceneLoadResult result = null;
+            bool started = scenes.RequestLoad("not.in.registry", delegate(SceneLoadResult r) { result = r; });
+            return !started && result != null && result.status == SceneLoadStatus.InvalidRequest;
+        }
+
+        private sealed class SceneEventCounter { }
+
+        private sealed class FakeSceneLoadOperation : ISceneLoadOperation
+        {
+            public bool IsDone { get; set; }
+            public float Progress { get; set; }
+            public bool AllowSceneActivation { get; set; } = true;
+            public bool CancelSucceeds;
+            public bool Cancelled;
+            public bool TryCancel()
+            {
+                if (!CancelSucceeds) return false;
+                Cancelled = true;
+                return true;
+            }
+        }
+
+        private sealed class FakeSceneBackend : ISceneLoadBackend
+        {
+            public bool CanLoadResult = true;
+            public bool ThrowOnLoad;
+            public int CanLoadCalls;
+            public int LoadCalls;
+            public string LastPath;
+            public SceneLoadMode LastMode;
+            public FakeSceneLoadOperation Operation = new FakeSceneLoadOperation();
+
+            public bool CanLoad(string path)
+            {
+                CanLoadCalls++;
+                return CanLoadResult;
+            }
+
+            public ISceneLoadOperation LoadAsync(string path, SceneLoadMode mode)
+            {
+                LoadCalls++;
+                LastPath = path;
+                LastMode = mode;
+                if (ThrowOnLoad) throw new InvalidOperationException("backend boom");
+                return Operation;
             }
         }
 
@@ -152,9 +686,10 @@ namespace Ghomash.GameKit.Editor
         {
             using (StageCheckHarness h = new StageCheckHarness("stage12", "audio_feedback_pool"))
             {
+                AudioClip clip = AudioClip.Create("stage12_clip", 44100, 1, 44100, false);
                 AudioCue cue = ScriptableObject.CreateInstance<AudioCue>();
                 cue.id = "stage12.valid";
-                cue.clip = AudioClip.Create("stage12_clip", 44100, 1, 44100, false);
+                cue.clip = clip;
                 cue.volume = 0.8f; cue.minVolume = 1f; cue.maxVolume = 1f; cue.pitch = 1f; cue.minPitch = 1f; cue.maxPitch = 1f; cue.bus = "sfx"; cue.priority = 128; cue.cooldownSeconds = 2f; cue.suppressDuplicates = true;
                 AudioCatalog catalog = ScriptableObject.CreateInstance<AudioCatalog>();
                 catalog.cues = new List<AudioCue> { cue };
@@ -171,21 +706,165 @@ namespace Ghomash.GameKit.Editor
                 audio.SetCatalog(catalog);
                 PlayerSettingsSystem settings = h.Add<PlayerSettingsSystem>();
                 h.Check("default player settings are safe", settings.State.masterVolume == 1f && settings.State.ambientVolume == 1f && !settings.State.masterMuted && !settings.State.musicMuted && !settings.State.sfxMuted && !settings.State.ambientMuted && settings.IsHapticsEnabled && !settings.ReducedMotion);
-                int played = 0;
-                audio.SfxPlayed += delegate { played++; };
+
+                // Audio: settings sync, duplicate/cooldown suppression, active voice volume/mute updates.
+                int ambientEvents = 0;
+                Action<AudioCue> ambientHandler = delegate { ambientEvents++; };
+                audio.AmbientStarted += ambientHandler;
                 settings.SetSfxVolume(0.5f);
                 audio.SetAmbient(cue, 0f);
+                audio.AmbientStarted -= ambientHandler;
+                h.Check("settings volume syncs to AudioManager and ambient event fires", Mathf.Approximately(audio.SfxVolume, 0.5f) && ambientEvents == 1);
+                int played = 0;
+                Action<AudioCue> playedHandler = delegate { played++; };
+                audio.SfxPlayed += playedHandler;
                 audio.PlaySfx(cue);
                 audio.PlaySfx(cue);
                 h.Check("audio cue plays once and duplicate/cooldown suppresses second call", played == 1 && audio.SuppressedSfxCount >= 1);
                 settings.SetSfxMuted(true);
                 audio.PlaySfx(cue);
-                h.Check("muted SFX is suppressed", played == 1);
+                h.Check("muted SFX is suppressed without starting a voice", played == 1 && audio.IsSfxMuted && audio.ActiveVoiceCount == 1);
                 settings.SetSfxMuted(false);
-                settings.SetMasterVolume(2f); settings.SetAmbientVolume(-1f);
-                h.Check("volumes are clamped", settings.State.masterVolume == 1f && settings.State.ambientVolume == 0f);
+                settings.SetSfxVolume(0.25f);
+                AudioSource activeSfx = ActiveVoiceSource(audio, cue.id);
+                bool activeVolumeApplied = activeSfx != null && Mathf.Abs(activeSfx.volume - 0.2f) < 0.001f;
                 settings.SetMasterMuted(true);
+                bool activeMuted = activeSfx != null && activeSfx.mute && Mathf.Approximately(activeSfx.volume, 0f);
                 settings.SetMasterMuted(false);
+                bool activeUnmuted = activeSfx != null && !activeSfx.mute && Mathf.Abs(activeSfx.volume - 0.2f) < 0.001f;
+                h.Check("volume and mute settings update the active pooled voice", activeVolumeApplied && activeMuted && activeUnmuted);
+                audio.StopAllSfx();
+                audio.SfxPlayed -= playedHandler;
+                h.Check("StopAllSfx resets pooled voices", audio.ActiveVoiceCount == 0);
+
+                // Audio: looping SFX and explicit stop.
+                AudioCue loopCue = ScriptableObject.CreateInstance<AudioCue>();
+                loopCue.id = "stage12.loop"; loopCue.clip = clip; loopCue.volume = 0.8f; loopCue.minVolume = 1f; loopCue.maxVolume = 1f; loopCue.pitch = 1f; loopCue.minPitch = 1f; loopCue.maxPitch = 1f; loopCue.bus = "sfx"; loopCue.priority = 128; loopCue.loop = true; loopCue.suppressDuplicates = false; loopCue.cooldownSeconds = 0f;
+                audio.PlaySfx(loopCue);
+                AudioSource loopSource = ActiveVoiceSource(audio, "stage12.loop");
+                bool loopWasSet = loopSource != null && loopSource.loop;
+                int loopStopped = audio.StopSfx(loopCue);
+                h.Check("looping SFX uses a pooled voice and StopSfx stops it", loopWasSet && loopStopped == 1 && audio.ActiveVoiceCount == 0 && ActiveVoiceSource(audio, "stage12.loop") == null);
+
+                // Audio: bounded voice pool, priority suppression/stealing and spatial playback.
+                AudioCue stress = ScriptableObject.CreateInstance<AudioCue>();
+                stress.id = "stage12.stress"; stress.clip = clip; stress.volume = 1f; stress.minVolume = 1f; stress.maxVolume = 1f; stress.pitch = 1f; stress.minPitch = 1f; stress.maxPitch = 1f; stress.bus = "sfx"; stress.priority = 128; stress.suppressDuplicates = false; stress.cooldownSeconds = 0f;
+                AudioCue urgent = ScriptableObject.CreateInstance<AudioCue>();
+                urgent.id = "stage12.urgent"; urgent.clip = clip; urgent.volume = 1f; urgent.minVolume = 1f; urgent.maxVolume = 1f; urgent.pitch = 1f; urgent.minPitch = 1f; urgent.maxPitch = 1f; urgent.bus = "sfx"; urgent.priority = 10; urgent.suppressDuplicates = false; urgent.cooldownSeconds = 0f;
+                audio.StopAllSfx();
+                for (int i = 0; i < 16; i++) audio.PlaySfx(stress);
+                int playedBeforeOverflow = audio.TotalPlayedSfxCount;
+                int suppressedBeforeOverflow = audio.SuppressedSfxCount;
+                audio.PlaySfx(stress);
+                h.Check("voice pool fills to configured limit and suppresses equal-priority overflow", audio.ActiveVoiceCount == 16 && audio.TotalPlayedSfxCount == playedBeforeOverflow && audio.SuppressedSfxCount == suppressedBeforeOverflow + 1);
+                audio.PlaySfx(urgent);
+                h.Check("higher-priority cue steals the lowest-priority pooled voice", audio.ActiveVoiceCount == 16 && audio.TotalPlayedSfxCount == playedBeforeOverflow + 1 && ActiveVoiceSource(audio, "stage12.urgent") != null);
+                audio.StopAllSfx();
+                AudioCue spatial = ScriptableObject.CreateInstance<AudioCue>();
+                spatial.id = "stage12.spatial"; spatial.clip = clip; spatial.volume = 0.5f; spatial.minVolume = 1f; spatial.maxVolume = 1f; spatial.pitch = 1f; spatial.minPitch = 1f; spatial.maxPitch = 1f; spatial.bus = "sfx"; spatial.priority = 128; spatial.spatialBlend = 0.8f; spatial.suppressDuplicates = false; spatial.cooldownSeconds = 0f;
+                Vector3 spatialPos = new Vector3(3f, 4f, 5f);
+                audio.PlaySfxAt(spatial, spatialPos);
+                AudioSource spatialSource = ActiveVoiceSource(audio, "stage12.spatial");
+                h.Check("spatial SFX uses a spatial voice at requested position and null mixer group falls back to default output", spatialSource != null && spatialSource.spatialBlend > 0.7f && Vector3.Distance(spatialSource.transform.position, spatialPos) < 0.001f && spatialSource.outputAudioMixerGroup == null && audio.InvalidMixerGroupCount == 0);
+                audio.StopAllSfx();
+
+                // Audio: missing clip/cue and unsupported bus diagnostics.
+                AudioCue noClip = ScriptableObject.CreateInstance<AudioCue>();
+                noClip.id = "stage12.noclip"; noClip.clip = null; noClip.bus = "sfx"; noClip.volume = 1f; noClip.minVolume = 1f; noClip.maxVolume = 1f; noClip.pitch = 1f; noClip.minPitch = 1f; noClip.maxPitch = 1f; noClip.priority = 128;
+                int missingClipBefore = audio.MissingClipCount;
+                int missingCueBefore = audio.MissingCueCount;
+                audio.PlaySfx(noClip);
+                audio.PlayMusic(null, 0f);
+                bool missingClipOk = audio.MissingClipCount == missingClipBefore + 2;
+                audio.SetCatalog(null);
+                audio.PlaySfx("stage12.unknown");
+                audio.SetCatalog(catalog);
+                bool missingCueOk = audio.MissingCueCount == missingCueBefore + 1;
+                AudioCue badBus = ScriptableObject.CreateInstance<AudioCue>();
+                badBus.id = "stage12.badbus"; badBus.clip = clip; badBus.bus = "weird"; badBus.volume = 1f; badBus.minVolume = 1f; badBus.maxVolume = 1f; badBus.pitch = 1f; badBus.minPitch = 1f; badBus.maxPitch = 1f; badBus.priority = 128;
+                int unsupportedBefore = audio.UnsupportedBusCount;
+                audio.PlaySfx(badBus);
+                h.Check("missing clips/cues increment diagnostics and unsupported bus is suppressed", missingClipOk && missingCueOk && audio.UnsupportedBusCount == unsupportedBefore + 1);
+
+                // Audio: music playback and settings events without a .mixer asset (AudioSource fallback).
+                AudioClip musicClip = AudioClip.Create("stage12_music", 44100, 1, 44100, false);
+                int musicStarted = 0;
+                int musicVolumeEvents = 0;
+                Action<AudioClip> musicStartedHandler = delegate { musicStarted++; };
+                Action<float> musicVolumeHandler = delegate { musicVolumeEvents++; };
+                audio.MusicStarted += musicStartedHandler;
+                audio.MusicVolumeChanged += musicVolumeHandler;
+                audio.PlayMusic(musicClip, 0f);
+                bool musicPlayed = musicStarted == 1;
+                int musicVolumeBefore = musicVolumeEvents;
+                settings.SetMusicVolume(0.6f);
+                bool musicVolumeApplied = Mathf.Approximately(audio.MusicVolume, 0.6f) && musicVolumeEvents == musicVolumeBefore + 1;
+                settings.SetMusicMuted(true);
+                bool musicMuted = audio.IsMusicMuted;
+                settings.SetMusicMuted(false);
+                bool musicUnmuted = !audio.IsMusicMuted;
+                audio.StopMusic(0f);
+                audio.MusicStarted -= musicStartedHandler;
+                audio.MusicVolumeChanged -= musicVolumeHandler;
+                h.Check("music playback, volume event and mute state route through settings", musicPlayed && musicVolumeApplied && musicMuted && musicUnmuted);
+
+                // Audio deterministic performance smoke: pooled voices/sources reused over 400 plays.
+                audio.StopAllSfx();
+                int createdSourcesBefore = audio.CreatedSourceCount;
+                int capacityBefore = audio.VoiceCapacity;
+                int totalPlayedBefore = audio.TotalPlayedSfxCount;
+                for (int i = 0; i < 400; i++)
+                {
+                    audio.PlaySfx(stress);
+                    if ((i % 16) == 15) audio.StopAllSfx();
+                }
+                audio.StopAllSfx();
+                h.Check("audio hot path reuses pooled voices and sources over 400 plays", audio.CreatedSourceCount == createdSourcesBefore && audio.VoiceCapacity == capacityBefore && audio.TotalPlayedSfxCount == totalPlayedBefore + 400);
+
+                // Pause/resume, focus and application pause lifecycle synchronization.
+                MethodInfo audioAppPause = typeof(AudioManager).GetMethod("OnApplicationPause", BindingFlags.Instance | BindingFlags.NonPublic);
+                audioAppPause.Invoke(audio, new object[] { true });
+                bool backgroundPaused = audio.IsBackgroundPaused && AudioListener.pause;
+                audioAppPause.Invoke(audio, new object[] { false });
+                bool backgroundResumed = !audio.IsBackgroundPaused && !AudioListener.pause;
+                h.Check("audio application pause callback toggles AudioListener pause", backgroundPaused && backgroundResumed);
+                GameStateManager state = h.Add<GameStateManager>();
+                int pauseEvents = 0;
+                Action<bool> pauseHandler = delegate { pauseEvents++; };
+                state.PauseChanged += pauseHandler;
+                state.SetFocus(false);
+                bool focusPaused = state.IsPaused && audio.IsManagerPaused && AudioListener.pause && Time.timeScale == 0f;
+                state.SetFocus(true);
+                bool focusResumed = !state.IsPaused && !audio.IsManagerPaused && !AudioListener.pause && Mathf.Approximately(Time.timeScale, 1f);
+                state.SetPaused(true);
+                bool userPaused = state.IsPaused && audio.IsManagerPaused && AudioListener.pause;
+                state.SetPaused(false);
+                bool userResumed = !state.IsPaused && !audio.IsManagerPaused && !AudioListener.pause;
+                state.PauseChanged -= pauseHandler;
+                h.Check("pause/resume and focus changes sync Time and AudioListener", focusPaused && focusResumed && userPaused && userResumed && pauseEvents >= 4);
+                MethodInfo stateAppPause = typeof(GameStateManager).GetMethod("OnApplicationPause", BindingFlags.Instance | BindingFlags.NonPublic);
+                MethodInfo stateFocus = typeof(GameStateManager).GetMethod("OnApplicationFocus", BindingFlags.Instance | BindingFlags.NonPublic);
+                stateAppPause.Invoke(state, new object[] { true });
+                bool appPaused = state.IsApplicationPaused && state.IsPaused && audio.IsManagerPaused && AudioListener.pause;
+                stateAppPause.Invoke(state, new object[] { false });
+                bool appResumed = !state.IsApplicationPaused && !state.IsPaused && !audio.IsManagerPaused && !AudioListener.pause;
+                stateFocus.Invoke(state, new object[] { false });
+                bool focusLost = !state.HasFocus && state.IsPaused && audio.IsManagerPaused && AudioListener.pause;
+                stateFocus.Invoke(state, new object[] { true });
+                bool focusBack = state.HasFocus && !state.IsPaused && !audio.IsManagerPaused && !AudioListener.pause;
+                h.Check("application pause and focus lifecycle callbacks pause and resume audio", appPaused && appResumed && focusLost && focusBack);
+                Time.timeScale = 1f;
+                AudioListener.pause = false;
+
+                // Settings: bounds, NaN/Infinity, persistence, malformed saves and listener isolation.
+                settings.SetAmbientVolume(0.5f);
+                settings.SetAmbientVolume(float.NaN);
+                bool nanIgnored = Mathf.Approximately(settings.State.ambientVolume, 0.5f);
+                settings.SetAmbientVolume(float.PositiveInfinity);
+                bool infinityIgnored = Mathf.Approximately(settings.State.ambientVolume, 0.5f);
+                settings.SetMasterVolume(2f);
+                settings.SetAmbientVolume(-1f);
+                h.Check("volumes are clamped and non-finite values are ignored", nanIgnored && infinityIgnored && settings.State.masterVolume == 1f && settings.State.ambientVolume == 0f);
                 settings.SetHaptics(false);
                 h.Check("disabling haptics updates vibration and capability", !settings.IsHapticsEnabled && !settings.State.vibration);
                 settings.SetHaptics(true);
@@ -193,8 +872,40 @@ namespace Ghomash.GameKit.Editor
                 PlayerSettingsState legacyState = JsonUtility.FromJson<PlayerSettingsState>("{\"language\":\"fa\",\"musicVolume\":0.4,\"sfxVolume\":0.3,\"vibration\":true,\"notifications\":true}");
                 h.Check("legacy settings save keeps new defaults", legacyState != null && legacyState.masterVolume == 1f && legacyState.ambientVolume == 1f && legacyState.hapticsEnabled && !legacyState.masterMuted);
                 h.Check("settings persistence round-trip", RoundTripSettings(settings));
+                string validJson = settings.CaptureJson();
+                string error = null;
+                bool validAccepted = settings.ValidateSavedJson(validJson, out error);
+                bool malformedRejected = !settings.ValidateSavedJson("{not-json", out error) && !string.IsNullOrEmpty(error);
+                error = null;
+                bool emptyRejected = !settings.ValidateSavedJson("", out error);
+                error = null;
+                string outOfRangeJson = "{\"language\":\"fa\",\"masterVolume\":2,\"musicVolume\":0.5,\"sfxVolume\":0.5,\"ambientVolume\":0.5,\"masterMuted\":false,\"musicMuted\":false,\"sfxMuted\":false,\"ambientMuted\":false,\"vibration\":true,\"hapticsEnabled\":true,\"reducedMotion\":false,\"notifications\":true}";
+                bool outOfRangeRejected = !settings.ValidateSavedJson(outOfRangeJson, out error) && !string.IsNullOrEmpty(error);
+                h.Check("settings JSON validation accepts valid and rejects empty/malformed/out-of-range saves", validAccepted && malformedRejected && emptyRejected && outOfRangeRejected);
+                int rejectedBefore = settings.RejectedSaveCount;
+                float masterBeforeReject = settings.State.masterVolume;
+                settings.RestoreJson("{broken-json");
+                h.Check("malformed settings restore preserves live state", settings.State.masterVolume == masterBeforeReject && settings.RejectedSaveCount == rejectedBefore + 1 && !string.IsNullOrEmpty(settings.LastDiagnostic));
+                int sanitizedBefore = settings.SanitizedSaveCount;
+                settings.RestoreJson(outOfRangeJson);
+                h.Check("out-of-range restored volumes sanitize to defaults and count", settings.State.masterVolume == 1f && settings.State.musicVolume == 0.5f && settings.SanitizedSaveCount == sanitizedBefore + 1);
+                int settingsDelivered = 0;
+                bool settingsThrew = false;
+                Action badSettingsListener = delegate { throw new InvalidOperationException("settings-listener-boom"); };
+                Action goodSettingsListener = delegate { settingsDelivered++; };
+                settings.Changed += badSettingsListener;
+                settings.Changed += goodSettingsListener;
+                try { settings.SetNotifications(false); }
+                catch (Exception) { settingsThrew = true; }
+                settings.Changed -= badSettingsListener;
+                settings.Changed -= goodSettingsListener;
+                h.Check("throwing settings listener is isolated", !settingsThrew && settingsDelivered == 1);
                 h.Check("reduced motion toggles and notifies", SetReducedMotion(settings));
+                settings.SetReducedMotion(false);
+                settings.SetMasterVolume(1f); settings.SetMusicVolume(1f); settings.SetSfxVolume(1f); settings.SetAmbientVolume(1f);
+                settings.SetMasterMuted(false); settings.SetMusicMuted(false); settings.SetSfxMuted(false); settings.SetAmbientMuted(false);
 
+                // Haptics abstraction: supported provider, unsupported/null fallback, throwing provider, user setting.
                 HapticService haptics = h.Add<HapticService>();
                 FakeHapticProvider fakeHaptics = new FakeHapticProvider();
                 haptics.SetProvider(fakeHaptics);
@@ -203,8 +914,22 @@ namespace Ghomash.GameKit.Editor
                 settings.SetHaptics(false);
                 h.Check("haptic disabled setting blocks provider", !haptics.Play(HapticType.Medium) && fakeHaptics.Calls == 1);
                 settings.SetHaptics(true);
+                UnsupportedHapticProvider unsupported = new UnsupportedHapticProvider();
+                haptics.SetProvider(unsupported);
+                bool unsupportedResult = haptics.Play(HapticType.Light);
+                haptics.SetProvider(null);
+                bool nullProviderResult = haptics.Play(HapticType.Light);
+                h.Check("unsupported or missing haptic provider is a safe no-op", !unsupportedResult && !nullProviderResult && unsupported.Calls == 0);
+                ThrowingHapticProvider throwingProvider = new ThrowingHapticProvider();
+                haptics.SetProvider(throwingProvider);
+                ResetHapticFrame(haptics);
+                int hapticFailedBefore = haptics.FailedCount;
+                bool throwingResult = haptics.Play(HapticType.Medium);
+                h.Check("throwing haptic provider is caught and counted", !throwingResult && throwingProvider.Calls == 1 && haptics.FailedCount == hapticFailedBefore + 1 && !string.IsNullOrEmpty(haptics.LastDiagnostic));
+                haptics.SetProvider(fakeHaptics);
+                ResetHapticFrame(haptics);
 
-                // Feedback: reduced motion and recursion guard
+                // Feedback: reduced motion and recursion guard.
                 GameObject cameraGo = new GameObject("Stage12Camera");
                 Camera cam = cameraGo.AddComponent<Camera>();
                 FeedbackManager feedback = h.Add<FeedbackManager>();
@@ -219,51 +944,246 @@ namespace Ghomash.GameKit.Editor
                 settings.SetReducedMotion(true);
                 GameObject targetGo = new GameObject("Stage12Target");
                 int recursive = 0;
-                Action<string> handler = delegate { if (recursive == 0) { recursive++; feedback.Play(feedbackCue, Vector3.zero, targetGo.transform); } };
-                GameKitEvents.FeedbackRequested += handler;
+                Action<string> recursiveHandler = delegate { if (recursive == 0) { recursive++; feedback.Play(feedbackCue, Vector3.zero, targetGo.transform); } };
+                GameKitEvents.FeedbackRequested += recursiveHandler;
                 feedback.Play(feedbackCue, Vector3.zero, targetGo.transform);
-                GameKitEvents.FeedbackRequested -= handler;
+                GameKitEvents.FeedbackRequested -= recursiveHandler;
                 FeelService feel = h.Add<FeelService>();
                 feel.Play(preset, targetGo.transform);
-                h.Check("reduced motion skips camera shake/feel/scale", feedback.ReducedMotionSkips >= 1 && feel.ReducedMotionSkips == 1);
-                h.Check("recursive feedback calls are suppressed", feedback.SuppressedRecursiveCalls >= 1);
+                h.Check("reduced motion skips camera shake/feel/scale", feedback.ReducedMotionSkips >= 1 && feel.ReducedMotionSkips == 1 && feedback.TargetAnimationCount == 0 && !DOTween.IsTweening(targetGo.transform));
+                h.Check("recursive feedback calls are suppressed", feedback.SuppressedRecursiveCalls >= 1 && recursive == 1);
                 settings.SetReducedMotion(false);
-                UnityEngine.Object.DestroyImmediate(feedbackCue); UnityEngine.Object.DestroyImmediate(preset);
 
-                // Pooling: bounded idle/active caps, prewarm, hit/miss, generation and double-release guard
+                // Feedback: validator, library fallback mapping, missing cue and standardized type fallback.
+                FeedbackLibrary library = ScriptableObject.CreateInstance<FeedbackLibrary>();
+                FeedbackCue errorCue = ScriptableObject.CreateInstance<FeedbackCue>();
+                errorCue.id = "fb.error"; errorCue.type = FeedbackType.Error; errorCue.sound = cue; errorCue.effectLifetime = 1f; errorCue.cameraShake = false; errorCue.animateTarget = false; errorCue.targetScale = 1f; errorCue.targetAnimationDuration = 0f; errorCue.haptic = HapticType.None; errorCue.effectPrefab = null; errorCue.feelPreset = null;
+                FeedbackCue successCue = ScriptableObject.CreateInstance<FeedbackCue>();
+                successCue.id = "fb.success"; successCue.type = FeedbackType.Success; successCue.sound = cue; successCue.effectLifetime = 1f; successCue.cameraShake = false; successCue.animateTarget = false; successCue.targetScale = 1f; successCue.targetAnimationDuration = 0f; successCue.haptic = HapticType.None; successCue.effectPrefab = null; successCue.feelPreset = null;
+                library.cues = new List<FeedbackCue> { errorCue, successCue };
+                h.Check("feedback validator accepts valid library", FeedbackCueValidator.Validate(library).Count == 0);
+                FeedbackCue badFeedbackCue = ScriptableObject.CreateInstance<FeedbackCue>();
+                badFeedbackCue.id = "fb.error"; badFeedbackCue.type = (FeedbackType)999; badFeedbackCue.effectLifetime = 0f; badFeedbackCue.shakeDuration = -1f; badFeedbackCue.shakeStrength = -1f; badFeedbackCue.shakeVibrato = -1; badFeedbackCue.targetScale = 0f; badFeedbackCue.targetAnimationDuration = -1f; badFeedbackCue.haptic = (HapticType)99;
+                library.cues.Add(badFeedbackCue);
+                List<ValidationIssue> feedbackIssues = FeedbackCueValidator.Validate(library);
+                h.Check("feedback validator catches duplicate/type/lifetime/shake/scale/haptic issues", HasCode(feedbackIssues, "duplicate_cue_id") && HasCode(feedbackIssues, "invalid_feedback_type") && HasCode(feedbackIssues, "missing_sound") && HasCode(feedbackIssues, "invalid_effect_lifetime") && HasCode(feedbackIssues, "invalid_shake_duration") && HasCode(feedbackIssues, "invalid_shake_strength") && HasCode(feedbackIssues, "invalid_shake_vibrato") && HasCode(feedbackIssues, "invalid_target_scale") && HasCode(feedbackIssues, "invalid_target_animation") && HasCode(feedbackIssues, "invalid_haptic_type"));
+                library.cues.Remove(badFeedbackCue);
+                UnityEngine.Object.DestroyImmediate(badFeedbackCue);
+                FeedbackLibrary reversedLibrary = ScriptableObject.CreateInstance<FeedbackLibrary>();
+                FeedbackCue failureOnly = ScriptableObject.CreateInstance<FeedbackCue>();
+                failureOnly.id = "fb.failure"; failureOnly.type = FeedbackType.Failure;
+                FeedbackCue rewardOnly = ScriptableObject.CreateInstance<FeedbackCue>();
+                rewardOnly.id = "fb.reward"; rewardOnly.type = FeedbackType.Reward;
+                reversedLibrary.cues = new List<FeedbackCue> { failureOnly, rewardOnly };
+                h.Check("feedback library fallback maps Failure/Warning/Damage to Error, Reward to Success and reverse types",
+                    library.FindWithFallback(FeedbackType.Failure) == errorCue && library.FindWithFallback(FeedbackType.Warning) == errorCue && library.FindWithFallback(FeedbackType.Damage) == errorCue && library.FindWithFallback(FeedbackType.Reward) == successCue &&
+                    reversedLibrary.FindWithFallback(FeedbackType.Error) == failureOnly && reversedLibrary.FindWithFallback(FeedbackType.Success) == rewardOnly);
+                feedback.SetLibrary(library);
+                int missingFeedbackBefore = feedback.MissingCueCount;
+                feedback.Play("no.such.feedback", Vector3.zero, null);
+                h.Check("missing feedback cue increments diagnostic without throwing", feedback.MissingCueCount == missingFeedbackBefore + 1);
+                string observedFeedback = null;
+                Action<string> captureFeedback = delegate(string id) { observedFeedback = id; };
+                GameKitEvents.FeedbackRequested += captureFeedback;
+                feedback.Play(FeedbackType.Failure, Vector3.zero);
+                string failureResolved = observedFeedback;
+                observedFeedback = null;
+                feedback.Play(FeedbackType.Reward, Vector3.zero);
+                string rewardResolved = observedFeedback;
+                GameKitEvents.FeedbackRequested -= captureFeedback;
+                h.Check("feedback type fallback resolves Failure to Error and Reward to Success", failureResolved == "fb.error" && rewardResolved == "fb.success");
+                int feedbackDelivered = 0;
+                bool feedbackThrew = false;
+                Action<string> badFeedbackListener = delegate { throw new InvalidOperationException("feedback-listener-boom"); };
+                Action<string> goodFeedbackListener = delegate { feedbackDelivered++; };
+                GameKitEvents.FeedbackRequested += badFeedbackListener;
+                GameKitEvents.FeedbackRequested += goodFeedbackListener;
+                try { GameKitEvents.RaiseFeedbackRequested("stage12.event"); }
+                catch (Exception) { feedbackThrew = true; }
+                GameKitEvents.FeedbackRequested -= badFeedbackListener;
+                GameKitEvents.FeedbackRequested -= goodFeedbackListener;
+                h.Check("feedback event listener exception is isolated", !feedbackThrew && feedbackDelivered == 1);
+
+                // Feedback: haptics respect the user setting.
+                FeedbackCue hapticCue = ScriptableObject.CreateInstance<FeedbackCue>();
+                hapticCue.id = "fb.haptic"; hapticCue.type = FeedbackType.Custom; hapticCue.sound = null; hapticCue.effectPrefab = null; hapticCue.effectLifetime = 1f; hapticCue.cameraShake = false; hapticCue.animateTarget = false; hapticCue.targetScale = 1f; hapticCue.targetAnimationDuration = 0f; hapticCue.haptic = HapticType.Light; hapticCue.feelPreset = null;
+                haptics.SetProvider(fakeHaptics);
+                ResetHapticFrame(haptics);
+                int hapticCallsBefore = fakeHaptics.Calls;
+                feedback.Play(hapticCue, Vector3.zero, null);
+                bool feedbackHapticTriggered = fakeHaptics.Calls == hapticCallsBefore + 1;
+                settings.SetHaptics(false);
+                ResetHapticFrame(haptics);
+                int hapticCallsDisabled = fakeHaptics.Calls;
+                feedback.Play(hapticCue, Vector3.zero, null);
+                h.Check("feedback haptics fire when enabled and are blocked when disabled", feedbackHapticTriggered && fakeHaptics.Calls == hapticCallsDisabled && !settings.IsHapticsEnabled);
+                settings.SetHaptics(true);
+
+                // Feedback: tween cleanup on disable, scene unload handler and destroy.
+                FeedbackCue animationCue = ScriptableObject.CreateInstance<FeedbackCue>();
+                animationCue.id = "fb.anim"; animationCue.type = FeedbackType.Custom; animationCue.sound = null; animationCue.effectPrefab = null; animationCue.effectLifetime = 1f; animationCue.cameraShake = true; animationCue.shakeDuration = 0.5f; animationCue.shakeStrength = 0.5f; animationCue.shakeVibrato = 10; animationCue.animateTarget = true; animationCue.targetScale = 1.5f; animationCue.targetAnimationDuration = 1f; animationCue.haptic = HapticType.None; animationCue.feelPreset = null;
+                Vector3 originalScaleA = new Vector3(2f, 3f, 4f);
+                GameObject animTargetA = new GameObject("Stage12AnimTargetA");
+                animTargetA.transform.localScale = originalScaleA;
+                feedback.Play(animationCue, Vector3.zero, animTargetA.transform);
+                bool animationsStarted = feedback.TargetAnimationCount == 1 && DOTween.IsTweening(animTargetA.transform) && DOTween.IsTweening(cam.transform);
+                InvokePrivate(feedback, "OnDisable");
+                bool disableCleanup = feedback.TargetAnimationCount == 0 && animTargetA.transform.localScale == originalScaleA && !DOTween.IsTweening(animTargetA.transform) && !DOTween.IsTweening(cam.transform);
+                h.Check("disabling feedback kills tweens and restores target/camera transforms", animationsStarted && disableCleanup);
+                InvokePrivate(feedback, "OnEnable");
+                Vector3 originalScaleB = new Vector3(1.5f, 2f, 1f);
+                GameObject animTargetB = new GameObject("Stage12AnimTargetB");
+                animTargetB.transform.localScale = originalScaleB;
+                feedback.Play(animationCue, Vector3.zero, animTargetB.transform);
+                int sceneCleanupBefore = feedback.SceneCleanupCount;
+                InvokePrivate(feedback, "HandleSceneUnloaded", UnityEngine.SceneManagement.SceneManager.GetActiveScene());
+                h.Check("feedback scene unload handler kills tweens and restores target/camera transforms", feedback.SceneCleanupCount == sceneCleanupBefore + 1 && feedback.TargetAnimationCount == 0 && animTargetB.transform.localScale == originalScaleB && !DOTween.IsTweening(animTargetB.transform) && !DOTween.IsTweening(cam.transform));
+                Vector3 originalScaleC = new Vector3(3f, 2f, 1f);
+                GameObject animTargetC = new GameObject("Stage12AnimTargetC");
+                animTargetC.transform.localScale = originalScaleC;
+                feedback.Play(animationCue, Vector3.zero, animTargetC.transform);
+                bool destroyStarted = feedback.TargetAnimationCount == 1 && DOTween.IsTweening(animTargetC.transform);
+                InvokePrivate(feedback, "OnDestroy");
+                h.Check("feedback destroy cleanup kills tweens and restores target/camera transforms", destroyStarted && feedback.TargetAnimationCount == 0 && animTargetC.transform.localScale == originalScaleC && !DOTween.IsTweening(animTargetC.transform) && !DOTween.IsTweening(cam.transform));
+
+                // Pooling: prewarm, lifecycle hooks, caps, reuse generation, reset, wrong pool and external destroy.
                 ObjectPoolService pool = h.Add<ObjectPoolService>();
-                GameObject prefab = new GameObject("Stage12PoolPrefab");
-                prefab.SetActive(false);
-                pool.Configure(prefab, 2, 2, 2);
-                h.Check("prewarm fills bounded idle pool", pool.Available(prefab) == 2);
-                GameObject first = pool.Get(prefab, Vector3.zero, Quaternion.identity);
-                GameObject second = pool.Get(prefab, Vector3.zero, Quaternion.identity);
-                GameObject overflow = pool.Get(prefab, Vector3.zero, Quaternion.identity);
-                h.Check("pool respects max active cap", first != null && second != null && overflow == null);
-                PoolDiagnostics d1 = pool.GetDiagnostics();
-                h.Check("pool reports hits/misses/overflow", d1.totalHits == 2 && d1.overflowRejected == 1 && d1.totalMisses == 0);
-                int version = pool.GetSpawnVersion(first);
+                GameObject lifecyclePrefab = new GameObject("Stage12LifecyclePrefab");
+                lifecyclePrefab.transform.localScale = new Vector3(2f, 2f, 1f);
+                lifecyclePrefab.AddComponent<Rigidbody>();
+                lifecyclePrefab.AddComponent<Stage12PoolLifecycleProbe>();
+                pool.Configure(lifecyclePrefab, 1, 1, 2);
+                PoolDiagnostics prewarmDiag = pool.GetDiagnostics();
+                h.Check("prewarm fills bounded idle pool", pool.Available(lifecyclePrefab) == 1 && prewarmDiag.pooled == 1 && prewarmDiag.active == 0);
+                GameObject first = pool.Get(lifecyclePrefab, new Vector3(1f, 0f, 0f), Quaternion.identity);
+                GameObject second = pool.Get(lifecyclePrefab, new Vector3(0f, 1f, 0f), Quaternion.identity);
+                GameObject overflow = pool.Get(lifecyclePrefab, Vector3.zero, Quaternion.identity);
+                Stage12PoolLifecycleProbe firstProbe = first == null ? null : first.GetComponent<Stage12PoolLifecycleProbe>();
+                Rigidbody firstBody = first == null ? null : first.GetComponent<Rigidbody>();
+                PoolDiagnostics fillDiag = pool.GetDiagnostics();
+                h.Check("pool spawn hook runs, hit/miss/overflow diagnostics are reported and active cap holds", first != null && second != null && overflow == null && firstProbe != null && firstProbe.Spawned == 1 && fillDiag.totalHits == 1 && fillDiag.totalMisses == 1 && fillDiag.overflowRejected == 1 && fillDiag.active == 2);
+                first.transform.localScale = new Vector3(5f, 5f, 5f);
+                if (firstBody != null) firstBody.linearVelocity = new Vector3(3f, 4f, 0f);
+                int firstVersion = pool.GetSpawnVersion(first);
                 pool.Release(first);
+                bool rigidbodyReset = firstBody != null && firstBody.linearVelocity.sqrMagnitude < 0.0001f;
+                h.Check("release resets scale/physics, invokes return hook and stores idle instance", firstProbe.Returned == 1 && rigidbodyReset && !first.activeSelf && first.transform.localScale == lifecyclePrefab.transform.localScale && pool.Available(lifecyclePrefab) == 1);
                 pool.Release(first);
-                PoolDiagnostics d2 = pool.GetDiagnostics();
-                h.Check("double release is ignored", d2.doubleReleaseIgnored == 1 && d2.pooled == 1);
-                GameObject reused = pool.Get(prefab, Vector3.one, Quaternion.identity);
-                h.Check("released instance is reused with incremented generation", ReferenceEquals(reused, first) && pool.GetSpawnVersion(reused) > version);
-                h.Check("stale release generation is rejected", !pool.ReleaseIfCurrent(reused, version));
-                pool.ReleaseIfCurrent(reused, pool.GetSpawnVersion(reused));
-                h.Check("current generation release succeeds", pool.GetDiagnostics().pooled == 1);
-                pool.Release(second);
-                pool.Release(second);
-                h.Check("idle cap bounds pooled objects", pool.GetDiagnostics().pooled <= 2);
+                h.Check("double release is ignored and counted", pool.GetDiagnostics().doubleReleaseIgnored == 1 && pool.Available(lifecyclePrefab) == 1);
+                GameObject reused = pool.Get(lifecyclePrefab, new Vector3(3f, 4f, 5f), Quaternion.identity);
+                Stage12PoolLifecycleProbe reusedProbe = reused == null ? null : reused.GetComponent<Stage12PoolLifecycleProbe>();
+                h.Check("released instance is reused with incremented generation and spawn hook", ReferenceEquals(reused, first) && pool.GetSpawnVersion(reused) > firstVersion && reused.activeSelf && Vector3.Distance(reused.transform.position, new Vector3(3f, 4f, 5f)) < 0.001f && reusedProbe != null && reusedProbe.Spawned == 2);
+                h.Check("stale release generation is rejected", !pool.ReleaseIfCurrent(reused, firstVersion));
+                bool currentReleased = pool.ReleaseIfCurrent(reused, pool.GetSpawnVersion(reused));
+                h.Check("current generation release succeeds", currentReleased && pool.Available(lifecyclePrefab) == 1);
+                GameObject otherRoot = new GameObject("Stage12OtherPoolRoot");
+                GameKitRuntime otherRuntime = otherRoot.AddComponent<GameKitRuntime>();
+                ObjectPoolService otherPool = otherRoot.AddComponent<ObjectPoolService>();
+                otherRuntime.InitializeService(otherPool);
+                otherPool.Release(reused);
+                int mainActiveBeforeWrong = pool.GetDiagnostics().active;
+                otherPool.Release(second);
+                h.Check("wrong-pool releases are ignored without disturbing ownership", otherPool.GetDiagnostics().wrongPoolReleaseIgnored == 2 && pool.GetDiagnostics().active == mainActiveBeforeWrong && pool.Available(lifecyclePrefab) == 1);
+                UnityEngine.Object.DestroyImmediate(otherRoot);
+                int externalBefore = pool.GetDiagnostics().externalDestroyed;
+                InvokePrivate(second.GetComponent<PooledObject>(), "OnDestroy");
+                UnityEngine.Object.DestroyImmediate(second);
+                PoolDiagnostics externalActiveDiag = pool.GetDiagnostics();
+                h.Check("external destruction of active pooled instance reconciles active count", mainActiveBeforeWrong == 1 && externalActiveDiag.active == 0 && externalActiveDiag.externalDestroyed == externalBefore + 1);
+                int pooledBeforeExternal = pool.GetDiagnostics().pooled;
+                int externalBeforeIdle = pool.GetDiagnostics().externalDestroyed;
+                InvokePrivate(reused.GetComponent<PooledObject>(), "OnDestroy");
+                UnityEngine.Object.DestroyImmediate(reused);
+                PoolDiagnostics externalIdleDiag = pool.GetDiagnostics();
+                h.Check("external destruction of idle pooled instance removes it from pool", externalIdleDiag.pooled == pooledBeforeExternal - 1 && externalIdleDiag.externalDestroyed == externalBeforeIdle + 1 && pool.Available(lifecyclePrefab) == 0);
+                pool.Configure(lifecyclePrefab, 0, 1, 2);
+                int destroyedBeforeCap = pool.GetDiagnostics().totalDestroyed;
+                GameObject capA = pool.Get(lifecyclePrefab, Vector3.zero, Quaternion.identity);
+                GameObject capB = pool.Get(lifecyclePrefab, Vector3.one, Quaternion.identity);
+                pool.Release(capA);
+                pool.Release(capB);
+                PoolDiagnostics capDiag = pool.GetDiagnostics();
+                h.Check("idle capacity overflow destroys excess instance and stays bounded", capB == null && pool.Available(lifecyclePrefab) == 1 && capDiag.pooled == 1 && capDiag.totalDestroyed == destroyedBeforeCap + 1);
+                int[] cleared = pool.ClearPool(lifecyclePrefab);
+                h.Check("ClearPool destroys idle instances and resets pooled count", cleared != null && cleared.Length == 1 && cleared[0] == 1 && capA == null && pool.Available(lifecyclePrefab) == 0 && pool.GetDiagnostics().pooled == 0);
+
+                // Pooling: owner teardown destroys active and pooled instances.
+                GameObject cleanupRoot = new GameObject("Stage12CleanupPoolRoot");
+                GameKitRuntime cleanupRuntime = cleanupRoot.AddComponent<GameKitRuntime>();
+                ObjectPoolService cleanupPool = cleanupRoot.AddComponent<ObjectPoolService>();
+                cleanupRuntime.InitializeService(cleanupPool);
+                GameObject cleanupPrefab = new GameObject("Stage12CleanupPrefab");
+                cleanupPrefab.SetActive(false);
+                cleanupPool.Configure(cleanupPrefab, 0, 4, 4);
+                GameObject cleanupActive = cleanupPool.Get(cleanupPrefab, Vector3.zero, Quaternion.identity);
+                GameObject cleanupIdle = cleanupPool.Get(cleanupPrefab, Vector3.one, Quaternion.identity);
+                cleanupPool.Release(cleanupIdle);
+                InvokePrivate(cleanupPool, "OnDestroy");
+                bool cleanupOk = cleanupActive == null && cleanupIdle == null;
+                UnityEngine.Object.DestroyImmediate(cleanupRoot);
+                UnityEngine.Object.DestroyImmediate(cleanupPrefab);
+                h.Check("pool owner teardown destroys active and pooled instances", cleanupOk);
+
+                // Pooling deterministic performance smoke: 1000 cycles reuse one instance.
+                GameObject perfPrefab = new GameObject("Stage12PerfPrefab");
+                perfPrefab.SetActive(false);
+                int perfHitsBefore = pool.GetDiagnostics().totalHits;
+                int perfMissesBefore = pool.GetDiagnostics().totalMisses;
+                pool.Configure(perfPrefab, 1, 4, 4);
+                GameObject perfFirst = pool.Get(perfPrefab, Vector3.zero, Quaternion.identity);
+                pool.Release(perfFirst);
+                bool sameInstance = true;
+                for (int i = 0; i < 1000; i++)
+                {
+                    GameObject perf = pool.Get(perfPrefab, new Vector3(i, 0f, 0f), Quaternion.identity);
+                    if (!ReferenceEquals(perf, perfFirst)) sameInstance = false;
+                    pool.Release(perf);
+                }
+                PoolDiagnostics perfAfter = pool.GetDiagnostics();
+                h.Check("pooling hot path reuses a single instance across 1000 get/release cycles", sameInstance && perfAfter.totalHits >= perfHitsBefore + 1001 && perfAfter.totalMisses == perfMissesBefore && perfAfter.pooled == 1,
+                    "same=" + sameInstance + " hits=" + perfHitsBefore + "->" + perfAfter.totalHits + " misses=" + perfMissesBefore + "->" + perfAfter.totalMisses + " pooled=" + perfAfter.pooled);
                 h.Check("GameKitPoolService compatibility facade exists", typeof(GameKitPoolService) != null);
                 h.Check("GameKitMusicService routes through AudioManager (no second source)", File.ReadAllText("Assets/GDK/GameKit/Runtime/Production/GameKitProductionSystems.cs").Contains("Use AudioManager.PlayMusic"));
-                UnityEngine.Object.DestroyImmediate(prefab);
+
+                // Authored project data and demo authoring checks.
+                AudioCatalog projectCatalog = AssetDatabase.LoadAssetAtPath<AudioCatalog>("Assets/GameKit/Project/Data/AudioCatalog.asset");
+                FeedbackLibrary projectLibrary = AssetDatabase.LoadAssetAtPath<FeedbackLibrary>("Assets/GameKit/Project/Data/FeedbackLibrary.asset");
+                SceneAsset demoScene = AssetDatabase.LoadAssetAtPath<SceneAsset>("Assets/GameKit/Scenes/Stage12AudioFeedbackDemo.unity");
+                h.Check("authored project audio catalog and feedback library validate with zero issues", projectCatalog != null && projectLibrary != null && AudioCueValidator.Validate(projectCatalog).Count == 0 && FeedbackCueValidator.Validate(projectLibrary).Count == 0);
+                h.Check("Stage 12 demo scene asset exists", demoScene != null);
+
+                // Cleanup temporary test objects.
+                UnityEngine.Object.DestroyImmediate(perfPrefab);
+                UnityEngine.Object.DestroyImmediate(lifecyclePrefab);
                 UnityEngine.Object.DestroyImmediate(cameraGo);
                 UnityEngine.Object.DestroyImmediate(targetGo);
+                UnityEngine.Object.DestroyImmediate(animTargetA);
+                UnityEngine.Object.DestroyImmediate(animTargetB);
+                UnityEngine.Object.DestroyImmediate(animTargetC);
+                UnityEngine.Object.DestroyImmediate(feedbackCue);
+                UnityEngine.Object.DestroyImmediate(animationCue);
+                UnityEngine.Object.DestroyImmediate(hapticCue);
+                UnityEngine.Object.DestroyImmediate(preset);
+                UnityEngine.Object.DestroyImmediate(errorCue);
+                UnityEngine.Object.DestroyImmediate(successCue);
+                UnityEngine.Object.DestroyImmediate(library);
+                UnityEngine.Object.DestroyImmediate(failureOnly);
+                UnityEngine.Object.DestroyImmediate(rewardOnly);
+                UnityEngine.Object.DestroyImmediate(reversedLibrary);
+                UnityEngine.Object.DestroyImmediate(loopCue);
+                UnityEngine.Object.DestroyImmediate(stress);
+                UnityEngine.Object.DestroyImmediate(urgent);
+                UnityEngine.Object.DestroyImmediate(spatial);
+                UnityEngine.Object.DestroyImmediate(noClip);
+                UnityEngine.Object.DestroyImmediate(badBus);
+                UnityEngine.Object.DestroyImmediate(musicClip);
                 UnityEngine.Object.DestroyImmediate(cue);
                 UnityEngine.Object.DestroyImmediate(catalog);
-                h.Note("Audio validation/cooldown/mute, haptics abstraction, reduced-motion/recursion guard and bounded pool generation/double-release were verified in Edit Mode. Actual playback sound and Feel/VFX visual/audio quality were not listened to or viewed. No AudioMixer .mixer asset was created; AudioManager supports optional mixer parameters and falls back to AudioSource volumes.");
-                h.WriteReport("Stage12_AudioFeedbackPoolingReport.json", "Stage 12 Audio, Feedback & Pooling");
+                UnityEngine.Object.DestroyImmediate(clip);
+
+                h.Note("Edit Mode checks covered audio cue validation, settings persistence/bounds/NaN, missing clip/cue and null-mixer-group fallback, pooled voice limits/stealing, loop/stop, mute/volume sync, pause/resume/focus/application-pause handlers, haptics fallback/disabled/throwing providers, reduced motion/recursion guard, feedback library fallback, tween cleanup on disable/destroy and the scene-unload handler, pool lifecycle/reuse/generation/wrong-pool/double-release/external destroy/overflow/clear/owner teardown, deterministic hot-path reuse smoke tests (1000 pool cycles, 400 audio plays) and authored asset validation. Actual sound playback was not listened to, physical device haptics/vibration was not tested, Feel/VFX visuals and Play Mode were not viewed or run, no AudioMixer .mixer asset exists (null mixer/group falls back to AudioSource volumes), and real Unity scene unload / OS focus callbacks / audio-device reset callbacks were not exercised in Play Mode; their handlers were invoked directly in Edit Mode. Adivery SDK/device flags remain false.");
+                h.WriteReport("Stage12_AudioFeedbackPerformanceReport.json", "Stage 12 Audio, Feedback & Performance");
+                try { File.Copy("Assets/GameKit/AI/Stage12_AudioFeedbackPerformanceReport.json", "Assets/GameKit/AI/Stage12_AudioFeedbackPoolingReport.json", true); AssetDatabase.Refresh(); } catch (Exception) { }
             }
         }
 
@@ -272,6 +1192,56 @@ namespace Ghomash.GameKit.Editor
             public int Calls;
             public bool IsSupported { get { return true; } }
             public void Vibrate(HapticType type) { Calls++; }
+        }
+
+        private sealed class UnsupportedHapticProvider : IHapticProvider
+        {
+            public int Calls;
+            public bool IsSupported { get { return false; } }
+            public void Vibrate(HapticType type) { Calls++; }
+        }
+
+        private sealed class ThrowingHapticProvider : IHapticProvider
+        {
+            public int Calls;
+            public bool IsSupported { get { return true; } }
+            public void Vibrate(HapticType type) { Calls++; throw new InvalidOperationException("haptic-provider-boom"); }
+        }
+
+        private static void InvokePrivate(object target, string method, params object[] args)
+        {
+            if (target == null) return;
+            MethodInfo info = target.GetType().GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic);
+            if (info == null) throw new MissingMethodException(target.GetType().Name, method);
+            info.Invoke(target, args == null || args.Length == 0 ? null : args);
+        }
+
+        private static void ResetHapticFrame(HapticService haptics)
+        {
+            FieldInfo field = typeof(HapticService).GetField("lastPlayFrame", BindingFlags.Instance | BindingFlags.NonPublic);
+            if (field != null) field.SetValue(haptics, -1);
+        }
+
+        private static AudioSource ActiveVoiceSource(AudioManager audio, string cueId)
+        {
+            FieldInfo voicesField = typeof(AudioManager).GetField("voices", BindingFlags.Instance | BindingFlags.NonPublic);
+            if (voicesField == null) return null;
+            System.Collections.IEnumerable voices = voicesField.GetValue(audio) as System.Collections.IEnumerable;
+            if (voices == null) return null;
+            foreach (object voice in voices)
+            {
+                if (voice == null) continue;
+                Type voiceType = voice.GetType();
+                const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+                FieldInfo busyField = voiceType.GetField("busy", flags);
+                FieldInfo cueField = voiceType.GetField("cue", flags);
+                FieldInfo sourceField = voiceType.GetField("source", flags);
+                if (busyField == null || cueField == null || sourceField == null) continue;
+                if (!(bool)busyField.GetValue(voice)) continue;
+                AudioCue cue = cueField.GetValue(voice) as AudioCue;
+                if (cue != null && cue.id == cueId) return sourceField.GetValue(voice) as AudioSource;
+            }
+            return null;
         }
 
         private static bool RoundTripSettings(PlayerSettingsSystem settings)

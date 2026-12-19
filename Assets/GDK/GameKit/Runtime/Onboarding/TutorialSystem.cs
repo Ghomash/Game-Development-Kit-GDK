@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -8,6 +9,13 @@ using UnityEngine.UI;
 namespace Ghomash.GameKit
 {
     public enum TutorialStepType { Message, Highlight, WaitForEvent, WaitForAction, ExecuteAction, BlockInput, Complete }
+
+    [Serializable]
+    public class TutorialBranch
+    {
+        public string conditionId;
+        public string nextStepId;
+    }
 
     [Serializable]
     public class TutorialStep
@@ -23,17 +31,9 @@ namespace Ghomash.GameKit
         public string actionId;
         public bool blocksInput;
         public float durationSeconds;
-    }
-
-    [CreateAssetMenu(menuName = "Ghomash/GameKit/Tutorial Definition")]
-    public sealed class TutorialDefinition : ScriptableObject
-    {
-        public string id = "main_tutorial";
-        public string startStepId;
-        public bool allowSkip = true;
-        public bool showOnce = true;
-        public int version = 1;
-        public List<TutorialStep> steps = new List<TutorialStep>();
+        public bool optional;
+        public string conditionId;
+        public List<TutorialBranch> branches = new List<TutorialBranch>();
     }
 
     [Serializable]
@@ -112,15 +112,32 @@ namespace Ghomash.GameKit
                     issues.Add(new ValidationIssue { code = "missing_action", message = step.stepType + " step '" + step.id + "' needs actionId.", assetId = definition.id });
                 if (step.durationSeconds < 0f)
                     issues.Add(new ValidationIssue { code = "invalid_duration", message = "Step '" + step.id + "' has negative duration.", assetId = definition.id });
+                if (step.optional && string.IsNullOrWhiteSpace(step.conditionId))
+                    issues.Add(new ValidationIssue { code = "optional_without_condition", message = "Optional step '" + step.id + "' needs a conditionId.", assetId = definition.id });
             }
             if (!string.IsNullOrWhiteSpace(definition.startStepId) && !map.ContainsKey(definition.startStepId))
                 issues.Add(new ValidationIssue { code = "missing_start", message = "Tutorial '" + definition.id + "' startStepId '" + definition.startStepId + "' does not exist.", assetId = definition.id });
             for (int i = 0; i < definition.steps.Count; i++)
             {
                 TutorialStep step = definition.steps[i];
-                if (step == null || string.IsNullOrWhiteSpace(step.nextStepId)) continue;
-                if (!map.ContainsKey(step.nextStepId))
+                if (step == null) continue;
+                if (!string.IsNullOrWhiteSpace(step.nextStepId) && !map.ContainsKey(step.nextStepId))
                     issues.Add(new ValidationIssue { code = "missing_next", message = "Step '" + step.id + "' points to unknown nextStepId '" + step.nextStepId + "'.", assetId = definition.id });
+                if (step.branches == null) continue;
+                var branchConditions = new HashSet<string>(StringComparer.Ordinal);
+                for (int b = 0; b < step.branches.Count; b++)
+                {
+                    TutorialBranch branch = step.branches[b];
+                    if (branch == null || string.IsNullOrWhiteSpace(branch.conditionId) || string.IsNullOrWhiteSpace(branch.nextStepId))
+                    {
+                        issues.Add(new ValidationIssue { code = "invalid_branch", message = "Step '" + step.id + "' branch " + b + " needs conditionId and nextStepId.", assetId = definition.id });
+                        continue;
+                    }
+                    if (!branchConditions.Add(branch.conditionId))
+                        issues.Add(new ValidationIssue { code = "duplicate_branch_condition", message = "Step '" + step.id + "' lists branch condition '" + branch.conditionId + "' more than once.", assetId = definition.id });
+                    if (!map.ContainsKey(branch.nextStepId))
+                        issues.Add(new ValidationIssue { code = "missing_branch_next", message = "Step '" + step.id + "' branch '" + branch.conditionId + "' points to unknown nextStepId '" + branch.nextStepId + "'.", assetId = definition.id });
+                }
             }
             DetectCycles(definition, map, issues);
             return issues;
@@ -146,19 +163,34 @@ namespace Ghomash.GameKit
             }
             marks[id] = 1;
             TutorialStep step;
-            if (map.TryGetValue(id, out step) && step != null && !string.IsNullOrWhiteSpace(step.nextStepId) && map.ContainsKey(step.nextStepId))
-                Visit(step.nextStepId, map, marks, issues, tutorialId);
+            if (map.TryGetValue(id, out step) && step != null)
+            {
+                if (!string.IsNullOrWhiteSpace(step.nextStepId) && map.ContainsKey(step.nextStepId))
+                    Visit(step.nextStepId, map, marks, issues, tutorialId);
+                if (step.branches != null)
+                {
+                    for (int b = 0; b < step.branches.Count; b++)
+                    {
+                        TutorialBranch branch = step.branches[b];
+                        if (branch != null && !string.IsNullOrWhiteSpace(branch.nextStepId) && map.ContainsKey(branch.nextStepId))
+                            Visit(branch.nextStepId, map, marks, issues, tutorialId);
+                    }
+                }
+            }
             marks[id] = 2;
         }
     }
 
     /// <summary>
-    /// Runtime-created highlight and input-blocking overlay. Dims the screen, frames the registered target
-    /// and blocks raycasts while the current step asks for it. All objects are cleaned up on disable/destroy.
+    /// Runtime-created highlight and input-blocking overlay. Dims the screen, frames the registered target,
+    /// shows a pointer marker and text bubble, respects the host canvas/safe area/scaling and supports an
+    /// accessibility mode (text + high-contrast outline, no reliance on color/motion). DOTween pulse is
+    /// always killed on cleanup/disable/destroy.
     /// </summary>
     public sealed class TutorialGuidanceOverlay : MonoBehaviour
     {
         private Canvas canvas;
+        private CanvasScaler scaler;
         private Image dim;
         private Image frameTop;
         private Image frameBottom;
@@ -167,7 +199,28 @@ namespace Ghomash.GameKit
         private RectTransform bubble;
         private Image bubbleBackground;
         private TMP_Text bubbleText;
+        private Image pointer;
+        private RectTransform safeRoot;
         private RectTransform target;
+        private Tween pulseTween;
+        private int lastScreenWidth;
+        private int lastScreenHeight;
+        private bool accessibilityMode;
+        private bool animationEnabled = true;
+        private bool pointerEnabled = true;
+
+        public bool InputBlocked { get; private set; }
+        public bool HasActiveTween { get { return pulseTween != null && pulseTween.IsActive(); } }
+        public bool AccessibilityMode { get { return accessibilityMode; } set { accessibilityMode = value; ApplyAccessibility(); } }
+        public bool AnimationEnabled { get { return animationEnabled; } set { animationEnabled = value; if (!value) KillPulse(); else if (pointer != null && pointer.gameObject.activeSelf) StartPulse(); } }
+        public bool PointerEnabled { get { return pointerEnabled; } set { pointerEnabled = value; if (pointer != null) pointer.gameObject.SetActive(value && target != null); } }
+        public string LastGuidanceText { get; private set; }
+        public RectTransform CurrentTarget { get { return target; } }
+        public Canvas OverlayCanvas { get { return canvas; } }
+        public CanvasScaler OverlayScaler { get { return scaler; } }
+        public bool DimVisible { get { return dim != null && dim.color.a > 0f; } }
+        public bool PointerVisible { get { return pointer != null && pointer.gameObject.activeSelf; } }
+        public bool HighlightVisible { get { return target != null && frameTop != null && frameTop.gameObject.activeSelf; } }
 
         public void EnsureBuilt()
         {
@@ -177,6 +230,11 @@ namespace Ghomash.GameKit
             canvas = canvasGo.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 32000;
+            scaler = canvasGo.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+            scaler.matchWidthOrHeight = 0.5f;
 
             dim = CreateImage("Dim", canvasGo.transform, new Color(0f, 0f, 0f, 0f), false);
             Stretch(dim.rectTransform);
@@ -186,14 +244,33 @@ namespace Ghomash.GameKit
             frameLeft = CreateFrame("FrameLeft");
             frameRight = CreateFrame("FrameRight");
 
+            GameObject pointerGo = new GameObject("GuidancePointer", typeof(RectTransform), typeof(Image));
+            pointerGo.transform.SetParent(canvasGo.transform, false);
+            pointer = pointerGo.GetComponent<Image>();
+            pointer.color = new Color(1f, 0.86f, 0.35f, 1f);
+            pointer.raycastTarget = false;
+            RectTransform pointerRect = pointer.rectTransform;
+            pointerRect.anchorMin = new Vector2(0.5f, 0.5f);
+            pointerRect.anchorMax = new Vector2(0.5f, 0.5f);
+            pointerRect.pivot = new Vector2(0.5f, 0.5f);
+            pointerRect.sizeDelta = new Vector2(22f, 22f);
+            pointerRect.localRotation = Quaternion.Euler(0f, 0f, 45f);
+            pointer.gameObject.SetActive(false);
+
+            GameObject safeGo = new GameObject("SafeArea", typeof(RectTransform));
+            safeGo.transform.SetParent(canvasGo.transform, false);
+            safeRoot = safeGo.GetComponent<RectTransform>();
+            Stretch(safeRoot);
+            ApplySafeArea();
+
             GameObject bubbleGo = new GameObject("Bubble", typeof(RectTransform), typeof(Image));
-            bubbleGo.transform.SetParent(canvasGo.transform, false);
+            bubbleGo.transform.SetParent(safeRoot, false);
             bubble = bubbleGo.GetComponent<RectTransform>();
             bubble.anchorMin = new Vector2(0.5f, 0f);
             bubble.anchorMax = new Vector2(0.5f, 0f);
             bubble.pivot = new Vector2(0.5f, 0f);
             bubble.sizeDelta = new Vector2(760f, 150f);
-            bubble.anchoredPosition = new Vector2(0f, 80f);
+            bubble.anchoredPosition = new Vector2(0f, 70f);
             bubbleBackground = bubbleGo.GetComponent<Image>();
             bubbleBackground.color = new Color(0.05f, 0.05f, 0.08f, 0.9f);
             bubbleBackground.raycastTarget = false;
@@ -240,41 +317,107 @@ namespace Ghomash.GameKit
             rect.offsetMax = Vector2.zero;
         }
 
-        public bool InputBlocked { get; private set; }
+        private void ApplyAccessibility()
+        {
+            if (frameTop == null) return;
+            Color frame = accessibilityMode ? new Color(1f, 1f, 1f, 1f) : new Color(1f, 0.86f, 0.35f, 0.95f);
+            frameTop.color = frame; frameBottom.color = frame; frameLeft.color = frame; frameRight.color = frame;
+            if (pointer != null) pointer.color = accessibilityMode ? Color.white : new Color(1f, 0.86f, 0.35f, 1f);
+            if (bubbleBackground != null) bubbleBackground.color = accessibilityMode ? new Color(0f, 0f, 0f, 0.98f) : new Color(0.05f, 0.05f, 0.08f, 0.9f);
+            if (bubbleText != null) bubbleText.fontSize = accessibilityMode ? 36f : 32f;
+            if (accessibilityMode) KillPulse();
+            else if (pointer != null && pointer.gameObject.activeSelf) StartPulse();
+        }
 
         public void SetInputBlocked(bool blocked)
         {
             EnsureBuilt();
             InputBlocked = blocked;
-            SetDim(blocked);
+            SetDim(blocked || target != null);
             if (dim != null) dim.raycastTarget = blocked;
-            if (canvas != null) canvas.gameObject.SetActive(blocked || target != null || bubble.gameObject.activeSelf);
+            if (canvas != null) canvas.gameObject.SetActive(blocked || target != null || (bubble != null && bubble.gameObject.activeSelf));
         }
 
         public void SetDim(bool visible)
         {
-            if (dim != null) dim.color = new Color(0f, 0f, 0f, visible ? 0.55f : 0f);
+            if (dim != null) dim.color = new Color(0f, 0f, 0f, visible ? (accessibilityMode ? 0.75f : 0.55f) : 0f);
         }
 
         public void HideHighlight()
         {
             target = null;
+            LastGuidanceText = null;
             SetFramesVisible(false);
+            KillPulse();
+            if (pointer != null) pointer.gameObject.SetActive(false);
             if (bubble != null) bubble.gameObject.SetActive(false);
+            SetDim(InputBlocked);
         }
 
         public void ShowHighlight(RectTransform targetRect, string text)
         {
             EnsureBuilt();
             target = targetRect;
+            LastGuidanceText = text ?? string.Empty;
+            ConfigureCanvasForTarget(target);
             bool hasText = !string.IsNullOrWhiteSpace(text);
             if (bubbleText != null) bubbleText.text = text ?? string.Empty;
-            if (bubble != null) bubble.gameObject.SetActive(hasText);
+            if (bubble != null) bubble.gameObject.SetActive(hasText || accessibilityMode);
             bool hasTarget = target != null && target.gameObject.activeInHierarchy;
             SetFramesVisible(hasTarget);
+            SetDim(hasTarget || hasText);
+            if (dim != null) dim.raycastTarget = InputBlocked;
+            if (pointer != null) pointer.gameObject.SetActive(hasTarget && pointerEnabled);
+            ApplySafeArea();
             PlaceBubble();
             UpdateFrame();
+            if (hasTarget && pointerEnabled && animationEnabled && !accessibilityMode) StartPulse();
+            else KillPulse();
             if (canvas != null) canvas.gameObject.SetActive(true);
+        }
+
+        private void ConfigureCanvasForTarget(RectTransform targetRect)
+        {
+            Canvas host = targetRect == null ? null : targetRect.GetComponentInParent<Canvas>();
+            if (host == null || host == canvas) return;
+            canvas.renderMode = host.renderMode;
+            canvas.worldCamera = host.worldCamera != null ? host.worldCamera : Camera.main;
+            canvas.planeDistance = host.planeDistance;
+            canvas.sortingLayerID = host.sortingLayerID;
+            canvas.sortingOrder = host.sortingOrder + 100;
+            CanvasScaler hostScaler = host.GetComponent<CanvasScaler>();
+            if (hostScaler != null && scaler != null)
+            {
+                scaler.uiScaleMode = hostScaler.uiScaleMode;
+                scaler.referenceResolution = hostScaler.referenceResolution;
+                scaler.screenMatchMode = hostScaler.screenMatchMode;
+                scaler.matchWidthOrHeight = hostScaler.matchWidthOrHeight;
+                scaler.referencePixelsPerUnit = hostScaler.referencePixelsPerUnit;
+            }
+        }
+
+        private void StartPulse()
+        {
+            KillPulse();
+            if (pointer == null || !pointer.gameObject.activeSelf) return;
+            PlayerSettingsSystem settings = GameKitRuntime.Service<PlayerSettingsSystem>();
+            if (settings != null && settings.ReducedMotion) return;
+            if (!Application.isPlaying) return;
+            try
+            {
+                pulseTween = pointer.rectTransform.DOScale(new Vector3(1.2f, 1.2f, 1f), 0.55f)
+                    .SetLoops(-1, LoopType.Yoyo)
+                    .SetEase(Ease.InOutSine)
+                    .SetUpdate(true);
+            }
+            catch (Exception) { pulseTween = null; }
+        }
+
+        private void KillPulse()
+        {
+            if (pulseTween != null && pulseTween.IsActive()) pulseTween.Kill();
+            pulseTween = null;
+            if (pointer != null) pointer.rectTransform.localScale = Vector3.one;
         }
 
         private void SetFramesVisible(bool visible)
@@ -286,12 +429,40 @@ namespace Ghomash.GameKit
             frameRight.gameObject.SetActive(visible);
         }
 
+        private void ApplySafeArea()
+        {
+            if (safeRoot == null) return;
+            int width = Screen.width;
+            int height = Screen.height;
+            if (width <= 0 || height <= 0)
+            {
+                Stretch(safeRoot);
+                return;
+            }
+            Rect safe = Screen.safeArea;
+            if (safe.width <= 0f || safe.height <= 0f)
+            {
+                Stretch(safeRoot);
+                return;
+            }
+            safeRoot.anchorMin = new Vector2(safe.xMin / width, safe.yMin / height);
+            safeRoot.anchorMax = new Vector2(safe.xMax / width, safe.yMax / height);
+            safeRoot.offsetMin = Vector2.zero;
+            safeRoot.offsetMax = Vector2.zero;
+            lastScreenWidth = width;
+            lastScreenHeight = height;
+        }
+
         private void LateUpdate()
         {
+            if (safeRoot != null && (Screen.width != lastScreenWidth || Screen.height != lastScreenHeight)) ApplySafeArea();
             if (target == null) { SetFramesVisible(false); return; }
-            if (!target.gameObject.activeInHierarchy) { SetFramesVisible(false); return; }
+            if (!target.gameObject.activeInHierarchy) { SetFramesVisible(false); if (pointer != null) pointer.gameObject.SetActive(false); return; }
             UpdateFrame();
         }
+
+        private void OnDisable() { KillPulse(); }
+        private void OnDestroy() { KillPulse(); }
 
         private void UpdateFrame()
         {
@@ -309,25 +480,35 @@ namespace Ghomash.GameKit
             if (max.y < min.y) { float tmp = min.y; min.y = max.y; max.y = tmp; }
             min -= new Vector2(8f, 8f);
             max += new Vector2(8f, 8f);
-            float thickness = 5f;
+            float thickness = accessibilityMode ? 8f : 5f;
             SetRect(frameTop.rectTransform, new Vector2(min.x, max.y - thickness), new Vector2(max.x, max.y));
             SetRect(frameBottom.rectTransform, new Vector2(min.x, min.y), new Vector2(max.x, min.y + thickness));
             SetRect(frameLeft.rectTransform, new Vector2(min.x, min.y), new Vector2(min.x + thickness, max.y));
             SetRect(frameRight.rectTransform, new Vector2(max.x - thickness, min.y), new Vector2(max.x, max.y));
+            if (pointer != null && pointer.gameObject.activeSelf)
+            {
+                Rect canvasBounds = canvasRect.rect;
+                float px = Mathf.Clamp((min.x + max.x) * 0.5f, canvasBounds.xMin + 16f, canvasBounds.xMax - 16f);
+                float py = Mathf.Clamp(min.y - 22f, canvasBounds.yMin + 16f, canvasBounds.yMax - 16f);
+                pointer.rectTransform.anchoredPosition = new Vector2(px, py);
+                pointer.transform.SetAsLastSibling();
+            }
             if (min.x > -10000f && max.x < 10000f)
             {
                 frameTop.transform.SetAsLastSibling();
                 frameBottom.transform.SetAsLastSibling();
                 frameLeft.transform.SetAsLastSibling();
                 frameRight.transform.SetAsLastSibling();
+                if (pointer != null && pointer.gameObject.activeSelf) pointer.transform.SetAsLastSibling();
                 if (bubble != null && bubble.gameObject.activeSelf) bubble.SetAsLastSibling();
             }
         }
 
         private static bool TryToCanvas(RectTransform canvasRect, Vector3 worldPoint, out Vector2 local)
         {
-            Camera camera = canvasRect.GetComponentInParent<Canvas>() != null && canvasRect.GetComponentInParent<Canvas>().renderMode == RenderMode.ScreenSpaceOverlay
-                ? null : Camera.main;
+            Canvas owner = canvasRect.GetComponentInParent<Canvas>();
+            Camera camera = owner != null && owner.renderMode != RenderMode.ScreenSpaceOverlay
+                ? owner.worldCamera : null;
             return RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, RectTransformUtility.WorldToScreenPoint(camera, worldPoint), camera, out local);
         }
 
@@ -342,8 +523,8 @@ namespace Ghomash.GameKit
 
         private void PlaceBubble()
         {
-            if (bubble == null || target == null || canvas == null) return;
-            // Keep the bubble anchored to the bottom safe area. If the target is large, the bubble sits above it when possible.
+            if (bubble == null || canvas == null) return;
+            // Bubble stays inside the safe area; target is framed independently in canvas space.
             bubble.anchorMin = new Vector2(0.5f, 0f);
             bubble.anchorMax = new Vector2(0.5f, 0f);
             bubble.pivot = new Vector2(0.5f, 0f);
@@ -352,8 +533,10 @@ namespace Ghomash.GameKit
 
         public void Cleanup()
         {
+            KillPulse();
             HideHighlight();
             SetInputBlocked(false);
+            if (pointer != null) pointer.gameObject.SetActive(false);
             if (bubble != null) bubble.gameObject.SetActive(false);
             if (canvas != null) canvas.gameObject.SetActive(false);
         }
@@ -371,9 +554,12 @@ namespace Ghomash.GameKit
         [SerializeField] private TutorialDefinition definition;
         private TutorialState state = new TutorialState();
         private readonly Dictionary<string, Action> actions = new Dictionary<string, Action>(StringComparer.Ordinal);
+        private readonly Dictionary<string, Func<bool>> conditions = new Dictionary<string, Func<bool>>(StringComparer.Ordinal);
         private TutorialGuidanceOverlay overlay;
         private bool paused;
         private bool sceneHooked;
+        private int transitionDepth;
+        private const int MaxAutomaticTransitions = 256;
 
         public string SaveKey { get { return Key; } }
         public TutorialDefinition Definition { get { return definition; } }
@@ -383,11 +569,13 @@ namespace Ghomash.GameKit
         public bool IsCompleted { get { return state.completed; } }
         public bool IsSkipped { get { return state.skipped; } }
         public bool IsInputBlocked { get { return overlay != null && overlay.InputBlocked; } }
+        public TutorialGuidanceOverlay GuidanceOverlay { get { EnsureOverlay(); return overlay; } }
         public TutorialStep CurrentStep { get; private set; }
         public int CurrentStepIndex { get { return state.currentStep; } }
         public string LastDiagnostic { get; private set; }
         public string LastRestoreError { get; private set; }
         public event Action<TutorialStep, int> StepStarted;
+        public event Action<TutorialStep> StepConditionSkipped;
         public event Action Completed;
         public event Action Skipped;
         public event Action<bool> InputBlockChanged;
@@ -409,6 +597,7 @@ namespace Ghomash.GameKit
         private void OnDestroy()
         {
             UnhookScene();
+            CleanupOverlay();
             if (overlay != null)
             {
                 if (Application.isPlaying) Destroy(overlay.gameObject); else DestroyImmediate(overlay.gameObject);
@@ -421,6 +610,7 @@ namespace Ghomash.GameKit
         {
             if (sceneHooked) return;
             SceneManager.sceneUnloaded += HandleSceneUnloaded;
+            SceneManager.sceneLoaded += HandleSceneLoaded;
             sceneHooked = true;
         }
 
@@ -428,14 +618,28 @@ namespace Ghomash.GameKit
         {
             if (!sceneHooked) return;
             SceneManager.sceneUnloaded -= HandleSceneUnloaded;
+            SceneManager.sceneLoaded -= HandleSceneLoaded;
             sceneHooked = false;
         }
 
-        private void HandleSceneUnloaded(Scene scene)
+        /// <summary>
+        /// Scene unload policy: registered targets are invalidated, overlays are hidden and input blocking is
+        /// released immediately. Tutorial progress is kept so the next scene can resume the same step safely.
+        /// </summary>
+        public void HandleSceneUnloaded(Scene scene)
         {
             TutorialTargetRegistry.Clear();
             if (overlay != null) overlay.HideHighlight();
             SetInputBlocked(false);
+        }
+
+        /// <summary>Scene loaded policy: an active tutorial re-enters its current step and re-resolves targets.</summary>
+        public void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            if (!state.active || state.completed || paused || definition == null) return;
+            TutorialStep step = ResolveStep(definition, state.currentStepId, state.currentStep);
+            if (step == null) { Cancel(); return; }
+            EnterStep(definition, IndexOf(definition, step), false);
         }
 
         public void SetDefinition(TutorialDefinition value)
@@ -458,6 +662,33 @@ namespace Ghomash.GameKit
         public void UnregisterAction(string actionId)
         {
             if (!string.IsNullOrWhiteSpace(actionId)) actions.Remove(actionId);
+        }
+
+        public void RegisterCondition(string conditionId, Func<bool> condition)
+        {
+            if (string.IsNullOrWhiteSpace(conditionId) || condition == null) return;
+            conditions[conditionId] = condition;
+        }
+
+        public void UnregisterCondition(string conditionId)
+        {
+            if (!string.IsNullOrWhiteSpace(conditionId)) conditions.Remove(conditionId);
+        }
+
+        private bool EvaluateCondition(string conditionId)
+        {
+            Func<bool> condition;
+            if (!conditions.TryGetValue(conditionId, out condition) || condition == null)
+            {
+                RecordDiagnostic("Tutorial condition '" + conditionId + "' is not registered; treating as false.");
+                return false;
+            }
+            try { return condition(); }
+            catch (Exception exception)
+            {
+                RecordDiagnostic("Tutorial condition '" + conditionId + "' failed: " + exception.Message);
+                return false;
+            }
         }
 
         public bool StartIfNeeded()
@@ -524,35 +755,85 @@ namespace Ghomash.GameKit
 
         private void EnterStep(TutorialDefinition def, int index, bool executeCommands)
         {
+            if (transitionDepth >= MaxAutomaticTransitions)
+            {
+                RecordDiagnostic("Tutorial exceeded the automatic step transition limit; cancelling to avoid a loop.");
+                Cancel();
+                return;
+            }
+            transitionDepth++;
+            try
+            {
+                EnterStepCore(def, index, executeCommands);
+            }
+            catch (Exception exception)
+            {
+                RecordDiagnostic("Tutorial step failed unexpectedly: " + exception.Message);
+                state.active = false;
+                paused = false;
+                CurrentStep = null;
+                CleanupOverlay();
+            }
+            finally
+            {
+                transitionDepth--;
+            }
+        }
+
+        private void EnterStepCore(TutorialDefinition def, int index, bool executeCommands)
+        {
             if (def == null || index < 0 || index >= def.steps.Count) { Finish(); return; }
             TutorialStep step = def.steps[index];
             if (step == null) { Finish(); return; }
+            LastDiagnostic = string.Empty;
+            if (!string.IsNullOrWhiteSpace(step.conditionId) && !EvaluateCondition(step.conditionId))
+            {
+                state.currentStep = index;
+                state.currentStepId = step.id;
+                RecordDiagnostic("Tutorial step '" + step.id + "' condition '" + step.conditionId + "' was not met; skipping"
+                    + (step.optional ? " optional" : string.Empty) + " step.");
+                try { if (StepConditionSkipped != null) StepConditionSkipped(step); }
+                catch (Exception exception)
+                {
+                    RecordDiagnostic("Tutorial StepConditionSkipped handler failed: " + exception.Message);
+                    Cancel();
+                    return;
+                }
+                RouteFromStep(step, executeCommands);
+                return;
+            }
+
             CurrentStep = step;
             state.currentStep = index;
             state.currentStepId = step.id;
             state.active = true;
             paused = false;
-            LastDiagnostic = string.Empty;
-
-            bool block = step.blocksInput || step.stepType == TutorialStepType.BlockInput;
-            SetInputBlocked(block);
 
             string text = ResolveText(step);
-            bool wantHighlight = step.stepType == TutorialStepType.Highlight || !string.IsNullOrWhiteSpace(step.targetId);
-            if (wantHighlight && !string.IsNullOrWhiteSpace(step.targetId))
+            RectTransform target = null;
+            bool hasTargetId = !string.IsNullOrWhiteSpace(step.targetId);
+            bool wantHighlight = step.stepType == TutorialStepType.Highlight || hasTargetId;
+            if (wantHighlight && hasTargetId)
             {
-                RectTransform target = TutorialTargetRegistry.Find(step.targetId);
+                target = TutorialTargetRegistry.Find(step.targetId);
                 if (target == null)
-                {
                     RecordDiagnostic("Tutorial target '" + step.targetId + "' is missing; continuing without highlight.");
-                    if (overlay != null) overlay.HideHighlight();
-                }
-                else
-                {
-                    EnsureOverlay().ShowHighlight(target, text);
-                }
             }
-            else if (step.stepType == TutorialStepType.Message && !string.IsNullOrWhiteSpace(text))
+
+            bool block = step.blocksInput || step.stepType == TutorialStepType.BlockInput;
+            // A step bound to a missing scene target must not leave input trapped; keep progress possible.
+            if (hasTargetId && target == null) block = false;
+            SetInputBlocked(block);
+
+            if (wantHighlight && hasTargetId && target != null)
+            {
+                EnsureOverlay().ShowHighlight(target, text);
+            }
+            else if (wantHighlight && hasTargetId && target == null)
+            {
+                if (overlay != null) overlay.HideHighlight();
+            }
+            else if ((step.stepType == TutorialStepType.Message || step.stepType == TutorialStepType.BlockInput) && !string.IsNullOrWhiteSpace(text))
             {
                 EnsureOverlay().ShowHighlight(null, text);
             }
@@ -561,7 +842,13 @@ namespace Ghomash.GameKit
                 overlay.HideHighlight();
             }
 
-            if (StepStarted != null) StepStarted(step, index);
+            try { if (StepStarted != null) StepStarted(step, index); }
+            catch (Exception exception)
+            {
+                RecordDiagnostic("Tutorial StepStarted handler failed: " + exception.Message);
+                Cancel();
+                return;
+            }
 
             if (step.stepType == TutorialStepType.Complete)
             {
@@ -580,7 +867,7 @@ namespace Ghomash.GameKit
                 {
                     RecordDiagnostic("Tutorial action '" + step.actionId + "' is not registered.");
                 }
-                AdvanceAfterAutomaticStep();
+                RouteFromStep(step, executeCommands);
             }
         }
 
@@ -601,18 +888,39 @@ namespace Ghomash.GameKit
         private void AdvanceAfterAutomaticStep()
         {
             if (definition == null || CurrentStep == null) return;
-            TutorialStep step = CurrentStep;
-            if (step.nextStepId != null && step.nextStepId.Length > 0)
+            RouteFromStep(CurrentStep, true);
+        }
+
+        private void RouteFromStep(TutorialStep step, bool executeCommands)
+        {
+            if (definition == null || step == null) return;
+            if (step.branches != null)
+            {
+                for (int i = 0; i < step.branches.Count; i++)
+                {
+                    TutorialBranch branch = step.branches[i];
+                    if (branch == null || string.IsNullOrWhiteSpace(branch.conditionId)) continue;
+                    if (!EvaluateCondition(branch.conditionId)) continue;
+                    TutorialStep branchTarget = ResolveStep(definition, branch.nextStepId, -1);
+                    if (branchTarget != null)
+                    {
+                        EnterStep(definition, IndexOf(definition, branchTarget), executeCommands);
+                        return;
+                    }
+                    RecordDiagnostic("Tutorial branch target '" + branch.nextStepId + "' from step '" + step.id + "' is missing.");
+                }
+            }
+            if (!string.IsNullOrWhiteSpace(step.nextStepId))
             {
                 TutorialStep next = ResolveStep(definition, step.nextStepId, -1);
-                if (next != null) EnterStep(definition, IndexOf(definition, next), true);
+                if (next != null) EnterStep(definition, IndexOf(definition, next), executeCommands);
                 else { RecordDiagnostic("Tutorial next step '" + step.nextStepId + "' is missing; finishing."); Finish(); }
             }
             else
             {
                 int index = state.currentStep + 1;
                 if (index >= definition.steps.Count) Finish();
-                else EnterStep(definition, index, true);
+                else EnterStep(definition, index, executeCommands);
             }
         }
 
@@ -636,8 +944,10 @@ namespace Ghomash.GameKit
             state.completed = true;
             state.active = false;
             CleanupOverlay();
-            if (Skipped != null) Skipped();
-            if (Completed != null) Completed();
+            try { if (Skipped != null) Skipped(); }
+            catch (Exception exception) { Debug.LogWarning("[GameKit] Tutorial Skipped handler failed: " + exception.Message); }
+            try { if (Completed != null) Completed(); }
+            catch (Exception exception) { Debug.LogWarning("[GameKit] Tutorial Completed handler failed: " + exception.Message); }
         }
 
         public void NotifyEvent(string eventId)
@@ -697,7 +1007,8 @@ namespace Ghomash.GameKit
             CurrentStep = null;
             state.currentStepId = string.Empty;
             CleanupOverlay();
-            if (Completed != null) Completed();
+            try { if (Completed != null) Completed(); }
+            catch (Exception exception) { Debug.LogWarning("[GameKit] Tutorial Completed handler failed: " + exception.Message); }
         }
 
         private void CleanupOverlay()
@@ -710,13 +1021,15 @@ namespace Ghomash.GameKit
         {
             if (blocked) EnsureOverlay().SetInputBlocked(true);
             else if (overlay != null) overlay.SetInputBlocked(false);
-            if (InputBlockChanged != null) InputBlockChanged(blocked);
+            try { if (InputBlockChanged != null) InputBlockChanged(blocked); }
+            catch (Exception exception) { Debug.LogWarning("[GameKit] Tutorial InputBlockChanged handler failed: " + exception.Message); }
         }
 
         private void RecordDiagnostic(string message)
         {
             LastDiagnostic = message;
-            if (Diagnostic != null) Diagnostic(message);
+            try { if (Diagnostic != null) Diagnostic(message); }
+            catch (Exception) { }
             Debug.LogWarning("[GameKit] " + message);
         }
 

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 namespace Ghomash.GameKit
 {
@@ -22,7 +23,7 @@ namespace Ghomash.GameKit
         [SerializeField] private string initialScreenId;
         private readonly List<OpenEntry> open = new List<OpenEntry>();
         private readonly Stack<OpenEntry> fullScreenHistory = new Stack<OpenEntry>();
-        private GameObject previousSelection;
+        private OpenEntry activeFocusEntry;
         private UIScreen current;
 
         private sealed class OpenEntry
@@ -36,6 +37,8 @@ namespace Ghomash.GameKit
             public bool blocksInput;
             public bool synthetic;
             public int sequence;
+            public GameObject previousSelection;
+            public bool capturedFocus;
         }
 
         private int nextSequence;
@@ -46,12 +49,16 @@ namespace Ghomash.GameKit
         {
             get
             {
+                PruneMissingScreens();
                 List<UIScreen> list = new List<UIScreen>();
                 for (int i = 0; i < open.Count; i++) if (open[i].screen != null) list.Add(open[i].screen);
                 return list;
             }
         }
+        public int HistoryCount { get { return fullScreenHistory.Count; } }
         public event Action<UIScreen> ScreenChanged;
+        public event Action<UIScreen> ScreenOpened;
+        public event Action<UIScreen> ScreenClosed;
         public event Action<string> ShowFailed;
         public string LastDiagnostic { get; private set; }
 
@@ -69,17 +76,34 @@ namespace Ghomash.GameKit
 
         private void OnDestroy()
         {
-            for (int i = 0; i < open.Count; i++)
-                if (open[i].screen != null && open[i].screen.canvasGroupUnusedSafe()) { }
-            open.Clear();
             fullScreenHistory.Clear();
+            open.Clear();
+            activeFocusEntry = null;
+            current = null;
+            ScreenChanged = null;
+            ScreenOpened = null;
+            ScreenClosed = null;
+            ShowFailed = null;
         }
 
         public void SetRegistry(UIScreenRegistry value) { registry = value; }
 
+        private void PruneMissingScreens()
+        {
+            for (int i = open.Count - 1; i >= 0; i--)
+            {
+                if (open[i].screen == null)
+                {
+                    if (ReferenceEquals(activeFocusEntry, open[i])) activeFocusEntry = null;
+                    open.RemoveAt(i);
+                }
+            }
+        }
+
         public UIScreen FindOpen(string id)
         {
             if (string.IsNullOrWhiteSpace(id)) return null;
+            PruneMissingScreens();
             for (int i = open.Count - 1; i >= 0; i--)
                 if (open[i].screen != null && string.Equals(open[i].id, id, StringComparison.Ordinal)) return open[i].screen;
             return null;
@@ -87,15 +111,20 @@ namespace Ghomash.GameKit
 
         public bool IsOpen(string id) { return FindOpen(id) != null; }
 
+        private void Diagnose(string message, string screenId)
+        {
+            LastDiagnostic = message ?? string.Empty;
+            if (!string.IsNullOrEmpty(screenId)) InvokeSafe(ShowFailed, screenId, "ShowFailed");
+            if (!string.IsNullOrEmpty(LastDiagnostic)) Debug.LogWarning("[GameKit] " + LastDiagnostic);
+        }
+
         public UIScreen Show(string screenId, Transform parent = null)
         {
             LastDiagnostic = string.Empty;
             UIScreenDefinition definition = registry == null ? null : registry.Find(screenId);
             if (definition == null)
             {
-                LastDiagnostic = "UI screen '" + screenId + "' is not in the registry.";
-                if (ShowFailed != null) ShowFailed(screenId);
-                Debug.LogWarning("[GameKit] " + LastDiagnostic);
+                Diagnose("UI screen '" + screenId + "' is not in the registry.", screenId);
                 return null;
             }
             return Show(definition, parent);
@@ -104,15 +133,21 @@ namespace Ghomash.GameKit
         public UIScreen Show(UIScreenDefinition definition, Transform parent = null)
         {
             LastDiagnostic = string.Empty;
-            if (definition == null) { LastDiagnostic = "UI screen definition is null."; return null; }
+            if (definition == null)
+            {
+                Diagnose("UI screen definition is null.", null);
+                return null;
+            }
+            PruneMissingScreens();
             for (int i = 0; i < open.Count; i++)
             {
                 if (open[i].screen != null && string.Equals(open[i].id, definition.id, StringComparison.Ordinal))
                 {
                     if (definition.singleton)
                     {
+                        UIScreen existing = open[i].screen;
                         BringToFront(definition);
-                        return open[i].screen;
+                        return IsOpen(definition.id) ? existing : null;
                     }
                 }
             }
@@ -123,9 +158,7 @@ namespace Ghomash.GameKit
                 string reason;
                 if (!factory.CanCreate(definition, out reason))
                 {
-                    LastDiagnostic = reason;
-                    if (ShowFailed != null) ShowFailed(definition.id);
-                    Debug.LogWarning("[GameKit] " + reason);
+                    Diagnose(reason, definition.id);
                     return null;
                 }
                 screen = factory.Create(definition, parent);
@@ -134,8 +167,7 @@ namespace Ghomash.GameKit
             {
                 if (definition.prefab == null)
                 {
-                    LastDiagnostic = "UI screen '" + definition.id + "' has no prefab and UIFactory is missing.";
-                    if (ShowFailed != null) ShowFailed(definition.id);
+                    Diagnose("UI screen '" + definition.id + "' has no prefab and UIFactory is missing.", definition.id);
                     return null;
                 }
                 screen = Instantiate(definition.prefab, parent);
@@ -143,7 +175,11 @@ namespace Ghomash.GameKit
                 if (definition.animationDuration >= 0f) screen.SetAnimationDuration(definition.animationDuration);
                 screen.Configure(definition);
             }
-            if (screen == null) { LastDiagnostic = "UI screen '" + definition.id + "' could not be created."; return null; }
+            if (screen == null)
+            {
+                Diagnose("UI screen '" + definition.id + "' could not be created.", definition.id);
+                return null;
+            }
             OpenEntry entry = new OpenEntry
             {
                 screen = screen,
@@ -157,35 +193,52 @@ namespace Ghomash.GameKit
             };
             OpenEntry topBefore = TopScreen();
             AddEntry(entry);
-            if (entry.kind == UIScreenKind.FullScreen)
+            if (entry.kind == UIScreenKind.FullScreen && topBefore != null && topBefore.kind == UIScreenKind.FullScreen && !ReferenceEquals(topBefore.screen, screen))
             {
-                if (topBefore != null && topBefore.kind == UIScreenKind.FullScreen && !ReferenceEquals(topBefore.screen, screen))
+                // Temporarily hidden full screens are owned by history, not the open list.
+                open.Remove(topBefore);
+                fullScreenHistory.Push(topBefore);
+                if (ReferenceEquals(activeFocusEntry, topBefore)) activeFocusEntry = null;
+                topBefore.screen.Close();
+            }
+            bool capturesFocus = entry.blocksInput && (entry.kind == UIScreenKind.Modal || entry.kind == UIScreenKind.Popup);
+            if (capturesFocus) CaptureFocus(entry);
+            try
+            {
+                screen.Open();
+            }
+            catch (Exception exception)
+            {
+                LastDiagnostic = "UI screen '" + entry.id + "' failed to open: " + exception.Message;
+                open.Remove(entry);
+                if (capturesFocus && ReferenceEquals(activeFocusEntry, entry)) RestoreFocus(entry);
+                if (factory != null) factory.Forget(entry.id, screen);
+                if (screen != null)
                 {
-                    fullScreenHistory.Push(topBefore);
-                    topBefore.screen.Close();
+                    try { screen.Dispose(); } catch (Exception) { }
                 }
+                InvokeSafe(ShowFailed, entry.id, "ShowFailed");
+                Debug.LogWarning("[GameKit] " + LastDiagnostic);
+                return null;
             }
-            if (entry.blocksInput && (entry.kind == UIScreenKind.Modal || entry.kind == UIScreenKind.Popup))
-            {
-                previousSelection = EventSystem.current == null ? null : EventSystem.current.currentSelectedGameObject;
-                if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
-            }
-            screen.Open();
             ApplyInputBlocking();
             SetCurrentTop();
-            return screen;
+            if (capturesFocus && open.Contains(entry)) FocusEntry(entry);
+            if (!open.Contains(entry)) return null;
+            InvokeSafe(ScreenOpened, screen, "ScreenOpened");
+            return ReferenceEquals(FindEntry(screen), entry) ? screen : null;
         }
 
         /// <summary>Legacy direct-component entry point.</summary>
         public void Show(UIScreen screen, bool addToHistory = true)
         {
             if (screen == null) return;
+            PruneMissingScreens();
             for (int i = 0; i < open.Count; i++)
             {
                 if (ReferenceEquals(open[i].screen, screen))
                 {
-                    screen.Open();
-                    ApplyInputBlocking();
+                    BringToFront(open[i]);
                     return;
                 }
             }
@@ -209,29 +262,44 @@ namespace Ghomash.GameKit
                 synthetic = true,
                 sequence = ++nextSequence
             };
-            AddEntry(entry);
-            if (existingTop != null && !ReferenceEquals(existingTop.screen, screen))
+            if (existingTop != null && existingTop.kind == UIScreenKind.FullScreen && !ReferenceEquals(existingTop.screen, screen))
             {
+                open.Remove(existingTop);
                 if (addToHistory) fullScreenHistory.Push(existingTop);
                 existingTop.screen.Close();
             }
+            AddEntry(entry);
             screen.Open();
             ApplyInputBlocking();
             SetCurrentTop();
+            InvokeSafe(ScreenOpened, screen, "ScreenOpened");
+        }
+
+        private OpenEntry FindEntry(UIScreen screen)
+        {
+            for (int i = 0; i < open.Count; i++) if (ReferenceEquals(open[i].screen, screen)) return open[i];
+            return null;
         }
 
         private void BringToFront(UIScreenDefinition definition)
         {
             OpenEntry found = null;
             for (int i = 0; i < open.Count; i++)
-                if (open[i].screen != null && string.Equals(open[i].id, definition.id, StringComparison.Ordinal)) found = open[i];
+                if (open[i].screen != null && string.Equals(open[i].id, definition.id, StringComparison.Ordinal)) { found = open[i]; break; }
             if (found == null) return;
+            BringToFront(found);
+        }
+
+        private void BringToFront(OpenEntry found)
+        {
+            if (found == null || found.screen == null) return;
             open.Remove(found);
             AddEntry(found);
             found.screen.transform.SetAsLastSibling();
             found.screen.Open();
             ApplyInputBlocking();
             SetCurrentTop();
+            if (found.capturedFocus && open.Contains(found)) FocusEntry(found);
         }
 
         private void AddEntry(OpenEntry entry)
@@ -254,37 +322,40 @@ namespace Ghomash.GameKit
             switch (kind)
             {
                 case UIScreenKind.Hud: return 0;
-                case UIScreenKind.Overlay: return 1;
-                case UIScreenKind.FullScreen: return 2;
+                case UIScreenKind.FullScreen: return 1;
+                case UIScreenKind.Overlay: return 2;
                 case UIScreenKind.Popup: return 3;
                 case UIScreenKind.Modal: return 4;
                 case UIScreenKind.Toast: return 5;
             }
-            return 2;
+            return 1;
         }
 
         private OpenEntry TopScreen()
         {
+            PruneMissingScreens();
             for (int i = open.Count - 1; i >= 0; i--) if (open[i].screen != null) return open[i];
             return null;
         }
 
         private void SetCurrentTop()
         {
-            OpenEntry top = TopScreen();
+            PruneMissingScreens();
             UIScreen next = null;
             for (int i = open.Count - 1; i >= 0; i--)
             {
-                if (open[i].screen == null) continue;
-                if (open[i].kind != UIScreenKind.Hud && open[i].kind != UIScreenKind.Overlay) { next = open[i].screen; break; }
+                UIScreenKind kind = open[i].kind;
+                if (kind == UIScreenKind.Hud || kind == UIScreenKind.Overlay || kind == UIScreenKind.Toast) continue;
+                next = open[i].screen;
+                break;
             }
-            if (next == null && top != null) next = top.screen;
             current = next;
-            if (current != null && ScreenChanged != null) ScreenChanged(current);
+            if (current != null) InvokeSafe(ScreenChanged, current, "ScreenChanged");
         }
 
         private void ApplyInputBlocking()
         {
+            PruneMissingScreens();
             int highestBlocking = -1;
             for (int i = open.Count - 1; i >= 0; i--)
             {
@@ -294,33 +365,72 @@ namespace Ghomash.GameKit
             {
                 UIScreen screen = open[i].screen;
                 if (screen == null) continue;
-                bool isTop = i == open.Count - 1 || (open[i].kind != UIScreenKind.Hud && open[i].kind != UIScreenKind.Toast && IsLastActive(i));
-                if (highestBlocking >= 0 && i < highestBlocking)
-                {
-                    screen.SetInputEnabled(false);
-                }
-                else if (highestBlocking >= 0 && i == highestBlocking)
-                {
-                    screen.SetInputEnabled(true);
-                }
-                else
-                {
-                    screen.SetInputEnabled(true);
-                }
+                screen.SetInputEnabled(highestBlocking < 0 || i >= highestBlocking);
             }
         }
 
-        private bool IsLastActive(int index)
+        private void CaptureFocus(OpenEntry entry)
         {
-            for (int i = open.Count - 1; i >= 0; i--) if (open[i].screen != null) return i == index;
-            return false;
+            EventSystem system = EventSystem.current;
+            entry.previousSelection = system == null ? null : system.currentSelectedGameObject;
+            entry.capturedFocus = true;
+            activeFocusEntry = entry;
+            if (system != null) system.SetSelectedGameObject(null);
+        }
+
+        private void FocusEntry(OpenEntry entry)
+        {
+            if (entry == null || entry.screen == null || EventSystem.current == null) return;
+            activeFocusEntry = entry;
+            Selectable first = FindFirstSelectable(entry.screen);
+            if (first != null) EventSystem.current.SetSelectedGameObject(first.gameObject);
+        }
+
+        private static Selectable FindFirstSelectable(UIScreen screen)
+        {
+            if (screen == null) return null;
+            Selectable[] selectables = screen.GetComponentsInChildren<Selectable>(false);
+            for (int i = 0; i < selectables.Length; i++)
+            {
+                Selectable selectable = selectables[i];
+                if (selectable != null && selectable.IsInteractable() && selectable.gameObject.activeInHierarchy) return selectable;
+            }
+            return selectables.Length > 0 ? selectables[0] : null;
+        }
+
+        private void RestoreFocus(OpenEntry closed)
+        {
+            if (closed == null || !ReferenceEquals(activeFocusEntry, closed)) return;
+            activeFocusEntry = null;
+            EventSystem system = EventSystem.current;
+            if (system == null)
+            {
+                closed.previousSelection = null;
+                return;
+            }
+            GameObject restore = closed.previousSelection;
+            closed.previousSelection = null;
+            if (restore != null)
+            {
+                system.SetSelectedGameObject(restore);
+                return;
+            }
+            for (int i = open.Count - 1; i >= 0; i--)
+            {
+                if (open[i].screen == null || !open[i].capturedFocus) continue;
+                activeFocusEntry = open[i];
+                Selectable first = FindFirstSelectable(open[i].screen);
+                if (first != null) system.SetSelectedGameObject(first.gameObject);
+                return;
+            }
+            system.SetSelectedGameObject(null);
         }
 
         public bool Close(string id)
         {
             UIScreen screen = FindOpen(id);
             if (screen == null) return false;
-            CloseScreen(screen, false);
+            CloseScreen(screen);
             return true;
         }
 
@@ -328,70 +438,68 @@ namespace Ghomash.GameKit
 
         public void CloseCurrent()
         {
+            PruneMissingScreens();
             if (current == null) { CloseTop(); return; }
-            CloseScreen(current, false);
+            CloseScreen(current);
         }
 
         public void CloseTop()
         {
             OpenEntry top = TopScreen();
             if (top == null) return;
-            bool wasFull = top.kind == UIScreenKind.FullScreen;
-            RemoveEntry(top);
-            DisposeEntry(top);
-            if (wasFull) RestorePreviousFromHistory();
-            else RestoreLegacyCurrent();
-            ApplyInputBlocking();
-            SetCurrentTop();
-            RestoreFocus();
+            CloseEntry(top);
         }
 
-        private void CloseScreen(UIScreen screen, bool fromBack)
+        private void CloseScreen(UIScreen screen)
         {
-            OpenEntry entry = null;
-            for (int i = 0; i < open.Count; i++)
-                if (ReferenceEquals(open[i].screen, screen)) { entry = open[i]; break; }
+            OpenEntry entry = FindEntry(screen);
             if (entry == null)
             {
-                if (screen != null) screen.Close();
+                if (screen != null)
+                {
+                    screen.Close();
+                    UIFactory factory = GetService<UIFactory>();
+                    if (factory != null) factory.Forget(screen.name, screen);
+                }
                 return;
             }
+            CloseEntry(entry);
+        }
+
+        private void CloseEntry(OpenEntry entry)
+        {
+            if (entry == null) return;
             bool wasFull = entry.kind == UIScreenKind.FullScreen;
-            RemoveEntry(entry);
+            open.Remove(entry);
             DisposeEntry(entry);
             if (wasFull) RestorePreviousFromHistory();
             else RestoreLegacyCurrent();
             ApplyInputBlocking();
             SetCurrentTop();
-            RestoreFocus();
-        }
-
-        private void RemoveEntry(OpenEntry entry)
-        {
-            open.Remove(entry);
-            if (entry.screen == null) return;
-            if (entry.synthetic || entry.definition == null || !entry.definition.singleton)
-            {
-                UIFactory factory = GetService<UIFactory>();
-                if (factory != null) factory.Forget(entry.id, entry.screen);
-            }
+            RestoreFocus(entry);
         }
 
         private void DisposeEntry(OpenEntry entry)
         {
-            if (entry == null || entry.screen == null) return;
+            if (entry == null) return;
+            UIScreen screen = entry.screen;
+            if (screen != null) InvokeSafe(ScreenClosed, screen, "ScreenClosed");
+            if (screen == null) return;
             if (entry.synthetic)
             {
-                entry.screen.Close();
-                if (!entry.definition.singleton) entry.screen.Dispose();
+                if (screen.IsOpen) screen.Close();
+                if (entry.definition != null && !entry.definition.singleton) screen.Dispose();
             }
             else if (entry.definition != null && entry.definition.singleton)
             {
-                entry.screen.Close();
+                if (screen.IsOpen) screen.Close();
             }
             else
             {
-                entry.screen.Dispose();
+                UIFactory factory = GetService<UIFactory>();
+                factory?.Forget(entry.id, screen);
+                if (screen.IsOpen) screen.Close();
+                screen.Dispose();
             }
         }
 
@@ -400,7 +508,12 @@ namespace Ghomash.GameKit
             while (fullScreenHistory.Count > 0)
             {
                 OpenEntry previous = fullScreenHistory.Pop();
-                if (previous == null || previous.screen == null) continue;
+                if (previous == null) continue;
+                if (previous.screen == null)
+                {
+                    previous.definition = null;
+                    continue;
+                }
                 AddEntry(previous);
                 previous.screen.Open();
                 break;
@@ -409,17 +522,14 @@ namespace Ghomash.GameKit
 
         private void RestoreLegacyCurrent()
         {
-            OpenEntry top = TopScreen();
-            if (top != null && top.kind == UIScreenKind.FullScreen) top.screen.Open();
-        }
-
-        private void RestoreFocus()
-        {
-            if (EventSystem.current != null && previousSelection != null)
+            for (int i = open.Count - 1; i >= 0; i--)
             {
-                EventSystem.current.SetSelectedGameObject(previousSelection);
+                if (open[i].screen != null && open[i].kind == UIScreenKind.FullScreen)
+                {
+                    if (!open[i].screen.IsOpen) open[i].screen.Open();
+                    break;
+                }
             }
-            previousSelection = null;
         }
 
         public bool Back()
@@ -454,22 +564,31 @@ namespace Ghomash.GameKit
         /// <summary>Closes the current screen and shows a new one without growing history.</summary>
         public UIScreen Replace(string screenId, Transform parent = null)
         {
+            LastDiagnostic = string.Empty;
             UIScreenDefinition definition = registry == null ? null : registry.Find(screenId);
             if (definition == null)
             {
-                LastDiagnostic = "UI screen '" + screenId + "' is not in the registry.";
-                if (ShowFailed != null) ShowFailed(screenId);
+                Diagnose("UI screen '" + screenId + "' is not in the registry.", screenId);
                 return null;
             }
             OpenEntry top = TopScreen();
-            UIScreen target = Show(definition, parent);
-            if (top != null && !ReferenceEquals(top.screen, target) && top.kind == UIScreenKind.FullScreen)
+            if (top != null && top.kind == UIScreenKind.FullScreen && string.Equals(top.id, definition.id, StringComparison.Ordinal))
             {
+                BringToFront(definition);
+                return FindOpen(definition.id);
+            }
+            UIScreen target = Show(definition, parent);
+            if (target == null) return null;
+            PruneMissingScreens();
+            if (top != null && top.kind == UIScreenKind.FullScreen && !ReferenceEquals(top.screen, target))
+            {
+                // Show() moved the previous current full screen into history; replace must drop it.
                 if (fullScreenHistory.Count > 0 && ReferenceEquals(fullScreenHistory.Peek(), top)) fullScreenHistory.Pop();
-                RemoveEntry(top);
+                if (open.Contains(top)) open.Remove(top);
                 DisposeEntry(top);
                 ApplyInputBlocking();
                 SetCurrentTop();
+                RestoreFocus(top);
             }
             return target;
         }
@@ -481,6 +600,16 @@ namespace Ghomash.GameKit
         }
 
         public void ClearHistory() { fullScreenHistory.Clear(); }
+
+        private void InvokeSafe<T>(Action<T> action, T value, string label)
+        {
+            if (action == null) return;
+            try { action(value); }
+            catch (Exception exception)
+            {
+                Debug.LogWarning("[GameKit] UIFlowManager " + label + " handler failed: " + exception.Message);
+            }
+        }
     }
 
     internal static class UIScreenCompatibilityExtensions

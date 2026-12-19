@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
@@ -18,25 +17,20 @@ namespace Ghomash.GameKit
         public SceneLoadMode mode = SceneLoadMode.Single;
     }
 
-    [CreateAssetMenu(menuName = "Ghomash/GameKit/Scene Registry")]
-    public sealed class SceneRegistry : ScriptableObject
+    /// <summary>Minimal async scene operation abstraction so loading can be tested without Play Mode.</summary>
+    public interface ISceneLoadOperation
     {
-        public List<SceneRegistryEntry> scenes = new List<SceneRegistryEntry>();
+        bool IsDone { get; }
+        float Progress { get; }
+        bool AllowSceneActivation { get; set; }
+        bool TryCancel();
+    }
 
-        public SceneRegistryEntry Find(string idOrName)
-        {
-            if (string.IsNullOrWhiteSpace(idOrName) || scenes == null) return null;
-            for (int i = 0; i < scenes.Count; i++)
-            {
-                SceneRegistryEntry entry = scenes[i];
-                if (entry == null) continue;
-                if (string.Equals(entry.id, idOrName, StringComparison.Ordinal) ||
-                    string.Equals(entry.scenePath, idOrName, StringComparison.Ordinal) ||
-                    string.Equals(System.IO.Path.GetFileNameWithoutExtension(entry.scenePath ?? string.Empty), idOrName, StringComparison.Ordinal))
-                    return entry;
-            }
-            return null;
-        }
+    /// <summary>Scene loading backend. The default backend wraps Unity SceneManager.LoadSceneAsync.</summary>
+    public interface ISceneLoadBackend
+    {
+        bool CanLoad(string path);
+        ISceneLoadOperation LoadAsync(string path, SceneLoadMode mode);
     }
 
     public static class SceneRegistryValidator
@@ -63,6 +57,8 @@ namespace Ghomash.GameKit
                     if (sceneExists != null && !sceneExists(entry.scenePath))
                         issues.Add(new ValidationIssue { code = "scene_not_in_build", message = "Scene '" + label + "' (" + entry.scenePath + ") is not in Build Settings.", assetId = entry.id });
                 }
+                if (entry.mode != SceneLoadMode.Single && entry.mode != SceneLoadMode.Additive)
+                    issues.Add(new ValidationIssue { code = "invalid_scene_mode", message = "Scene '" + label + "' has an unsupported load mode.", assetId = entry.id });
             }
             return issues;
         }
@@ -80,7 +76,7 @@ namespace Ghomash.GameKit
 
     /// <summary>
     /// Unified asynchronous scene loader with registry validation, single-flight guard, cooperative
-    /// cancellation, loading fade and structured results. Uses unscaled transitions so pause does not freeze it.
+    /// cancellation, loading fade and structured results. Driven by unscaled time so pause does not freeze it.
     /// </summary>
     public sealed class GameSceneManager : GameKitServiceBehaviour
     {
@@ -88,15 +84,51 @@ namespace Ghomash.GameKit
         [SerializeField] private float transitionDuration = 0.25f;
         [SerializeField] private SceneRegistry registry;
 
-        private Coroutine activeLoad;
-        private AsyncOperation activeOperation;
-        private bool cancelRequested;
-        private int transitionVersion;
-        private Tween transitionTween;
+        private enum LoadPhase { Idle, FadeOut, Loading, FadeIn }
 
-        public bool IsLoading { get; private set; }
+        private sealed class UnitySceneLoadOperation : ISceneLoadOperation
+        {
+            private readonly AsyncOperation operation;
+            public UnitySceneLoadOperation(AsyncOperation value) { operation = value; }
+            public bool IsDone { get { return operation.isDone; } }
+            public float Progress { get { return operation.progress; } }
+            public bool AllowSceneActivation { get { return operation.allowSceneActivation; } set { operation.allowSceneActivation = value; } }
+            public bool TryCancel() { return false; }
+        }
+
+        private sealed class UnitySceneLoadBackend : ISceneLoadBackend
+        {
+            public bool CanLoad(string path)
+            {
+                return !string.IsNullOrWhiteSpace(path) && Application.CanStreamedLevelBeLoaded(path);
+            }
+
+            public ISceneLoadOperation LoadAsync(string path, SceneLoadMode mode)
+            {
+                AsyncOperation operation = SceneManager.LoadSceneAsync(path, mode == SceneLoadMode.Additive ? LoadSceneMode.Additive : LoadSceneMode.Single);
+                return operation == null ? null : new UnitySceneLoadOperation(operation);
+            }
+        }
+
+        private readonly ISceneLoadBackend defaultBackend = new UnitySceneLoadBackend();
+        private ISceneLoadBackend backend;
+        private LoadPhase phase = LoadPhase.Idle;
+        private ISceneLoadOperation activeOperation;
+        private SceneLoadResult pendingResult;
+        private Action<SceneLoadResult> activeCompleted;
+        private string activeSceneId;
+        private string activeScenePath;
+        private SceneLoadMode activeMode;
+        private bool cancelRequested;
+        private float fadeFrom;
+        private float fadeTarget;
+        private float fadeElapsed;
+
+        public bool IsLoading { get { return phase != LoadPhase.Idle; } }
         public SceneLoadResult LastResult { get; private set; }
         public string ActiveSceneId { get; private set; }
+        public float LastProgress { get; private set; }
+        internal string PhaseName { get { return phase.ToString(); } }
         public event Action<string> SceneLoaded;
         public event Action<float> LoadingProgress;
         public event Action<SceneLoadResult> LoadCompleted;
@@ -107,12 +139,39 @@ namespace Ghomash.GameKit
 
         public void SetRegistry(SceneRegistry value) { registry = value; }
         public SceneRegistry Registry { get { return registry; } }
+
+        public void SetBackend(ISceneLoadBackend value)
+        {
+            if (IsLoading) return;
+            backend = value;
+        }
+
+        public ISceneLoadBackend Backend { get { return backend ?? defaultBackend; } }
         public void ConfigureTransition(CanvasGroup canvas, float duration) { transitionCanvas = canvas; transitionDuration = Mathf.Max(0f, duration); }
 
         private void OnDestroy()
         {
-            if (transitionTween != null && transitionTween.IsActive()) transitionTween.Kill();
-            if (transitionCanvas != null) transitionCanvas.DOKill();
+            CleanupOnDestroy();
+        }
+
+        /// <summary>Releases operation, fade tween and overlay state. Called by OnDestroy and directly by Edit Mode cleanup tests.</summary>
+        internal void CleanupOnDestroy()
+        {
+            phase = LoadPhase.Idle;
+            activeOperation = null;
+            pendingResult = null;
+            activeCompleted = null;
+            cancelRequested = false;
+            if (transitionCanvas != null)
+            {
+                transitionCanvas.DOKill();
+                transitionCanvas.alpha = 0f;
+            }
+        }
+
+        private void Update()
+        {
+            if (phase != LoadPhase.Idle) TickLoad(Time.unscaledDeltaTime);
         }
 
         /// <summary>Backward-compatible fire-and-forget API used by GameSessionManager.</summary>
@@ -133,13 +192,13 @@ namespace Ghomash.GameKit
                 };
                 LastResult = busy;
                 Debug.LogWarning("[GameKit] Scene load ignored because another load is active: " + sceneIdOrName);
-                if (completed != null) completed(busy);
-                if (LoadFailed != null) LoadFailed(busy);
+                InvokeSafe(completed, busy, "completed");
+                InvokeSafe(LoadFailed, busy, "LoadFailed");
                 return false;
             }
             if (string.IsNullOrWhiteSpace(sceneIdOrName))
             {
-                FinishImmediate(new SceneLoadResult { status = SceneLoadStatus.InvalidRequest, error = "Scene id is empty." }, completed);
+                FinishImmediate(new SceneLoadResult { status = SceneLoadStatus.InvalidRequest, sceneId = sceneIdOrName, error = "Scene id is empty." }, completed);
                 return false;
             }
             SceneRegistryEntry entry = null;
@@ -148,151 +207,299 @@ namespace Ghomash.GameKit
             if (registry != null)
             {
                 entry = registry.Find(sceneIdOrName);
-                if (entry != null)
+                if (entry == null)
                 {
-                    path = entry.scenePath;
-                    mode = entry.mode;
+                    FinishImmediate(new SceneLoadResult
+                    {
+                        status = SceneLoadStatus.InvalidRequest,
+                        sceneId = sceneIdOrName,
+                        scenePath = string.Empty,
+                        error = "Scene '" + sceneIdOrName + "' is not in the Scene Registry."
+                    }, completed);
+                    return false;
                 }
+                path = entry.scenePath;
+                mode = entry.mode;
             }
-            if (!IsSceneLoadable(path))
+            bool canLoad = false;
+            try { canLoad = Backend.CanLoad(path); }
+            catch (Exception exception)
             {
-                SceneLoadResult invalid = new SceneLoadResult
+                FinishImmediate(new SceneLoadResult
+                {
+                    status = SceneLoadStatus.Failed,
+                    sceneId = sceneIdOrName,
+                    scenePath = path,
+                    error = "Scene availability check failed: " + exception.Message
+                }, completed);
+                return false;
+            }
+            if (!canLoad)
+            {
+                FinishImmediate(new SceneLoadResult
                 {
                     status = SceneLoadStatus.InvalidRequest,
                     sceneId = sceneIdOrName,
                     scenePath = path,
                     error = "Scene '" + path + "' is not in Build Settings or the scene registry."
-                };
-                FinishImmediate(invalid, completed);
+                }, completed);
                 return false;
             }
-            ActiveSceneId = entry != null ? entry.id : sceneIdOrName;
-            activeLoad = StartCoroutine(LoadRoutine(sceneIdOrName, path, mode, completed));
+            activeSceneId = entry != null ? entry.id : sceneIdOrName;
+            activeScenePath = path;
+            activeMode = mode;
+            activeCompleted = completed;
+            ActiveSceneId = activeSceneId;
+            LastResult = null;
+            LastProgress = 0f;
+            cancelRequested = false;
+            InvokeSafe(LoadingStarted, "LoadingStarted");
+            if (transitionCanvas != null && transitionDuration > 0f)
+            {
+                phase = LoadPhase.FadeOut;
+                fadeFrom = transitionCanvas.alpha;
+                fadeTarget = 1f;
+                fadeElapsed = 0f;
+            }
+            else
+            {
+                if (transitionCanvas != null) transitionCanvas.alpha = 1f;
+                StartOperation();
+            }
             return true;
         }
 
-        private static bool IsSceneLoadable(string path)
+        private void StartOperation()
         {
-            if (string.IsNullOrWhiteSpace(path)) return false;
-            if (path.StartsWith("Assets/", StringComparison.Ordinal)) return Application.CanStreamedLevelBeLoaded(path);
-            return Application.CanStreamedLevelBeLoaded(path);
+            try
+            {
+                activeOperation = Backend.LoadAsync(activeScenePath, activeMode);
+            }
+            catch (Exception exception)
+            {
+                BeginFinish(new SceneLoadResult
+                {
+                    status = SceneLoadStatus.Failed,
+                    sceneId = activeSceneId,
+                    scenePath = activeScenePath,
+                    error = exception.Message
+                });
+                return;
+            }
+            if (activeOperation == null)
+            {
+                BeginFinish(new SceneLoadResult
+                {
+                    status = SceneLoadStatus.Failed,
+                    sceneId = activeSceneId,
+                    scenePath = activeScenePath,
+                    error = "Scene backend returned no async operation."
+                });
+                return;
+            }
+            phase = LoadPhase.Loading;
+        }
+
+        /// <summary>Advance loading by unscaled delta time. Update() calls this in Play Mode; tests drive it directly.</summary>
+        internal void TickLoad(float unscaledDeltaTime)
+        {
+            if (phase == LoadPhase.Idle) return;
+            float delta = unscaledDeltaTime > 0f && !float.IsNaN(unscaledDeltaTime) && !float.IsInfinity(unscaledDeltaTime) ? unscaledDeltaTime : 0f;
+            if (phase == LoadPhase.FadeOut || phase == LoadPhase.FadeIn)
+            {
+                if (transitionCanvas == null || transitionDuration <= 0f)
+                {
+                    if (transitionCanvas != null) transitionCanvas.alpha = fadeTarget;
+                    AdvanceFadeCompleted();
+                    return;
+                }
+                fadeElapsed += delta;
+                float t = Mathf.Clamp01(fadeElapsed / transitionDuration);
+                transitionCanvas.alpha = Mathf.Lerp(fadeFrom, fadeTarget, t);
+                if (t >= 1f) AdvanceFadeCompleted();
+                return;
+            }
+            if (phase == LoadPhase.Loading) AdvanceLoading();
+        }
+
+        private void AdvanceFadeCompleted()
+        {
+            if (phase == LoadPhase.FadeOut)
+            {
+                if (cancelRequested)
+                {
+                    cancelRequested = false;
+                    BeginFinish(new SceneLoadResult
+                    {
+                        status = SceneLoadStatus.Cancelled,
+                        sceneId = activeSceneId,
+                        scenePath = activeScenePath,
+                        error = "Load cancelled before scene operation started."
+                    });
+                    return;
+                }
+                StartOperation();
+                return;
+            }
+            if (phase == LoadPhase.FadeIn)
+            {
+                FinalizePending();
+            }
+        }
+
+        private void AdvanceLoading()
+        {
+            if (activeOperation == null)
+            {
+                BeginFinish(new SceneLoadResult
+                {
+                    status = SceneLoadStatus.Failed,
+                    sceneId = activeSceneId,
+                    scenePath = activeScenePath,
+                    error = "Active scene operation is missing."
+                });
+                return;
+            }
+            if (cancelRequested)
+            {
+                bool cancelled = false;
+                try { cancelled = activeOperation.TryCancel(); }
+                catch (Exception) { cancelled = false; }
+                if (cancelled)
+                {
+                    activeOperation = null;
+                    cancelRequested = false;
+                    BeginFinish(new SceneLoadResult
+                    {
+                        status = SceneLoadStatus.Cancelled,
+                        sceneId = activeSceneId,
+                        scenePath = activeScenePath,
+                        error = "Load cancelled by backend."
+                    });
+                    return;
+                }
+            }
+            bool done;
+            float progress;
+            try
+            {
+                progress = Mathf.Clamp01(activeOperation.Progress / 0.9f);
+                if (!Mathf.Approximately(progress, LastProgress))
+                {
+                    LastProgress = progress;
+                    InvokeSafe(LoadingProgress, progress, "LoadingProgress");
+                }
+                done = activeOperation.IsDone;
+            }
+            catch (Exception exception)
+            {
+                activeOperation = null;
+                BeginFinish(new SceneLoadResult
+                {
+                    status = SceneLoadStatus.Failed,
+                    sceneId = activeSceneId,
+                    scenePath = activeScenePath,
+                    error = "Scene progress failed: " + exception.Message
+                });
+                return;
+            }
+            if (!done) return;
+            LastProgress = 1f;
+            if (activeOperation.AllowSceneActivation == false && cancelRequested)
+            {
+                cancelRequested = false;
+                activeOperation = null;
+                BeginFinish(new SceneLoadResult
+                {
+                    status = SceneLoadStatus.Cancelled,
+                    sceneId = activeSceneId,
+                    scenePath = activeScenePath,
+                    error = "Load cancelled before scene activation."
+                });
+                return;
+            }
+            bool cancelledResult = cancelRequested;
+            cancelRequested = false;
+            activeOperation = null;
+            BeginFinish(new SceneLoadResult
+            {
+                status = cancelledResult ? SceneLoadStatus.Cancelled : SceneLoadStatus.Loaded,
+                sceneId = activeSceneId,
+                scenePath = activeScenePath,
+                error = cancelledResult ? "Load cancelled after scene finished loading." : string.Empty
+            });
+        }
+
+        private void BeginFinish(SceneLoadResult result)
+        {
+            pendingResult = result;
+            if (transitionCanvas != null && transitionDuration > 0f)
+            {
+                phase = LoadPhase.FadeIn;
+                fadeFrom = transitionCanvas.alpha;
+                fadeTarget = 0f;
+                fadeElapsed = 0f;
+            }
+            else
+            {
+                if (transitionCanvas != null) transitionCanvas.alpha = 0f;
+                FinalizePending();
+            }
+        }
+
+        private void FinalizePending()
+        {
+            SceneLoadResult result = pendingResult;
+            Action<SceneLoadResult> completed = activeCompleted;
+            pendingResult = null;
+            activeCompleted = null;
+            activeOperation = null;
+            cancelRequested = false;
+            phase = LoadPhase.Idle;
+            if (result == null)
+            {
+                result = new SceneLoadResult { status = SceneLoadStatus.Failed, error = "Scene load finished without a result." };
+            }
+            LastResult = result;
+            InvokeSafe(LoadingFinished, "LoadingFinished");
+            if (result.Success)
+            {
+                InvokeSafe(SceneLoaded, result.sceneId, "SceneLoaded");
+                InvokeSafe(SceneLoadedEvent, result.sceneId, "SceneLoadedEvent");
+            }
+            else
+            {
+                InvokeSafe(LoadFailed, result, "LoadFailed");
+            }
+            InvokeSafe(LoadCompleted, result, "LoadCompleted");
+            InvokeSafe(completed, result, "completed");
         }
 
         private void FinishImmediate(SceneLoadResult result, Action<SceneLoadResult> completed)
         {
             LastResult = result;
-            if (completed != null) completed(result);
-            if (LoadFailed != null) LoadFailed(result);
-            if (LoadCompleted != null) LoadCompleted(result);
+            InvokeSafe(LoadFailed, result, "LoadFailed");
+            InvokeSafe(LoadCompleted, result, "LoadCompleted");
+            InvokeSafe(completed, result, "completed");
         }
 
         public void CancelLoad()
         {
-            if (!IsLoading) return;
-            cancelRequested = true;
+            if (phase == LoadPhase.FadeOut || phase == LoadPhase.Loading) cancelRequested = true;
         }
 
-        private IEnumerator LoadRoutine(string sceneId, string path, SceneLoadMode mode, Action<SceneLoadResult> completed)
+        private static void InvokeSafe<T>(Action<T> action, T value, string label)
         {
-            IsLoading = true;
-            cancelRequested = false;
-            LastResult = null;
-            if (LoadingStarted != null) LoadingStarted();
-            yield return Fade(1f);
-            if (cancelRequested)
-            {
-                yield return FinishRoutine(new SceneLoadResult { status = SceneLoadStatus.Cancelled, sceneId = sceneId, scenePath = path, error = "Load cancelled before start." }, completed);
-                yield break;
-            }
-
-            AsyncOperation operation = null;
-            Exception loadException = null;
-            try
-            {
-                operation = SceneManager.LoadSceneAsync(path, mode == SceneLoadMode.Additive ? LoadSceneMode.Additive : LoadSceneMode.Single);
-            }
-            catch (Exception exception)
-            {
-                loadException = exception;
-            }
-            if (loadException != null)
-            {
-                yield return FinishRoutine(new SceneLoadResult { status = SceneLoadStatus.Failed, sceneId = sceneId, scenePath = path, error = loadException.Message }, completed);
-                yield break;
-            }
-            if (operation == null)
-            {
-                yield return FinishRoutine(new SceneLoadResult { status = SceneLoadStatus.Failed, sceneId = sceneId, scenePath = path, error = "Unity returned no async operation." }, completed);
-                yield break;
-            }
-            activeOperation = operation;
-            while (!operation.isDone)
-            {
-                if (LoadingProgress != null) LoadingProgress(Mathf.Clamp01(operation.progress / 0.9f));
-                yield return null;
-            }
-            activeOperation = null;
-            SceneLoadStatus status = cancelRequested ? SceneLoadStatus.Cancelled : SceneLoadStatus.Loaded;
-            SceneLoadResult result = new SceneLoadResult
-            {
-                status = status,
-                sceneId = sceneId,
-                scenePath = path,
-                error = cancelRequested ? "Load cancelled after scene finished loading." : string.Empty
-            };
-            yield return Fade(0f);
-            IsLoading = false;
-            activeLoad = null;
-            cancelRequested = false;
-            LastResult = result;
-            if (LoadingFinished != null) LoadingFinished();
-            if (result.Success)
-            {
-                if (SceneLoaded != null) SceneLoaded(sceneId);
-                if (SceneLoadedEvent != null) SceneLoadedEvent(sceneId);
-            }
-            else if (LoadFailed != null) LoadFailed(result);
-            if (LoadCompleted != null) LoadCompleted(result);
-            if (completed != null) completed(result);
+            if (action == null) return;
+            try { action(value); }
+            catch (Exception exception) { Debug.LogWarning("[GameKit] GameSceneManager " + label + " handler failed: " + exception.Message); }
         }
 
-        private IEnumerator FinishRoutine(SceneLoadResult result, Action<SceneLoadResult> completed)
+        private static void InvokeSafe(Action action, string label)
         {
-            yield return Fade(0f);
-            IsLoading = false;
-            activeLoad = null;
-            activeOperation = null;
-            cancelRequested = false;
-            LastResult = result;
-            if (LoadingFinished != null) LoadingFinished();
-            if (LoadFailed != null) LoadFailed(result);
-            if (LoadCompleted != null) LoadCompleted(result);
-            if (completed != null) completed(result);
-        }
-
-        private IEnumerator Fade(float target)
-        {
-            if (transitionCanvas == null) yield break;
-            transitionCanvas.DOKill();
-            if (transitionDuration <= 0f)
-            {
-                transitionCanvas.alpha = target;
-                yield break;
-            }
-            transitionVersion++;
-            int token = transitionVersion;
-            bool done = false;
-            transitionTween = DOTween.To(delegate { return transitionCanvas.alpha; }, delegate(float value) { transitionCanvas.alpha = value; }, target, transitionDuration)
-                .SetUpdate(true)
-                .OnComplete(delegate { if (token == transitionVersion) done = true; })
-                .OnKill(delegate { done = true; });
-            float elapsed = 0f;
-            while (!done && elapsed < transitionDuration + 0.5f)
-            {
-                elapsed += Time.unscaledDeltaTime;
-                yield return null;
-            }
-            transitionTween = null;
+            if (action == null) return;
+            try { action(); }
+            catch (Exception exception) { Debug.LogWarning("[GameKit] GameSceneManager " + label + " handler failed: " + exception.Message); }
         }
     }
 }

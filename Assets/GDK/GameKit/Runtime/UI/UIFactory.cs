@@ -6,37 +6,6 @@ namespace Ghomash.GameKit
 {
     public enum UIScreenKind { FullScreen, Popup, Modal, Overlay, Toast, Hud }
 
-    [CreateAssetMenu(menuName = "Ghomash/GameKit/UI Screen Definition")]
-    public sealed class UIScreenDefinition : ScriptableObject
-    {
-        public string id;
-        public UIScreen prefab;
-        public UIScreenKind kind = UIScreenKind.FullScreen;
-        public bool singleton = true;
-        public int sortingOrder;
-        public bool modal;
-        public bool blocksInputUnderneath = true;
-        public bool closeOnBack = true;
-        public float animationDuration = 0.18f;
-        public bool supportsSafeArea = true;
-        public bool supportsRTL = true;
-        public List<string> requiredServices = new List<string>();
-    }
-
-    [CreateAssetMenu(menuName = "Ghomash/GameKit/UI Screen Registry")]
-    public sealed class UIScreenRegistry : ScriptableObject
-    {
-        public List<UIScreenDefinition> screens = new List<UIScreenDefinition>();
-
-        public UIScreenDefinition Find(string id)
-        {
-            if (string.IsNullOrWhiteSpace(id) || screens == null) return null;
-            for (int i = 0; i < screens.Count; i++)
-                if (screens[i] != null && string.Equals(screens[i].id, id, StringComparison.Ordinal)) return screens[i];
-            return null;
-        }
-    }
-
     public static class UIScreenValidator
     {
         public static List<ValidationIssue> Validate(IEnumerable<UIScreenDefinition> definitions)
@@ -61,6 +30,10 @@ namespace Ghomash.GameKit
                     issues.Add(new ValidationIssue { code = "invalid_animation", message = prefix + "animationDuration cannot be negative.", assetId = id });
                 if (definition.kind == UIScreenKind.Modal && !definition.blocksInputUnderneath)
                     issues.Add(new ValidationIssue { code = "modal_without_block", message = prefix + "modal screens must block input underneath.", assetId = id });
+                if (definition.modal != (definition.kind == UIScreenKind.Modal))
+                    issues.Add(new ValidationIssue { code = "conflicting_modal_flag", message = prefix + "modal flag conflicts with presentation kind.", assetId = id });
+                if (definition.sortingOrder < short.MinValue || definition.sortingOrder > short.MaxValue)
+                    issues.Add(new ValidationIssue { code = "invalid_sorting_order", message = prefix + "sortingOrder is outside the 16-bit canvas sorting range.", assetId = id });
                 if (definition.requiredServices != null)
                 {
                     var seenServices = new HashSet<string>(StringComparer.Ordinal);

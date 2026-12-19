@@ -31,17 +31,6 @@ namespace Ghomash.GameKit
         public bool allowRevisit;
     }
 
-    [CreateAssetMenu(menuName = "Ghomash/GameKit/Dialog Definition")]
-    public class DialogDefinition : ScriptableObject
-    {
-        public string id;
-        public string startNodeId;
-        public List<DialogLine> lines = new List<DialogLine>();
-        public List<DialogNode> nodes = new List<DialogNode>();
-
-        public bool HasNodes { get { return nodes != null && nodes.Count > 0; } }
-    }
-
     public static class DialogValidator
     {
         public static List<ValidationIssue> Validate(IEnumerable<DialogDefinition> definitions)

@@ -14,6 +14,16 @@ namespace Ghomash.GameKit
         public static void RaiseInventoryChanged(string id, int oldValue, int newValue) { if (InventoryChanged != null) InventoryChanged(id, oldValue, newValue); }
         public static void RaiseMissionProgressed(string id, float oldValue, float newValue) { if (MissionProgressed != null) MissionProgressed(id, oldValue, newValue); }
         public static void RaiseAchievementUnlocked(string id) { if (AchievementUnlocked != null) AchievementUnlocked(id); }
-        public static void RaiseFeedbackRequested(string id) { if (FeedbackRequested != null) FeedbackRequested(id); }
+        public static void RaiseFeedbackRequested(string id)
+        {
+            Action<string> handler = FeedbackRequested;
+            if (handler == null) return;
+            Delegate[] listeners = handler.GetInvocationList();
+            for (int i = 0; i < listeners.Length; i++)
+            {
+                try { ((Action<string>)listeners[i])(id); }
+                catch (Exception exception) { UnityEngine.Debug.LogWarning("[GameKit] Feedback listener failed: " + exception.Message); }
+            }
+        }
     }
 }

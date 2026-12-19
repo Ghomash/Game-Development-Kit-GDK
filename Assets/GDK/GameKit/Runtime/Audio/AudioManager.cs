@@ -6,29 +6,11 @@ using DG.Tweening;
 
 namespace Ghomash.GameKit
 {
-    [CreateAssetMenu(menuName = "Ghomash/GameKit/Audio Cue")]
-    public class AudioCue : ScriptableObject
-    {
-        public string id;
-        public AudioClip clip;
-        [Range(0f, 1f)] public float volume = 1f;
-        [Range(0.5f, 2f)] public float pitch = 1f;
-        [Range(0f, 1f)] public float minVolume = 1f;
-        [Range(0f, 1f)] public float maxVolume = 1f;
-        [Range(0.5f, 2f)] public float minPitch = 1f;
-        [Range(0.5f, 2f)] public float maxPitch = 1f;
-        [Range(0f, 1f)] public float spatialBlend;
-        public int priority = 128;
-        public AudioMixerGroup outputGroup;
-        public string bus = "sfx";
-        public float cooldownSeconds;
-        public bool suppressDuplicates;
-        public System.Collections.Generic.List<string> tags = new System.Collections.Generic.List<string>();
-    }
-
     /// <summary>
-    /// Pooled audio service with separate music/ambient/voice pools, per-cue cooldown and duplicate
+    /// Pooled audio service with separate music/ambient/voice categories, per-cue cooldown and duplicate
     /// suppression, priority voice stealing, optional AudioMixer parameters and unscaled fades.
+    /// Audio sources are created once and reused; missing clips, bad mixer groups and playback failures
+    /// are reported through counters instead of throwing into gameplay.
     /// </summary>
     public sealed class AudioManager : GameKitServiceBehaviour
     {
@@ -61,27 +43,43 @@ namespace Ghomash.GameKit
         private bool ambientMuted;
         private bool pausedByBackground;
         private bool pausedByManager;
+        private bool destroyed;
 
         private sealed class Voice
         {
             public AudioSource source;
             public AudioCue cue;
+            public float baseVolume = 1f;
             public float startedAt;
             public float endsAt;
             public bool spatial;
             public bool busy;
+            public bool loop;
         }
 
         public float MasterVolume { get { return masterVolume; } }
         public float MusicVolume { get { return musicVolume; } }
         public float SfxVolume { get { return sfxVolume; } }
         public float AmbientVolume { get { return ambientVolume; } }
+        public bool IsManagerPaused { get { return pausedByManager; } }
+        public bool IsBackgroundPaused { get { return pausedByBackground; } }
         public bool IsMasterMuted { get { return masterMuted; } }
         public bool IsMusicMuted { get { return musicMuted; } }
         public bool IsSfxMuted { get { return sfxMuted; } }
         public bool IsAmbientMuted { get { return ambientMuted; } }
         public int ActiveVoiceCount { get { int count = 0; for (int i = 0; i < voices.Count; i++) if (voices[i].busy) count++; return count; } }
+        public int CreatedSourceCount { get; private set; }
+        public int VoiceCapacity { get { return voices.Count; } }
         public int SuppressedSfxCount { get; private set; }
+        public int MissingClipCount { get; private set; }
+        public int MissingCueCount { get; private set; }
+        public int PlaybackErrorCount { get; private set; }
+        public int InvalidMixerGroupCount { get; private set; }
+        public int InvalidMixerParameterCount { get; private set; }
+        public int UnsupportedBusCount { get; private set; }
+        public int TotalPlayedSfxCount { get; private set; }
+        public int AudioDeviceResetCount { get; private set; }
+        public string LastDiagnostic { get; private set; }
         public IReadOnlyList<AudioCue> CatalogCues { get { return catalog == null || catalog.cues == null ? (IReadOnlyList<AudioCue>)new List<AudioCue>() : catalog.cues; } }
         public event Action<AudioCue> SfxPlayed;
         public event Action<AudioClip> MusicStarted;
@@ -93,33 +91,80 @@ namespace Ghomash.GameKit
         {
             if (IsInitialized) return;
             base.Initialize(runtime);
+            destroyed = false;
             EnsureSources();
             EnsureVoicePools();
-            ApplyMixerVolumes();
+            PlayerSettingsSystem settings = GetService<PlayerSettingsSystem>();
+            if (settings != null) ApplySettings(settings.State);
+            else { ApplyMixerVolumes(); ApplyVolumesToSources(); }
+            GameStateManager state = GetService<GameStateManager>();
+            if (state != null) SetManagerPaused(state.IsPaused);
+        }
+
+        private void OnDisable()
+        {
+            KillTweens();
+            StopAllSfxInternal();
         }
 
         private void OnDestroy()
         {
+            destroyed = true;
+            KillTweens();
+            StopAllSfxInternal();
+            musicPool = null;
+            lastPlayed.Clear();
+            voices.Clear();
+            if (pausedByBackground || pausedByManager)
+            {
+                pausedByBackground = false;
+                pausedByManager = false;
+                SetListenerPaused(false);
+            }
+            else
+            {
+                pausedByBackground = false;
+                pausedByManager = false;
+            }
+        }
+
+        private void OnAudioConfigurationChanged(bool deviceWasChanged)
+        {
+            if (!deviceWasChanged || destroyed) return;
+            AudioDeviceResetCount++;
+            StopAllSfxInternal();
+            LastDiagnostic = "Audio device configuration changed; active voices were reset.";
+        }
+
+        private static void SetListenerPaused(bool paused)
+        {
+            try { AudioListener.pause = paused; }
+            catch (Exception exception) { Debug.LogWarning("[GameKit] AudioListener.pause failed: " + exception.Message); }
+        }
+
+        private void KillTweens()
+        {
+            musicFadeVersion++;
+            ambientFadeVersion++;
             if (musicSource != null) musicSource.DOKill();
             if (sfxSource != null) sfxSource.DOKill();
             if (ambientSource != null) ambientSource.DOKill();
             if (musicPool != null)
                 for (int i = 0; i < musicPool.Length; i++) if (musicPool[i] != null) musicPool[i].DOKill();
             for (int i = 0; i < voices.Count; i++) if (voices[i].source != null) voices[i].source.DOKill();
-            if (pausedByBackground || pausedByManager) AudioListener.pause = false;
         }
 
         private void OnApplicationPause(bool paused)
         {
-            if (!pauseAudioInBackground) return;
-            pausedByBackground = paused;
-            AudioListener.pause = pausedByBackground || pausedByManager;
+            pausedByBackground = pauseAudioInBackground && paused;
+            SetListenerPaused(pausedByBackground || pausedByManager);
         }
 
         public void SetManagerPaused(bool paused)
         {
+            if (destroyed) return;
             pausedByManager = paused;
-            AudioListener.pause = pausedByBackground || pausedByManager;
+            SetListenerPaused(pausedByBackground || pausedByManager);
         }
 
         private void EnsureSources()
@@ -161,6 +206,7 @@ namespace Ghomash.GameKit
             go.transform.SetParent(transform, false);
             AudioSource source = go.AddComponent<AudioSource>();
             source.playOnAwake = false;
+            CreatedSourceCount++;
             return source;
         }
 
@@ -168,45 +214,100 @@ namespace Ghomash.GameKit
 
         public void ApplySettings(PlayerSettingsState settings)
         {
-            if (settings == null) return;
-            masterVolume = Mathf.Clamp01(settings.masterVolume);
-            musicVolume = Mathf.Clamp01(settings.musicVolume);
-            sfxVolume = Mathf.Clamp01(settings.sfxVolume);
-            ambientVolume = Mathf.Clamp01(settings.ambientVolume);
+            if (settings == null || destroyed) return;
+            float previousMusicVolume = musicVolume;
+            masterVolume = SanitizeVolume(settings.masterVolume);
+            musicVolume = SanitizeVolume(settings.musicVolume);
+            sfxVolume = SanitizeVolume(settings.sfxVolume);
+            ambientVolume = SanitizeVolume(settings.ambientVolume);
             masterMuted = settings.masterMuted;
             musicMuted = settings.musicMuted;
             sfxMuted = settings.sfxMuted;
             ambientMuted = settings.ambientMuted;
-            if (sfxSource != null) sfxSource.mute = masterMuted || sfxMuted;
-            if (ambientSource != null) ambientSource.mute = masterMuted || ambientMuted;
-            if (musicPool != null)
-                for (int i = 0; i < musicPool.Length; i++) if (musicPool[i] != null) musicPool[i].mute = masterMuted || musicMuted;
-            if (musicSource != null)
-            {
-                musicSource.mute = masterMuted || musicMuted;
-                musicSource.volume = musicVolume * masterVolume;
-            }
-            if (ambientSource != null) ambientSource.volume = ambientVolume * masterVolume;
             ApplyMixerVolumes();
+            ApplyVolumesToSources();
+            if (!Mathf.Approximately(previousMusicVolume, musicVolume)) RaiseEvent(MusicVolumeChanged, musicVolume);
+        }
+
+        private static float SanitizeVolume(float value)
+        {
+            if (float.IsNaN(value) || float.IsInfinity(value)) return 1f;
+            return Mathf.Clamp01(value);
         }
 
         private void ApplyMixerVolumes()
         {
             if (mixer == null) return;
-            SetMixer(masterMixerParameter, masterMuted ? -80f : LineToDb(masterVolume));
-            SetMixer(musicMixerParameter, musicMuted ? -80f : LineToDb(musicVolume));
-            SetMixer(sfxMixerParameter, sfxMuted ? -80f : LineToDb(sfxVolume));
-            SetMixer(ambientMixerParameter, ambientMuted ? -80f : LineToDb(ambientVolume));
+            bool ok = true;
+            ok &= SetMixer(masterMixerParameter, masterMuted ? -80f : LineToDb(masterVolume));
+            ok &= SetMixer(musicMixerParameter, musicMuted ? -80f : LineToDb(musicVolume));
+            ok &= SetMixer(sfxMixerParameter, sfxMuted ? -80f : LineToDb(sfxVolume));
+            ok &= SetMixer(ambientMixerParameter, ambientMuted ? -80f : LineToDb(ambientVolume));
+            if (!ok) LastDiagnostic = "AudioMixer parameter was not found or could not be applied.";
         }
 
-        private void SetMixer(string parameter, float db)
+        private bool SetMixer(string parameter, float db)
         {
-            if (!string.IsNullOrEmpty(parameter)) mixer.SetFloat(parameter, db);
+            if (string.IsNullOrEmpty(parameter)) return true;
+            try
+            {
+                if (!mixer.SetFloat(parameter, db))
+                {
+                    InvalidMixerParameterCount++;
+                    LastDiagnostic = "AudioMixer parameter not found: " + parameter;
+                    return false;
+                }
+                return true;
+            }
+            catch (Exception exception)
+            {
+                InvalidMixerParameterCount++;
+                LastDiagnostic = "AudioMixer failed for '" + parameter + "': " + exception.Message;
+                Debug.LogWarning("[GameKit] " + LastDiagnostic);
+                return false;
+            }
         }
 
         private static float LineToDb(float linear)
         {
             return linear <= 0.0001f ? -80f : Mathf.Log10(linear) * 20f;
+        }
+
+        private void ApplyVolumesToSources()
+        {
+            bool sfxMute = masterMuted || sfxMuted;
+            for (int i = 0; i < voices.Count; i++)
+            {
+                Voice voice = voices[i];
+                if (voice.source == null) continue;
+                voice.source.mute = sfxMute;
+                if (voice.busy) voice.source.volume = sfxMute ? 0f : Mathf.Clamp01(voice.baseVolume * sfxVolume * masterVolume);
+            }
+            if (sfxSource != null) sfxSource.mute = sfxMute;
+            bool musicMute = masterMuted || musicMuted;
+            if (musicPool != null)
+            {
+                for (int i = 0; i < musicPool.Length; i++)
+                {
+                    AudioSource source = musicPool[i];
+                    if (source == null) continue;
+                    source.mute = musicMute;
+                    bool isActiveMusic = musicPool != null && i == Mathf.Clamp(activeMusicIndex, 0, musicPool.Length - 1);
+                    if (isActiveMusic || source.isPlaying)
+                        source.volume = musicMute ? 0f : musicVolume * masterVolume;
+                }
+            }
+            else if (musicSource != null)
+            {
+                musicSource.mute = musicMute;
+                musicSource.volume = musicMute ? 0f : musicVolume * masterVolume;
+            }
+            if (ambientSource != null)
+            {
+                bool ambientMute = masterMuted || ambientMuted;
+                ambientSource.mute = ambientMute;
+                ambientSource.volume = ambientMute ? 0f : ambientVolume * masterVolume;
+            }
         }
 
         // ---- Music ----------------------------------------------------------------------------
@@ -215,7 +316,7 @@ namespace Ghomash.GameKit
         {
             if (musicSource == null) musicSource = CreateSource("MusicSource");
             musicSource.loop = true;
-            if (musicPool != null && musicPool.Length == 2) return musicPool;
+            if (musicPool != null && musicPool.Length == 2 && musicPool[0] == musicSource && musicPool[1] != null) return musicPool;
             AudioSource second = CreateSource("MusicSourceB");
             second.loop = true;
             musicPool = new[] { musicSource, second };
@@ -225,37 +326,64 @@ namespace Ghomash.GameKit
 
         public void PlayMusic(AudioClip clip, float fadeDuration = 0.25f)
         {
-            if (clip == null) return;
+            if (destroyed) return;
+            if (clip == null)
+            {
+                MissingClipCount++;
+                LastDiagnostic = "PlayMusic was called without a clip.";
+                return;
+            }
             AudioSource[] pool = EnsureMusicPool();
             AudioSource from = pool[activeMusicIndex];
             AudioSource to = pool[1 - activeMusicIndex];
             activeMusicIndex = 1 - activeMusicIndex;
             musicFadeVersion++;
             int token = musicFadeVersion;
-            from.DOKill();
-            to.DOKill();
-            to.clip = clip;
-            to.loop = true;
-            to.volume = 0f;
-            to.mute = masterMuted || musicMuted;
-            to.Play();
-            float target = musicVolume * masterVolume;
-            if (fadeDuration <= 0f)
+            if (from != null) from.DOKill();
+            if (to != null) to.DOKill();
+            if (to == null) return;
+            try
             {
-                to.volume = target;
-                from.Stop();
-                if (MusicStarted != null) MusicStarted(clip);
+                to.clip = clip;
+                to.loop = true;
+                to.volume = 0f;
+                to.mute = masterMuted || musicMuted;
+                if (Application.isPlaying) to.Play();
+            }
+            catch (Exception exception)
+            {
+                PlaybackErrorCount++;
+                LastDiagnostic = "PlayMusic failed: " + exception.Message;
+                Debug.LogWarning("[GameKit] " + LastDiagnostic);
                 return;
             }
-            DOTween.To(delegate { return from.volume; }, delegate(float value) { from.volume = value; }, 0f, fadeDuration).SetUpdate(true)
-                .OnComplete(delegate { if (token == musicFadeVersion) from.Stop(); });
-            DOTween.To(delegate { return to.volume; }, delegate(float value) { to.volume = value; }, target, fadeDuration).SetUpdate(true)
-                .OnComplete(delegate { if (token == musicFadeVersion && MusicStarted != null) MusicStarted(clip); });
+            float target = musicMuted ? 0f : musicVolume * masterVolume;
+            if (fadeDuration <= 0f || !Application.isPlaying)
+            {
+                if (from != null) { from.DOKill(); try { from.Stop(); from.volume = 0f; } catch (Exception) { } }
+                to.volume = target;
+                RaiseEvent(MusicStarted, clip);
+                return;
+            }
+            if (from != null)
+            {
+                AudioSource fadeOutSource = from;
+                DOTween.To(delegate { return fadeOutSource != null ? fadeOutSource.volume : 0f; }, delegate(float value) { if (fadeOutSource != null) fadeOutSource.volume = value; }, 0f, fadeDuration).SetUpdate(true)
+                    .OnComplete(delegate
+                    {
+                        if (!destroyed && token == musicFadeVersion && fadeOutSource != null)
+                        {
+                            try { fadeOutSource.Stop(); } catch (Exception) { }
+                        }
+                    });
+            }
+            DOTween.To(delegate { return to != null ? to.volume : 0f; }, delegate(float value) { if (to != null) to.volume = value; }, target, fadeDuration).SetUpdate(true)
+                .OnComplete(delegate { if (!destroyed && token == musicFadeVersion) RaiseEvent(MusicStarted, clip); });
         }
 
         public void StopMusic(float fadeDuration = 0.25f)
         {
-            if (musicSource == null) return;
+            if (destroyed) return;
             AudioSource[] pool = EnsureMusicPool();
             musicFadeVersion++;
             int token = musicFadeVersion;
@@ -264,11 +392,21 @@ namespace Ghomash.GameKit
                 AudioSource source = pool[i];
                 if (source == null) continue;
                 source.DOKill();
+                if (!source.isPlaying && !Application.isPlaying) { source.volume = 0f; continue; }
                 if (!source.isPlaying) continue;
                 AudioSource captured = source;
-                if (fadeDuration <= 0f) { captured.Stop(); captured.volume = 0f; continue; }
-                DOTween.To(delegate { return captured.volume; }, delegate(float value) { captured.volume = value; }, 0f, fadeDuration).SetUpdate(true)
-                    .OnComplete(delegate { if (token == musicFadeVersion) captured.Stop(); });
+                if (fadeDuration <= 0f)
+                {
+                    try { captured.Stop(); } catch (Exception) { }
+                    captured.volume = 0f;
+                    continue;
+                }
+                DOTween.To(delegate { return captured != null ? captured.volume : 0f; }, delegate(float value) { if (captured != null) captured.volume = value; }, 0f, fadeDuration).SetUpdate(true)
+                    .OnComplete(delegate
+                    {
+                        if (destroyed || token != musicFadeVersion || captured == null) return;
+                        try { captured.Stop(); } catch (Exception) { }
+                    });
             }
         }
 
@@ -276,27 +414,50 @@ namespace Ghomash.GameKit
 
         public void SetAmbient(AudioCue cue, float fadeDuration = 0.4f)
         {
+            if (destroyed) return;
             if (ambientSource == null) ambientSource = CreateSource("AmbientSource");
             ambientSource.DOKill();
             ambientFadeVersion++;
             int token = ambientFadeVersion;
-            float target = ambientVolume * masterVolume;
+            float target = ambientMuted ? 0f : ambientVolume * masterVolume;
             if (cue == null || cue.clip == null)
             {
-                DOTween.To(delegate { return ambientSource.volume; }, delegate(float value) { ambientSource.volume = value; }, 0f, Mathf.Max(0f, fadeDuration)).SetUpdate(true)
-                    .OnComplete(delegate { if (token == ambientFadeVersion) ambientSource.Stop(); });
+                if (cue != null && cue.clip == null)
+                {
+                    MissingClipCount++;
+                    LastDiagnostic = "Ambient cue '" + cue.id + "' has no clip.";
+                }
+                if (fadeDuration <= 0f || !Application.isPlaying)
+                {
+                    if (ambientSource != null) { try { ambientSource.Stop(); } catch (Exception) { } ambientSource.volume = 0f; }
+                    return;
+                }
+                AudioSource fadeSource = ambientSource;
+                DOTween.To(delegate { return fadeSource != null ? fadeSource.volume : 0f; }, delegate(float value) { if (fadeSource != null) fadeSource.volume = value; }, 0f, Mathf.Max(0f, fadeDuration)).SetUpdate(true)
+                    .OnComplete(delegate { if (!destroyed && token == ambientFadeVersion && fadeSource != null) { try { fadeSource.Stop(); } catch (Exception) { } } });
                 return;
             }
-            ambientSource.clip = cue.clip;
-            ambientSource.loop = true;
-            ambientSource.mute = masterMuted || ambientMuted;
-            ambientSource.volume = fadeDuration <= 0f ? target : 0f;
-            ambientSource.Play();
-            if (fadeDuration > 0f)
+            try
             {
-                DOTween.To(delegate { return ambientSource.volume; }, delegate(float value) { ambientSource.volume = value; }, target, fadeDuration).SetUpdate(true);
+                ambientSource.clip = cue.clip;
+                ambientSource.loop = true;
+                ambientSource.mute = masterMuted || ambientMuted;
+                ambientSource.volume = (fadeDuration <= 0f || !Application.isPlaying) ? target : 0f;
+                if (Application.isPlaying) ambientSource.Play();
             }
-            if (AmbientStarted != null) AmbientStarted(cue);
+            catch (Exception exception)
+            {
+                PlaybackErrorCount++;
+                LastDiagnostic = "SetAmbient failed: " + exception.Message;
+                Debug.LogWarning("[GameKit] " + LastDiagnostic);
+                return;
+            }
+            if (fadeDuration > 0f && Application.isPlaying)
+            {
+                AudioSource fadeSource = ambientSource;
+                DOTween.To(delegate { return fadeSource != null ? fadeSource.volume : 0f; }, delegate(float value) { if (fadeSource != null) fadeSource.volume = value; }, target, fadeDuration).SetUpdate(true);
+            }
+            RaiseEvent(AmbientStarted, cue);
         }
 
         public void StopAmbient(float fadeDuration = 0.3f) { SetAmbient(null, fadeDuration); }
@@ -310,30 +471,100 @@ namespace Ghomash.GameKit
             if (!catalog.cues.Contains(cue)) catalog.cues.Add(cue);
         }
 
-        public void PlaySfx(string cueId) { if (catalog != null) PlaySfx(catalog.Find(cueId)); }
+        public void PlaySfx(string cueId)
+        {
+            if (catalog == null)
+            {
+                MissingCueCount++;
+                LastDiagnostic = "PlaySfx('" + cueId + "') has no AudioCatalog.";
+                return;
+            }
+            AudioCue cue = catalog.Find(cueId);
+            if (cue == null)
+            {
+                MissingCueCount++;
+                LastDiagnostic = "Audio cue was not found: " + cueId;
+                return;
+            }
+            PlaySfx(cue);
+        }
 
         public void PlaySfxAt(string cueId, Vector3 position)
         {
-            if (catalog != null) PlaySfxAt(catalog.Find(cueId), position);
+            if (catalog == null)
+            {
+                MissingCueCount++;
+                LastDiagnostic = "PlaySfxAt('" + cueId + "') has no AudioCatalog.";
+                return;
+            }
+            AudioCue cue = catalog.Find(cueId);
+            if (cue == null)
+            {
+                MissingCueCount++;
+                LastDiagnostic = "Audio cue was not found: " + cueId;
+                return;
+            }
+            PlaySfxAt(cue, position);
         }
 
         public void PlaySfx(AudioCue cue)
         {
-            if (cue == null || cue.clip == null) return;
+            if (cue == null)
+            {
+                MissingCueCount++;
+                LastDiagnostic = "PlaySfx was called without a cue.";
+                return;
+            }
+            if (cue.clip == null)
+            {
+                MissingClipCount++;
+                LastDiagnostic = "Audio cue '" + cue.id + "' has no clip.";
+                return;
+            }
             PlayOnVoice(cue, null);
         }
 
         public void PlaySfxAt(AudioCue cue, Vector3 position)
         {
-            if (cue == null || cue.clip == null) return;
+            if (cue == null)
+            {
+                MissingCueCount++;
+                LastDiagnostic = "PlaySfxAt was called without a cue.";
+                return;
+            }
+            if (cue.clip == null)
+            {
+                MissingClipCount++;
+                LastDiagnostic = "Audio cue '" + cue.id + "' has no clip.";
+                return;
+            }
             PlayOnVoice(cue, position);
         }
 
         private void PlayOnVoice(AudioCue cue, Vector3? position)
         {
-            if (masterMuted || sfxMuted) { SuppressedSfxCount++; return; }
-            if (cue.bus == "ambient" || cue.bus == "music") { SuppressedSfxCount++; return; }
-            if (cue.bus == "ui" && false) return;
+            if (destroyed) return;
+            if (masterMuted || sfxMuted)
+            {
+                SuppressedSfxCount++;
+                Suppress(string.IsNullOrEmpty(cue.id) ? cue.clip.name : cue.id, "muted");
+                return;
+            }
+            string bus = string.IsNullOrEmpty(cue.bus) ? "sfx" : cue.bus.Trim().ToLowerInvariant();
+            if (bus == "ambient" || bus == "music" || bus == "master")
+            {
+                SuppressedSfxCount++;
+                Suppress(string.IsNullOrEmpty(cue.id) ? cue.clip.name : cue.id, "bus");
+                return;
+            }
+            if (bus != "sfx" && bus != "ui" && bus != "voice")
+            {
+                UnsupportedBusCount++;
+                SuppressedSfxCount++;
+                LastDiagnostic = "Audio cue '" + cue.id + "' uses unsupported bus '" + cue.bus + "'.";
+                Suppress(string.IsNullOrEmpty(cue.id) ? cue.clip.name : cue.id, "unknown-bus");
+                return;
+            }
             EnsureVoicePools();
             string key = string.IsNullOrEmpty(cue.id) ? cue.clip.name : cue.id;
             float now = Time.unscaledTime;
@@ -355,31 +586,71 @@ namespace Ghomash.GameKit
             Voice voice = FindVoice(wantsSpatial, cue.priority);
             if (voice == null) { Suppress(key, "voice-limit"); return; }
             AudioSource source = voice.source;
+            if (source == null) { Suppress(key, "voice-limit"); return; }
             if (position.HasValue) source.transform.position = position.Value;
             source.spatialBlend = wantsSpatial ? Mathf.Max(0.01f, cue.spatialBlend) : 0f;
             source.priority = cue.priority;
-            source.outputAudioMixerGroup = cue.outputGroup;
-            source.mute = false;
+            source.outputAudioMixerGroup = ResolveOutputGroup(cue.outputGroup);
+            bool mute = masterMuted || sfxMuted;
+            source.mute = mute;
             float pitch = UnityEngine.Random.Range(Mathf.Min(cue.minPitch, cue.maxPitch), Mathf.Max(cue.minPitch, cue.maxPitch));
             if (Mathf.Approximately(cue.minPitch, 1f) && Mathf.Approximately(cue.maxPitch, 1f)) pitch = cue.pitch;
+            if (pitch <= 0f) pitch = 1f;
             float volume = UnityEngine.Random.Range(Mathf.Min(cue.minVolume, cue.maxVolume), Mathf.Max(cue.minVolume, cue.maxVolume));
             if (Mathf.Approximately(cue.minVolume, 1f) && Mathf.Approximately(cue.maxVolume, 1f)) volume = cue.volume;
+            float baseVolume = Mathf.Clamp01(volume);
             source.pitch = pitch;
-            source.volume = Mathf.Clamp01(volume * sfxVolume * masterVolume);
+            source.volume = mute ? 0f : Mathf.Clamp01(baseVolume * sfxVolume * masterVolume);
             source.clip = cue.clip;
-            if (Application.isPlaying) source.Play();
+            source.loop = cue.loop;
+            if (Application.isPlaying)
+            {
+                try { source.Play(); }
+                catch (Exception exception)
+                {
+                    PlaybackErrorCount++;
+                    LastDiagnostic = "PlaySfx failed for '" + key + "': " + exception.Message;
+                    Debug.LogWarning("[GameKit] " + LastDiagnostic);
+                    ResetVoice(voice);
+                    return;
+                }
+            }
             voice.cue = cue;
+            voice.baseVolume = baseVolume;
             voice.startedAt = now;
-            voice.endsAt = now + (cue.clip.length / Mathf.Max(0.01f, Mathf.Abs(pitch)));
+            voice.loop = cue.loop;
+            voice.endsAt = cue.loop ? float.PositiveInfinity : now + (cue.clip.length / Mathf.Max(0.01f, Mathf.Abs(pitch)));
             voice.busy = true;
             lastPlayed[key] = now;
-            if (SfxPlayed != null) SfxPlayed(cue);
+            TotalPlayedSfxCount++;
+            RaiseEvent(SfxPlayed, cue);
+        }
+
+        private AudioMixerGroup ResolveOutputGroup(AudioMixerGroup group)
+        {
+            if (group == null) return null;
+            try
+            {
+                if (group.audioMixer == null)
+                {
+                    InvalidMixerGroupCount++;
+                    LastDiagnostic = "Audio cue referenced an invalid AudioMixerGroup; using default output.";
+                    return null;
+                }
+                return group;
+            }
+            catch (Exception exception)
+            {
+                InvalidMixerGroupCount++;
+                LastDiagnostic = "AudioMixerGroup could not be read: " + exception.Message;
+                return null;
+            }
         }
 
         private void Suppress(string cueId, string reason)
         {
             SuppressedSfxCount++;
-            if (SfxSuppressed != null) SfxSuppressed(reason + ":" + cueId);
+            RaiseEvent(SfxSuppressed, reason + ":" + cueId);
         }
 
         private Voice FindVoice(bool wantsSpatial, int priority)
@@ -391,7 +662,7 @@ namespace Ghomash.GameKit
             {
                 Voice voice = voices[i];
                 if (voice.spatial != wantsSpatial) continue;
-                if (!voice.busy || voice.source == null || now >= voice.endsAt + 0.05f)
+                if (!voice.busy || voice.source == null || (!voice.loop && now >= voice.endsAt + 0.05f))
                 {
                     return voice;
                 }
@@ -400,40 +671,89 @@ namespace Ghomash.GameKit
                 if (voicePriority > stealPriority) { stealPriority = voicePriority; steal = voice; }
             }
             if (steal != null && priority < stealPriority) return steal;
-            if (steal != null && stealPriority >= priority) return null;
-            return steal;
+            return null;
         }
 
-        public void SetMasterVolume(float value) { masterVolume = Mathf.Clamp01(value); ApplyMixerVolumes(); UpdateVolumes(); }
-        public void SetMusicVolume(float value) { musicVolume = Mathf.Clamp01(value); if (musicSource != null) musicSource.volume = musicMuted ? 0f : musicVolume * masterVolume; ApplyMixerVolumes(); UpdateVolumes(); if (MusicVolumeChanged != null) MusicVolumeChanged(musicVolume); }
-        public void SetSfxVolume(float value) { sfxVolume = Mathf.Clamp01(value); ApplyMixerVolumes(); }
-        public void SetAmbientVolume(float value) { ambientVolume = Mathf.Clamp01(value); if (ambientSource != null) ambientSource.volume = ambientMuted ? 0f : ambientVolume * masterVolume; ApplyMixerVolumes(); }
+        public int StopSfx(string cueId)
+        {
+            if (string.IsNullOrEmpty(cueId)) return 0;
+            int stopped = 0;
+            for (int i = 0; i < voices.Count; i++)
+            {
+                Voice voice = voices[i];
+                if (!voice.busy || voice.cue == null || voice.cue.id != cueId) continue;
+                ResetVoice(voice);
+                stopped++;
+            }
+            return stopped;
+        }
+
+        public int StopSfx(AudioCue cue)
+        {
+            if (cue == null) return 0;
+            return StopSfx(cue.id);
+        }
+
+        private void ResetVoice(Voice voice)
+        {
+            if (voice == null) return;
+            AudioSource source = voice.source;
+            if (source != null)
+            {
+                try { source.Stop(); } catch (Exception) { }
+                source.loop = false;
+                source.clip = null;
+                source.volume = 0f;
+            }
+            voice.busy = false;
+            voice.loop = false;
+            voice.cue = null;
+            voice.baseVolume = 1f;
+            voice.endsAt = 0f;
+        }
+
+        public void SetMasterVolume(float value) { ApplySafeVolume(ref masterVolume, value); ApplyMixerVolumes(); ApplyVolumesToSources(); }
+        public void SetMusicVolume(float value)
+        {
+            ApplySafeVolume(ref musicVolume, value);
+            ApplyMixerVolumes();
+            ApplyVolumesToSources();
+            RaiseEvent(MusicVolumeChanged, musicVolume);
+        }
+        public void SetSfxVolume(float value) { ApplySafeVolume(ref sfxVolume, value); ApplyMixerVolumes(); ApplyVolumesToSources(); }
+        public void SetAmbientVolume(float value) { ApplySafeVolume(ref ambientVolume, value); ApplyMixerVolumes(); ApplyVolumesToSources(); }
+
+        private static void ApplySafeVolume(ref float target, float value)
+        {
+            if (float.IsNaN(value) || float.IsInfinity(value)) return;
+            target = Mathf.Clamp01(value);
+        }
         public void SetMuted(bool master, bool music, bool sfx, bool ambient)
         {
             masterMuted = master; musicMuted = music; sfxMuted = sfx; ambientMuted = ambient;
             ApplyMixerVolumes();
-            UpdateVolumes();
-        }
-
-        private void UpdateVolumes()
-        {
-            if (musicPool != null)
-                for (int i = 0; i < musicPool.Length; i++) if (musicPool[i] != null) { musicPool[i].mute = masterMuted || musicMuted; }
-            if (musicSource != null) musicSource.volume = masterMuted || musicMuted ? 0f : musicVolume * masterVolume;
-            if (ambientSource != null) { ambientSource.mute = masterMuted || ambientMuted; ambientSource.volume = ambientMuted ? 0f : ambientVolume * masterVolume; }
-            if (sfxSource != null) sfxSource.mute = masterMuted || sfxMuted;
+            ApplyVolumesToSources();
         }
 
         public void StopAllSfx()
         {
-            if (sfxSource != null) sfxSource.Stop();
-            for (int i = 0; i < voices.Count; i++)
+            StopAllSfxInternal();
+        }
+
+        private void StopAllSfxInternal()
+        {
+            if (sfxSource != null) { try { sfxSource.Stop(); } catch (Exception) { } }
+            for (int i = 0; i < voices.Count; i++) ResetVoice(voices[i]);
+        }
+
+        private static void RaiseEvent<T>(Action<T> handler, T value)
+        {
+            if (handler == null) return;
+            Delegate[] listeners = handler.GetInvocationList();
+            for (int i = 0; i < listeners.Length; i++)
             {
-                Voice voice = voices[i];
-                if (voice.source != null) voice.source.Stop();
-                voice.busy = false;
-                voice.cue = null;
-                voice.endsAt = 0f;
+                try { ((Action<T>)listeners[i])(value); }
+                catch (Exception exception) { Debug.LogWarning("[GameKit] Audio event listener failed: " + exception.Message); }
             }
         }
     }

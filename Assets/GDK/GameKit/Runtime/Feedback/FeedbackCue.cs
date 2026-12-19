@@ -25,19 +25,4 @@ namespace Ghomash.GameKit
         public bool useVfxService = true;
     }
 
-    [CreateAssetMenu(menuName = "Ghomash/GameKit/Feedback Library")]
-    public sealed class FeedbackLibrary : ScriptableObject
-    {
-        public List<FeedbackCue> cues = new List<FeedbackCue>();
-        public FeedbackCue Find(string id)
-        {
-            for (int i = 0; i < cues.Count; i++) if (cues[i] != null && cues[i].id == id) return cues[i];
-            return null;
-        }
-        public FeedbackCue Find(FeedbackType type)
-        {
-            for (int i = 0; i < cues.Count; i++) if (cues[i] != null && cues[i].type == type) return cues[i];
-            return null;
-        }
-    }
 }

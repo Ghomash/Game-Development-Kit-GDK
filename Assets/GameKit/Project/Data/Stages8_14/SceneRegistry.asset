@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: f7f3703f55994b96b93ab7f54eac57c4, type: 3}
   m_Name: SceneRegistry
-  m_EditorClassIdentifier: Ghomash.GameKit:Ghomash.GameKit:SceneRegistry
+  m_EditorClassIdentifier: Ghomash.GameKit::Ghomash.GameKit.SceneRegistry
   scenes:
   - id: gamekitdemo
     scenePath: Assets/GameKit/Scenes/GameKitDemo.unity
@@ -24,4 +24,10 @@ MonoBehaviour:
     mode: 0
   - id: runecascade
     scenePath: Assets/GameKit/Scenes/RuneCascade.unity
+    mode: 0
+  - id: stage11uiflowdemo
+    scenePath: Assets/GameKit/Scenes/Stage11UIFlowDemo.unity
+    mode: 0
+  - id: stage12audiofeedbackdemo
+    scenePath: Assets/GameKit/Scenes/Stage12AudioFeedbackDemo.unity
     mode: 0

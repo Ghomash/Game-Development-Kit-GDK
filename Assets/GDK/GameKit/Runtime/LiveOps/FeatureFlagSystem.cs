@@ -12,12 +12,6 @@ namespace Ghomash.GameKit
         public int rolloutPercent = 100;
     }
 
-    [CreateAssetMenu(menuName = "Ghomash/GameKit/Feature Flag Set")]
-    public sealed class FeatureFlagSet : ScriptableObject
-    {
-        public List<FeatureFlag> flags = new List<FeatureFlag>();
-    }
-
     /// <summary>Deterministic feature flag evaluation with stable bucket assignment.</summary>
     public sealed class FeatureFlagSystem : GameKitServiceBehaviour
     {

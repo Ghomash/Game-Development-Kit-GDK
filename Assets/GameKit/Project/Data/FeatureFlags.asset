@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 5085468d394544d18aee5409d279b033, type: 3}
   m_Name: FeatureFlags
-  m_EditorClassIdentifier: Ghomash.GameKit:Ghomash.GameKit:FeatureFlagSet
+  m_EditorClassIdentifier: Ghomash.GameKit::Ghomash.GameKit.FeatureFlagSet
   flags:
   - id: new_shop
     enabled: 1

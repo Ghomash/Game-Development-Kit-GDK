@@ -8,6 +8,7 @@ namespace Ghomash.GameKit
     /// <summary>
     /// Single owner of pause and Time.timeScale policy. Combines explicit user pause, application
     /// background pause and focus loss. Other systems must not write Time.timeScale directly.
+    /// Unscaled UI/loading transitions continue while paused.
     /// </summary>
     public sealed class GameStateManager : GameKitServiceBehaviour
     {
@@ -35,59 +36,81 @@ namespace Ghomash.GameKit
             userPaused = initialState == GameState.Paused;
             focused = Application.isFocused || !Application.isPlaying;
             ApplyTimeScale();
+            SyncAudio();
+        }
+
+        private void FinishMutation(bool wasPaused, bool notifyStateChanged, GameState oldState)
+        {
+            ApplyTimeScale();
+            SyncAudio();
+            if (notifyStateChanged && oldState != Current && Changed != null)
+            {
+                try { Changed(oldState, Current); }
+                catch (Exception exception) { Debug.LogWarning("[GameKit] GameStateManager Changed handler failed: " + exception.Message); }
+            }
+            bool nowPaused = IsPaused;
+            if (wasPaused != nowPaused && PauseChanged != null)
+            {
+                try { PauseChanged(nowPaused); }
+                catch (Exception exception) { Debug.LogWarning("[GameKit] GameStateManager PauseChanged handler failed: " + exception.Message); }
+            }
         }
 
         public void SetState(GameState state)
         {
             if (Current == state) return;
+            bool wasPaused = IsPaused;
             GameState old = Current;
             Current = state;
             userPaused = state == GameState.Paused;
-            if (state == GameState.Playing && IsApplicationPaused) applicationPaused = false;
-            ApplyTimeScale();
-            if (Changed != null) Changed(old, state);
+            FinishMutation(wasPaused, true, old);
         }
 
         public void SetPaused(bool paused)
         {
+            if (paused == userPaused && (paused || Current != GameState.Paused))
+            {
+                // Repeated same request is a no-op; still keep time-scale/audio consistent.
+                FinishMutation(IsPaused, false, Current);
+                return;
+            }
             bool wasPaused = IsPaused;
-            if (paused) { userPaused = true; if (Current != GameState.Paused) SetState(GameState.Paused); }
+            GameState old = Current;
+            if (paused)
+            {
+                userPaused = true;
+                if (Current != GameState.Paused) Current = GameState.Paused;
+            }
             else
             {
                 userPaused = false;
-                if (Current == GameState.Paused) { Current = GameState.Playing; if (Changed != null) Changed(GameState.Paused, GameState.Playing); }
-                ApplyTimeScale();
+                if (Current == GameState.Paused) Current = GameState.Playing;
             }
-            bool nowPaused = IsPaused;
-            if (wasPaused != nowPaused && PauseChanged != null) PauseChanged(nowPaused);
+            FinishMutation(wasPaused, old != Current, old);
         }
 
         public void SetApplicationPaused(bool paused)
         {
+            if (applicationPaused == paused) return;
             bool wasPaused = IsPaused;
             applicationPaused = paused;
-            ApplyTimeScale();
-            bool nowPaused = IsPaused;
-            if (wasPaused != nowPaused && PauseChanged != null) PauseChanged(nowPaused);
+            FinishMutation(wasPaused, false, Current);
         }
 
         public void SetFocus(bool hasFocus)
         {
+            if (focused == hasFocus) return;
             bool wasPaused = IsPaused;
             focused = hasFocus;
-            ApplyTimeScale();
-            bool nowPaused = IsPaused;
-            if (wasPaused != nowPaused && PauseChanged != null) PauseChanged(nowPaused);
+            FinishMutation(wasPaused, false, Current);
         }
 
         public void SetPauseOnFocusLoss(bool value)
         {
             bool wasPaused = IsPaused;
             pauseOnFocusLoss = value;
-            focused = Application.isFocused || Application.isPlaying == false;
-            ApplyTimeScale();
-            bool nowPaused = IsPaused;
-            if (wasPaused != nowPaused && PauseChanged != null) PauseChanged(nowPaused);
+            focused = Application.isFocused || !Application.isPlaying;
+            FinishMutation(wasPaused, false, Current);
         }
 
         private void OnApplicationPause(bool paused) { SetApplicationPaused(paused); }
@@ -108,9 +131,18 @@ namespace Ghomash.GameKit
             }
         }
 
+        private void SyncAudio()
+        {
+            AudioManager audio = GetService<AudioManager>();
+            if (audio != null) audio.SetManagerPaused(IsPaused);
+        }
+
         private void OnDestroy()
         {
+            bool wasPaused = IsPaused;
             if (IsInitialized && Time.timeScale == 0f) Time.timeScale = 1f;
+            AudioManager audio = Runtime == null ? null : Runtime.Get<AudioManager>();
+            if (audio != null && wasPaused) audio.SetManagerPaused(false);
         }
     }
 }

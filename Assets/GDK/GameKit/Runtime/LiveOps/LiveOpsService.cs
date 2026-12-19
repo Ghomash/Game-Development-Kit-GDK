@@ -15,12 +15,6 @@ namespace Ghomash.GameKit
         public List<string> contentIds = new List<string>();
     }
 
-    [CreateAssetMenu(menuName = "Ghomash/GameKit/LiveOps Schedule")]
-    public sealed class LiveOpsScheduleDefinition : ScriptableObject
-    {
-        public List<LiveOpsEventDefinition> events = new List<LiveOpsEventDefinition>();
-    }
-
     public static class LiveOpsValidator
     {
         public static List<ValidationIssue> Validate(LiveOpsScheduleDefinition schedule)

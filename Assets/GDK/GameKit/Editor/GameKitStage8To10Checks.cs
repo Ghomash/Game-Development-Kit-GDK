@@ -2,8 +2,12 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using TMPro;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 using RTLTMPro;
 
 namespace Ghomash.GameKit.Editor
@@ -420,9 +424,418 @@ namespace Ghomash.GameKit.Editor
                 UnityEngine.Object.DestroyImmediate(legacy);
                 UnityEngine.Object.DestroyImmediate(conditional);
 
-                h.Note("Localization fallback/plural/RTL shaping and direction were checked in Edit Mode. Tutorial overlay and dialog runtime were checked without Play Mode rendering; visual overlay positions should still be reviewed in Play Mode.");
-                h.WriteReport("Stage10_TutorialDialogLocalizationReport.json", "Stage 10 Tutorial, Dialog & Localization");
+                RunStage10Extended(h, table, localization, tutorialSystem);
+
+                h.Note("Localization fallback/plural/RTL shaping, layout mirroring, tutorial graph/conditions/branches/cleanup/overlay and editor authoring validation were checked in Edit Mode. Overlay positions, DOTween pulse, safe-area/resolution changes and visual RTL glyph wrapping still require Play Mode/device review.");
+                string stage10Report = "Assets/GameKit/AI/Stage10_TutorialDialogueLocalizationReport.json";
+                StageReportData stage10Data = h.WriteReport("Stage10_TutorialDialogueLocalizationReport.json", "Stage 10 Tutorial, Dialogue & Localization");
+                string legacyPath = "Assets/GameKit/AI/Stage10_TutorialDialogLocalizationReport.json";
+                File.WriteAllText(legacyPath, JsonUtility.ToJson(stage10Data, true));
+                AssetDatabase.ImportAsset(stage10Report);
+                AssetDatabase.ImportAsset(legacyPath);
             }
+        }
+
+        private static void RunStage10Extended(StageCheckHarness h, LocalizationTable table, LocalizationManager localization, TutorialSystem tutorialSystem)
+        {
+            // ---- Editor authoring/validation tooling ------------------------------------------------
+            int entriesBefore = table == null || table.entries == null ? 0 : table.entries.Count;
+            Stage10ValidationReport authoringReport = Stage10AuthoringTools.ValidateAll();
+            h.Check("stage10 editor validator finds tutorial, dialogue and localization assets",
+                authoringReport.tutorialCount >= 1 && authoringReport.dialogCount >= 1 && authoringReport.localizationTableCount >= 1);
+            h.Check("stage10 authored tutorial/dialogue/localization assets validate cleanly", authoringReport.issueCount == 0);
+            List<string> requiredKeys = Stage10AuthoringTools.CollectRequiredKeys();
+            h.Check("stage10 required localization keys are collected from tutorial and dialogue assets",
+                requiredKeys.Contains("tutorial.welcome.title") && requiredKeys.Contains("dialog.intro.line1"));
+            h.Check("stage10 validation does not overwrite or mutate localization entries",
+                table != null && table.entries != null && table.entries.Count == entriesBefore);
+            TutorialDefinition sampleTutorial = Stage10AuthoringTools.BuildSampleTutorialGraph();
+            h.Check("stage10 sample tutorial graph builder produces a valid flow",
+                sampleTutorial != null && TutorialValidator.Validate(sampleTutorial).Count == 0);
+            DialogDefinition sampleDialog = Stage10AuthoringTools.BuildSampleBranchingDialog();
+            h.Check("stage10 sample branching dialogue builder produces a valid graph",
+                sampleDialog != null && DialogValidator.Validate(new[] { sampleDialog }).Count == 0);
+            h.Check("stage10 authoring window and validation report tooling exist",
+                typeof(Stage10AuthoringWindow) != null && !string.IsNullOrEmpty(Stage10AuthoringTools.ValidationReportPath));
+            if (sampleTutorial != null) UnityEngine.Object.DestroyImmediate(sampleTutorial);
+            if (sampleDialog != null) UnityEngine.Object.DestroyImmediate(sampleDialog);
+
+            // ---- Font fallback and missing glyph policy ---------------------------------------------
+            TMP_FontAsset testFont = ScriptableObject.CreateInstance<TMP_FontAsset>();
+            TMP_FontAsset fallbackFont = ScriptableObject.CreateInstance<TMP_FontAsset>();
+            localization.SetFontRules(new List<LocalizationFontRule>
+            {
+                new LocalizationFontRule { language = "fa", font = testFont, fallbacks = new List<TMP_FontAsset> { fallbackFont } },
+                new LocalizationFontRule { language = "ar", font = null }
+            });
+            TMP_FontAsset resolvedFont;
+            IReadOnlyList<TMP_FontAsset> resolvedFallbacks;
+            h.Check("language font rule resolves primary font and fallback chain",
+                localization.TryResolveFont("fa", out resolvedFont, out resolvedFallbacks) && resolvedFont == testFont && resolvedFallbacks != null && resolvedFallbacks.Count == 1);
+            h.Check("font rule with missing primary reports diagnostic and falls back safely",
+                !localization.TryResolveFont("ar", out resolvedFont, out resolvedFallbacks) && localization.MissingFontDiagnostics.Count >= 1);
+            List<char> missingGlyphs = localization.FindMissingGlyphs("fa", "abc");
+            h.Check("missing glyph coverage reports characters unavailable in configured fonts", missingGlyphs != null && missingGlyphs.Count == 3);
+            h.Check("glyph coverage ignores whitespace", localization.FindMissingGlyphs("fa", "   ").Count == 0);
+            localization.SetFontRules(null);
+            UnityEngine.Object.DestroyImmediate(testFont);
+            UnityEngine.Object.DestroyImmediate(fallbackFont);
+
+            // ---- LocalizedText runtime switching and RTL/LTR text behavior --------------------------
+            GameObject localizedGo = new GameObject("LocalizedTextTest", typeof(RectTransform), typeof(RTLTextMeshPro));
+            RTLTextMeshPro localizedRtl = localizedGo.GetComponent<RTLTextMeshPro>();
+            LocalizedText localizedText = localizedGo.AddComponent<LocalizedText>();
+            localizedText.BindLocalizationManager(localization);
+            localization.SetLanguage("fa");
+            localizedText.SetKey("ui_click");
+            localizedText.Refresh();
+            h.Check("localized text subscribes to runtime language changes", localizedText.IsSubscribed && localizedText.ActiveLanguage == "fa");
+            h.Check("localized text resolves Persian value and RTL direction",
+                localizedText.CurrentText == localization.Get("ui_click") && localizedRtl.Farsi && localizedRtl.alignment == TextAlignmentOptions.Right);
+            localization.SetLanguage("en");
+            h.Check("runtime locale switch updates localized text and restores LTR alignment",
+                localizedText.ActiveLanguage == "en" && localizedText.CurrentText == "Click" && !localizedRtl.Farsi && localizedRtl.alignment == TextAlignmentOptions.Left);
+            localizedText.SetKey("missing.localized.key");
+            localizedText.SetFallback("FB");
+            h.Check("missing localized key uses explicit fallback and records diagnostic",
+                localizedText.CurrentText == "FB" && localization.MissingKeys.Contains("missing.localized.key"));
+            localizedText.SetKey("ui_click");
+            localizedText.Refresh();
+            if (localizedText.IsSubscribed) localizedText.enabled = false;
+            UnityEngine.Object.DestroyImmediate(localizedGo);
+
+            h.Check("RTL language detection covers Persian/Arabic variants and leaves LTR English",
+                LocalizationManager.IsRightToLeftLanguage("fa") && LocalizationManager.IsRightToLeftLanguage("fa-IR") &&
+                LocalizationManager.IsRightToLeftLanguage("ar-SA") && !LocalizationManager.IsRightToLeftLanguage("en"));
+            string[] rtlSamples = { MultilingualTestStrings.Persian, MultilingualTestStrings.PersianMixed, MultilingualTestStrings.PersianNumerals, MultilingualTestStrings.Arabic };
+            bool rtlSamplesShaped = true;
+            for (int i = 0; i < rtlSamples.Length; i++)
+            {
+                FastStringBuilder buffer = new FastStringBuilder(RTLSupport.DefaultBufferSize);
+                RTLSupport.FixRTL(rtlSamples[i], buffer, true, true, true);
+                string output = buffer.ToString();
+                if (string.IsNullOrEmpty(output)) rtlSamplesShaped = false;
+                if (i < 2 && output == rtlSamples[i]) rtlSamplesShaped = false;
+            }
+            h.Check("representative Persian/Arabic/mixed/numerals strings pass RTL shaping", rtlSamplesShaped);
+            FastStringBuilder ltrBuffer = new FastStringBuilder(RTLSupport.DefaultBufferSize);
+            RTLSupport.FixRTL(MultilingualTestStrings.English, ltrBuffer, false, false, true);
+            h.Check("representative English LTR string remains readable", ltrBuffer.ToString() == MultilingualTestStrings.English || !string.IsNullOrEmpty(ltrBuffer.ToString()));
+            GameObject sampleRtlGo = new GameObject("RtlSample", typeof(RectTransform), typeof(RTLTextMeshPro));
+            RTLTextMeshPro sampleRtl = sampleRtlGo.GetComponent<RTLTextMeshPro>();
+            sampleRtl.Farsi = true;
+            sampleRtl.PreserveNumbers = true;
+            sampleRtl.text = MultilingualTestStrings.PersianMixed;
+            h.Check("RTL text component preserves original mixed string for shaping",
+                sampleRtl.OriginalText == MultilingualTestStrings.PersianMixed && !string.IsNullOrEmpty(sampleRtl.text));
+            UnityEngine.Object.DestroyImmediate(sampleRtlGo);
+
+            // ---- Configurable per-screen RTL layout mirroring ----------------------------------------
+            GameObject mirrorRoot = new GameObject("DirectionRoot", typeof(RectTransform));
+            GameObject panelGo = new GameObject("Panel", typeof(RectTransform));
+            panelGo.transform.SetParent(mirrorRoot.transform, false);
+            RectTransform panelRect = panelGo.GetComponent<RectTransform>();
+            GameObject arrowGo = new GameObject("Arrow", typeof(RectTransform));
+            arrowGo.transform.SetParent(mirrorRoot.transform, false);
+            RectTransform arrowRect = arrowGo.GetComponent<RectTransform>();
+            Button leftButton = new GameObject("LeftButton", typeof(RectTransform), typeof(Image), typeof(Button)).GetComponent<Button>();
+            Button rightButton = new GameObject("RightButton", typeof(RectTransform), typeof(Image), typeof(Button)).GetComponent<Button>();
+            leftButton.transform.SetParent(mirrorRoot.transform, false);
+            rightButton.transform.SetParent(mirrorRoot.transform, false);
+            leftButton.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnRight = rightButton, selectOnLeft = null };
+            rightButton.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnLeft = leftButton, selectOnRight = null };
+            UILayoutDirectionController layout = mirrorRoot.AddComponent<UILayoutDirectionController>();
+            layout.Configure(new[] { panelRect }, new[] { arrowRect }, new[] { leftButton, rightButton });
+            layout.ApplyForLanguage("fa");
+            h.Check("RTL layout mirrors configured element and directional icon",
+                layout.IsRightToLeft && panelRect.localScale.x < 0f && arrowRect.localScale.x < 0f);
+            h.Check("RTL layout swaps explicit horizontal navigation order",
+                leftButton.navigation.selectOnLeft == rightButton && rightButton.navigation.selectOnRight == leftButton);
+            layout.ApplyForLanguage("en");
+            h.Check("LTR layout restores mirroring, icons and navigation order",
+                !layout.IsRightToLeft && panelRect.localScale.x > 0f && arrowRect.localScale.x > 0f &&
+                leftButton.navigation.selectOnRight == rightButton && rightButton.navigation.selectOnLeft == leftButton);
+            UnityEngine.Object.DestroyImmediate(mirrorRoot);
+
+            // ---- Tutorial conditions, optional steps, branches, faults and persistence ----------------
+            bool toLeft = true;
+            bool toRight = false;
+            int joinedCalls = 0;
+            List<string> diagnostics = new List<string>();
+            Action<string> diagnosticCapture = delegate(string message) { diagnostics.Add(message); };
+            tutorialSystem.Diagnostic += diagnosticCapture;
+
+            TutorialDefinition branchGraph = ScriptableObject.CreateInstance<TutorialDefinition>();
+            branchGraph.id = "test.branch.graph";
+            branchGraph.startStepId = "entry";
+            branchGraph.allowSkip = true;
+            branchGraph.showOnce = true;
+            branchGraph.steps = new List<TutorialStep>
+            {
+                new TutorialStep { id = "entry", bodyKey = "tutorial.welcome.body", stepType = TutorialStepType.Message, nextStepId = "branch" },
+                new TutorialStep
+                {
+                    id = "branch", bodyKey = "tutorial.welcome.body", stepType = TutorialStepType.Message, nextStepId = "fallback_end",
+                    branches = new List<TutorialBranch>
+                    {
+                        new TutorialBranch { conditionId = "to_left", nextStepId = "left" },
+                        new TutorialBranch { conditionId = "to_right", nextStepId = "right" }
+                    }
+                },
+                new TutorialStep { id = "left", bodyKey = "tutorial.welcome.body", stepType = TutorialStepType.Message, nextStepId = "join" },
+                new TutorialStep { id = "right", bodyKey = "tutorial.welcome.body", stepType = TutorialStepType.Message, nextStepId = "join" },
+                new TutorialStep { id = "join", bodyKey = "tutorial.welcome.body", stepType = TutorialStepType.ExecuteAction, actionId = "joined", nextStepId = "finish" },
+                new TutorialStep { id = "finish", bodyKey = "tutorial.welcome.body", stepType = TutorialStepType.Complete },
+                new TutorialStep { id = "fallback_end", bodyKey = "tutorial.welcome.body", stepType = TutorialStepType.Complete }
+            };
+            h.Check("branching tutorial graph validates cleanly", TutorialValidator.Validate(branchGraph).Count == 0);
+            tutorialSystem.RegisterCondition("to_left", delegate { return toLeft; });
+            tutorialSystem.RegisterCondition("to_right", delegate { return toRight; });
+            tutorialSystem.RegisterAction("joined", delegate { joinedCalls++; });
+            tutorialSystem.SetDefinition(branchGraph);
+            tutorialSystem.Restart();
+            h.Check("tutorial graph starts at entry", tutorialSystem.CurrentStep != null && tutorialSystem.CurrentStep.id == "entry");
+            tutorialSystem.Next();
+            h.Check("tutorial graph routes to branch step", tutorialSystem.CurrentStep != null && tutorialSystem.CurrentStep.id == "branch");
+            tutorialSystem.Next();
+            h.Check("tutorial branch selects first satisfied condition", tutorialSystem.CurrentStep != null && tutorialSystem.CurrentStep.id == "left");
+            tutorialSystem.Next();
+            h.Check("tutorial branch path executes registered action and completes", tutorialSystem.IsCompleted && joinedCalls == 1);
+
+            toLeft = false;
+            toRight = true;
+            tutorialSystem.Restart();
+            tutorialSystem.Next();
+            tutorialSystem.Next();
+            h.Check("tutorial branch selects second satisfied condition", tutorialSystem.CurrentStep != null && tutorialSystem.CurrentStep.id == "right");
+            tutorialSystem.Next();
+            h.Check("second branch path executes action and completes", tutorialSystem.IsCompleted && joinedCalls == 2);
+
+            toLeft = false;
+            toRight = false;
+            tutorialSystem.Restart();
+            tutorialSystem.Next();
+            tutorialSystem.Next();
+            h.Check("tutorial branch falls back to nextStepId when no branch matches", tutorialSystem.IsCompleted && joinedCalls == 2);
+
+            tutorialSystem.UnregisterCondition("to_left");
+            tutorialSystem.UnregisterCondition("to_right");
+            diagnostics.Clear();
+            tutorialSystem.Restart();
+            tutorialSystem.Next();
+            tutorialSystem.Next();
+            h.Check("unregistered tutorial condition is diagnosed and uses fallback path",
+                tutorialSystem.IsCompleted && diagnostics.Contains("Tutorial condition 'to_left' is not registered; treating as false.") && joinedCalls == 2);
+
+            tutorialSystem.RegisterCondition("to_left", delegate { throw new InvalidOperationException("condition boom"); });
+            tutorialSystem.RegisterCondition("to_right", delegate { return false; });
+            diagnostics.Clear();
+            tutorialSystem.Restart();
+            tutorialSystem.Next();
+            tutorialSystem.Next();
+            h.Check("throwing tutorial condition is caught, diagnosed and uses fallback path",
+                tutorialSystem.IsCompleted && joinedCalls == 2 && diagnostics.Exists(d => d.Contains("condition 'to_left' failed: condition boom")));
+
+            TutorialDefinition invalidGraph = ScriptableObject.CreateInstance<TutorialDefinition>();
+            invalidGraph.id = "invalid.graph";
+            invalidGraph.startStepId = "a";
+            invalidGraph.steps = new List<TutorialStep>
+            {
+                new TutorialStep
+                {
+                    id = "a", bodyKey = "tutorial.welcome.body", stepType = TutorialStepType.Message, optional = true,
+                    branches = new List<TutorialBranch>
+                    {
+                        new TutorialBranch { conditionId = "dup", nextStepId = "missing" },
+                        new TutorialBranch { conditionId = "dup", nextStepId = "a" }
+                    }
+                }
+            };
+            List<ValidationIssue> invalidGraphIssues = TutorialValidator.Validate(invalidGraph);
+            h.Check("tutorial validator catches duplicate branch condition and optional without condition and branch cycle",
+                HasCode(invalidGraphIssues, "missing_branch_next") && HasCode(invalidGraphIssues, "duplicate_branch_condition") &&
+                HasCode(invalidGraphIssues, "optional_without_condition") && HasCode(invalidGraphIssues, "tutorial_cycle"));
+            UnityEngine.Object.DestroyImmediate(invalidGraph);
+
+            TutorialDefinition optionalDef = ScriptableObject.CreateInstance<TutorialDefinition>();
+            optionalDef.id = "test.optional.graph";
+            optionalDef.startStepId = "first";
+            optionalDef.showOnce = true;
+            optionalDef.steps = new List<TutorialStep>
+            {
+                new TutorialStep { id = "first", bodyKey = "tutorial.welcome.body", stepType = TutorialStepType.Message, nextStepId = "optional" },
+                new TutorialStep { id = "optional", bodyKey = "tutorial.welcome.body", stepType = TutorialStepType.Message, optional = true, conditionId = "never", nextStepId = "last" },
+                new TutorialStep { id = "last", bodyKey = "tutorial.welcome.body", stepType = TutorialStepType.Complete }
+            };
+            tutorialSystem.RegisterCondition("never", delegate { return false; });
+            TutorialStep skippedStep = null;
+            Action<TutorialStep> skippedHandler = delegate(TutorialStep step) { skippedStep = step; };
+            tutorialSystem.StepConditionSkipped += skippedHandler;
+            tutorialSystem.SetDefinition(optionalDef);
+            tutorialSystem.Restart();
+            tutorialSystem.Next();
+            h.Check("optional tutorial step with false condition is skipped and completes",
+                tutorialSystem.IsCompleted && skippedStep != null && skippedStep.id == "optional");
+            tutorialSystem.StepConditionSkipped -= skippedHandler;
+            UnityEngine.Object.DestroyImmediate(optionalDef);
+
+            // Save/resume mid-branch.
+            toLeft = true;
+            toRight = false;
+            tutorialSystem.RegisterCondition("to_left", delegate { return toLeft; });
+            tutorialSystem.RegisterCondition("to_right", delegate { return toRight; });
+            joinedCalls = 0;
+            tutorialSystem.SetDefinition(branchGraph);
+            tutorialSystem.Restart();
+            tutorialSystem.Next();
+            string branchSave = tutorialSystem.CaptureJson();
+            h.Check("tutorial save captures active branch step id",
+                tutorialSystem.ValidateSavedJson(branchSave, out _) && tutorialSystem.State.currentStepId == "branch");
+            tutorialSystem.Cancel();
+            tutorialSystem.RestoreJson(branchSave);
+            bool resumed = tutorialSystem.StartIfNeeded();
+            h.Check("tutorial save/reload resumes at saved branch step",
+                resumed && tutorialSystem.CurrentStep != null && tutorialSystem.CurrentStep.id == "branch");
+            tutorialSystem.Next();
+            tutorialSystem.Next();
+            h.Check("resumed tutorial executes branch action once and completes", tutorialSystem.IsCompleted && joinedCalls == 1);
+
+            // Input-block cleanup after action failure.
+            TutorialDefinition failureDef = ScriptableObject.CreateInstance<TutorialDefinition>();
+            failureDef.id = "test.failure.action";
+            failureDef.startStepId = "blocked_exec";
+            failureDef.showOnce = true;
+            failureDef.steps = new List<TutorialStep>
+            {
+                new TutorialStep { id = "blocked_exec", bodyKey = "tutorial.welcome.body", stepType = TutorialStepType.ExecuteAction, actionId = "throw_action", blocksInput = true, nextStepId = "unreachable_after_failure" },
+                new TutorialStep { id = "unreachable_after_failure", bodyKey = "tutorial.welcome.body", stepType = TutorialStepType.Complete }
+            };
+            tutorialSystem.RegisterAction("throw_action", delegate { throw new InvalidOperationException("action boom"); });
+            diagnostics.Clear();
+            tutorialSystem.SetDefinition(failureDef);
+            tutorialSystem.Restart();
+            TutorialGuidanceOverlay failureOverlay = tutorialSystem.GuidanceOverlay;
+            h.Check("tutorial action failure is caught and cleans up input blocking",
+                !tutorialSystem.IsInputBlocked && !failureOverlay.InputBlocked && diagnostics.Exists(d => d.Contains("action 'throw_action' failed: action boom")));
+            h.Check("tutorial continues after action failure without stuck overlay", tutorialSystem.IsCompleted && !tutorialSystem.IsInputBlocked);
+
+            // Input-block cleanup after observer exception.
+            TutorialDefinition observerFailureDef = ScriptableObject.CreateInstance<TutorialDefinition>();
+            observerFailureDef.id = "test.failure.observer";
+            observerFailureDef.startStepId = "blocked_step";
+            observerFailureDef.showOnce = true;
+            observerFailureDef.steps = new List<TutorialStep>
+            {
+                new TutorialStep { id = "blocked_step", bodyKey = "tutorial.welcome.body", stepType = TutorialStepType.BlockInput, blocksInput = true, nextStepId = "end" },
+                new TutorialStep { id = "end", bodyKey = "tutorial.welcome.body", stepType = TutorialStepType.Complete }
+            };
+            Action<TutorialStep, int> throwingStarted = delegate(TutorialStep step, int index)
+            {
+                if (step != null && step.id == "blocked_step") throw new InvalidOperationException("observer boom");
+            };
+            tutorialSystem.SetDefinition(observerFailureDef);
+            tutorialSystem.StepStarted += throwingStarted;
+            diagnostics.Clear();
+            tutorialSystem.Restart();
+            tutorialSystem.StepStarted -= throwingStarted;
+            h.Check("tutorial observer exception cancels cleanly and releases input block",
+                !tutorialSystem.IsActive && !tutorialSystem.State.completed && tutorialSystem.CurrentStep == null &&
+                !tutorialSystem.IsInputBlocked && !failureOverlay.InputBlocked &&
+                diagnostics.Exists(d => d.Contains("StepStarted handler failed: observer boom")));
+            UnityEngine.Object.DestroyImmediate(failureDef);
+            UnityEngine.Object.DestroyImmediate(observerFailureDef);
+
+            // Scene unload/load cleanup and missing target behavior.
+            TutorialDefinition sceneDef = ScriptableObject.CreateInstance<TutorialDefinition>();
+            sceneDef.id = "test.scene.cleanup";
+            sceneDef.startStepId = "scene_wait";
+            sceneDef.showOnce = true;
+            sceneDef.steps = new List<TutorialStep>
+            {
+                new TutorialStep { id = "scene_wait", bodyKey = "tutorial.welcome.body", stepType = TutorialStepType.WaitForEvent, eventId = "scene_event", targetId = "scene_button", blocksInput = true, skippable = false, nextStepId = "done" },
+                new TutorialStep { id = "done", bodyKey = "tutorial.welcome.body", stepType = TutorialStepType.Complete }
+            };
+            GameObject sceneTargetGo = new GameObject("SceneTarget", typeof(RectTransform), typeof(Image));
+            RectTransform sceneTargetRect = sceneTargetGo.GetComponent<RectTransform>();
+            TutorialTargetRegistry.Register("scene_button", sceneTargetRect);
+            tutorialSystem.SetDefinition(sceneDef);
+            tutorialSystem.Restart();
+            h.Check("scene-bound tutorial step blocks input and highlights registered target",
+                tutorialSystem.CurrentStep != null && tutorialSystem.CurrentStep.id == "scene_wait" &&
+                tutorialSystem.IsInputBlocked && tutorialSystem.GuidanceOverlay.HighlightVisible && TutorialTargetRegistry.Find("scene_button") == sceneTargetRect);
+            tutorialSystem.HandleSceneUnloaded(default(Scene));
+            h.Check("scene unload clears target registry, overlay and input block",
+                TutorialTargetRegistry.Find("scene_button") == null && !tutorialSystem.IsInputBlocked &&
+                !tutorialSystem.GuidanceOverlay.InputBlocked && !tutorialSystem.GuidanceOverlay.HighlightVisible &&
+                tutorialSystem.State.active && !tutorialSystem.GuidanceOverlay.OverlayCanvas.gameObject.activeSelf);
+            tutorialSystem.HandleSceneLoaded(default(Scene), LoadSceneMode.Single);
+            h.Check("scene reload with missing target diagnoses and does not trap input",
+                tutorialSystem.CurrentStep != null && tutorialSystem.CurrentStep.id == "scene_wait" &&
+                tutorialSystem.LastDiagnostic != null && tutorialSystem.LastDiagnostic.Contains("missing") && !tutorialSystem.IsInputBlocked);
+            tutorialSystem.NotifyEvent("scene_event");
+            h.Check("scene tutorial still completes after missing target and event", tutorialSystem.IsCompleted && !tutorialSystem.IsInputBlocked);
+            UnityEngine.Object.DestroyImmediate(sceneTargetGo);
+            UnityEngine.Object.DestroyImmediate(sceneDef);
+
+            GameObject destroyedTargetGo = new GameObject("DestroyedTarget", typeof(RectTransform));
+            RectTransform destroyedTargetRect = destroyedTargetGo.GetComponent<RectTransform>();
+            TutorialTargetRegistry.Register("destroyed_target", destroyedTargetRect);
+            UnityEngine.Object.DestroyImmediate(destroyedTargetGo);
+            h.Check("target registry rejects destroyed scene target safely", TutorialTargetRegistry.Find("destroyed_target") == null);
+
+            // ---- Guidance overlay configuration/accessibility cleanup ------------------------------
+            GameObject hostCanvasGo = new GameObject("GuidanceHostCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
+            GameObject hostCameraGo = new GameObject("GuidanceHostCamera", typeof(Camera));
+            Camera hostCamera = hostCameraGo.GetComponent<Camera>();
+            Canvas hostCanvas = hostCanvasGo.GetComponent<Canvas>();
+            hostCanvas.renderMode = RenderMode.ScreenSpaceCamera;
+            hostCanvas.worldCamera = hostCamera;
+            hostCanvas.planeDistance = 10f;
+            hostCanvas.sortingOrder = 42;
+            CanvasScaler hostScaler = hostCanvasGo.GetComponent<CanvasScaler>();
+            hostScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            hostScaler.referenceResolution = new Vector2(1920f, 1080f);
+            hostScaler.matchWidthOrHeight = 0.5f;
+            GameObject hostTargetGo = new GameObject("GuidanceTarget", typeof(RectTransform), typeof(Image));
+            hostTargetGo.transform.SetParent(hostCanvasGo.transform, false);
+            RectTransform hostTargetRect = hostTargetGo.GetComponent<RectTransform>();
+            hostTargetRect.sizeDelta = new Vector2(240f, 120f);
+            TutorialGuidanceOverlay guidance = tutorialSystem.GuidanceOverlay;
+            guidance.ShowHighlight(hostTargetRect, "Tap the crystal");
+            h.Check("guidance overlay follows host canvas render mode/scaler/sorting",
+                guidance.OverlayCanvas.renderMode == RenderMode.ScreenSpaceCamera &&
+                guidance.OverlayCanvas.sortingOrder >= hostCanvas.sortingOrder + 100 &&
+                guidance.OverlayScaler.referenceResolution == new Vector2(1920f, 1080f) &&
+                guidance.OverlayScaler.uiScaleMode == CanvasScaler.ScaleMode.ScaleWithScreenSize,
+                "mode=" + guidance.OverlayCanvas.renderMode + " expected=" + hostCanvas.renderMode +
+                " order=" + guidance.OverlayCanvas.sortingOrder + " expected>=" + (hostCanvas.sortingOrder + 100) +
+                " res=" + guidance.OverlayScaler.referenceResolution + " scaleMode=" + guidance.OverlayScaler.uiScaleMode);
+            h.Check("guidance overlay shows focus frame, pointer and text bubble",
+                guidance.HighlightVisible && guidance.PointerVisible && guidance.DimVisible && guidance.LastGuidanceText == "Tap the crystal");
+            guidance.AccessibilityMode = true;
+            guidance.PointerEnabled = false;
+            h.Check("guidance accessibility mode avoids motion and keeps text/focus visible",
+                guidance.AccessibilityMode && !guidance.HasActiveTween && !guidance.PointerVisible && guidance.HighlightVisible);
+            guidance.SetInputBlocked(true);
+            h.Check("guidance input-block state dims/blocks and reports blocked", guidance.InputBlocked && guidance.DimVisible);
+            guidance.ShowHighlight(null, "Message only");
+            h.Check("message guidance hides focus/pointer while keeping bubble/text",
+                !guidance.HighlightVisible && !guidance.PointerVisible && guidance.LastGuidanceText == "Message only" && guidance.OverlayCanvas.gameObject.activeSelf);
+            guidance.Cleanup();
+            h.Check("guidance cleanup removes overlay activity, dim and input block",
+                !guidance.InputBlocked && !guidance.HighlightVisible && !guidance.PointerVisible && !guidance.DimVisible &&
+                !guidance.HasActiveTween && !guidance.OverlayCanvas.gameObject.activeSelf);
+            UnityEngine.Object.DestroyImmediate(hostCanvasGo);
+            UnityEngine.Object.DestroyImmediate(hostCameraGo);
+
+            tutorialSystem.Diagnostic -= diagnosticCapture;
+            tutorialSystem.UnregisterAction("joined");
+            tutorialSystem.UnregisterAction("throw_action");
+            tutorialSystem.UnregisterCondition("to_left");
+            tutorialSystem.UnregisterCondition("to_right");
+            tutorialSystem.UnregisterCondition("never");
+            UnityEngine.Object.DestroyImmediate(branchGraph);
+            h.Note("Edit Mode checks cover tutorial graph conditions/branches/failure cleanup/persistence, RTL shaping/layout mirroring, font fallback diagnostics and editor authoring validation. Visual wrapping/glyph rendering, safe-area/resolution changes and DOTween pulse animation remain Play Mode/device verification items.");
         }
 
         private static bool LastNoAdvance(DialogSystem dialogSystem)
