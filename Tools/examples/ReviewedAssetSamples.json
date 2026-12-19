@@ -1,0 +1,40 @@
+{
+  "samples": [
+    {
+      "sourcePath": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Pass/pass_btn_collect.png",
+      "evidenceKind": "visual",
+      "evidence": "تصویر PNG مستقیماً بررسی شد.",
+      "description": "صفحهٔ سبز برجسته با گوشه‌های گرد و لبهٔ پایینی نوک‌دار، بدون متن",
+      "suggestedUse": "پس‌زمینهٔ دکمهٔ دریافت پاداش",
+      "labels": [
+        "دکمه سبز",
+        "پس زمینه کنترل",
+        "green button"
+      ]
+    },
+    {
+      "sourcePath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Interactive/Loot/ItemSparkle/ItemSparkleBlue.prefab",
+      "evidenceKind": "structure",
+      "evidence": "دو ParticleSystem در Prefab YAML با پرچم looping فعال.",
+      "description": "Prefab درخشش آیتم با دو سیستم ذرات تکرارشونده",
+      "suggestedUse": "درخشش آیتم قابل‌جمع‌آوری با توقف یا جمع‌آوری صریح افکت",
+      "labels": [
+        "درخشش آیتم",
+        "افکت تکرارشونده",
+        "looping sparkle"
+      ]
+    },
+    {
+      "sourcePath": "Assets/GDK/Assets/Epic Toon FX/Sound/etfx_explosion_acid.wav",
+      "evidenceKind": "filename",
+      "evidence": "نام فایل حاوی explosion است. هدر WAV مدت 2.248 ثانیه، 2 کانال و 48000 هرتز را ثبت می‌کند.",
+      "description": "کلیپ کوتاه با نام مرتبط با انفجار",
+      "suggestedUse": "گزینهٔ اولیه برای صدای انفجار پس از شنیدن کلیپ",
+      "labels": [
+        "انفجار",
+        "صدای کوتاه",
+        "explosion"
+      ]
+    }
+  ]
+}

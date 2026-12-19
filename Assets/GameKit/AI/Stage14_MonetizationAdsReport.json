@@ -1,0 +1,13 @@
+{
+    "stage": "stage14",
+    "title": "Stage 14 Monetization & Ad Provider Architecture",
+    "executedUtc": "2026-12-18T23:53:04.2663022Z",
+    "passed": 34,
+    "failed": 0,
+    "failures": [],
+    "notes": [
+        "Adivery adapter compiles against the verified local wrapper API (Adivery.Configure/Prepare*/Show/IsLoaded, AdiveryListener.IsRewarded, BannerAd). Native Android SDK dependency (com.adivery:sdk), AndroidManifest/gradle setup, real appId/placement ids and on-device ad rendering/reward callbacks were NOT added or tested. Production AdConfig_Production.asset is a placeholder and validates with missing_app_id until real credentials are provided. Banner scene-unload cleanup and async provider init were implemented but only Mock flows were exercised in Edit Mode."
+    ],
+    "adiveryNativeSdkInstalled": false,
+    "adiveryDeviceTested": false
+}

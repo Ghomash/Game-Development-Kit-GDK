@@ -1,0 +1,84 @@
+{
+    "status": "passed_play_mode",
+    "previous": [
+        {
+            "path": "Assets/GameKit/Scenes/GameKitDemo.unity",
+            "isLoaded": true,
+            "isActive": true
+        }
+    ],
+    "scenarios": [
+        {
+            "id": "successful_purchase",
+            "title": "خرید موفق در ShopTrial",
+            "status": "passed",
+            "before": "Coins=100, Gems=0, starterCount=0, Hud=[Coins: 100    Gems: 0    Inventory: (empty)]",
+            "after": "Coins=40, Gems=1, starterCount=1, Hud=[Coins: 40    Gems: 1    Inventory: Trial Gem (shop-trial.gem) x1], saved=True",
+            "detail": "Offer trial.starter price=60 oneTime=true; result=success; saved state reload matches runtime."
+        },
+        {
+            "id": "insufficient_funds",
+            "title": "موجودی ناکافی",
+            "status": "passed",
+            "before": "Coins=40, Gems=1, refillCount=0",
+            "after": "Coins=40, Gems=1, refillCount=0, saveHashUnchanged=True",
+            "detail": "Refill price 50 > Coins 40; result=MissingCurrency; no state or save change."
+        },
+        {
+            "id": "repeat_one_time",
+            "title": "تکرار خرید یک‌بارمصرف",
+            "status": "passed",
+            "before": "Coins=40, Gems=1, starterCount=1",
+            "after": "Coins=40, Gems=1, starterCount=1, result=AlreadyPurchased, saveHashUnchanged=True",
+            "detail": "Second starter purchase blocked by oneTime flag; no cost, item or save change."
+        },
+        {
+            "id": "repeatable_offer",
+            "title": "پیشنهاد تکرارپذیر",
+            "status": "passed",
+            "before": "Coins=40, Gems=1, refillCount=0",
+            "after": "Coins=25, Gems=3, refillCount=2",
+            "detail": "Earned +25 via CurrencySystem.Add (path used by Demo) then bought refill: 65->15, gems 1->2, count 0->1. Same request id req-refill-1 returned DuplicateRequest with no state/save change. Earned +60 (15->75), new request req-refill-2 succeeded: 75->25, gems 2->3, count 1->2."
+        },
+        {
+            "id": "failure_mid_purchase",
+            "title": "شکست در میانهٔ خرید",
+            "status": "passed",
+            "before": "Coins=100, Gems=3, refillCount=2, saveHash=c92b06df",
+            "after": "after grant-fail: Coins=100, Gems=3, refillCount=2, result=GrantFailed, saveHashUnchanged=True; after save-fail: Coins=100, Gems=3, refillCount=2, result=SaveFailed, saveHashUnchanged=True; after save.Load: 100/3/2; recovery purchase: Coins=50, Gems=4, refillCount=3",
+            "detail": "Hooks ShopSystem.TestFailDuringItemGrant and SaveSystem.TestFailBeforeWrite injected an exception after item add and before disk write. Both returned failure, rolled back currency/inventory/shop state and did not fire Purchased. A new purchase after clearing hooks succeeded."
+        },
+        {
+            "id": "chest_wheel_duplicates",
+            "title": "تکرار دریافت پاداش Chest و Wheel",
+            "status": "passed",
+            "before": "Coins=50, Gems=4, grants=[19 bytes]",
+            "after": "Coins=80, Gems=6, chestClaimGranted=1, wheelClaimGranted=1, openedEvents=1, spunEvents=2",
+            "detail": "Chest claim chest-claim-1 granted +30 coins once (50->80); repeated calls and post-save.Load call returned empty and fired no event. Wheel claim wheel-claim-1 granted +1 gem once (4->5); repeated/post-reload calls returned null. Injected save failure during wheel spin rolled back gem and did not record the grant; retry with same claim id succeeded once (5->6)."
+        },
+        {
+            "id": "reopen_player",
+            "title": "بازکردن دوباره (Play Mode reload)",
+            "status": "passed",
+            "before": "Coins=80, Gems=6, starterCount=1, refillCount=3, Hud=[Coins: 80    Gems: 6    Inventory: Trial Gem (shop-trial.gem) x6]",
+            "after": "after reload: Coins=80, Gems=6, starterCount=1, refillCount=3, Hud=[Coins: 80    Gems: 6    Inventory: Trial Gem (shop-trial.gem) x6]; after new purchase: Coins=30, Gems=7, refillCount=4",
+            "detail": "Play Mode was fully exited and re-entered on the same test save slot; ShopTrial.Start loaded the saved profile. Currency, Inventory, one-time starter state, refill count, request ids and Chest/Wheel claim grants persisted. A new repeatable purchase after reload succeeded and was saved."
+        },
+        {
+            "id": "separate_test_profile",
+            "title": "پروفایل آزمایشی جداگانه",
+            "status": "passed",
+            "before": "slot0=exists",
+            "after": "slot0=exists, slot77=deleted",
+            "detail": "Test profile used save slot 77 and deleted it at the end; main save slot 0 hash unchanged=True"
+        }
+    ],
+    "phase": 1,
+    "leavingPlay": true,
+    "deadline": 639331873370656819,
+    "currentId": "",
+    "currentTitle": "",
+    "mainSlotBefore": "19ccd78fed597f654b682d7565ae29410682ce996f6ccb82470bf1ae42161fb7",
+    "mainSlotExistedBefore": true,
+    "failed": false
+}

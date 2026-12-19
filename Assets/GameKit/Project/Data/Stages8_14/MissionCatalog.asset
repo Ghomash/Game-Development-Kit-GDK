@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f7e4b7f5a8c4d0e9b1a2c3d4e5f6a7b, type: 3}
+  m_Name: MissionCatalog
+  m_EditorClassIdentifier: Ghomash.GameKit::Ghomash.GameKit.MissionCatalog
+  missions:
+  - {fileID: 11400000, guid: df187c502740ed749b97eae84133d1bc, type: 2}
+  - {fileID: 11400000, guid: 31822663a0917dd42b691a0f8cac266d, type: 2}
+  - {fileID: 11400000, guid: 404068de0a69ce943b8050d281da700a, type: 2}
+  achievements:
+  - {fileID: 11400000, guid: f9090a2ab59540943b53763cb39f06d6, type: 2}

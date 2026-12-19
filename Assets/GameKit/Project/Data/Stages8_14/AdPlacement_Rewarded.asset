@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: AdPlacement_Rewarded
+  m_EditorClassIdentifier: Ghomash.GameKit:Ghomash.GameKit:AdPlacementDefinition
+  id: rewarded_ad
+  placementId: test_rewarded
+  rewarded: 1
+  requireConsent: 1
+  reward:
+    rid: 9145549021193175101
+  format: 0
+  formatConfigured: 1
+  minIntervalSeconds: 0
+  maxPerSession: 0
+  maxPerMinute: 0
+  allowDuringLoading: 0
+  bannerType: 0
+  bannerPosition: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 9145549021193175101
+      type: {class: Reward, ns: Ghomash.GameKit, asm: Ghomash.GameKit}
+      data:
+        type: 0
+        id: coin
+        amount: 50

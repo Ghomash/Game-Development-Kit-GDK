@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: Tutorial
+  m_EditorClassIdentifier: Ghomash.GameKit:Ghomash.GameKit:TutorialDefinition
+  id: main_tutorial
+  startStepId: welcome
+  allowSkip: 1
+  showOnce: 1
+  version: 1
+  steps:
+  - id: welcome
+    titleKey: tutorial.welcome.title
+    bodyKey: tutorial.welcome.body
+    targetId: 
+    skippable: 1
+    stepType: 0
+    nextStepId: highlight
+    eventId: 
+    actionId: 
+    blocksInput: 0
+    durationSeconds: 0
+  - id: highlight
+    titleKey: tutorial.highlight.title
+    bodyKey: tutorial.highlight.body
+    targetId: play_button
+    skippable: 1
+    stepType: 1
+    nextStepId: done
+    eventId: 
+    actionId: 
+    blocksInput: 0
+    durationSeconds: 0
+  - id: done
+    titleKey: 
+    bodyKey: tutorial.welcome.body
+    targetId: 
+    skippable: 1
+    stepType: 6
+    nextStepId: 
+    eventId: 
+    actionId: 
+    blocksInput: 0
+    durationSeconds: 0

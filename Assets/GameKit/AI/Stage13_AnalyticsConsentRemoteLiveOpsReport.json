@@ -1,0 +1,13 @@
+{
+    "stage": "stage13",
+    "title": "Stage 13 Analytics, Consent, Remote Config & LiveOps",
+    "executedUtc": "2026-12-18T23:53:01.4732106Z",
+    "passed": 44,
+    "failed": 0,
+    "failures": [],
+    "notes": [
+        "Analytics consent gating/queue/redaction/retry/persistence, remote schema/TTL/pending/local override, LiveOps rollback guard, deterministic flags and injected-clock streak/income were verified in Edit Mode. No external analytics/remote/LiveOps backend was called. Stage 13 diagnostics Editor window was not built; data is available via service snapshots."
+    ],
+    "adiveryNativeSdkInstalled": false,
+    "adiveryDeviceTested": false
+}

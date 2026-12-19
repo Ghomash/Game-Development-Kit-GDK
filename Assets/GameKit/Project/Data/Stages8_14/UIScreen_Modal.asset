@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: UIScreen_Modal
+  m_EditorClassIdentifier: Ghomash.GameKit:Ghomash.GameKit:UIScreenDefinition
+  id: stage11.modal
+  prefab: {fileID: 2028428741270565096, guid: beb57508b331af948bb3200f8ad5724d, type: 3}
+  kind: 2
+  singleton: 1
+  sortingOrder: 20
+  modal: 1
+  blocksInputUnderneath: 1
+  closeOnBack: 1
+  animationDuration: 0.05
+  supportsSafeArea: 1
+  supportsRTL: 1
+  requiredServices: []

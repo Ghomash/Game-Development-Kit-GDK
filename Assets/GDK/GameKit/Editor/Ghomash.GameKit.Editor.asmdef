@@ -1,0 +1,22 @@
+{
+  "name": "Ghomash.GameKit.Editor",
+  "rootNamespace": "Ghomash.GameKit.Editor",
+  "references": [
+    "Ghomash.GameKit",
+    "Unity.TextMeshPro",
+    "Unity.InputSystem",
+    "Unity.2D.Sprite.Editor",
+    "RTLTMPro"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

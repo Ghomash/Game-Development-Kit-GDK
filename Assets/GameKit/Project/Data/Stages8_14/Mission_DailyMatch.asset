@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 047658d6aa5e8774f978c93c5388e020, type: 3}
+  m_Name: Mission_DailyMatch
+  m_EditorClassIdentifier: Ghomash.GameKit::Ghomash.GameKit.MissionDefinition
+  id: stage9.daily_match
+  titleKey: mission.daily.title
+  descriptionKey: 
+  target: 3
+  reward:
+    type: 0
+    id: coin
+    amount: 50
+  rewards: []
+  missionType: 1
+  repeatPolicy: 0
+  repeatCooldownSeconds: 0
+  startUtc: 
+  endUtc: 
+  objectives:
+  - id: pairs
+    type: 0
+    eventId: match.pair
+    target: 3
+    aggregation: 0
+    itemId: 
+    unlockId: 
+    missionId: 
+    requiredLevel: 1
+  prerequisites: []
+  autoActivate: 1
+  sortOrder: 0

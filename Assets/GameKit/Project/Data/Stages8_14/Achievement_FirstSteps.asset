@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c11a2c0d63cba2f4b93a7a4984f4160b, type: 3}
+  m_Name: Achievement_FirstSteps
+  m_EditorClassIdentifier: Ghomash.GameKit::Ghomash.GameKit.AchievementDefinition
+  id: stage9.first_steps
+  titleKey: achievement.first.title
+  descriptionKey: 
+  reward:
+    type: 0
+    id: coin
+    amount: 30
+  rewards: []
+  objectives:
+  - id: pairs
+    type: 0
+    eventId: match.pair
+    target: 5
+    aggregation: 0
+    itemId: 
+    unlockId: 
+    missionId: 
+    requiredLevel: 1
+  tiers:
+  - threshold: 2
+    reward:
+      type: 0
+      id: coin
+      amount: 10
+  - threshold: 5
+    reward:
+      type: 0
+      id: coin
+      amount: 25
+  grantRewardOnUnlock: 0
+  hasLegacyUnlock: 0

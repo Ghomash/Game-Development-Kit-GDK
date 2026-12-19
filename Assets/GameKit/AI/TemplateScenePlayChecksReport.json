@@ -1,0 +1,39 @@
+{
+    "status": "passed_play_mode",
+    "previous": [
+        {
+            "path": "Assets/GameKit/Scenes/GameKitDemo.unity",
+            "isLoaded": true,
+            "isActive": true
+        }
+    ],
+    "scenes": [
+        {
+            "templateId": "pickup",
+            "path": "Assets/GameKit/Templates/Pickup.unity",
+            "status": "passed",
+            "message": "Pickup visual, collect, counter, sound and effect verified in Play Mode.",
+            "detail": "visual=btn_icon_gem key=4ca0708151b60449d97a6e6a1455f979:21300000 localId=21300000 (sprite enabled and inside camera view); goal=1; after collect: counter='Coins: 1', currency=1, pickupVisible=False; soundEvents=1 clip=Coin1 key=0cc8b736879e846a19b851eb815591a8:8300000; newEffectInstances=1 effect=GlowOrbBlue key=0a27a995f3451f741b32f5f6bf27155b:137440",
+            "phase": 0
+        },
+        {
+            "templateId": "gemrush",
+            "path": "Assets/GameKit/Templates/GemRush.unity",
+            "status": "passed",
+            "message": "Gem sprite, collect score, sound, round end and restart verified in Play Mode.",
+            "detail": "gemSprites[0]=btn_icon_gem key=4ca0708151b60449d97a6e6a1455f979:21300000 localId=21300000 (also spawned on Gem slot 0 Image after 2 hit(s)); score 0->2; collectClip=Coin1 key=0cc8b736879e846a19b851eb815591a8:8300000; sfxEvents=2; roundSeconds=30; maxLives=3; spawnCount=2 gem Image visible before Hit and hidden after Hit; round ended by misses: panel='No lives left | Score 2 | Best 23', finalScore=2, panelVisible=True; Restart(): running=True, score=0, lives=3, activeGems=0, panelHidden=True",
+            "phase": 1
+        },
+        {
+            "templateId": "shoptrial",
+            "path": "Assets/GameKit/Templates/ShopTrial.unity",
+            "status": "passed",
+            "message": "Shop icon, display, purchase, currency, inventory, sound and effect verified in Play Mode.",
+            "detail": "icon=shop_icon_gem key=99d6b42a998a64478ab7de9ccdd0e411:21300000 localId=21300000 (ShopTrial.icon, both offer icons and Gem display SpriteRenderer visible inside camera view); sound=Cash2 key=dcb02f28cff3445d390346c407d9a425:8300000; effect=GlowOrbBlue key=0a27a995f3451f741b32f5f6bf27155b:137440; purchase path: Purchase: success. Repeat: AlreadyPurchased. Funds: MissingCurrency. Coins: 40. Gems: 1. SFX events: 1. New effects: 1.",
+            "phase": 0
+        }
+    ],
+    "index": 3,
+    "leavingPlay": true,
+    "deadline": 639331875565417502
+}

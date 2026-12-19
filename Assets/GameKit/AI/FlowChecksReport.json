@@ -1,0 +1,23 @@
+﻿{
+    "generatedAtUtc": "2026-12-18T21:38:39.9815993Z",
+    "passed": 12,
+    "failed": 0,
+    "testSlot": 92,
+    "mainSlotBefore": "f948d13c3840e0da1627a1f79366d43bc476303219e90d781647b029f6494009",
+    "mainSlotAfter": "f948d13c3840e0da1627a1f79366d43bc476303219e90d781647b029f6494009",
+    "mainSlotUntouched": true,
+    "results": [
+        "PASS play_mode_active | isPlaying=True",
+        "PASS one_runtime | count=1",
+        "PASS audio_service | initialized=True",
+        "PASS feedback_service | initialized=True",
+        "PASS game_state_service | initialized=True",
+        "PASS ui_flow_service | initialized=True",
+        "PASS save_service | initialized=True",
+        "PASS pause_resume | paused=True resumed=True",
+        "PASS no_duplicate_registration | registeredEvents=0 participants=14->14",
+        "PASS audio_feedback_play | audio=True feedback=True",
+        "PASS save_round_trip | loaded=True slot=92 coin=507 outcome=Loaded",
+        "PASS main_slot_untouched | slot0 hash f948d13c3840e0da1627a1f79366d43bc476303219e90d781647b029f6494009 -> f948d13c3840e0da1627a1f79366d43bc476303219e90d781647b029f6494009; test slot 92 deleted"
+    ]
+}

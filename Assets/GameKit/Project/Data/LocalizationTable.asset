@@ -1,0 +1,148 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: LocalizationTable
+  m_EditorClassIdentifier: Ghomash.GameKit:Ghomash.GameKit:LocalizationTable
+  defaultLanguage: fa
+  entries:
+  - key: demo_item
+    language: fa
+    value: "\u0622\u06CC\u062A\u0645 \u0646\u0645\u0648\u0646\u0647"
+  - key: demo_item
+    language: en
+    value: Demo item
+  - key: demo_item_description
+    language: fa
+    value: "\u062A\u0648\u0636\u06CC\u062D \u0622\u06CC\u062A\u0645 \u0646\u0645\u0648\u0646\u0647"
+  - key: demo_item_description
+    language: en
+    value: Demo item description
+  - key: demo_offer
+    language: fa
+    value: "\u067E\u06CC\u0634\u0646\u0647\u0627\u062F \u0646\u0645\u0648\u0646\u0647"
+  - key: demo_offer
+    language: en
+    value: Demo offer
+  - key: ui_click
+    language: fa
+    value: "\u06A9\u0644\u06CC\u06A9"
+  - key: ui_click
+    language: en
+    value: Click
+  - key: ui_error
+    language: fa
+    value: "\u062E\u0637\u0627"
+  - key: ui_error
+    language: en
+    value: Error
+  - key: success
+    language: fa
+    value: "\u0645\u0648\u0641\u0642"
+  - key: success
+    language: en
+    value: Success
+  - key: unlock.level2
+    language: fa
+    value: "\u062C\u0627\u06CC\u0632\u0647 \u0633\u0637\u062D \u06F2"
+  - key: unlock.level2
+    language: en
+    value: Level 2 reward
+  - key: unlock.mission_demo
+    language: fa
+    value: "\u0645\u0623\u0645\u0648\u0631\u06CC\u062A \u0622\u0632\u0645\u0627\u06CC\u0634\u06CC"
+  - key: unlock.mission_demo
+    language: en
+    value: Demo mission
+  - key: unlock.condition_demo
+    language: fa
+    value: "\u0642\u0627\u0628\u0644\u06CC\u062A \u0622\u0632\u0645\u0627\u06CC\u0634\u06CC"
+  - key: unlock.condition_demo
+    language: en
+    value: Demo feature
+  - key: tutorial.welcome.title
+    language: fa
+    value: "\u062E\u0648\u0634 \u0622\u0645\u062F\u06CC\u062F"
+  - key: tutorial.welcome.title
+    language: en
+    value: Welcome
+  - key: tutorial.welcome.body
+    language: fa
+    value: "\u0628\u0631\u0627\u06CC \u0634\u0631\u0648\u0639 \u0628\u0627\u0632\u06CC \u0622\u0645\u0627\u062F\u0647 \u0634\u0648\u06CC\u062F."
+  - key: tutorial.welcome.body
+    language: en
+    value: Get ready to start the game.
+  - key: tutorial.highlight.title
+    language: fa
+    value: "\u062F\u06A9\u0645\u0647 \u0628\u0627\u0632\u06CC"
+  - key: tutorial.highlight.title
+    language: en
+    value: Play button
+  - key: tutorial.highlight.body
+    language: fa
+    value: "\u0631\u0648\u06CC \u062F\u06A9\u0645\u0647 \u0628\u0627\u0632\u06CC \u0628\u0632\u0646\u06CC\u062F."
+  - key: tutorial.highlight.body
+    language: en
+    value: Tap the play button.
+  - key: dialog.intro.line1
+    language: fa
+    value: "\u0633\u0644\u0627\u0645! \u0622\u0645\u0627\u062F\u0647\u200C\u0627\u06CC\u061F"
+  - key: dialog.intro.line1
+    language: en
+    value: Hello! Ready?
+  - key: dialog.intro.choice_yes
+    language: fa
+    value: "\u0628\u0644\u0647"
+  - key: dialog.intro.choice_yes
+    language: en
+    value: Yes
+  - key: dialog.intro.choice_no
+    language: fa
+    value: "\u0646\u0647"
+  - key: dialog.intro.choice_no
+    language: en
+    value: No
+  - key: dialog.intro.yes
+    language: fa
+    value: "\u0639\u0627\u0644\u06CC! \u0634\u0631\u0648\u0639 \u06A9\u0646\u06CC\u0645."
+  - key: dialog.intro.yes
+    language: en
+    value: Great! Let's start.
+  - key: dialog.intro.no
+    language: fa
+    value: "\u0628\u0627\u0634\u0647\u060C \u0628\u0639\u062F\u0627\u064B."
+  - key: dialog.intro.no
+    language: en
+    value: Okay, later.
+  - key: stage10.coins.zero
+    language: fa
+    value: "\u0647\u06CC\u0686 \u0633\u06A9\u0647\u200C\u0627\u06CC"
+  - key: stage10.coins.one
+    language: fa
+    value: "\u06F1 \u0633\u06A9\u0647"
+  - key: stage10.coins.two
+    language: fa
+    value: "\u06F2 \u0633\u06A9\u0647"
+  - key: stage10.coins.other
+    language: fa
+    value: "{0} \u0633\u06A9\u0647"
+  - key: stage10.coins.zero
+    language: en
+    value: No coins
+  - key: stage10.coins.one
+    language: en
+    value: 1 coin
+  - key: stage10.coins.two
+    language: en
+    value: 2 coins
+  - key: stage10.coins.other
+    language: en
+    value: '{0} coins'

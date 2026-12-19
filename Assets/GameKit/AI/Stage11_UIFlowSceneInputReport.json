@@ -1,0 +1,13 @@
+{
+    "stage": "stage11",
+    "title": "Stage 11 UI Flow, Scene Loading & Input",
+    "executedUtc": "2026-12-18T23:52:55.5916829Z",
+    "passed": 33,
+    "failed": 0,
+    "failures": [],
+    "notes": [
+        "UI flow, registry, pause ownership and invalid-load path verified in Edit Mode. Real async scene loading/busy/cancel and loading overlay rendering need Play Mode/build verification and were not run here. Existing generated scenes must be rebuilt to pick up InputSystemUIInputModule."
+    ],
+    "adiveryNativeSdkInstalled": false,
+    "adiveryDeviceTested": false
+}

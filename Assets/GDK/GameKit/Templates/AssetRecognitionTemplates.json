@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "templates": [
+    {
+      "id": "EmojiSheet_00",
+      "count": 1,
+      "assets": {
+        "pickupKey": {
+          "path": "Assets/GDK/Assets/GUI Kit Casual Game/Extensions/TextMesh Pro/Sprites/EmojiOne.png",
+          "guid": "dffef66376be4fa480fb02b19edbe903",
+          "name": "EmojiOne_0"
+        },
+        "soundKey": {
+          "path": "Assets/GDK/Plugins/Feel v5/NiceVibrations/HapticSamples/Objects/Coin1.wav",
+          "guid": "0cc8b736879e846a19b851eb815591a8"
+        },
+        "effectKey": {
+          "path": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Interactive/Sparkle/TinySparkle.prefab",
+          "guid": "b043edfe6ed22be46b3d939fd3f3e5bb"
+        }
+      }
+    },
+    {
+      "id": "EmojiSheet_01",
+      "count": 1,
+      "assets": {
+        "pickupKey": {
+          "path": "Assets/GDK/Assets/GUI Kit Casual Game/Extensions/TextMesh Pro/Sprites/EmojiOne.png",
+          "guid": "dffef66376be4fa480fb02b19edbe903",
+          "name": "EmojiOne_1"
+        },
+        "soundKey": {
+          "path": "Assets/GDK/Plugins/Feel v5/NiceVibrations/HapticSamples/Objects/Coins2.wav",
+          "guid": "f0a0e30b878024715bc0e4289cdb1eaf"
+        },
+        "effectKey": {
+          "path": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Interactive/Loot/ItemSparkle/ItemSparkleGreen.prefab",
+          "guid": "0bb1d6b9d39bcbf4785d00557d53e9e3"
+        }
+      }
+    },
+    {
+      "id": "PurpleCrystalTrial",
+      "count": 3,
+      "assets": {
+        "pickupKey": {
+          "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Equipment_Inventory/equipicon_sample_diamond_purple.png",
+          "guid": "8661490d01fe14ee3a29db3d39f643fd",
+          "name": "equipicon_sample_diamond_purple"
+        },
+        "soundKey": {
+          "path": "Assets/GDK/Plugins/Feel v5/NiceVibrations/HapticSamples/Objects/Coins3.wav",
+          "guid": "285146d0269644f879e78aacbb13b3b3"
+        },
+        "effectKey": {
+          "path": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Interactive/Loot/ItemSparkle/ItemSparklePink.prefab",
+          "guid": "c5db43b1e2c605d42a53be0160e8cc8a"
+        }
+      }
+    },
+    {
+      "id": "StageGemTrial",
+      "count": 3,
+      "assets": {
+        "pickupKey": {
+          "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Stage/stage_icon_gem.png",
+          "guid": "7b6827dc950bb48278ef822641f23849",
+          "name": "stage_icon_gem"
+        },
+        "soundKey": {
+          "path": "Assets/GDK/Plugins/Feel v5/NiceVibrations/HapticSamples/Objects/Coins4.wav",
+          "guid": "cb1351b69866d47b6bdd382d752086b6"
+        },
+        "effectKey": {
+          "path": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Interactive/Loot/ItemSparkle/ItemSparkleBlue.prefab",
+          "guid": "0fb0846ec7b795e4586da62f99d560a5"
+        }
+      }
+    }
+  ]
+}

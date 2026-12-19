@@ -1,0 +1,31 @@
+{
+  "name": "net.ghomash.gdk",
+  "version": "1.3.0",
+  "displayName": "GDK",
+  "description": "GDK reusable production toolkit for casual Unity games.",
+  "unity": "6000.6",
+  "unityRelease": "4f1",
+  "keywords": [
+    "ghomash",
+    "gamekit",
+    "unity",
+    "inventory",
+    "localization",
+    "feedback",
+    "scriptableobject",
+    "casual",
+    "liveops",
+    "analytics",
+    "ai-workflow"
+  ],
+  "author": {
+    "name": "Ghomash",
+    "email": "info@ghomash.net",
+    "url": "https://www.ghomash.net"
+  },
+  "dependencies": {
+    "com.unity.2d.sprite": "1.0.0",
+    "com.unity.inputsystem": "1.20.1",
+    "com.unity.ugui": "2.6.0"
+  }
+}

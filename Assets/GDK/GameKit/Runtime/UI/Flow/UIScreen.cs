@@ -1,0 +1,143 @@
+using System;
+using System.Collections.Generic;
+using DG.Tweening;
+using UnityEngine;
+
+namespace Ghomash.GameKit
+{
+    public class UIScreen : MonoBehaviour
+    {
+        [SerializeField] private CanvasGroup canvasGroup;
+        [SerializeField] private float animationDuration = 0.18f;
+        private int animationVersion;
+        private bool configured;
+
+        public bool IsOpen { get; private set; }
+        public UIScreenDefinition Definition { get; private set; }
+        public UIScreenKind Kind { get { return Definition == null ? UIScreenKind.FullScreen : Definition.kind; } }
+        public int AnimationVersion { get { return animationVersion; } }
+        public float AnimationDuration { get { return animationDuration; } }
+
+        protected virtual void Awake() { EnsureCanvasGroup(); }
+
+        private void EnsureCanvasGroup()
+        {
+            if (canvasGroup == null) canvasGroup = GetComponent<CanvasGroup>();
+            if (canvasGroup == null) canvasGroup = gameObject.AddComponent<CanvasGroup>();
+        }
+
+        internal void Configure(UIScreenDefinition definition)
+        {
+            Definition = definition;
+            if (definition != null && definition.animationDuration >= 0f) animationDuration = definition.animationDuration;
+            EnsureCanvasGroup();
+            if (!configured)
+            {
+                configured = true;
+                InvokeLifecycle("OnScreenCreated");
+            }
+        }
+
+        public void SetAnimationDuration(float seconds)
+        {
+            animationDuration = Mathf.Max(0f, seconds);
+        }
+
+        public virtual void Open()
+        {
+            EnsureCanvasGroup();
+            animationVersion++;
+            IsOpen = true;
+            canvasGroup.DOKill();
+            gameObject.SetActive(true);
+            canvasGroup.interactable = true;
+            canvasGroup.blocksRaycasts = true;
+            if (animationDuration <= 0f || !Application.isPlaying || !gameObject.activeInHierarchy)
+            {
+                canvasGroup.alpha = 1f;
+            }
+            else
+            {
+                int token = animationVersion;
+                canvasGroup.alpha = 0f;
+                DOTween.To(delegate { return canvasGroup.alpha; }, delegate(float value) { canvasGroup.alpha = value; }, 1f, animationDuration).SetUpdate(true).OnComplete(delegate
+                {
+                    if (token == animationVersion && IsOpen) canvasGroup.alpha = 1f;
+                });
+            }
+            InvokeLifecycle("OnScreenShown");
+        }
+
+        public virtual void Close()
+        {
+            EnsureCanvasGroup();
+            animationVersion++;
+            IsOpen = false;
+            canvasGroup.DOKill();
+            canvasGroup.interactable = false;
+            canvasGroup.blocksRaycasts = false;
+            InvokeLifecycle("OnScreenHidden");
+            if (animationDuration <= 0f || !Application.isPlaying || !gameObject.activeInHierarchy)
+            {
+                canvasGroup.alpha = 0f;
+                gameObject.SetActive(false);
+                return;
+            }
+            int token = animationVersion;
+            DOTween.To(delegate { return canvasGroup.alpha; }, delegate(float value) { canvasGroup.alpha = value; }, 0f, animationDuration).SetUpdate(true).OnComplete(delegate
+            {
+                if (token == animationVersion && !IsOpen) gameObject.SetActive(false);
+            });
+        }
+
+        public virtual void Dispose()
+        {
+            animationVersion++;
+            IsOpen = false;
+            InvokeLifecycle("OnScreenDisposed");
+            if (canvasGroup != null) canvasGroup.DOKill();
+            if (this != null && gameObject != null)
+            {
+                if (Application.isPlaying) Destroy(gameObject); else DestroyImmediate(gameObject);
+            }
+        }
+
+        public void SetInputEnabled(bool enabled)
+        {
+            EnsureCanvasGroup();
+            canvasGroup.interactable = enabled;
+            canvasGroup.blocksRaycasts = enabled;
+        }
+
+        private void InvokeLifecycle(string method)
+        {
+            MonoBehaviour[] behaviours = GetComponents<MonoBehaviour>();
+            for (int i = 0; i < behaviours.Length; i++)
+            {
+                IUIScreenLifecycle lifecycle = behaviours[i] as IUIScreenLifecycle;
+                if (lifecycle == null) continue;
+                try
+                {
+                    if (method == "OnScreenCreated") lifecycle.OnScreenCreated();
+                    else if (method == "OnScreenShown") lifecycle.OnScreenShown();
+                    else if (method == "OnScreenHidden") lifecycle.OnScreenHidden();
+                    else if (method == "OnScreenDisposed") lifecycle.OnScreenDisposed();
+                }
+                catch (Exception exception)
+                {
+                    Debug.LogWarning("[GameKit] UI lifecycle " + method + " failed on " + name + ": " + exception.Message);
+                }
+            }
+        }
+
+        protected virtual void OnDestroy()
+        {
+            if (canvasGroup != null) canvasGroup.DOKill();
+        }
+    }
+
+    /// <summary>
+    /// Stack-based UI flow with registry lookup, modal/popup priority, back handling, singleton reuse
+    /// and safe rapid show/hide navigation. Keeps legacy direct UIScreen Show/Back API.
+    /// </summary>
+}

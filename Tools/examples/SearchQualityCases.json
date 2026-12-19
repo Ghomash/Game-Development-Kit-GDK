@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "id": "exact-sprite",
+      "query": "آیکن EmojiOne_0",
+      "assetKind": "Sprite",
+      "scope": "Assets/GDK/Assets/GUI Kit Casual Game/Extensions/TextMesh Pro/Sprites",
+      "expected": {
+        "path": "Assets/GDK/Assets/GUI Kit Casual Game/Extensions/TextMesh Pro/Sprites/EmojiOne.png",
+        "objectName": "EmojiOne_0"
+      },
+      "maxRank": 1,
+      "reviewRequired": false
+    },
+    {
+      "id": "persian-sfx",
+      "query": "صدای انفجار acid",
+      "assetKind": "Audio",
+      "scope": "Assets/GDK/Assets/Epic Toon FX/Sound",
+      "expected": {
+        "path": "Assets/GDK/Assets/Epic Toon FX/Sound/etfx_explosion_acid.wav"
+      },
+      "maxRank": 3,
+      "reviewRequired": false
+    },
+    {
+      "id": "tiny-sparkle",
+      "query": "افکت TinySparkle",
+      "assetKind": "Prefab",
+      "scope": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Interactive/Sparkle",
+      "expected": {
+        "path": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Interactive/Sparkle/TinySparkle.prefab"
+      },
+      "maxRank": 3,
+      "reviewRequired": false
+    },
+    {
+      "id": "reviewed-button",
+      "query": "صفحهٔ سبز برجسته",
+      "assetKind": "Sprite",
+      "scope": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Pass",
+      "expected": {
+        "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Pass/pass_btn_collect.png"
+      },
+      "maxRank": 3,
+      "reviewRequired": true
+    },
+    {
+      "id": "reviewed-vfx",
+      "query": "افکت تکرارشوندهٔ درخشش آیتم",
+      "assetKind": "Prefab",
+      "scope": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Interactive/Loot/ItemSparkle",
+      "expected": {
+        "path": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Interactive/Loot/ItemSparkle/ItemSparkleBlue.prefab"
+      },
+      "maxRank": 3,
+      "reviewRequired": true
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "capabilities": [
+    {
+      "id": "inventory",
+      "sourcePath": "Assets/GDK/GameKit/Runtime/Inventory/InventorySystem.cs",
+      "api": "TryAdd(string itemId, int amount = 1)",
+      "usageFa": "سرویس InventorySystem و شناسهٔ آیتم را بررسی کن. نتیجهٔ bool را قبل از حذف آیتم از صحنه بررسی کن.",
+      "verification": "source-reviewed"
+    },
+    {
+      "id": "currency",
+      "sourcePath": "Assets/GDK/GameKit/Runtime/Economy/CurrencySystem.cs",
+      "api": "Add(string id, long amount)",
+      "usageFa": "از CurrencySystem ثبت‌شده در GameKitRuntime و شناسهٔ ارز پروژه استفاده کن.",
+      "verification": "source-reviewed"
+    },
+    {
+      "id": "hud",
+      "sourcePath": "Assets/GDK/GameKit/Runtime/UI/CurrencyView.cs",
+      "api": "Refresh()",
+      "usageFa": "currencyId و amountLabel را تنظیم کن. CurrencyView هنگام فعال‌شدن به Changed گوش می‌دهد.",
+      "verification": "source-reviewed"
+    },
+    {
+      "id": "audio",
+      "sourcePath": "Assets/GDK/GameKit/Runtime/Audio/AudioManager.cs",
+      "api": "PlaySfx(string cueId)",
+      "usageFa": "AudioCatalog باید تنظیم شده و شناسهٔ Cue در آن موجود باشد.",
+      "verification": "source-reviewed"
+    },
+    {
+      "id": "feedback",
+      "sourcePath": "Assets/GDK/GameKit/Runtime/Feedback/FeedbackManager.cs",
+      "api": "Play(string cueId, Vector3 worldPosition, Transform target = null)",
+      "usageFa": "FeedbackLibrary و Cue را تنظیم کن و موقعیت برداشت را بده.",
+      "verification": "source-reviewed"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+    "stage": "stage09",
+    "title": "Stage 9 Missions, Achievements & Advanced Rewards (legacy mirror)",
+    "executedUtc": "2026-12-19T08:13:00.9940921Z",
+    "passed": 169,
+    "failed": 0,
+    "failures": [],
+    "notes": [
+        "Verified in Edit Mode with StageCheckHarness, FakeGameClock and controlled GameplayEvents; no Play Mode UI/visual/device verification was performed.",
+        "Schedules use UTC day keys (yyyy-MM-dd) and ISO week keys (yyyy-Www); clock rollback is clamped and DST/timezone offsets normalize to UTC. Client-side clocks can be manipulated and are not server-side anti-cheat authority.",
+        "Claims use RewardGrantService with stable transaction ids and remain recoverable after reward/save failures; payloads include currency, item and XP via existing reward DTOs.",
+        "Stage 08 prior milestone regression was run separately via GameKitStage8To10Checks.RunStage08() (see Stage08_ProgressionReport.json); RunAll also includes Stage 10 checks."
+    ],
+    "adiveryNativeSdkInstalled": false,
+    "adiveryDeviceTested": false
+}

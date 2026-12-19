@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: DemoDialog
+  m_EditorClassIdentifier: Ghomash.GameKit:Ghomash.GameKit:DialogDefinition
+  id: stage10.intro
+  startNodeId: start
+  lines: []
+  nodes:
+  - id: start
+    speakerKey: guide
+    textKey: dialog.intro.line1
+    duration: 3
+    nextId: 
+    choices:
+    - id: yes
+      textKey: dialog.intro.choice_yes
+      nextId: yes
+      conditionId: 
+      commandId: dialog.yes
+    - id: no
+      textKey: dialog.intro.choice_no
+      nextId: end
+      conditionId: 
+      commandId: 
+    conditionId: 
+    commandId: 
+    allowRevisit: 0
+  - id: yes
+    speakerKey: 
+    textKey: dialog.intro.yes
+    duration: 3
+    nextId: end
+    choices: []
+    conditionId: 
+    commandId: 
+    allowRevisit: 0
+  - id: end
+    speakerKey: 
+    textKey: dialog.intro.no
+    duration: 3
+    nextId: 
+    choices: []
+    conditionId: 
+    commandId: 
+    allowRevisit: 0

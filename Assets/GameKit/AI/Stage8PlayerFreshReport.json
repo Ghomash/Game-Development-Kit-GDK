@@ -1,0 +1,67 @@
+{
+    "status": "passed_player_build",
+    "phase": "fresh",
+    "slot": 88,
+    "unityVersion": "6000.6.4f1",
+    "platform": "WindowsPlayer",
+    "persistentDataPath": "C:/Users/AMIR/AppData/LocalLow/GDK Studio/Black Peas",
+    "slotPath": "C:/Users/AMIR/AppData/LocalLow/GDK Studio/Black Peas\\gamekit_slot_88.json",
+    "mainSlotBefore": "19ccd78fed597f654b682d7565ae29410682ce996f6ccb82470bf1ae42161fb7",
+    "mainSlotAfter": "",
+    "mainSlotUntouched": false,
+    "chestClaimId": "chest-e39f390e293640da9091e37653a500af",
+    "wheelClaimId": "wheel-f750c768e58841e98282d764f698faf8",
+    "hudText": "Coins: 110    Gems: 5    Inventory: Trial Gem (shop-trial.gem) x5",
+    "scenarios": [
+        {
+            "id": "test_slot_isolation",
+            "status": "passed",
+            "detail": "Player used save slot 88 (C:/Users/AMIR/AppData/LocalLow/GDK Studio/Black Peas\\gamekit_slot_88.json)."
+        },
+        {
+            "id": "fresh_state",
+            "status": "passed",
+            "detail": "Coins=100, Gems=0"
+        },
+        {
+            "id": "purchase_audio_events_hud",
+            "status": "passed",
+            "detail": "Starter bought: Coins 100->40, Gems 0->1, Purchased=1, Bus=1, SfxPlayed=1, save file written, Hud=[Coins: 40    Gems: 1    Inventory: Trial Gem (shop-trial.gem) x1]."
+        },
+        {
+            "id": "repeat_one_time",
+            "status": "passed",
+            "detail": "Second starter purchase returned AlreadyPurchased; save unchanged; TransactionFailed=1."
+        },
+        {
+            "id": "duplicate_request",
+            "status": "passed",
+            "detail": "Refill purchase succeeded (Coins 65->15, Gems 1->2); same requestId returned DuplicateRequest with no state or save change."
+        },
+        {
+            "id": "insufficient_funds",
+            "status": "passed",
+            "detail": "Refill price 50 > Coins 15 returned MissingCurrency; no state or save change."
+        },
+        {
+            "id": "failure_rollback",
+            "status": "passed",
+            "detail": "Coins set to 100 for this test. Grant failure -> GrantFailed, save failure -> SaveFailed; both rolled back, fired no Purchased event, left the save unchanged and kept Coins=100 / Gems=2 / refillCount=1. Reload matched. A new purchase req-after-fail then succeeded: Coins 100->50, Gems 2->3, refillCount=2."
+        },
+        {
+            "id": "chest_default_claim",
+            "status": "passed",
+            "detail": "OpenChest(null) used stable id default-chest; granted +30 coins once (50->80); repeat returned no reward."
+        },
+        {
+            "id": "wheel_default_claim",
+            "status": "passed",
+            "detail": "SpinWheel(null) used stable id default-wheel; granted +1 gem once (3->4); repeat returned null."
+        },
+        {
+            "id": "reset_claim_persists",
+            "status": "passed",
+            "detail": "ResetChestClaim -> chest-e39f390e293640da9091e37653a500af, ResetWheelClaim -> wheel-f750c768e58841e98282d764f698faf8; both saved and reloaded; chest +30 (80->110), wheel +1 gem (4->5); Hud=[Coins: 110    Gems: 5    Inventory: Trial Gem (shop-trial.gem) x5]."
+        }
+    ]
+}
