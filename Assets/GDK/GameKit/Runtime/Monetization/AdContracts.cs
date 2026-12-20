@@ -117,6 +117,8 @@ namespace Ghomash.GameKit
         public AdOutcomeKind DefaultRewardedOutcome { get; set; }
         public AdOutcomeKind DefaultInterstitialOutcome { get; set; }
         public int InitializeCalls { get; private set; }
+        public bool HoldInitCallback { get; set; }
+        private Action<AdInitResult> heldInitCallback;
         public int ShowRewardedCalls { get; private set; }
         public int ShowInterstitialCalls { get; private set; }
         public int ShowBannerCalls { get; private set; }
@@ -145,13 +147,29 @@ namespace Ghomash.GameKit
         {
             InitializeCalls++;
             LastAppId = appId;
+            if (HoldInitCallback)
+            {
+                heldInitCallback = completed;
+                IsInitialized = false;
+                return;
+            }
             IsInitialized = InitSucceeds;
             if (completed != null) completed(new AdInitResult { Success = InitSucceeds, Error = InitSucceeds ? string.Empty : "Mock initialization failed." });
+        }
+
+        /// <summary>Completes an initialization callback held by HoldInitCallback (for timeout/late tests).</summary>
+        public void CompleteHeldInitialization(bool success)
+        {
+            IsInitialized = success;
+            Action<AdInitResult> callback = heldInitCallback;
+            heldInitCallback = null;
+            if (callback != null) callback(new AdInitResult { Success = success, Error = success ? string.Empty : "Mock initialization failed." });
         }
 
         public void Dispose()
         {
             IsInitialized = false;
+            heldInitCallback = null;
             PendingRewarded = null;
             PendingInterstitial = null;
             BannerVisible = false;

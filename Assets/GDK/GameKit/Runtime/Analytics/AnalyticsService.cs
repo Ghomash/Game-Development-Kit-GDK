@@ -18,6 +18,16 @@ namespace Ghomash.GameKit
         void Flush();
     }
 
+    public interface IAnalyticsIdProvider
+    {
+        string NewId();
+    }
+
+    public sealed class GuidAnalyticsIdProvider : IAnalyticsIdProvider
+    {
+        public string NewId() { return Guid.NewGuid().ToString("N"); }
+    }
+
     [Serializable]
     public class AnalyticsEventRecord
     {
@@ -131,6 +141,7 @@ namespace Ghomash.GameKit
         public const int CurrentSchemaVersion = 1;
         public const int MaxParameters = 16;
         public const int MaxValueLength = 256;
+        public const int MaxRecentEventIds = 256;
 
         [SerializeField] private bool persistQueue = true;
         [SerializeField] private int maxQueueSize = 256;
@@ -143,9 +154,12 @@ namespace Ghomash.GameKit
         };
 
         private IAnalyticsProvider provider;
+        private IAnalyticsIdProvider idProvider = new GuidAnalyticsIdProvider();
         private IGameClock clock = new SystemGameClock();
         private readonly List<AnalyticsEventRecord> localEvents = new List<AnalyticsEventRecord>();
         private readonly List<AnalyticsQueueItem> queue = new List<AnalyticsQueueItem>();
+        private readonly HashSet<string> recentEventIds = new HashSet<string>(StringComparer.Ordinal);
+        private readonly Queue<string> recentEventIdOrder = new Queue<string>();
         private string queuePath;
         private bool persistenceConfigured;
 
@@ -157,6 +171,7 @@ namespace Ghomash.GameKit
         public int BlockedByConsentCount { get; private set; }
         public int DroppedInvalidCount { get; private set; }
         public int DroppedQueueOverflowCount { get; private set; }
+        public int DuplicateSuppressedCount { get; private set; }
         public int SentCount { get; private set; }
         public int FailedSendCount { get; private set; }
         public string LastError { get; private set; }
@@ -167,11 +182,13 @@ namespace Ghomash.GameKit
             if (IsInitialized) return;
             base.Initialize(runtime);
             EnsurePersistence();
-            SessionId = Guid.NewGuid().ToString("N");
+            if (string.IsNullOrEmpty(SessionId)) SessionId = idProvider.NewId();
             LoadQueueFromDisk();
         }
 
         public void SetProvider(IAnalyticsProvider value) { provider = value; }
+        public void SetIdProvider(IAnalyticsIdProvider value) { idProvider = value ?? new GuidAnalyticsIdProvider(); }
+        public IAnalyticsIdProvider IdProvider { get { return idProvider; } }
         public void SetClock(IGameClock value) { clock = value ?? new SystemGameClock(); }
         public void SetEnforceCatalog(bool value) { enforceCatalog = value; }
         public void SetPersistence(bool enabled, string customPath = null)
@@ -215,21 +232,57 @@ namespace Ghomash.GameKit
 
         public void TrackEvent(string eventName, Dictionary<string, object> parameters = null, bool isCritical = false)
         {
+            TrackEventInternal(eventName, parameters, isCritical, null);
+        }
+
+        /// <summary>
+        /// Tracks an event with a caller-supplied idempotency key. Duplicate IDs within the bounded
+        /// in-memory window (last 256 accepted IDs) are suppressed and never delivered twice.
+        /// </summary>
+        public bool TrackEvent(string eventId, string eventName, Dictionary<string, object> parameters = null, bool isCritical = false)
+        {
+            if (string.IsNullOrWhiteSpace(eventId) || eventId.Length > 128)
+            {
+                DroppedInvalidCount++;
+                return false;
+            }
+            if (recentEventIds.Contains(eventId))
+            {
+                DuplicateSuppressedCount++;
+                return false;
+            }
+            return TrackEventInternal(eventName, parameters, isCritical, eventId);
+        }
+
+        private bool TrackEventInternal(string eventName, Dictionary<string, object> parameters, bool isCritical, string eventId)
+        {
             LastError = string.Empty;
             if (string.IsNullOrWhiteSpace(eventName) || eventName.Length > 64)
             {
                 DroppedInvalidCount++;
-                return;
+                return false;
             }
             if (enforceCatalog && !IsKnownCatalogEvent(eventName))
             {
                 DroppedInvalidCount++;
-                return;
+                return false;
             }
             if (!CanRecordLocally)
             {
                 BlockedByConsentCount++;
-                return;
+                return false;
+            }
+            if (!string.IsNullOrEmpty(eventId))
+            {
+                if (recentEventIds.Contains(eventId))
+                {
+                    DuplicateSuppressedCount++;
+                    return false;
+                }
+                recentEventIds.Add(eventId);
+                recentEventIdOrder.Enqueue(eventId);
+                while (recentEventIdOrder.Count > MaxRecentEventIds)
+                    recentEventIds.Remove(recentEventIdOrder.Dequeue());
             }
             List<AnalyticsParam> safeParams = SanitizeParameters(parameters);
             string timestamp = clock.UtcNow.ToString("O", CultureInfo.InvariantCulture);
@@ -238,7 +291,7 @@ namespace Ghomash.GameKit
 
             AnalyticsQueueItem item = new AnalyticsQueueItem
             {
-                id = Guid.NewGuid().ToString("N"),
+                id = string.IsNullOrEmpty(eventId) ? idProvider.NewId() : eventId,
                 eventName = eventName,
                 utcTime = timestamp,
                 sessionId = SessionId ?? string.Empty,
@@ -247,11 +300,12 @@ namespace Ghomash.GameKit
             if (queue.Count >= Mathf.Max(1, maxQueueSize))
             {
                 if (isCritical && queue.Count > 0) queue.RemoveAt(0);
-                else { DroppedQueueOverflowCount++; PersistQueue(); return; }
+                else { DroppedQueueOverflowCount++; PersistQueue(); return true; }
             }
             queue.Add(item);
             if (CanSendToProvider && provider != null) TryDeliver(item);
             PersistQueue();
+            return true;
         }
 
         private static bool IsKnownCatalogEvent(string eventName)

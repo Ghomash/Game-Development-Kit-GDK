@@ -1292,6 +1292,11 @@ namespace Ghomash.GameKit.Editor
                 h.Check("consented analytics delivers to provider immediately", provider.TrackCalls == 1 && provider.SentEvents.Contains(AnalyticsEvents.LevelCompleted) && analytics.Queue.Count == 0);
                 bool redacted = provider.Sent.Count > 0 && provider.Sent[0].parametersJson.Contains("email=[redacted]") && !provider.Sent[0].parametersJson.Contains("secret@example.com");
                 h.Check("sensitive analytics parameter values are redacted", redacted);
+                int dupCallsBefore = provider.TrackCalls;
+                bool dupFirst = analytics.TrackEvent("evt-idempotent-1", AnalyticsEvents.ShopPurchase, new Dictionary<string, object> { { "product_id", "gem_pack" } });
+                bool dupSecond = analytics.TrackEvent("evt-idempotent-1", AnalyticsEvents.ShopPurchase, new Dictionary<string, object> { { "product_id", "gem_pack" } });
+                bool dupEmptyId = analytics.TrackEvent("   ", AnalyticsEvents.ShopPurchase);
+                h.Check("idempotent event id suppresses duplicate delivery", dupFirst && !dupSecond && !dupEmptyId && provider.TrackCalls == dupCallsBefore + 1 && analytics.DuplicateSuppressedCount >= 1 && analytics.Queue.Count == 0);
                 analytics.TrackEvent("way.too.long." + new string('x', 80));
                 h.Check("invalid analytics event name is dropped", analytics.DroppedInvalidCount >= 1);
                 analytics.TrackEvent(AnalyticsEvents.LevelStarted, new Dictionary<string, object> { { "level_id", "x" } });
@@ -1321,14 +1326,15 @@ namespace Ghomash.GameKit.Editor
                 analytics.SetProvider(null);
                 analytics.SetPersistence(true, queuePath);
                 analytics.ClearQueue();
+                analytics.SetIdProvider(new Stage13FakeIdProvider());
                 analytics.TrackEvent("persisted.event");
-                h.Check("queue persists to disk when provider is missing", File.Exists(queuePath));
+                h.Check("queue persists to disk when provider is missing with injectable id provider", File.Exists(queuePath) && analytics.Queue.Count == 1 && analytics.Queue[0].id == "stage13-id-1");
                 analytics.LoadQueueFromDisk();
-                h.Check("persisted queue reloads from disk", analytics.Queue.Count == 1 && analytics.Queue[0].eventName == "persisted.event");
+                h.Check("persisted queue reloads from disk", analytics.Queue.Count == 1 && analytics.Queue[0].eventName == "persisted.event" && analytics.Queue[0].id == "stage13-id-1");
                 File.WriteAllText(queuePath, "{not-json");
                 analytics.LoadQueueFromDisk();
                 h.Check("corrupt queue file is ignored safely", !string.IsNullOrEmpty(analytics.LastError));
-                analytics.ClearQueue(); analytics.SetPersistence(false);
+                analytics.ClearQueue(); analytics.SetPersistence(false); analytics.SetIdProvider(null);
                 try { Directory.Delete(tempDir, true); } catch (Exception) { }
 
                 // Remote config
@@ -1454,8 +1460,57 @@ namespace Ghomash.GameKit.Editor
                 incomeClock.Advance(TimeSpan.FromDays(8));
                 h.Check("income weekly claim uses injected clock", income.CanClaimWeekly && income.ClaimWeekly() && currency.Get("coin") == incomeBefore + 27);
                 UnityEngine.Object.DestroyImmediate(streakDef); UnityEngine.Object.DestroyImmediate(incomeDef);
-                h.Note("Analytics consent gating/queue/redaction/retry/persistence, remote schema/TTL/pending/local override, LiveOps rollback guard, deterministic flags and injected-clock streak/income were verified in Edit Mode. No external analytics/remote/LiveOps backend was called. Stage 13 diagnostics Editor window was not built; data is available via service snapshots.");
-                h.WriteReport("Stage13_AnalyticsConsentRemoteLiveOpsReport.json", "Stage 13 Analytics, Consent, Remote Config & LiveOps");
+
+                analytics.TrackEvent("diagnostics_test_event", new Dictionary<string, object> { { "email", "diag@example.com" }, { "level_id", "x" } });
+                overrides.Set("welcome_message", "hello");
+                liveClock.SetUtc(new DateTime(2026, 12, 18, 0, 0, 0, DateTimeKind.Utc));
+                liveOps.Evaluate();
+                Stage13DiagnosticsReport diagnostics = Stage13Diagnostics.BuildReport(analytics, consent, remote, liveOps, flagSystem);
+                bool hasQueuedDiagnosticEvent = false;
+                for (int i = 0; i < diagnostics.queuedEvents.Count; i++)
+                    if (diagnostics.queuedEvents[i].eventName == "diagnostics_test_event") hasQueuedDiagnosticEvent = true;
+                h.Check("diagnostics report captures provider/consent/queue status", !diagnostics.analyticsProviderConfigured && diagnostics.consentAvailable && diagnostics.consentAnalytics && diagnostics.queueCount >= 1 && hasQueuedDiagnosticEvent && diagnostics.sentCount >= 1);
+                bool localWelcome = false;
+                for (int i = 0; i < diagnostics.configEntries.Count; i++)
+                {
+                    Stage13DiagnosticsConfigEntry entry = diagnostics.configEntries[i];
+                    if (entry.key == "welcome_message" && entry.value == "hello" && entry.source == RemoteConfigSource.LocalOverride.ToString()) localWelcome = true;
+                }
+                h.Check("diagnostics report exposes remote config source/value and LiveOps rollback", localWelcome && diagnostics.liveOpsClockRollbackDetected && diagnostics.activeLiveOpsEvents.Count == 0 && diagnostics.remoteProviderConfigured && diagnostics.remoteProviderName == "MockRemoteConfigProvider" && (diagnostics.enabledFeatureFlags.Count + diagnostics.disabledFeatureFlags.Count) >= 2);
+                string diagDir = Path.Combine(Path.GetTempPath(), "gamekit_stage13_diag_" + Guid.NewGuid().ToString("N"));
+                string diagPath = Path.Combine(diagDir, "diag.json");
+                Stage13Diagnostics.WriteExport(diagnostics, diagPath);
+                string diagJson = File.Exists(diagPath) ? File.ReadAllText(diagPath) : string.Empty;
+                bool validDiagJson = false;
+                try { Stage13DiagnosticsReport parsedDiagnostics = JsonUtility.FromJson<Stage13DiagnosticsReport>(diagJson); validDiagJson = parsedDiagnostics != null && parsedDiagnostics.queueCount >= 1; } catch (Exception) { }
+                try { Directory.Delete(diagDir, true); } catch (Exception) { }
+                h.Check("diagnostics redacted export omits payload values and writes valid JSON", validDiagJson && diagJson.Contains("diagnostics_test_event") && diagJson.Contains("welcome_message") && !diagJson.Contains("diag@example.com") && !diagJson.Contains("level_id"));
+
+                analytics.ClearQueue();
+                int sessionStartBefore = CountLocalEvents(analytics.LocalEvents, AnalyticsEvents.SessionStart);
+                int pauseBefore = CountLocalEvents(analytics.LocalEvents, AnalyticsEvents.AppPause);
+                int resumeBefore = CountLocalEvents(analytics.LocalEvents, AnalyticsEvents.AppResume);
+                int endBefore = CountLocalEvents(analytics.LocalEvents, AnalyticsEvents.SessionEnd);
+                MethodInfo pauseHandler = typeof(AnalyticsSessionTracker).GetMethod("OnApplicationPause", BindingFlags.Instance | BindingFlags.NonPublic);
+                MethodInfo focusHandler = typeof(AnalyticsSessionTracker).GetMethod("OnApplicationFocus", BindingFlags.Instance | BindingFlags.NonPublic);
+                MethodInfo destroyHandler = typeof(AnalyticsSessionTracker).GetMethod("OnDestroy", BindingFlags.Instance | BindingFlags.NonPublic);
+                AnalyticsSessionTracker tracker = h.Add<AnalyticsSessionTracker>();
+                pauseHandler.Invoke(tracker, new object[] { true });
+                pauseHandler.Invoke(tracker, new object[] { true });
+                focusHandler.Invoke(tracker, new object[] { false });
+                focusHandler.Invoke(tracker, new object[] { true });
+                destroyHandler.Invoke(tracker, null);
+                UnityEngine.Object.DestroyImmediate(tracker);
+                bool sessionLifecycleOk = CountLocalEvents(analytics.LocalEvents, AnalyticsEvents.SessionStart) == sessionStartBefore + 1 &&
+                    CountLocalEvents(analytics.LocalEvents, AnalyticsEvents.AppPause) == pauseBefore + 1 &&
+                    CountLocalEvents(analytics.LocalEvents, AnalyticsEvents.AppResume) == resumeBefore + 1 &&
+                    CountLocalEvents(analytics.LocalEvents, AnalyticsEvents.SessionEnd) == endBefore + 1 &&
+                    !string.IsNullOrEmpty(analytics.SessionId);
+                h.Check("session tracker emits start/pause/resume/end once and ignores duplicate lifecycle callbacks", sessionLifecycleOk);
+
+                h.Note("Analytics consent gating/queue/redaction/idempotent duplicate suppression/retry/persistence, session lifecycle handlers, remote schema/TTL/pending/local override, LiveOps rollback guard, deterministic flags, injected-clock streak/income and the Stage 13 diagnostics Editor window/redacted export were verified in Edit Mode. No external analytics/remote/LiveOps backend was called; only mock/local providers were used.");
+                h.WriteReport("Stage13_AnalyticsRemoteConfigLiveOpsReport.json", "Stage 13 Analytics, Consent, Remote Config & LiveOps");
+                try { File.Copy("Assets/GameKit/AI/Stage13_AnalyticsRemoteConfigLiveOpsReport.json", "Assets/GameKit/AI/Stage13_AnalyticsConsentRemoteLiveOpsReport.json", true); AssetDatabase.Refresh(); } catch (Exception) { }
             }
         }
 
@@ -1537,6 +1592,9 @@ namespace Ghomash.GameKit.Editor
                 flow.ShowRewarded(rewarded, delegate(AdShowResult r) { grantFailed = r; });
                 RewardGrantService.TestFailDuringGrant = null;
                 h.Check("reward grant failure does not report success or keep currency", grantFailed != null && grantFailed.Code == AdResultCode.RewardGrantFailed && !grantFailed.RewardGranted && currency.Get("coin") == 100);
+                AdShowResult grantRetry = null;
+                flow.ShowRewarded(rewarded, delegate(AdShowResult r) { grantRetry = r; });
+                h.Check("retry after reward grant failure grants once on a new request", grantRetry != null && grantRetry.Code == AdResultCode.CompletedWithReward && grantRetry.RewardGranted && currency.Get("coin") == 150 && grants.IsGranted("ad:reward:" + rewarded.id + ":" + grantRetry.RequestId));
 
                 // Timeout and late callback
                 mock.AutoComplete = false;
@@ -1552,7 +1610,7 @@ namespace Ghomash.GameKit.Editor
                 h.Check("timed-out ad completes once with Timeout", timedOut != null && timedOut.Code == AdResultCode.Timeout && timeoutCallbacks == 1 && flow.ActiveRequestCount == 0);
                 int lateBefore = flow.LateCallbackIgnored;
                 mock.EmitPendingRewarded(new AdProviderOutcome { Kind = AdOutcomeKind.Rewarded, PlacementId = rewarded.placementId });
-                h.Check("late provider callback after timeout is ignored", timeoutCallbacks == 1 && flow.LateCallbackIgnored > lateBefore && currency.Get("coin") == 100);
+                h.Check("late provider callback after timeout is ignored", timeoutCallbacks == 1 && flow.LateCallbackIgnored > lateBefore && currency.Get("coin") == 150);
                 mock.ClearPendingRewardedForTest();
                 mock.AutoComplete = true;
 
@@ -1591,14 +1649,27 @@ namespace Ghomash.GameKit.Editor
                 flow.ShowInterstitial(minuteCapped, delegate(AdShowResult r) { cap2 = r; });
                 flow.ShowInterstitial(minuteCapped, delegate(AdShowResult r) { cap3 = r; });
                 h.Check("interstitial max per minute cap blocks third show in one minute", cap1 != null && cap1.Code == AdResultCode.Completed && cap2 != null && cap2.Code == AdResultCode.Completed && cap3 != null && cap3.Code == AdResultCode.FrequencyCapped);
-                minuteCapped.maxPerMinute = 0; minuteCapped.maxPerSession = 1;
-                clock.AdvanceSeconds(61);
+                AdPlacementDefinition sessionCapped = ScriptableObject.CreateInstance<AdPlacementDefinition>();
+                sessionCapped.id = "session_cap_test"; sessionCapped.placementId = "session_cap_net"; sessionCapped.rewarded = false; sessionCapped.format = AdFormat.Interstitial; sessionCapped.formatConfigured = true; sessionCapped.requireConsent = true; sessionCapped.maxPerSession = 1; sessionCapped.minIntervalSeconds = 0f;
                 AdShowResult session1 = null, session2 = null;
-                flow.ShowInterstitial(minuteCapped, delegate(AdShowResult r) { session1 = r; });
-                AdShowResult sessionCap = null;
-                // A fresh placement id would have a new history; to test session cap use another clock minute on existing history.
-                minuteCapped.maxPerMinute = 0; minuteCapped.maxPerSession = 1;
+                flow.ShowInterstitial(sessionCapped, delegate(AdShowResult r) { session1 = r; });
+                flow.ShowInterstitial(sessionCapped, delegate(AdShowResult r) { session2 = r; });
+                h.Check("interstitial max per session cap blocks the second show", session1 != null && session1.Code == AdResultCode.Completed && session2 != null && session2.Code == AdResultCode.FrequencyCapped);
+                AdPlacementDefinition rapidPlacement = ScriptableObject.CreateInstance<AdPlacementDefinition>();
+                rapidPlacement.id = "rapid_interstitial_test"; rapidPlacement.placementId = "rapid_interstitial_net"; rapidPlacement.rewarded = false; rapidPlacement.format = AdFormat.Interstitial; rapidPlacement.formatConfigured = true; rapidPlacement.requireConsent = true;
+                mock.AutoComplete = false;
+                int rapidCallbacks = 0;
+                AdShowResult rapidFirst = null, rapidSecond = null;
+                flow.ShowInterstitial(rapidPlacement, delegate(AdShowResult r) { rapidCallbacks++; rapidFirst = r; });
+                flow.ShowInterstitial(rapidPlacement, delegate(AdShowResult r) { rapidSecond = r; });
+                h.Check("rapid second interstitial request while one is pending is rejected as Busy", rapidFirst == null && rapidSecond != null && rapidSecond.Code == AdResultCode.Busy && flow.ActiveRequestCount == 1);
+                mock.EmitPendingInterstitial(new AdProviderOutcome { Kind = AdOutcomeKind.Completed, PlacementId = rapidPlacement.placementId }, true);
+                h.Check("interstitial duplicate provider callback completes once", rapidCallbacks == 1 && rapidFirst != null && rapidFirst.Code == AdResultCode.Completed && flow.DuplicateCallbackIgnored >= 1 && flow.ActiveRequestCount == 0);
+                mock.ClearPendingInterstitialForTest();
+                mock.AutoComplete = true;
                 UnityEngine.Object.DestroyImmediate(minuteCapped);
+                UnityEngine.Object.DestroyImmediate(sessionCapped);
+                UnityEngine.Object.DestroyImmediate(rapidPlacement);
 
                 // Banner lifecycle
                 AdShowResult bannerShow = null;
@@ -1606,6 +1677,10 @@ namespace Ghomash.GameKit.Editor
                 h.Check("banner shows through provider", bannerShow != null && bannerShow.Code == AdResultCode.Completed && mock.BannerVisible && flow.ActiveBannerPlacementId == banner.placementId);
                 flow.HideBanner();
                 h.Check("banner hide calls provider", !mock.BannerVisible && flow.ActiveBannerPlacementId == banner.placementId);
+                MethodInfo handleSceneUnloaded = typeof(AdsFlowService).GetMethod("HandleSceneUnloaded", BindingFlags.Instance | BindingFlags.NonPublic);
+                handleSceneUnloaded.Invoke(flow, new object[] { default(UnityEngine.SceneManagement.Scene) });
+                h.Check("scene unload destroys active banner and clears placement", mock.BannerDestroyed && flow.ActiveBannerPlacementId == null);
+                flow.ShowBanner(banner, delegate(AdShowResult r) { });
                 flow.DestroyBanner();
                 h.Check("banner destroy clears active banner", mock.BannerDestroyed && flow.ActiveBannerPlacementId == null);
 
@@ -1641,10 +1716,65 @@ namespace Ghomash.GameKit.Editor
                 savedMock.Initialize("", null);
 
                 h.Check("legacy IAdsService compatibility adapter exists", typeof(LegacyAdsProviderAdapter) != null && typeof(UnavailableAdProvider) != null && typeof(MockAdProvider) != null);
+
+                long coinBeforeProviderTests = currency.Get("coin");
+                MockAdProvider failMock = new MockAdProvider();
+                failMock.InitSucceeds = false;
+                flow.SetProvider(failMock);
+                flow.Configure(testConfig);
+                AdShowResult initFailedResult = null;
+                flow.ShowRewarded(rewarded, delegate(AdShowResult r) { initFailedResult = r; });
+                h.Check("provider initialization failure is reported and does not show or grant", initFailedResult != null && initFailedResult.Code == AdResultCode.Failed && failMock.InitializeCalls == 1 && failMock.ShowRewardedCalls == 0 && currency.Get("coin") == coinBeforeProviderTests);
+                MockAdProvider holdMock = new MockAdProvider();
+                holdMock.HoldInitCallback = true;
+                flow.SetProvider(holdMock);
+                flow.Configure(testConfig);
+                AdShowResult initTimeoutResult = null;
+                int initTimeoutCallbacks = 0;
+                flow.ShowRewarded(rewarded, delegate(AdShowResult r) { initTimeoutCallbacks++; initTimeoutResult = r; });
+                h.Check("ad request waits for in-flight provider initialization", initTimeoutResult == null && flow.ActiveRequestCount == 1);
+                clock.AdvanceSeconds(11);
+                flow.Tick();
+                h.Check("provider initialization timeout reports Timeout and releases pending request", initTimeoutResult != null && initTimeoutResult.Code == AdResultCode.Timeout && initTimeoutCallbacks == 1 && flow.ActiveRequestCount == 0 && flow.LastInitError.Contains("timed out") && holdMock.InitializeCalls == 1);
+                holdMock.CompleteHeldInitialization(true);
+                AdShowResult afterInitTimeout = null;
+                flow.ShowRewarded(rewarded, delegate(AdShowResult r) { afterInitTimeout = r; });
+                h.Check("late initialization completion is ignored and a later request succeeds once provider is ready", afterInitTimeout != null && afterInitTimeout.Code == AdResultCode.CompletedWithReward && currency.Get("coin") == coinBeforeProviderTests + 50);
+                flow.SetProvider(null);
+                flow.Configure(null);
+                AdShowResult noProviderResult = null;
+                flow.ShowRewarded(rewarded, delegate(AdShowResult r) { noProviderResult = r; });
+                h.Check("missing provider configuration fails closed as Unavailable", noProviderResult != null && noProviderResult.Code == AdResultCode.Unavailable && !noProviderResult.IsSuccess);
+                MockAdProvider unsupportedMock = new MockAdProvider();
+                unsupportedMock.IsSupported = false;
+                flow.SetProvider(unsupportedMock);
+                flow.Configure(testConfig);
+                AdShowResult unsupportedResult = null;
+                flow.ShowRewarded(rewarded, delegate(AdShowResult r) { unsupportedResult = r; });
+                h.Check("unsupported provider reports Unavailable without initialization or show", unsupportedResult != null && unsupportedResult.Code == AdResultCode.Unavailable && unsupportedMock.InitializeCalls == 0 && unsupportedMock.ShowRewardedCalls == 0);
+                flow.SetProvider(savedMock);
+                flow.Configure(testConfig);
+
                 bool hasNativeGradleDep = File.Exists("Assets/Plugins/Android/mainTemplate.gradle") && File.ReadAllText("Assets/Plugins/Android/mainTemplate.gradle").Contains("com.adivery");
                 bool hasNativeManifest = File.Exists("Assets/Plugins/Android/AndroidManifest.xml");
                 h.Check("Adivery native SDK dependency has not been added without separate platform setup", !hasNativeGradleDep && !hasNativeManifest);
-                h.Note("Adivery adapter compiles against the verified local wrapper API (Adivery.Configure/Prepare*/Show/IsLoaded, AdiveryListener.IsRewarded, BannerAd). Native Android SDK dependency (com.adivery:sdk), AndroidManifest/gradle setup, real appId/placement ids and on-device ad rendering/reward callbacks were NOT added or tested. Production AdConfig_Production.asset is a placeholder and validates with missing_app_id until real credentials are provided. Banner scene-unload cleanup and async provider init were implemented but only Mock flows were exercised in Edit Mode.");
+
+                Stage14AdValidationReport editorAdReport = Stage14AdAuthoringTools.ValidateAllAndLog();
+                Stage14AdConfigValidation testValidation = null;
+                Stage14AdConfigValidation productionValidation = null;
+                for (int i = 0; i < editorAdReport.configs.Count; i++)
+                {
+                    Stage14AdConfigValidation item = editorAdReport.configs[i];
+                    if (item == null) continue;
+                    if (item.path.EndsWith("AdConfig_Test.asset", StringComparison.Ordinal)) testValidation = item;
+                    else if (item.path.EndsWith("AdConfig_Production.asset", StringComparison.Ordinal)) productionValidation = item;
+                }
+                h.Check("Stage14 Editor validation reports test config clean and production placeholder blocked", editorAdReport.configCount == 2 && testValidation != null && testValidation.issueCount == 0 && productionValidation != null && !productionValidation.appIdConfigured && productionValidation.issueCount >= 1 && HasStage14Issue(productionValidation, "missing_app_id") && !editorAdReport.productionReady);
+                string validationPath = Stage14AdAuthoringTools.ReportPath;
+                string validationJson = File.Exists(validationPath) ? File.ReadAllText(validationPath) : string.Empty;
+                h.Check("Stage14 Editor validation report is written and marks production not ready", File.Exists(validationPath) && validationJson.Contains("\"productionReady\": false") && validationJson.Contains("missing_app_id"));
+
+                h.Note("Adivery adapter compiles against the verified local wrapper API (Adivery.Configure/Prepare*/Show/IsLoaded, AdiveryListener.IsRewarded, BannerAd). Native Android SDK dependency (com.adivery:sdk), AndroidManifest/gradle setup, real appId/placement ids and on-device ad rendering/reward callbacks were NOT added or tested. Production AdConfig_Production.asset is a placeholder and validates with missing_app_id until real credentials are provided. Stage 14 Editor validation menu writes Stage14_AdValidationReport.json. Provider init success/failure/timeout, consent fail-closed, verified/idempotent reward callbacks, grant failure rollback/retry, late/duplicate callbacks, interstitial frequency caps/min interval/busy overlap, banner lifecycle and direct scene-unload cleanup handler, missing/unsupported provider fallback and Mock flows were exercised in Edit Mode; actual Unity sceneUnloaded events, Play Mode, Android native runtime and real ad rendering remain unverified.");
                 h.WriteReport("Stage14_MonetizationAdsReport.json", "Stage 14 Monetization & Ad Provider Architecture", false, false);
             }
         }
@@ -1659,6 +1789,29 @@ namespace Ghomash.GameKit.Editor
         {
             for (int i = 0; i < issues.Count; i++) if (issues[i].code == code) return true;
             return false;
+        }
+
+        private static bool HasStage14Issue(Stage14AdConfigValidation validation, string code)
+        {
+            if (validation == null) return false;
+            for (int i = 0; i < validation.issues.Count; i++)
+                if (validation.issues[i] != null && validation.issues[i].code == code) return true;
+            return false;
+        }
+
+        private static int CountLocalEvents(IReadOnlyList<AnalyticsEventRecord> events, string eventName)
+        {
+            int count = 0;
+            if (events == null) return 0;
+            for (int i = 0; i < events.Count; i++)
+                if (events[i] != null && events[i].eventName == eventName) count++;
+            return count;
+        }
+
+        private sealed class Stage13FakeIdProvider : IAnalyticsIdProvider
+        {
+            private int next;
+            public string NewId() { next++; return "stage13-id-" + next; }
         }
     }
 }

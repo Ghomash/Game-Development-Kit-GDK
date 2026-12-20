@@ -159,6 +159,9 @@ namespace Ghomash.GameKit
         private bool initInProgress;
         private bool initFailed;
         private string lastInitError = string.Empty;
+        private long initDeadlineUtcTicks;
+        private bool initTimedOut;
+        private int initAttempt;
         private bool sceneHooked;
         private string activeBannerPlacementId;
 
@@ -223,6 +226,9 @@ namespace Ghomash.GameKit
             createdProvider = null;
             initializedProvider = false;
             initFailed = false;
+            initTimedOut = false;
+            initDeadlineUtcTicks = 0L;
+            initAttempt++;
             lastInitError = string.Empty;
             initInProgress = false;
             initWaiters.Clear();
@@ -242,6 +248,10 @@ namespace Ghomash.GameKit
             if (platform != null) platform.AdProvider = value;
             initializedProvider = value != null && value.IsInitialized;
             initFailed = false;
+            initTimedOut = false;
+            initInProgress = false;
+            initDeadlineUtcTicks = 0L;
+            initAttempt++;
             lastInitError = string.Empty;
             initWaiters.Clear();
         }
@@ -280,7 +290,15 @@ namespace Ghomash.GameKit
                 if (done != null) done(false);
                 return;
             }
-            if (provider.IsInitialized) { initializedProvider = true; if (done != null) done(true); return; }
+            if (provider.IsInitialized)
+            {
+                initializedProvider = true;
+                initFailed = false;
+                initTimedOut = false;
+                initDeadlineUtcTicks = 0L;
+                if (done != null) done(true);
+                return;
+            }
             if (initFailed && !initInProgress) { if (done != null) done(false); return; }
             string appId = config == null ? string.Empty : config.appId;
             if (!string.IsNullOrEmpty(lastInitError) && done != null && initFailed) { done(false); return; }
@@ -290,12 +308,18 @@ namespace Ghomash.GameKit
                 return;
             }
             initInProgress = true;
+            initTimedOut = false;
+            initDeadlineUtcTicks = clock.UtcNowTicks + (long)(Mathf.Max(0f, showTimeoutSeconds) * TimeSpan.TicksPerSecond);
+            int attempt = ++initAttempt;
             if (done != null) initWaiters[Guid.NewGuid().ToString("N")] = delegate(AdInitResult result) { done(result != null && result.Success); };
             try
             {
                 provider.Initialize(appId, delegate(AdInitResult result)
                 {
+                    if (attempt != initAttempt || !initInProgress) return;
                     initInProgress = false;
+                    initDeadlineUtcTicks = 0L;
+                    initTimedOut = false;
                     bool success = result != null && result.Success;
                     initializedProvider = success;
                     initFailed = !success;
@@ -314,6 +338,8 @@ namespace Ghomash.GameKit
             catch (Exception exception)
             {
                 initInProgress = false;
+                initDeadlineUtcTicks = 0L;
+                initAttempt++;
                 initFailed = true;
                 initializedProvider = false;
                 lastInitError = "Provider initialization threw: " + exception.Message;
@@ -322,6 +348,27 @@ namespace Ghomash.GameKit
                 initWaiters.Values.CopyTo(waiters, 0);
                 initWaiters.Clear();
                 for (int i = 0; i < waiters.Length; i++) waiters[i](new AdInitResult { Success = false, Error = lastInitError });
+            }
+        }
+
+        private void TimeoutInitialization()
+        {
+            initInProgress = false;
+            initDeadlineUtcTicks = 0L;
+            initTimedOut = true;
+            initFailed = true;
+            initializedProvider = false;
+            initAttempt++;
+            lastInitError = "Ad provider initialization timed out.";
+            Debug.LogWarning("[GameKit] " + lastInitError);
+            Action<AdInitResult>[] waiters = new Action<AdInitResult>[initWaiters.Count];
+            initWaiters.Values.CopyTo(waiters, 0);
+            initWaiters.Clear();
+            AdInitResult timeout = new AdInitResult { Success = false, Error = lastInitError };
+            for (int i = 0; i < waiters.Length; i++)
+            {
+                try { waiters[i](timeout); }
+                catch (Exception exception) { Debug.LogWarning("[GameKit] Ad init waiter failed: " + exception.Message); }
             }
         }
 
@@ -449,7 +496,7 @@ namespace Ghomash.GameKit
                 Publish(result);
                 if (completed != null) completed(result);
             };
-            if (!provider.IsInitialized) InitializeProvider(provider, delegate(bool ok) { if (ok) afterInit(); else CompleteImmediate(completed, AdResultCode.Failed, lastInitError); });
+            if (!provider.IsInitialized) InitializeProvider(provider, delegate(bool ok) { if (ok) afterInit(); else CompleteImmediate(completed, initTimedOut ? AdResultCode.Timeout : AdResultCode.Failed, lastInitError); });
             else afterInit();
         }
 
@@ -472,7 +519,11 @@ namespace Ghomash.GameKit
                 InitializeProvider(provider, delegate(bool ok)
                 {
                     if (request.completedFlag) return;
-                    if (!ok) { Complete(request, AdResultCode.Failed, string.IsNullOrEmpty(lastInitError) ? "Ad provider initialization failed." : lastInitError, false); return; }
+                    if (!ok)
+                    {
+                        Complete(request, initTimedOut ? AdResultCode.Timeout : AdResultCode.Failed, string.IsNullOrEmpty(lastInitError) ? "Ad provider initialization failed." : lastInitError, false);
+                        return;
+                    }
                     ContinueShow(request, provider, rewarded, cooldownSeconds);
                 });
                 return;
@@ -722,11 +773,12 @@ namespace Ghomash.GameKit
             return clock.UtcNowTicks - last < cooldownSeconds * TimeSpan.TicksPerSecond;
         }
 
-        /// <summary>Checks pending timeouts using the injected clock. Called every frame and directly by tests.</summary>
+        /// <summary>Checks pending timeouts and initialization timeout using the injected clock. Called every frame and directly by tests.</summary>
         public void Tick()
         {
-            if (pending.Count == 0) return;
             long now = clock.UtcNowTicks;
+            if (initInProgress && initDeadlineUtcTicks > 0L && now >= initDeadlineUtcTicks) TimeoutInitialization();
+            if (pending.Count == 0) return;
             PendingAd[] copy = pending.ToArray();
             for (int i = 0; i < copy.Length; i++)
             {
@@ -737,10 +789,14 @@ namespace Ghomash.GameKit
                     request.timedOut = true;
                     Complete(request, AdResultCode.Timeout, "Ad timed out waiting for the provider callback.", false);
                 }
+                else if (initFailed && !initInProgress)
+                {
+                    Complete(request, initTimedOut ? AdResultCode.Timeout : AdResultCode.Failed, string.IsNullOrEmpty(lastInitError) ? "Ad provider initialization failed." : lastInitError, false);
+                }
             }
         }
 
-        private void Update() { if (pending.Count > 0) Tick(); }
+        private void Update() { if (pending.Count > 0 || initInProgress) Tick(); }
 
         public AdStatus GetStatus(AdFormat format, string placementId)
         {

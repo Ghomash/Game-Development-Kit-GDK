@@ -1,12 +1,12 @@
 {
     "stage": "stage14",
     "title": "Stage 14 Monetization & Ad Provider Architecture",
-    "executedUtc": "2026-12-19T18:25:55.0819710Z",
-    "passed": 34,
+    "executedUtc": "2026-12-19T19:39:54.1848745Z",
+    "passed": 47,
     "failed": 0,
     "failures": [],
     "notes": [
-        "Adivery adapter compiles against the verified local wrapper API (Adivery.Configure/Prepare*/Show/IsLoaded, AdiveryListener.IsRewarded, BannerAd). Native Android SDK dependency (com.adivery:sdk), AndroidManifest/gradle setup, real appId/placement ids and on-device ad rendering/reward callbacks were NOT added or tested. Production AdConfig_Production.asset is a placeholder and validates with missing_app_id until real credentials are provided. Banner scene-unload cleanup and async provider init were implemented but only Mock flows were exercised in Edit Mode."
+        "Adivery adapter compiles against the verified local wrapper API (Adivery.Configure/Prepare*/Show/IsLoaded, AdiveryListener.IsRewarded, BannerAd). Native Android SDK dependency (com.adivery:sdk), AndroidManifest/gradle setup, real appId/placement ids and on-device ad rendering/reward callbacks were NOT added or tested. Production AdConfig_Production.asset is a placeholder and validates with missing_app_id until real credentials are provided. Stage 14 Editor validation menu writes Stage14_AdValidationReport.json. Provider init success/failure/timeout, consent fail-closed, verified/idempotent reward callbacks, grant failure rollback/retry, late/duplicate callbacks, interstitial frequency caps/min interval/busy overlap, banner lifecycle and direct scene-unload cleanup handler, missing/unsupported provider fallback and Mock flows were exercised in Edit Mode; actual Unity sceneUnloaded events, Play Mode, Android native runtime and real ad rendering remain unverified."
     ],
     "adiveryNativeSdkInstalled": false,
     "adiveryDeviceTested": false

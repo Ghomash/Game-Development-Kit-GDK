@@ -46,7 +46,7 @@ namespace Ghomash.GameKit.Editor
         private static readonly string[] RequiredReports =
         {
             "Stage08_ProgressionReport.json", "Stage09_MissionsAchievementsReport.json", "Stage10_TutorialDialogueLocalizationReport.json",
-            "Stage11_UIFlowSceneManagementReport.json", "Stage12_AudioFeedbackPerformanceReport.json", "Stage13_AnalyticsConsentRemoteLiveOpsReport.json",
+            "Stage11_UIFlowSceneManagementReport.json", "Stage12_AudioFeedbackPerformanceReport.json", "Stage13_AnalyticsRemoteConfigLiveOpsReport.json",
             "Stage14_MonetizationAdsReport.json", "Stage15_AssetIntelligenceReport.json", "Stage16_GameBuilderReport.json"
         };
 
