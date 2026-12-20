@@ -155,3 +155,13 @@ AI Gateway نقطه ورود عملیاتی عامل به ابزارهای Edito
 ## ۱۱. Visual Intelligence V3 (Phase 5–6)
 
 برای جستجوی چندزبانه، رنگ و رتبه‌بندی ابتدا Retrieval.md را بخوان و visual_search.py را اجرا کن. نتیجه فقط Candidate است؛ نقش واقعی را با Validate Last Search و Gateway کنترل کن. برای تحویل گرافیک QualityGate.md را اجرا کن؛ اسکرین‌شات Play Mode واقعی و بازبینی صریح لازم است. Mockup یا VLM جایگزین تست و تأیید نیست. بعد از هر اصلاح، Capture جدید بگیر. Skill پروژه: Assets/GDK/Skills/GDK/visual-intelligence/SKILL.md.
+
+
+## ۱۲. Local Asset Intelligence Engine
+
+برای تحلیل انتخابی پوشه‌ها در Unity از Local Asset Analyzer و مستند LocalAssetEngine.md استفاده کن. نام فایل، مسیر، نام/نوع پکیج و اطلاعات فنی واقعی با پیش‌نمایش به Ollama محلی ارسال می‌شوند. برای جست‌وجوی تحلیل‌ها از python Tools/VisualIntelligence/local_asset_engine.py search --query "..." استفاده کن؛ get با GUID:local ID و groups برای گروه‌بندی. خروجی مدل استنباطی و تأییدنشده است؛ نقش و کاربرد را با Gateway و اجرای واقعی بررسی کن. محدوده پوشه‌های انتخابی کاربر را گسترش نده.
+
+
+## ۱۳. Local Asset Intelligence V2 (current)
+
+برای کار با بانک دانش بصری ابتدا LocalAssetEngineV2.md و Skill visual-intelligence را بخوان. از local_asset_v2.py search --query "..." --include-v3 برای جستجوی مشترک و get --key برای اطلاعات استفاده کن. global catalog با آخرین scope تحلیل فرق دارد؛ پوشه خارج scope را تحلیل نکن. مدل محلی فقط شواهد بصری و زمینه‌ای پیشنهاد می‌دهد؛ نتیجه و review هرگز جایگزین Gateway یا تست Play Mode نیست. برای MCP محلی از gdk_asset_gateway.py serve استفاده کن؛ get_preview تنها در صورت مجاز بودن ارسال تصویر به کلاینت. برای نقش واقعی، gdk_asset_gateway.py prepare با کلید و template/role سپس Unity Validate Last Search. هیچ فرآیند ساخت یا تغییر خودکار صحنه توسط MCP فعال نیست.

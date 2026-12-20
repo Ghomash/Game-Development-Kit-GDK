@@ -14,6 +14,8 @@
 8. Phase 5: [Retrieval.md](Retrieval.md) explains multilingual retrieval, palette matching, optional text embeddings and live Gateway validation.
 9. Phase 6: [QualityGate.md](QualityGate.md) explains actual Play Mode captures, evidence checks, advisory review and iteration. Unity execution is pending.
 
+10. Local Asset Intelligence V2: [LocalAssetEngineV2.md](LocalAssetEngineV2.md) — cumulative catalog, persistent jobs, adaptive analysis, hybrid search, reviews and local MCP. [V1 reference](LocalAssetEngine.md).
+
 ## Files
 
 | File | Meaning |

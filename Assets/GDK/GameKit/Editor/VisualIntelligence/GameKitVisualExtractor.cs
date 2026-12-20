@@ -12,7 +12,7 @@ using Object = UnityEngine.Object;
 namespace Ghomash.GameKit.Editor
 {
     // Sidecar extraction: never modifies vendor imports, AssetCatalog, scenes or materials on disk.
-    public static class GameKitVisualExtractor
+    public static partial class GameKitVisualExtractor
     {
         const string Catalog = "Assets/GDK/Documentation/PackageDocs/VisualIntelligence";
         const string Output = "Library/GDKVisualIntelligence/unity";
