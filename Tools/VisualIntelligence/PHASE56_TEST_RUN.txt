@@ -1,0 +1,39 @@
+test_layout_mockups (test_phase34.Phase34Tests.test_layout_mockups) ... ok
+test_model_schema_and_motion_gate (test_phase34.Phase34Tests.test_model_schema_and_motion_gate) ... ok
+test_pixels_alpha (test_phase34.Phase34Tests.test_pixels_alpha) ... /workspace/scratch/6c332cf081ec/GDK/Tools/VisualIntelligence/visual_vision.py:46: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  visible=[(r,g,b) for r,g,b,a in rgba.getdata() if a>=32]
+ok
+test_provider_payloads_on_loopback_stub (test_phase34.Phase34Tests.test_provider_payloads_on_loopback_stub) ... ok
+test_recipe_counts_and_source_references (test_phase34.Phase34Tests.test_recipe_counts_and_source_references) ... ok
+test_recipe_invalid_reference (test_phase34.Phase34Tests.test_recipe_invalid_reference) ... ok
+test_remote_requires_opt_in (test_phase34.Phase34Tests.test_remote_requires_opt_in) ... ok
+test_sample_observations_provenance (test_phase34.Phase34Tests.test_sample_observations_provenance) ... ok
+test_source_stale_and_prefab_without_render (test_phase34.Phase34Tests.test_source_stale_and_prefab_without_render) ... ok
+test_error_not_waivable (test_phase56.Gate.test_error_not_waivable) ... /workspace/scratch/6c332cf081ec/GDK/Tools/VisualIntelligence/visual_quality.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px=list(im.getdata()); mag=sum(r>=210 and b>=180 and g<=75 and r-g>=130 and b-g>=100 for r,g,b in px)/len(px)
+ok
+test_missing_receipt (test_phase56.Gate.test_missing_receipt) ... ok
+test_mockup_never_runtime (test_phase56.Gate.test_mockup_never_runtime) ... ok
+test_provider_loopback (test_phase56.Gate.test_provider_loopback) ... ok
+test_review_pass (test_phase56.Gate.test_review_pass) ... ok
+test_review_required (test_phase56.Gate.test_review_required) ... ok
+test_stale_scene (test_phase56.Gate.test_stale_scene) ... ok
+test_tampered_frame (test_phase56.Gate.test_tampered_frame) ... ok
+test_warning_requires_explicit_review (test_phase56.Gate.test_warning_requires_explicit_review) ... ok
+test_wrong_review (test_phase56.Gate.test_wrong_review) ... ok
+test_benchmark (test_phase56.Retrieval.test_benchmark) ... ok
+test_color_evidence (test_phase56.Retrieval.test_color_evidence) ... ok
+test_context_isolation (test_phase56.Retrieval.test_context_isolation) ... ok
+test_exclude_reference (test_phase56.Retrieval.test_exclude_reference) ... ok
+test_no_match (test_phase56.Retrieval.test_no_match) ... ok
+test_reference_palette (test_phase56.Retrieval.test_reference_palette) ... ok
+test_role_excludes_recipes (test_phase56.Retrieval.test_role_excludes_recipes) ... ok
+test_atlas_tiles_identity (test_visual_intelligence.VisualTests.test_atlas_tiles_identity) ... ok
+test_roles_and_reference_exclusion (test_visual_intelligence.VisualTests.test_roles_and_reference_exclusion) ... ok
+test_shader_sweeps_and_dependencies (test_visual_intelligence.VisualTests.test_shader_sweeps_and_dependencies) ... ok
+test_snapshot_identity_and_hashes (test_visual_intelligence.VisualTests.test_snapshot_identity_and_hashes) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 2.974s
+
+OK

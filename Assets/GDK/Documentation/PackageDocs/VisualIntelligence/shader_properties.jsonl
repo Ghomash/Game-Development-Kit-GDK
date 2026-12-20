@@ -1,0 +1,180 @@
+{"default_source": "\"white\" {}", "label": "Main Texture", "name": "_MainTex", "type": "2D"}
+{"default_source": "(1,1,1,1)", "label": "Main Color", "name": "_Color", "type": "Color"}
+{"default_source": "1", "label": "General Alpha", "name": "_Alpha", "range": [0.0, 1.0], "type": "Range(0,1)"}
+{"default_source": "(1,1,1,1)", "label": "Glow Color", "name": "_GlowColor", "type": "Color"}
+{"default_source": "10", "label": "Glow Color Intensity", "name": "_Glow", "range": [0.0, 100.0], "type": "Range(0,100)"}
+{"default_source": "1", "label": "Global Glow Intensity", "name": "_GlowGlobal", "range": [1.0, 100.0], "type": "Range(1,100)"}
+{"default_source": "\"white\" {}", "label": "Glow Texture", "name": "_GlowTex", "type": "2D"}
+{"default_source": "\"white\" {}", "label": "Fade Texture", "name": "_FadeTex", "type": "2D"}
+{"default_source": "-0.1", "label": "Fade Amount", "name": "_FadeAmount", "range": [-0.1, 1.0], "type": "Range(-0.1,1)"}
+{"default_source": "0.025", "label": "Fade Burn Width", "name": "_FadeBurnWidth", "range": [0.0, 1.0], "type": "Range(0,1)"}
+{"default_source": "0.075", "label": "Burn Transition", "name": "_FadeBurnTransition", "range": [0.01, 0.5], "type": "Range(0.01,0.5)"}
+{"default_source": "(1,1,0,1)", "label": "Fade Burn Color", "name": "_FadeBurnColor", "type": "Color"}
+{"default_source": "\"white\" {}", "label": "Fade Burn Texture", "name": "_FadeBurnTex", "type": "2D"}
+{"default_source": "2", "label": "Fade Burn Glow", "name": "_FadeBurnGlow", "range": [1.0, 250.0], "type": "Range(1,250)"}
+{"default_source": "(1,1,1,1)", "label": "Outline Base Color", "name": "_OutlineColor", "type": "Color"}
+{"default_source": "1", "label": "Outline Base Alpha", "name": "_OutlineAlpha", "range": [0.0, 1.0], "type": "Range(0,1)"}
+{"default_source": "1.5", "label": "Outline Base Glow", "name": "_OutlineGlow", "range": [1.0, 100.0], "type": "Range(1,100)"}
+{"default_source": "0.004", "label": "Outline Base Width", "name": "_OutlineWidth", "range": [0.0, 0.2], "type": "Range(0,0.2)"}
+{"default_source": "1", "label": "Outline Base Pixel Width", "name": "_OutlinePixelWidth", "type": "Int"}
+{"default_source": "\"white\" {}", "label": "Outline Texture", "name": "_OutlineTex", "type": "2D"}
+{"default_source": "10", "label": "Texture scroll speed X", "name": "_OutlineTexXSpeed", "range": [-50.0, 50.0], "type": "Range(-50,50)"}
+{"default_source": "0", "label": "Texture scroll speed Y", "name": "_OutlineTexYSpeed", "range": [-50.0, 50.0], "type": "Range(-50,50)"}
+{"default_source": "\"white\" {}", "label": "Outline Distortion Texture", "name": "_OutlineDistortTex", "type": "2D"}
+{"default_source": "0.5", "label": "Outline Distortion Amount", "name": "_OutlineDistortAmount", "range": [0.0, 2.0], "type": "Range(0,2)"}
+{"default_source": "5", "label": "Distortion scroll speed X", "name": "_OutlineDistortTexXSpeed", "range": [-50.0, 50.0], "type": "Range(-50,50)"}
+{"default_source": "5", "label": "Distortion scroll speed Y", "name": "_OutlineDistortTexYSpeed", "range": [-50.0, 50.0], "type": "Range(-50,50)"}
+{"default_source": "(1, 1, 1, 1)", "label": "Color", "name": "_AlphaOutlineColor", "type": "Color"}
+{"default_source": "5", "label": "Outline Glow", "name": "_AlphaOutlineGlow", "range": [1.0, 100.0], "type": "Range(1,100)"}
+{"default_source": "1", "label": "Power", "name": "_AlphaOutlinePower", "range": [0.0, 5.0], "type": "Range(0, 5)"}
+{"default_source": "0", "label": "Min Alpha", "name": "_AlphaOutlineMinAlpha", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "1", "label": "Blend", "name": "_AlphaOutlineBlend", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "1", "label": "Gradient Blend", "name": "_GradBlend", "range": [0.0, 1.0], "type": "Range(0,1)"}
+{"default_source": "(1,0,0,1)", "label": "Top Color", "name": "_GradTopLeftCol", "type": "Color"}
+{"default_source": "(1, 1, 0, 1)", "label": "Top Color 2", "name": "_GradTopRightCol", "type": "Color"}
+{"default_source": "(0,0,1,1)", "label": "Bot Color", "name": "_GradBotLeftCol", "type": "Color"}
+{"default_source": "(0, 1, 0, 1)", "label": "Bot Color 2", "name": "_GradBotRightCol", "type": "Color"}
+{"default_source": "\"black\" {}", "label": "Color Swap Texture", "name": "_ColorSwapTex", "type": "2D"}
+{"default_source": "(1,1,1,1)", "label": "Red Channel", "name": "_ColorSwapRed", "type": "Color"}
+{"default_source": "0.5", "label": "Red luminosity", "name": "_ColorSwapRedLuminosity", "range": [-1.0, 1.0], "type": "Range(-1,1)"}
+{"default_source": "(1,1,1,1)", "label": "Green Channel", "name": "_ColorSwapGreen", "type": "Color"}
+{"default_source": "0.5", "label": "Green luminosity", "name": "_ColorSwapGreenLuminosity", "range": [-1.0, 1.0], "type": "Range(-1,1)"}
+{"default_source": "(1,1,1,1)", "label": "Blue Channel", "name": "_ColorSwapBlue", "type": "Color"}
+{"default_source": "0.5", "label": "Blue luminosity", "name": "_ColorSwapBlueLuminosity", "range": [-1.0, 1.0], "type": "Range(-1,1)"}
+{"default_source": "180", "label": "Hue Shift", "name": "_HsvShift", "range": [0.0, 360.0], "type": "Range(0, 360)"}
+{"default_source": "1", "label": "Saturation", "name": "_HsvSaturation", "range": [0.0, 2.0], "type": "Range(0, 2)"}
+{"default_source": "1", "label": "Brightness", "name": "_HsvBright", "range": [0.0, 2.0], "type": "Range(0, 2)"}
+{"default_source": "(1,1,1,1)", "label": "Hit Effect Color", "name": "_HitEffectColor", "type": "Color"}
+{"default_source": "5", "label": "Glow Intensity", "name": "_HitEffectGlow", "range": [1.0, 100.0], "type": "Range(1,100)"}
+{"default_source": "1", "label": "Hit Effect Blend", "name": "_HitEffectBlend", "range": [0.0, 1.0], "type": "Range(0,1)"}
+{"default_source": "1", "label": "Negative Amount", "name": "_NegativeAmount", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "32", "label": "Pixelate size", "name": "_PixelateSize", "range": [4.0, 512.0], "type": "Range(4,512)"}
+{"default_source": "\"white\" {}", "label": "Color ramp Texture", "name": "_ColorRampTex", "type": "2D"}
+{"default_source": "0", "label": "Color ramp luminosity", "name": "_ColorRampLuminosity", "range": [-1.0, 1.0], "type": "Range(-1,1)"}
+{"default_source": "0", "label": "Affects everything?", "name": "_ColorRampOutline", "type": "float"}
+{"default_source": "0", "label": "Greyscale luminosity", "name": "_GreyscaleLuminosity", "range": [-1.0, 1.0], "type": "Range(-1,1)"}
+{"default_source": "0", "label": "Affects everything?", "name": "_GreyscaleOutline", "type": "float"}
+{"default_source": "(1,1,1,1)", "label": "Greyscale Tint Color", "name": "_GreyscaleTintColor", "type": "Color"}
+{"default_source": "8", "label": "Number of Colors", "name": "_PosterizeNumColors", "range": [0.0, 100.0], "type": "Range(0,100)"}
+{"default_source": "0.75", "label": "Posterize Amount", "name": "_PosterizeGamma", "range": [0.1, 10.0], "type": "Range(0.1,10)"}
+{"default_source": "0", "label": "Affects everything?", "name": "_PosterizeOutline", "type": "float"}
+{"default_source": "10", "label": "Blur Intensity", "name": "_BlurIntensity", "range": [0.0, 100.0], "type": "Range(0,100)"}
+{"default_source": "0", "label": "Blur is Low Res?", "name": "_BlurHD", "type": "float"}
+{"default_source": "0.1", "label": "Motion Blur Angle", "name": "_MotionBlurAngle", "range": [-1.0, 1.0], "type": "Range(-1, 1)"}
+{"default_source": "1.25", "label": "Motion Blur Distance", "name": "_MotionBlurDist", "range": [-3.0, 3.0], "type": "Range(-3, 3)"}
+{"default_source": "1", "label": "Ghost Color Boost", "name": "_GhostColorBoost", "range": [0.0, 5.0], "type": "Range(0,5)"}
+{"default_source": "0", "label": "Ghost Transparency", "name": "_GhostTransparency", "range": [0.0, 1.0], "type": "Range(0,1)"}
+{"default_source": "(1,0,0,1)", "label": "Inner Outline Color", "name": "_InnerOutlineColor", "type": "Color"}
+{"default_source": "1", "label": "Outline Thickness", "name": "_InnerOutlineThickness", "range": [0.0, 3.0], "type": "Range(0,3)"}
+{"default_source": "1", "label": "Inner Outline Alpha", "name": "_InnerOutlineAlpha", "range": [0.0, 1.0], "type": "Range(0,1)"}
+{"default_source": "4", "label": "Inner Outline Glow", "name": "_InnerOutlineGlow", "range": [1.0, 250.0], "type": "Range(1,250)"}
+{"default_source": "0.25", "label": "Alpha cutoff value", "name": "_AlphaCutoffValue", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "0", "label": "Only render outline?", "name": "_OnlyOutline", "type": "float"}
+{"default_source": "0", "label": "Only render inner outline?", "name": "_OnlyInnerOutline", "type": "float"}
+{"default_source": "0.1", "label": "Stripes Amount", "name": "_HologramStripesAmount", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "0.0", "label": "Unchanged Amount", "name": "_HologramUnmodAmount", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "4.5", "label": "Stripes Speed", "name": "_HologramStripesSpeed", "range": [-20.0, 20.0], "type": "Range(-20, 20)"}
+{"default_source": "0.1", "label": "Min Alpha", "name": "_HologramMinAlpha", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "0.75", "label": "Max Alpha", "name": "_HologramMaxAlpha", "range": [0.0, 100.0], "type": "Range(0, 100)"}
+{"default_source": "1", "label": "ChromAberr Amount", "name": "_ChromAberrAmount", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "0.4", "label": "ChromAberr Alpha", "name": "_ChromAberrAlpha", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "3", "label": "Glitch Amount", "name": "_GlitchAmount", "range": [0.0, 20.0], "type": "Range(0, 20)"}
+{"default_source": "0.05", "label": "Flicker Percent", "name": "_FlickerPercent", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "0.2", "label": "Flicker Frequency", "name": "_FlickerFreq", "range": [0.0, 5.0], "type": "Range(0, 5)"}
+{"default_source": "0", "label": "Flicker Alpha", "name": "_FlickerAlpha", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "0.1", "label": "Shadow X Axis", "name": "_ShadowX", "range": [-0.5, 0.5], "type": "Range(-0.5, 0.5)"}
+{"default_source": "-0.05", "label": "Shadow Y Axis", "name": "_ShadowY", "range": [-0.5, 0.5], "type": "Range(-0.5, 0.5)"}
+{"default_source": "0.5", "label": "Shadow Alpha", "name": "_ShadowAlpha", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "(0, 0, 0, 1)", "label": "Shadow Color", "name": "_ShadowColor", "type": "Color"}
+{"default_source": "10", "label": "Hand Drawn Amount", "name": "_HandDrawnAmount", "range": [0.0, 20.0], "type": "Range(0, 20)"}
+{"default_source": "5", "label": "Hand Drawn Speed", "name": "_HandDrawnSpeed", "range": [1.0, 15.0], "type": "Range(1, 15)"}
+{"default_source": "2", "label": "Speed", "name": "_GrassSpeed", "range": [0.0, 50.0], "type": "Range(0,50)"}
+{"default_source": "20", "label": "Bend amount", "name": "_GrassWind", "range": [0.0, 50.0], "type": "Range(0,50)"}
+{"default_source": "0", "label": "Manually animated?", "name": "_GrassManualToggle", "type": "float"}
+{"default_source": "1", "label": "Manual Anim Value", "name": "_GrassManualAnim", "range": [-1.0, 1.0], "type": "Range(-1,1)"}
+{"default_source": "7", "label": "Wave Amount", "name": "_WaveAmount", "range": [0.0, 25.0], "type": "Range(0, 25)"}
+{"default_source": "10", "label": "Wave Speed", "name": "_WaveSpeed", "range": [0.0, 25.0], "type": "Range(0, 25)"}
+{"default_source": "7.5", "label": "Wave Strength", "name": "_WaveStrength", "range": [0.0, 25.0], "type": "Range(0, 25)"}
+{"default_source": "0", "label": "Wave X Axis", "name": "_WaveX", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "0.5", "label": "Wave Y Axis", "name": "_WaveY", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "1", "label": "Rect Size", "name": "_RectSize", "range": [1.0, 4.0], "type": "Range(1, 4)"}
+{"default_source": "0", "label": "X axis", "name": "_OffsetUvX", "range": [-1.0, 1.0], "type": "Range(-1, 1)"}
+{"default_source": "0", "label": "Y axis", "name": "_OffsetUvY", "range": [-1.0, 1.0], "type": "Range(-1, 1)"}
+{"default_source": "0", "label": "Clipping Left", "name": "_ClipUvLeft", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "0", "label": "Clipping Right", "name": "_ClipUvRight", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "0", "label": "Clipping Up", "name": "_ClipUvUp", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "0", "label": "Clipping Down", "name": "_ClipUvDown", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "1", "label": "Speed X Axis", "name": "_TextureScrollXSpeed", "range": [-5.0, 5.0], "type": "Range(-5, 5)"}
+{"default_source": "0", "label": "Speed Y Axis", "name": "_TextureScrollYSpeed", "range": [-5.0, 5.0], "type": "Range(-5, 5)"}
+{"default_source": "0.5", "label": "Zoom Amount", "name": "_ZoomUvAmount", "range": [0.1, 5.0], "type": "Range(0.1, 5)"}
+{"default_source": "\"white\" {}", "label": "Distortion Texture", "name": "_DistortTex", "type": "2D"}
+{"default_source": "0.5", "label": "Distortion Amount", "name": "_DistortAmount", "range": [0.0, 2.0], "type": "Range(0,2)"}
+{"default_source": "5", "label": "Scroll speed X", "name": "_DistortTexXSpeed", "range": [-50.0, 50.0], "type": "Range(-50,50)"}
+{"default_source": "5", "label": "Scroll speed Y", "name": "_DistortTexYSpeed", "range": [-50.0, 50.0], "type": "Range(-50,50)"}
+{"default_source": "1", "label": "Twist Amount", "name": "_TwistUvAmount", "range": [0.0, 3.1416], "type": "Range(0, 3.1416)"}
+{"default_source": "0.5", "label": "Twist Pos X Axis", "name": "_TwistUvPosX", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "0.5", "label": "Twist Pos Y Axis", "name": "_TwistUvPosY", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "0.75", "label": "Twist Radius", "name": "_TwistUvRadius", "range": [0.0, 3.0], "type": "Range(0, 3)"}
+{"default_source": "0", "label": "Rotate Angle(radians)", "name": "_RotateUvAmount", "range": [0.0, 6.2831], "type": "Range(0, 6.2831)"}
+{"default_source": "0.35", "label": "Fish Eye Amount", "name": "_FishEyeUvAmount", "range": [0.0, 0.5], "type": "Range(0, 0.5)"}
+{"default_source": "0.35", "label": "Pinch Amount", "name": "_PinchUvAmount", "range": [0.0, 0.5], "type": "Range(0, 0.5)"}
+{"default_source": "2.5", "label": "Shake Speed", "name": "_ShakeUvSpeed", "range": [0.0, 20.0], "type": "Range(0, 20)"}
+{"default_source": "1.5", "label": "X Multiplier", "name": "_ShakeUvX", "range": [0.0, 5.0], "type": "Range(0, 5)"}
+{"default_source": "1", "label": "Y Multiplier", "name": "_ShakeUvY", "range": [0.0, 5.0], "type": "Range(0, 5)"}
+{"default_source": "0.25", "label": "Tolerance", "name": "_ColorChangeTolerance", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "(1, 0, 0, 1)", "label": "Color to change", "name": "_ColorChangeTarget", "type": "Color"}
+{"default_source": "(1, 1, 0, 1)", "label": "New Color", "name": "_ColorChangeNewCol", "type": "Color"}
+{"default_source": "0.0", "label": "New Color Luminosity", "name": "_ColorChangeLuminosity", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "0.7", "label": "Wave Strength", "name": "_RoundWaveStrength", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "2", "label": "Wave Speed", "name": "_RoundWaveSpeed", "range": [0.0, 5.0], "type": "Range(0, 5)"}
+{"default_source": "0", "label": "Billboard on both axis?", "name": "_BillboardY", "type": "float"}
+{"default_source": "0.0", "label": "Depth Write", "name": "_ZWrite", "type": "Float"}
+{"default_source": "5", "label": "SrcMode", "name": "_MySrcMode", "type": "Float"}
+{"default_source": "10", "label": "DstMode", "name": "_MyDstMode", "type": "Float"}
+{"default_source": "(1,1,1,1)", "label": "Shine Color", "name": "_ShineColor", "type": "Color"}
+{"default_source": "0.5", "label": "Shine Location", "name": "_ShineLocation", "range": [0.0, 1.0], "type": "Range(0,1)"}
+{"default_source": "0", "label": "Rotate Angle(radians)", "name": "_ShineRotate", "range": [0.0, 6.2831], "type": "Range(0, 6.2831)"}
+{"default_source": "0.1", "label": "Shine Width", "name": "_ShineWidth", "range": [0.05, 1.0], "type": "Range(0.05,1)"}
+{"default_source": "1", "label": "Shine Glow", "name": "_ShineGlow", "range": [0.0, 100.0], "type": "Range(0,100)"}
+{"default_source": "\"white\" {}", "label": "Shine Mask", "name": "_ShineMask", "type": "2D"}
+{"default_source": "1", "label": "Glitch Size", "name": "_GlitchSize", "range": [0.25, 5.0], "type": "Range(0.25, 5)"}
+{"default_source": "(0,1,1,1)", "label": "Stripes Color", "name": "_HologramStripeColor", "type": "Color"}
+{"default_source": "1.2", "label": "Boost X axis", "name": "_GradBoostX", "range": [0.1, 5.0], "type": "Range(0.1, 5)"}
+{"default_source": "1.2", "label": "Boost Y axis", "name": "_GradBoostY", "range": [0.1, 5.0], "type": "Range(0.1, 5)"}
+{"default_source": "0", "label": "Radial Gradient?", "name": "_GradIsRadial", "type": "float"}
+{"default_source": "0.5", "label": "Round Threshold", "name": "_AlphaRoundThreshold", "range": [0.005, 1.0], "type": "Range(0.005, 1.0)"}
+{"default_source": "0.1", "label": "Radial Bend", "name": "_GrassRadialBend", "range": [0.0, 5.0], "type": "Range(0.0, 5.0)"}
+{"default_source": "0.25", "label": "Tolerance 2", "name": "_ColorChangeTolerance2", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "(1, 0, 0, 1)", "label": "Color to change 2", "name": "_ColorChangeTarget2", "type": "Color"}
+{"default_source": "(1, 1, 0, 1)", "label": "New Color 2", "name": "_ColorChangeNewCol2", "type": "Color"}
+{"default_source": "0.25", "label": "Tolerance 3", "name": "_ColorChangeTolerance3", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "(1, 0, 0, 1)", "label": "Color to change 3", "name": "_ColorChangeTarget3", "type": "Color"}
+{"default_source": "(1, 1, 0, 1)", "label": "New Color 3", "name": "_ColorChangeNewCol3", "type": "Color"}
+{"default_source": "1", "label": "Contrast", "name": "_Contrast", "range": [0.0, 6.0], "type": "Range(0, 6)"}
+{"default_source": "0", "label": "Brightness", "name": "_Brightness", "range": [-1.0, 1.0], "type": "Range(-1, 1)"}
+{"default_source": "1", "label": "Color Swap Blend", "name": "_ColorSwapBlend", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "1", "label": "Color Ramp Blend", "name": "_ColorRampBlend", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "1", "label": "Greyscale Blend", "name": "_GreyscaleBlend", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "1", "label": "Ghost Blend", "name": "_GhostBlend", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "1", "label": "Hologram Blend", "name": "_HologramBlend", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "\"white\" {}", "label": "Color ramp Gradient", "name": "_ColorRampTexGradient", "type": "2D"}
+{"default_source": "\"white\" {}", "label": "Overlay Texture", "name": "_OverlayTex", "type": "2D"}
+{"default_source": "(1, 1, 1, 1)", "label": "Overlay Color", "name": "_OverlayColor", "type": "Color"}
+{"default_source": "1", "label": "Overlay Glow", "name": "_OverlayGlow", "range": [0.0, 25.0], "type": "Range(0,25)"}
+{"default_source": "1", "label": "Overlay Blend", "name": "_OverlayBlend", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "90", "label": "Radial Start Angle", "name": "_RadialStartAngle", "range": [0.0, 360.0], "type": "Range(0, 360)"}
+{"default_source": "45", "label": "Radial Clip", "name": "_RadialClip", "range": [0.0, 360.0], "type": "Range(0, 360)"}
+{"default_source": "0", "label": "Radial Clip 2", "name": "_RadialClip2", "range": [0.0, 360.0], "type": "Range(0, 360)"}
+{"default_source": "0.025", "label": "Warp Strength", "name": "_WarpStrength", "range": [0.0, 0.1], "type": "Range(0, 0.1)"}
+{"default_source": "8", "label": "Warp Speed", "name": "_WarpSpeed", "range": [0.0, 25.0], "type": "Range(0, 25)"}
+{"default_source": "0.5", "label": "Warp Scale", "name": "_WarpScale", "range": [0.05, 3.0], "type": "Range(0.05, 3)"}
+{"default_source": "0.25", "label": "Speed X Axis", "name": "_OverlayTextureScrollXSpeed", "range": [-5.0, 5.0], "type": "Range(-5, 5)"}
+{"default_source": "0.25", "label": "Speed Y Axis", "name": "_OverlayTextureScrollYSpeed", "range": [-5.0, 5.0], "type": "Range(-5, 5)"}
+{"default_source": "4", "label": "Z Test Mode", "name": "_ZTestMode", "type": "Float"}
+{"default_source": "0", "label": "Culling Option", "name": "_CullingOption", "type": "float"}
+{"default_source": "0.0", "label": "_MinXUV", "name": "_MinXUV", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "1.0", "label": "_MaxXUV", "name": "_MaxXUV", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "0.0", "label": "_MinYUV", "name": "_MinYUV", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "1.0", "label": "_MaxYUV", "name": "_MaxYUV", "range": [0.0, 1.0], "type": "Range(0, 1)"}
+{"default_source": "0.0", "label": "_MaxYUV", "name": "_RandomSeed", "range": [0.0, 10000.0], "type": "Range(0, 10000)"}
+{"default_source": "6", "label": "Editor Drawers", "name": "_EditorDrawers", "type": "Int"}

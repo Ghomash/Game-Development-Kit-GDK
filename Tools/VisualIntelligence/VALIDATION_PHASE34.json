@@ -1,0 +1,39 @@
+{
+  "base_commit": "8ffcdbd1b2f6e507d4f7f2e607ca17927a902e11",
+  "prerequisite": "GDK V3 Phase 1\u20132",
+  "offline_tests": {
+    "passed": 13,
+    "failed": 0
+  },
+  "pixel_measurements": {
+    "mode": "offline_pixel_measurements",
+    "measured": 1053,
+    "by_kind": {
+      "sprite": 867,
+      "preview_reference": 64,
+      "vfx_dependency_texture": 122
+    },
+    "skipped": [],
+    "vision_model_calls": 0,
+    "algorithm_version": "3.1"
+  },
+  "assistant_visual_observations": 40,
+  "model_provider_test": "loopback stubs passed, actual VLM not run",
+  "source_plan": {
+    "skipped": 941,
+    "ready": 931
+  },
+  "recipes": {
+    "shader": 45,
+    "vfx": 42,
+    "ui": 25,
+    "cross": 30,
+    "total": 142
+  },
+  "components": 28,
+  "offline_ui_mockups": 25,
+  "unity_compile": "not_run",
+  "unity_recipe_build": "not_run",
+  "unity_play_mode": "not_run",
+  "android_performance": "not_run"
+}

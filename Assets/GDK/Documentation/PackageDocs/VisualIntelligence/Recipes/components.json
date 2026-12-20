@@ -1,0 +1,1225 @@
+{
+  "schema_version": 4,
+  "items": [
+    {
+      "name": "button_green",
+      "role_proposed": "primary_action",
+      "object_key": "cb37917483ee24fea8fab306393441e5:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/button_green.png",
+      "source_sha256": "bbb96c589d4368ad9460bf0d5a7fc0dd99e0b235bd7c0a25927441e8e9778e77",
+      "border_xyzw_v2": "28,0,27,0",
+      "measurements": {
+        "width": 55,
+        "height": 145,
+        "sampled_width": 55,
+        "sampled_height": 145,
+        "visible_fraction": 0.9576,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#50d010",
+            "fraction": 0.4436
+          },
+          {
+            "hex": "#30b030",
+            "fraction": 0.1693
+          },
+          {
+            "hex": "#101010",
+            "fraction": 0.1456
+          },
+          {
+            "hex": "#30b010",
+            "fraction": 0.1405
+          },
+          {
+            "hex": "#107050",
+            "fraction": 0.0479
+          }
+        ],
+        "mean_saturation": 0.8122
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "button_blue",
+      "role_proposed": "secondary_action",
+      "object_key": "6bbcba4e267be464998897741b81d508:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/button_blue.png",
+      "source_sha256": "e895ab0d0b66131b64c8375a7faa950c62d36f77873cae3022dd056a74d264e1",
+      "border_xyzw_v2": "28,0,27,0",
+      "measurements": {
+        "width": 55,
+        "height": 145,
+        "sampled_width": 55,
+        "sampled_height": 145,
+        "visible_fraction": 0.9577,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#1070d0",
+            "fraction": 0.4023
+          },
+          {
+            "hex": "#1070b0",
+            "fraction": 0.1733
+          },
+          {
+            "hex": "#101010",
+            "fraction": 0.1449
+          },
+          {
+            "hex": "#105090",
+            "fraction": 0.1138
+          },
+          {
+            "hex": "#1050b0",
+            "fraction": 0.1089
+          }
+        ],
+        "mean_saturation": 0.8619
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "button_red",
+      "role_proposed": "destructive_action",
+      "object_key": "681db73f19fb24efe843aad713eccb43:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/button_red.png",
+      "source_sha256": "170f74e6094f05eaaa254b007a9bd11e5545338522fd878c8af368892e14f69e",
+      "border_xyzw_v2": "27,0,28,0",
+      "measurements": {
+        "width": 55,
+        "height": 145,
+        "sampled_width": 55,
+        "sampled_height": 145,
+        "visible_fraction": 0.9576,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#f05050",
+            "fraction": 0.4025
+          },
+          {
+            "hex": "#d03030",
+            "fraction": 0.3492
+          },
+          {
+            "hex": "#101010",
+            "fraction": 0.145
+          },
+          {
+            "hex": "#901030",
+            "fraction": 0.0464
+          },
+          {
+            "hex": "#b03030",
+            "fraction": 0.0436
+          }
+        ],
+        "mean_saturation": 0.6561
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "button_gray",
+      "role_proposed": "disabled_candidate",
+      "object_key": "23d2f9d15f15a43c5bf2c57de1a27879:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/button_gray.png",
+      "source_sha256": "bd64d65e560c13788e322bfd8c5fb32dc8b7bece553c9f79c9da7591e48f8b7c",
+      "border_xyzw_v2": "28,0,27,0",
+      "measurements": {
+        "width": 55,
+        "height": 145,
+        "sampled_width": 55,
+        "sampled_height": 145,
+        "visible_fraction": 0.9577,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#909090",
+            "fraction": 0.3987
+          },
+          {
+            "hex": "#707070",
+            "fraction": 0.3212
+          },
+          {
+            "hex": "#101010",
+            "fraction": 0.1462
+          },
+          {
+            "hex": "#505050",
+            "fraction": 0.0482
+          },
+          {
+            "hex": "#705070",
+            "fraction": 0.0364
+          }
+        ],
+        "mean_saturation": 0.138
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "reward_icon_gold",
+      "role_proposed": "currency_icon",
+      "object_key": "b9d0300c581154c618942cb476c47985:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/reward_icon_gold.png",
+      "source_sha256": "7f9c25ae89a59a7a4b204d9f9822642b8fdc2d831d41034725d77004477438dd",
+      "border_xyzw_v2": "0,0,0,0",
+      "measurements": {
+        "width": 124,
+        "height": 130,
+        "sampled_width": 124,
+        "sampled_height": 130,
+        "visible_fraction": 0.7695,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#f0d010",
+            "fraction": 0.3888
+          },
+          {
+            "hex": "#f0b010",
+            "fraction": 0.1356
+          },
+          {
+            "hex": "#f0f030",
+            "fraction": 0.1308
+          },
+          {
+            "hex": "#101010",
+            "fraction": 0.1222
+          },
+          {
+            "hex": "#f0f0f0",
+            "fraction": 0.0736
+          }
+        ],
+        "mean_saturation": 0.744
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "reward_icon_gem",
+      "role_proposed": "reward_icon",
+      "object_key": "7a9d6fe905b52426ea2cbb0a0f1a9972:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/reward_icon_gem.png",
+      "source_sha256": "3aa015d318df5b62eb3b0f68b136dc7b43d5f9a246871a0d4d15f85972daa1e2",
+      "border_xyzw_v2": "0,0,0,0",
+      "measurements": {
+        "width": 124,
+        "height": 142,
+        "sampled_width": 124,
+        "sampled_height": 142,
+        "visible_fraction": 0.5971,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#f090f0",
+            "fraction": 0.2527
+          },
+          {
+            "hex": "#f010f0",
+            "fraction": 0.2077
+          },
+          {
+            "hex": "#d010f0",
+            "fraction": 0.1552
+          },
+          {
+            "hex": "#101010",
+            "fraction": 0.1424
+          },
+          {
+            "hex": "#f0f0f0",
+            "fraction": 0.1235
+          }
+        ],
+        "mean_saturation": 0.5983
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "reward_icon_chest",
+      "role_proposed": "reward_icon",
+      "object_key": "d14da694cce9b4c2b87ef9421a9bd459:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/reward_icon_chest.png",
+      "source_sha256": "e14ec979684a5541486aa6dc07ba2adc352419d4a169ddf5fe6344a5e17d850c",
+      "border_xyzw_v2": "0,0,0,0",
+      "measurements": {
+        "width": 142,
+        "height": 133,
+        "sampled_width": 142,
+        "sampled_height": 133,
+        "visible_fraction": 0.8842,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#f0b010",
+            "fraction": 0.2119
+          },
+          {
+            "hex": "#b05010",
+            "fraction": 0.1248
+          },
+          {
+            "hex": "#101010",
+            "fraction": 0.1095
+          },
+          {
+            "hex": "#d07010",
+            "fraction": 0.1028
+          },
+          {
+            "hex": "#d05010",
+            "fraction": 0.088
+          }
+        ],
+        "mean_saturation": 0.7731
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "reward_icon_energy",
+      "role_proposed": "energy_icon",
+      "object_key": "22bb5f5f739154e0581b8f1b535d6774:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/reward_icon_energy.png",
+      "source_sha256": "033a2cb958dd62d1a2e28f247c4a0bf59187863c2081c11f299efa0a1ea1448e",
+      "border_xyzw_v2": "0,0,0,0",
+      "measurements": {
+        "width": 105,
+        "height": 138,
+        "sampled_width": 105,
+        "sampled_height": 138,
+        "visible_fraction": 0.6914,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#70d010",
+            "fraction": 0.491
+          },
+          {
+            "hex": "#101010",
+            "fraction": 0.1582
+          },
+          {
+            "hex": "#70f010",
+            "fraction": 0.1059
+          },
+          {
+            "hex": "#309070",
+            "fraction": 0.1048
+          },
+          {
+            "hex": "#b0f030",
+            "fraction": 0.0541
+          }
+        ],
+        "mean_saturation": 0.7101
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "common_white_box",
+      "role_proposed": "content_panel",
+      "object_key": "75bcd0b7eff514a1b963792ac5ce380c:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/common_white_box.png",
+      "source_sha256": "d99ee15fe231f6158997930acc05fe2b866b746d444c8cc5d28b4ec630c30c9a",
+      "border_xyzw_v2": "5,5,5,5",
+      "measurements": {
+        "width": 10,
+        "height": 10,
+        "sampled_width": 10,
+        "sampled_height": 10,
+        "visible_fraction": 1.0,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#f0f0f0",
+            "fraction": 1.0
+          }
+        ],
+        "mean_saturation": 0.0
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "common_bg",
+      "role_proposed": "screen_background",
+      "object_key": "96274b6f4982041558dfdc5471747076:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/common_bg.png",
+      "source_sha256": "d8e230029a86d4dbebfb82506ba6da387c8e2042e32ae77f4283fc1db863f8ab",
+      "border_xyzw_v2": "2,0,2,0",
+      "measurements": {
+        "width": 4,
+        "height": 585,
+        "sampled_width": 2,
+        "sampled_height": 256,
+        "visible_fraction": 1.0,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "alpha_channel_present": false,
+        "palette_quantized": [
+          {
+            "hex": "#105090",
+            "fraction": 0.625
+          },
+          {
+            "hex": "#103070",
+            "fraction": 0.1445
+          },
+          {
+            "hex": "#105070",
+            "fraction": 0.1445
+          },
+          {
+            "hex": "#103050",
+            "fraction": 0.0859
+          }
+        ],
+        "mean_saturation": 0.9567
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "common_tab_bg",
+      "role_proposed": "tab_background",
+      "object_key": "1c72bf871f2614c4a8e129267b425912:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/common_tab_bg.png",
+      "source_sha256": "86643bce07219eee51832578db8de1c6dbe92417c7da381ef05aee8b10a56aaa",
+      "border_xyzw_v2": "14,22,14,14",
+      "measurements": {
+        "width": 28,
+        "height": 36,
+        "sampled_width": 28,
+        "sampled_height": 36,
+        "visible_fraction": 0.8929,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#103050",
+            "fraction": 0.7356
+          },
+          {
+            "hex": "#101010",
+            "fraction": 0.2489
+          },
+          {
+            "hex": "#101030",
+            "fraction": 0.0144
+          },
+          {
+            "hex": "#103030",
+            "fraction": 0.0011
+          }
+        ],
+        "mean_saturation": 0.7644
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "common_tab_focus",
+      "role_proposed": "tab_selected",
+      "object_key": "9f6ca5b28b1e34e2d8d7e51015e1a6f9:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/common_tab_focus.png",
+      "source_sha256": "3d8ac33cfeaafa74c068b4778306813535d296ed4a740ed16db24ca103fa3807",
+      "border_xyzw_v2": "11,0,10,0",
+      "measurements": {
+        "width": 21,
+        "height": 14,
+        "sampled_width": 21,
+        "sampled_height": 14,
+        "visible_fraction": 0.7891,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#f0f0f0",
+            "fraction": 0.8103
+          },
+          {
+            "hex": "#101010",
+            "fraction": 0.181
+          },
+          {
+            "hex": "#707070",
+            "fraction": 0.0086
+          }
+        ],
+        "mean_saturation": 0.0
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "character_lv_bar",
+      "role_proposed": "progress_fill",
+      "object_key": "34095737c59574ff3ae446c0c5e1e56f:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/character_lv_bar.png",
+      "source_sha256": "e2ff9053360553a23c800c7119906dcbcb7083348aa19fd4b2f9bc7610cc817e",
+      "border_xyzw_v2": "17,0,17,0",
+      "measurements": {
+        "width": 34,
+        "height": 63,
+        "sampled_width": 34,
+        "sampled_height": 63,
+        "visible_fraction": 0.9776,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#10d0f0",
+            "fraction": 0.4957
+          },
+          {
+            "hex": "#1090f0",
+            "fraction": 0.4871
+          },
+          {
+            "hex": "#10b0f0",
+            "fraction": 0.0172
+          }
+        ],
+        "mean_saturation": 1.0
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "checkbox_on",
+      "role_proposed": "selected_state",
+      "object_key": "558e1d0ef6ee24fee80dbf641857e8dc:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/checkbox_on.png",
+      "source_sha256": "fb5e428f0d37d1057d834742de68a82774ed41a058ad501955a98178466b105f",
+      "border_xyzw_v2": "0,0,0,0",
+      "measurements": {
+        "width": 84,
+        "height": 84,
+        "sampled_width": 84,
+        "sampled_height": 84,
+        "visible_fraction": 0.3149,
+        "visible_bbox_normalized": [
+          0.1548,
+          0.131,
+          0.8452,
+          0.9167
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#f09010",
+            "fraction": 0.4127
+          },
+          {
+            "hex": "#101010",
+            "fraction": 0.2862
+          },
+          {
+            "hex": "#f05010",
+            "fraction": 0.1157
+          },
+          {
+            "hex": "#f0b030",
+            "fraction": 0.0932
+          },
+          {
+            "hex": "#f0b010",
+            "fraction": 0.014
+          }
+        ],
+        "mean_saturation": 0.7142
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "checkbox_off",
+      "role_proposed": "unselected_state",
+      "object_key": "aa09dddc7c5f24d0983e3a6958f80a1c:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/checkbox_off.png",
+      "source_sha256": "e38c9151e1c77962b5bd38dafddfa5611e44e78077f6b45b597e29d9a288e2a9",
+      "border_xyzw_v2": "0,0,0,0",
+      "measurements": {
+        "width": 84,
+        "height": 84,
+        "sampled_width": 84,
+        "sampled_height": 84,
+        "visible_fraction": 0.9785,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#103070",
+            "fraction": 0.8957
+          },
+          {
+            "hex": "#101010",
+            "fraction": 0.091
+          },
+          {
+            "hex": "#103050",
+            "fraction": 0.0104
+          },
+          {
+            "hex": "#101030",
+            "fraction": 0.0029
+          }
+        ],
+        "mean_saturation": 0.897
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "top_status_bg_white",
+      "role_proposed": "status_panel",
+      "object_key": "3a057b166165546afb4bab7fbec93a29:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/top_status_bg_white.png",
+      "source_sha256": "eefede27fb2b9abee806b42987f929ec57ccce4e89e12d7c41c33442170f753b",
+      "border_xyzw_v2": "16,0,15,0",
+      "measurements": {
+        "width": 31,
+        "height": 64,
+        "sampled_width": 31,
+        "sampled_height": 64,
+        "visible_fraction": 0.9657,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#f0f0f0",
+            "fraction": 1.0
+          }
+        ],
+        "mean_saturation": 0.0
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "popup_btn_close",
+      "role_proposed": "close_icon",
+      "object_key": "4e9baab14e03b4b1c9219bb1a838f001:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Popup/popup_btn_close.png",
+      "source_sha256": "80b6570a1e9a78fdfcc58ae76e15d07a0ce3f4fce3a7ea26e7f1357275ee923e",
+      "border_xyzw_v2": "0,0,0,0",
+      "measurements": {
+        "width": 107,
+        "height": 103,
+        "sampled_width": 107,
+        "sampled_height": 103,
+        "visible_fraction": 0.9899,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#505070",
+            "fraction": 0.5797
+          },
+          {
+            "hex": "#101010",
+            "fraction": 0.189
+          },
+          {
+            "hex": "#f0f0f0",
+            "fraction": 0.1233
+          },
+          {
+            "hex": "#503050",
+            "fraction": 0.0826
+          },
+          {
+            "hex": "#505050",
+            "fraction": 0.0094
+          }
+        ],
+        "mean_saturation": 0.2163
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "time_icon",
+      "role_proposed": "time_icon",
+      "object_key": "46d84f4d841ad44fea3559615f6ed9d2:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/time_icon.png",
+      "source_sha256": "5e7ea03185a7336a350c9b9e283e3b055fab49d6375b19699d11db2f92641b4f",
+      "border_xyzw_v2": "0,0,0,0",
+      "measurements": {
+        "width": 61,
+        "height": 70,
+        "sampled_width": 61,
+        "sampled_height": 70,
+        "visible_fraction": 0.6913,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#f0f0f0",
+            "fraction": 0.5234
+          },
+          {
+            "hex": "#101010",
+            "fraction": 0.3764
+          },
+          {
+            "hex": "#303030",
+            "fraction": 0.0298
+          },
+          {
+            "hex": "#909090",
+            "fraction": 0.0196
+          },
+          {
+            "hex": "#d0d0d0",
+            "fraction": 0.019
+          }
+        ],
+        "mean_saturation": 0.0
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "common_info_btn",
+      "role_proposed": "info_icon",
+      "object_key": "6be115246fe9b40b8b37ad9f4e2be66a:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/common_info_btn.png",
+      "source_sha256": "01df6d43a0bacac184103eaf2d8bedceeef3d4303aa44185a21f1e168f3cb5b5",
+      "border_xyzw_v2": "0,0,0,0",
+      "measurements": {
+        "width": 65,
+        "height": 69,
+        "sampled_width": 65,
+        "sampled_height": 69,
+        "visible_fraction": 0.8123,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#f0f0f0",
+            "fraction": 0.3349
+          },
+          {
+            "hex": "#d0f0f0",
+            "fraction": 0.2366
+          },
+          {
+            "hex": "#101010",
+            "fraction": 0.1823
+          },
+          {
+            "hex": "#103070",
+            "fraction": 0.098
+          },
+          {
+            "hex": "#d0d0f0",
+            "fraction": 0.0774
+          }
+        ],
+        "mean_saturation": 0.1784
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "txt_input_field_n",
+      "role_proposed": "input_background",
+      "object_key": "1d48c180f78384887b54f3ce7bc8046f:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/txt_input_field_n.png",
+      "source_sha256": "0cc9f2244041d6d3b843d756c4f479471b85e2bdcb327ae3c15fef48b835f917",
+      "border_xyzw_v2": "25,30,25,27",
+      "measurements": {
+        "width": 50,
+        "height": 57,
+        "sampled_width": 50,
+        "sampled_height": 57,
+        "visible_fraction": 0.9116,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#f0f0f0",
+            "fraction": 0.6798
+          },
+          {
+            "hex": "#101010",
+            "fraction": 0.1363
+          },
+          {
+            "hex": "#90d0f0",
+            "fraction": 0.1324
+          },
+          {
+            "hex": "#d0f0f0",
+            "fraction": 0.0069
+          },
+          {
+            "hex": "#d0d0d0",
+            "fraction": 0.0062
+          }
+        ],
+        "mean_saturation": 0.0687
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "toast_popup_bg",
+      "role_proposed": "toast_background",
+      "object_key": "e544a06ddd05f42fd879ce1fbe06593c:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/toast_popup_bg.png",
+      "source_sha256": "bdd0b34ae761096b1d20ee1cb10b09d9abd9f1747c28dfd2f164975e6c793768",
+      "border_xyzw_v2": "0,34,0,2",
+      "measurements": {
+        "width": 4,
+        "height": 36,
+        "sampled_width": 4,
+        "sampled_height": 36,
+        "visible_fraction": 1.0,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#101010",
+            "fraction": 0.6389
+          },
+          {
+            "hex": "#505070",
+            "fraction": 0.25
+          },
+          {
+            "hex": "#707090",
+            "fraction": 0.1111
+          }
+        ],
+        "mean_saturation": 0.1149
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "top_status_icon_gold",
+      "role_proposed": "currency_icon",
+      "object_key": "33effd6735e414dc7b70ded5e8bb47f8:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/top_status_icon_gold.png",
+      "source_sha256": "f98099370a71e3ab9a7281b97a3263f005c22b9c575399e7b439f9d9ede05a9c",
+      "border_xyzw_v2": "0,0,0,0",
+      "measurements": {
+        "width": 76,
+        "height": 83,
+        "sampled_width": 76,
+        "sampled_height": 83,
+        "visible_fraction": 0.7819,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#f0d010",
+            "fraction": 0.3469
+          },
+          {
+            "hex": "#101010",
+            "fraction": 0.1995
+          },
+          {
+            "hex": "#f0b010",
+            "fraction": 0.1377
+          },
+          {
+            "hex": "#f0f030",
+            "fraction": 0.1097
+          },
+          {
+            "hex": "#f07010",
+            "fraction": 0.0596
+          }
+        ],
+        "mean_saturation": 0.6927
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "top_status_icon_gem",
+      "role_proposed": "currency_icon",
+      "object_key": "6d034811652a84633bc8c63d22ce5574:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/top_status_icon_gem.png",
+      "source_sha256": "908a62335bc64c5897a522bd4b563de20eb3daa2a97b1724cb9a16f9176cf416",
+      "border_xyzw_v2": "0,0,0,0",
+      "measurements": {
+        "width": 70,
+        "height": 84,
+        "sampled_width": 70,
+        "sampled_height": 84,
+        "visible_fraction": 0.6213,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#101010",
+            "fraction": 0.2409
+          },
+          {
+            "hex": "#f090f0",
+            "fraction": 0.2242
+          },
+          {
+            "hex": "#f010f0",
+            "fraction": 0.1815
+          },
+          {
+            "hex": "#d010f0",
+            "fraction": 0.1199
+          },
+          {
+            "hex": "#f0f0f0",
+            "fraction": 0.1092
+          }
+        ],
+        "mean_saturation": 0.5319
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "top_btn_icon_home",
+      "role_proposed": "home_icon",
+      "object_key": "8ce7d0e9cb5184e2298eedeb3266e9be:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/top_btn_icon_home.png",
+      "source_sha256": "c1a3784f2b0121dd9632d59c78ab7e587d1566add36cae36d666c4a81176832e",
+      "border_xyzw_v2": "0,0,0,0",
+      "measurements": {
+        "width": 64,
+        "height": 73,
+        "sampled_width": 64,
+        "sampled_height": 73,
+        "visible_fraction": 0.8193,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#f0f0f0",
+            "fraction": 0.7173
+          },
+          {
+            "hex": "#101010",
+            "fraction": 0.2482
+          },
+          {
+            "hex": "#909090",
+            "fraction": 0.0141
+          },
+          {
+            "hex": "#b0b0b0",
+            "fraction": 0.0057
+          },
+          {
+            "hex": "#303030",
+            "fraction": 0.0042
+          }
+        ],
+        "mean_saturation": 0.0399
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "top_btn_icon_back",
+      "role_proposed": "back_icon",
+      "object_key": "b78e1c94f1bcb42a7996ce616745e100:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/top_btn_icon_back.png",
+      "source_sha256": "250e6144344e8f7a150410a68f755ab663772e7d7cff950e9b0303027f3106c3",
+      "border_xyzw_v2": "0,0,0,0",
+      "measurements": {
+        "width": 48,
+        "height": 65,
+        "sampled_width": 48,
+        "sampled_height": 65,
+        "visible_fraction": 0.6554,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          1.0,
+          0.9846
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#f0f0f0",
+            "fraction": 0.621
+          },
+          {
+            "hex": "#101010",
+            "fraction": 0.3154
+          },
+          {
+            "hex": "#909090",
+            "fraction": 0.0132
+          },
+          {
+            "hex": "#b0b0b0",
+            "fraction": 0.0127
+          },
+          {
+            "hex": "#d0d0d0",
+            "fraction": 0.0103
+          }
+        ],
+        "mean_saturation": 0.0491
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "top_btn_icon_setting",
+      "role_proposed": "settings_icon",
+      "object_key": "d6cce558fcc344f4ea971d01b01edaa6:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/top_btn_icon_setting.png",
+      "source_sha256": "3886626b5c2a71eb80defbc61955b5931aa9dbcddebd24b51a1f4a4c62dada5b",
+      "border_xyzw_v2": "0,0,0,0",
+      "measurements": {
+        "width": 70,
+        "height": 76,
+        "sampled_width": 70,
+        "sampled_height": 76,
+        "visible_fraction": 0.7344,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          0.9857,
+          1.0
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#f0f0f0",
+            "fraction": 0.5091
+          },
+          {
+            "hex": "#101010",
+            "fraction": 0.4198
+          },
+          {
+            "hex": "#d0d0d0",
+            "fraction": 0.0133
+          },
+          {
+            "hex": "#909090",
+            "fraction": 0.0133
+          },
+          {
+            "hex": "#505050",
+            "fraction": 0.0128
+          }
+        ],
+        "mean_saturation": 0.0
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "reward_menu_bg",
+      "role_proposed": "item_card",
+      "object_key": "a4771f2cf68494470ab5d3d0bb83abad:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/reward_menu_bg.png",
+      "source_sha256": "0f97842a4e38338b2ff9e940d65b28a76607c0fce4f30fe70f984652ef711221",
+      "border_xyzw_v2": "28,44,28,29",
+      "measurements": {
+        "width": 56,
+        "height": 73,
+        "sampled_width": 56,
+        "sampled_height": 73,
+        "visible_fraction": 0.9168,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#103070",
+            "fraction": 0.6342
+          },
+          {
+            "hex": "#101010",
+            "fraction": 0.2145
+          },
+          {
+            "hex": "#103050",
+            "fraction": 0.1393
+          },
+          {
+            "hex": "#101030",
+            "fraction": 0.0117
+          },
+          {
+            "hex": "#101050",
+            "fraction": 0.0003
+          }
+        ],
+        "mean_saturation": 0.648
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    },
+    {
+      "name": "ribbon_bg_yellow",
+      "role_proposed": "reward_title",
+      "object_key": "03a52e934f88f4a699b498a51573c186:21300000",
+      "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Common/ribbon_bg_yellow.png",
+      "source_sha256": "874bdf918887e3ac8df8fa37e83572955d38d1c78f6208e06fe029429313423b",
+      "border_xyzw_v2": "160,0,159,0",
+      "measurements": {
+        "width": 319,
+        "height": 152,
+        "sampled_width": 256,
+        "sampled_height": 122,
+        "visible_fraction": 0.7945,
+        "visible_bbox_normalized": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "alpha_channel_present": true,
+        "palette_quantized": [
+          {
+            "hex": "#f0b010",
+            "fraction": 0.4144
+          },
+          {
+            "hex": "#f0d010",
+            "fraction": 0.2232
+          },
+          {
+            "hex": "#101010",
+            "fraction": 0.1241
+          },
+          {
+            "hex": "#f0f030",
+            "fraction": 0.0839
+          },
+          {
+            "hex": "#f09010",
+            "fraction": 0.0832
+          }
+        ],
+        "mean_saturation": 0.823
+      },
+      "component_evidence": "source_pixels_and_proposed_role_not_runtime_validated"
+    }
+  ]
+}

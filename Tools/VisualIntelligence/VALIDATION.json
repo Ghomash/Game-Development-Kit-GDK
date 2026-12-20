@@ -1,0 +1,27 @@
+{
+  "base_commit": "8ffcdbd1b2f6e507d4f7f2e607ca17927a902e11",
+  "offline_tests": {
+    "status": "passed",
+    "count": 4
+  },
+  "catalog_validation": {
+    "asset_keys": 1803,
+    "effect_keys": 69,
+    "duplicates": 0,
+    "shader_properties": 180,
+    "shader_variants": 7
+  },
+  "source_atlas": {
+    "count": 1053,
+    "sheets": 55,
+    "skipped": 0,
+    "by_category": {
+      "reference": 64,
+      "sprite": 867,
+      "vfx_texture": 122
+    }
+  },
+  "unity_compile": "not_run_editor_unavailable",
+  "unity_render": "not_run_editor_unavailable",
+  "android_performance": "not_run"
+}

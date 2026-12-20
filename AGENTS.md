@@ -140,3 +140,18 @@ AI Gateway نقطه ورود عملیاتی عامل به ابزارهای Edito
 - `unity status` → ستون‌های `port`، `state`، `project`، `version`، `pid`.
 - `unity pipeline editors` → `serverReachable`، `serverPort`، `pipelineVersion`، `safeMode`.
 - دستورهای دیگر: `unity open`، `unity close [--force]`، `unity command`، `unity projects info`، `unity recompile`.
+
+
+## ۹. Visual Intelligence V3 (Phase 1–2)
+
+برای انتخاب گرافیک از `Assets/GDK/Documentation/PackageDocs/VisualIntelligence/README.md` شروع کن. کاتالوگ JSONL مکمل AssetManifest است و GUID/local ID قبلی را حفظ می‌کند. ابتدا Gateway برای اعتبارسنجی نقش و هویت، سپس Visual Atlas برای مشاهده شواهد. ابزار Editor: `Ghomash.GameKit.Editor.GameKitVisualExtractor`. خروجی‌های رندر در `Library/GDKVisualIntelligence/` قرار دارند؛ وضعیت عدم اجرا یا شکست را پنهان نکن و تصویر مرجع را به جای Sprite تولیدی انتخاب نکن. دستور و محدودیت‌ها در Extraction.md هستند.
+
+
+## ۱۰. Visual Intelligence V3 (Phase 3–4)
+
+برای تحلیل مدلی از VisualIntelligence/VisionAnalysis.md و برای الگوهای ترکیبی از VisualIntelligence/RecipeLibrary.md استفاده کن (هر دو در PackageDocs). داده پیکسلی، مشاهده مدل، Recipe پیشنهادی و تست Unity را جدا نگه دار. ارسال تصویر به Provider خارجی فقط با انتخاب صریح کاربر. Recipe Builder در Editor خروجی جدید در Assets/GameKit/AI/VisualRecipes می‌سازد. VisualRecipePlayback فقط ارائه بصری است؛ اتصال UI، داده، EventSystem، GameKit و هدف SpriteRenderer را در Feature واقعی انجام بده. Recipeها در Unity هنوز اجرا نشده‌اند؛ جایگزین Gateway و Quality Gate نیستند.
+
+
+## ۱۱. Visual Intelligence V3 (Phase 5–6)
+
+برای جستجوی چندزبانه، رنگ و رتبه‌بندی ابتدا Retrieval.md را بخوان و visual_search.py را اجرا کن. نتیجه فقط Candidate است؛ نقش واقعی را با Validate Last Search و Gateway کنترل کن. برای تحویل گرافیک QualityGate.md را اجرا کن؛ اسکرین‌شات Play Mode واقعی و بازبینی صریح لازم است. Mockup یا VLM جایگزین تست و تأیید نیست. بعد از هر اصلاح، Capture جدید بگیر. Skill پروژه: Assets/GDK/Skills/GDK/visual-intelligence/SKILL.md.

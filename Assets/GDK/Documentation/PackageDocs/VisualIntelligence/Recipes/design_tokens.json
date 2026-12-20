@@ -1,0 +1,136 @@
+{
+  "schema_version": 4,
+  "reference_resolution_proposed": [
+    1080,
+    1920
+  ],
+  "spacing_px_proposed": [
+    8,
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "font_size_px_proposed": {
+    "caption": 28,
+    "body": 36,
+    "heading": 54,
+    "display": 72
+  },
+  "palette_source_samples": {
+    "primary_action": [
+      {
+        "hex": "#50d010",
+        "fraction": 0.4436
+      },
+      {
+        "hex": "#30b030",
+        "fraction": 0.1693
+      },
+      {
+        "hex": "#101010",
+        "fraction": 0.1456
+      },
+      {
+        "hex": "#30b010",
+        "fraction": 0.1405
+      },
+      {
+        "hex": "#107050",
+        "fraction": 0.0479
+      }
+    ],
+    "secondary_action": [
+      {
+        "hex": "#1070d0",
+        "fraction": 0.4023
+      },
+      {
+        "hex": "#1070b0",
+        "fraction": 0.1733
+      },
+      {
+        "hex": "#101010",
+        "fraction": 0.1449
+      },
+      {
+        "hex": "#105090",
+        "fraction": 0.1138
+      },
+      {
+        "hex": "#1050b0",
+        "fraction": 0.1089
+      }
+    ],
+    "destructive_action": [
+      {
+        "hex": "#f05050",
+        "fraction": 0.4025
+      },
+      {
+        "hex": "#d03030",
+        "fraction": 0.3492
+      },
+      {
+        "hex": "#101010",
+        "fraction": 0.145
+      },
+      {
+        "hex": "#901030",
+        "fraction": 0.0464
+      },
+      {
+        "hex": "#b03030",
+        "fraction": 0.0436
+      }
+    ],
+    "disabled_candidate": [
+      {
+        "hex": "#909090",
+        "fraction": 0.3987
+      },
+      {
+        "hex": "#707070",
+        "fraction": 0.3212
+      },
+      {
+        "hex": "#101010",
+        "fraction": 0.1462
+      },
+      {
+        "hex": "#505050",
+        "fraction": 0.0482
+      },
+      {
+        "hex": "#705070",
+        "fraction": 0.0364
+      }
+    ],
+    "content_panel": [
+      {
+        "hex": "#f0f0f0",
+        "fraction": 1.0
+      }
+    ],
+    "screen_background": [
+      {
+        "hex": "#105090",
+        "fraction": 0.625
+      },
+      {
+        "hex": "#103070",
+        "fraction": 0.1445
+      },
+      {
+        "hex": "#105070",
+        "fraction": 0.1445
+      },
+      {
+        "hex": "#103050",
+        "fraction": 0.0859
+      }
+    ]
+  },
+  "note": "Palette quantized from selected actual source PNG; tokens are proposed layout values, not extracted official design rules. Alpha/background affects final appearance. Use actual project font/RTL, target device and accessibility testing."
+}
