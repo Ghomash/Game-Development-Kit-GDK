@@ -1,0 +1,57 @@
+{
+  "version": "2.0.0",
+  "scale": {
+    "min": 1,
+    "max": 5,
+    "not_assessed": null
+  },
+  "criteria": [
+    {
+      "id": "player_promise_clarity",
+      "weight": 10
+    },
+    {
+      "id": "core_action_quality",
+      "weight": 15
+    },
+    {
+      "id": "agency_and_decisions",
+      "weight": 10
+    },
+    {
+      "id": "feedback_legibility",
+      "weight": 12
+    },
+    {
+      "id": "game_feel",
+      "weight": 12
+    },
+    {
+      "id": "motivation_and_meaning",
+      "weight": 10
+    },
+    {
+      "id": "pacing_and_challenge",
+      "weight": 10
+    },
+    {
+      "id": "ux_and_accessibility",
+      "weight": 8
+    },
+    {
+      "id": "variety_and_replay_value",
+      "weight": 5
+    },
+    {
+      "id": "technical_and_performance_quality",
+      "weight": 8
+    }
+  ],
+  "rules": [
+    "Do not invent a score without evidence.",
+    "Use Not Assessed when evidence is insufficient.",
+    "For scores below 4 include evidence, player consequence, and proposed test or correction.",
+    "Do not call weighted score a fun score.",
+    "Report coverage; do not silently treat missing values as zero."
+  ]
+}

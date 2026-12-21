@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GDK Player Feedback Event",
+  "type": "object",
+  "required": [
+    "id",
+    "meaning",
+    "trigger",
+    "priority",
+    "primaryCue",
+    "channels",
+    "accessibility",
+    "acceptance"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "meaning": {
+      "type": "string"
+    },
+    "trigger": {
+      "type": "string"
+    },
+    "priority": {
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "primaryCue": {
+      "type": "string"
+    },
+    "channels": {
+      "type": "object",
+      "properties": {
+        "visual": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "audio": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "haptic": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ui": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "camera": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "world": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "timing": {
+      "type": "object",
+      "properties": {
+        "onsetMs": {
+          "type": "number",
+          "minimum": 0
+        },
+        "durationMs": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cooldownMs": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "stackingPolicy": {
+      "type": "string"
+    },
+    "interruptPolicy": {
+      "type": "string"
+    },
+    "accessibility": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "performanceFallback": {
+      "type": "string"
+    },
+    "acceptance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

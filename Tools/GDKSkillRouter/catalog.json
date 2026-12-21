@@ -1,0 +1,2987 @@
+{
+  "schema": 1,
+  "sources": {
+    "awesome-gamedev-agent-skills": "verified",
+    "game-design-skills-bundle": "verified"
+  },
+  "entries": [
+    {
+      "id": "gdk:Assets/GDK/Skills/Community/unityskills-governance/SKILL.md",
+      "path": "Assets/GDK/Skills/Community/unityskills-governance/SKILL.md",
+      "source": "gdk",
+      "name": "gdk-unityskills-governance",
+      "description": "",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 492,
+      "sha256": "5eadb7884da56a4723ba20c9035e9589127747596c5ef74cb1d6fd661d83f121",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/GDK/ai-context-export/SKILL.md",
+      "path": "Assets/GDK/Skills/GDK/ai-context-export/SKILL.md",
+      "source": "gdk",
+      "name": "gdk-ai-context-export",
+      "description": "Export a structured project context for an AI agent or Unity MCP client",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 926,
+      "sha256": "dd070aff0292174050e852392880f950a2e69d4a1d0b332b107db07de0c1c3fe",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/GDK/asset-template-selection/SKILL.md",
+      "path": "Assets/GDK/Skills/GDK/asset-template-selection/SKILL.md",
+      "source": "gdk",
+      "name": "gdk-asset-template-selection",
+      "description": "",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 587,
+      "sha256": "e2b19982d08cc80eb5cb903dc4dc20cfab2fa05759bcb248e74b4f3fe9b23514",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/GDK/feel-feedback/SKILL.md",
+      "path": "Assets/GDK/Skills/GDK/feel-feedback/SKILL.md",
+      "source": "gdk",
+      "name": "gdk-feel-feedback",
+      "description": "",
+      "topics": [
+        "juice"
+      ],
+      "engine": "unity",
+      "bytes": 575,
+      "sha256": "4e37f441c2efbf030adaa1445a980fa8e59e1bde3ed5d0de5142dca0579853cb",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/GDK/game-design-player-experience/SKILL.md",
+      "path": "Assets/GDK/Skills/GDK/game-design-player-experience/SKILL.md",
+      "source": "gdk",
+      "name": "game-design-player-experience",
+      "description": "Advanced player-centered game design for motivation, engagement, mechanics, game feel, feedback, rewards, pacing, accessibility, and evidence-based review.",
+      "topics": [
+        "juice",
+        "motivation",
+        "ux",
+        "level",
+        "evaluation"
+      ],
+      "engine": "unity",
+      "bytes": 13401,
+      "sha256": "46bbefc58e28f846e6e86f3a370454ea1a085faef6fd8ab9f607a1cc45e84c35",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/GDK/quality-gate/SKILL.md",
+      "path": "Assets/GDK/Skills/GDK/quality-gate/SKILL.md",
+      "source": "gdk",
+      "name": "gdk-quality-gate",
+      "description": "Validate project data, IDs, references, templates, feedback, audio and root prefab",
+      "topics": [
+        "juice"
+      ],
+      "engine": "unity",
+      "bytes": 721,
+      "sha256": "daf863f2f5ddffce7ec9d532832416e10906a83b6e7e50b415734ce64680d2bf",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/GDK/ui-shop-inventory/SKILL.md",
+      "path": "Assets/GDK/Skills/GDK/ui-shop-inventory/SKILL.md",
+      "source": "gdk",
+      "name": "gdk-ui-shop-inventory",
+      "description": "",
+      "topics": [
+        "progression",
+        "ux"
+      ],
+      "engine": "unity",
+      "bytes": 601,
+      "sha256": "eb771330d3190999ac99d148ce51ed0c3fbfbb97c9c93e890027d48b2387f493",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/GDK/vertical-slice/SKILL.md",
+      "path": "Assets/GDK/Skills/GDK/vertical-slice/SKILL.md",
+      "source": "gdk",
+      "name": "gdk-vertical-slice\r",
+      "description": "Build and verify a small playable loop using GDK services\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 721,
+      "sha256": "c676a5569291da0e6e8e6a326d8108e3b2750f3d1de7c37a70813d6ff0a4dec4",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/GDK/visual-intelligence/SKILL.md",
+      "path": "Assets/GDK/Skills/GDK/visual-intelligence/SKILL.md",
+      "source": "gdk",
+      "name": "gdk-visual-intelligence",
+      "description": "Retrieve evidence-backed graphics, validate Gateway roles and review actual Play Mode captures",
+      "topics": [
+        "evaluation"
+      ],
+      "engine": "unity",
+      "bytes": 1905,
+      "sha256": "695bcea0aa0050e1cad388400ffd6597ddc930f1abcaadb585560b67f6267b24",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/Integration/unity-mcp-bridge/SKILL.md",
+      "path": "Assets/GDK/Skills/Integration/unity-mcp-bridge/SKILL.md",
+      "source": "gdk",
+      "name": "gdk-unity-mcp-bridge",
+      "description": "",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 1168,
+      "sha256": "c2048f8614ab1582374b25270827f54e6dd3f4108e664d45d68f81d02e0f59c1",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/build-gtk/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/build-gtk/SKILL.md",
+      "source": "gdk",
+      "name": "build-gtk\r",
+      "description": ">-\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 17145,
+      "sha256": "9abe95e18417092e7fa693a4561d5116c1d7b1cffbcde41af8c3f44e3e310267",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/build-live-game/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/build-live-game/SKILL.md",
+      "source": "gdk",
+      "name": "build-live-game\r",
+      "description": "Builds and operates a live game backend on Unity Gaming Services. Make sure to use this skill when the user wants sign-in or sign-in checks, trusted server-side game logic, player progress, remote config, achievements, battle passes or leaderboards.\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 20571,
+      "sha256": "df0742235aac560fdcd250834c00f9b9fdfca9c9cb136149dcc14997fdca0a83",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/build-multiplayer-game/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/build-multiplayer-game/SKILL.md",
+      "source": "gdk",
+      "name": "build-multiplayer-game\r",
+      "description": ">-\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 20050,
+      "sha256": "8b6f1ba3af4ccc518cd87a4713946826ae702d48dfdefa43d763e03250936c79",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/configure-2d-pixel-perfect/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/configure-2d-pixel-perfect/SKILL.md",
+      "source": "gdk",
+      "name": "configure-2d-pixel-perfect\r",
+      "description": "Sets up, diagnoses, and fixes pixel perfect 2D rendering with PixelPerfectCamera in URP or Built-in. Use when a retro-style or pixel art 2D game looks blurry, jittery, or misaligned. Not for HD 2D or high-resolution art.\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 20160,
+      "sha256": "a6165f3cdd34e9437b1d284ecc8e304880f2e5ae047844552f7fc3468e1c7d56",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/craft-game-floors/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/craft-game-floors/SKILL.md",
+      "source": "gdk",
+      "name": "craft-game-floors\r",
+      "description": "Makes a Unity game playable and finished: core loop, art style, lighting, juice, sound, menus, saves, look scoring. Use for a first playable version, or one with no goal or win state, programmer art, a flat or silent feel, or polish needs.\"\r",
+      "topics": [
+        "core_loop",
+        "motivation"
+      ],
+      "engine": "unity",
+      "bytes": 14502,
+      "sha256": "e82ab9d56b46d9d62e010bde3252bab077f6beea2d20726e2e932cfd9ff0f19b",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/create-2d-physics/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/create-2d-physics/SKILL.md",
+      "source": "gdk",
+      "name": "create-2d-physics\r",
+      "description": "Creates and fixes Unity 2D physics in both systems, 2D Physics Core and the legacy Rigidbody 2D system. Use when the user asks about any 2D physics task, even if neither system is named. Not for 3D physics.\"\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 10691,
+      "sha256": "b5b513b135554778ba5d058ff2943a4609198fe8cc4ee8823a623e044c5d0119",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/create-tile-palette-or-rule-tiles/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/create-tile-palette-or-rule-tiles/SKILL.md",
+      "source": "gdk",
+      "name": "create-tile-palette-or-rule-tiles\r",
+      "description": "Creates a 2D tile palette from sprites or textures, or makes tiles change based on their neighbours. Use when the user wants a tile palette or tiles that connect to their neighbours as they paint, even when they don't name them.\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 9939,
+      "sha256": "4ca3ecd8c2232b8c573cc1306af4c51700e6ff9e92065cd2fb33c7b44221cb79",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/create-ui/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/create-ui/SKILL.md",
+      "source": "gdk",
+      "name": "create-ui\r",
+      "description": "Creates, edits, and explains Unity game and editor UI in UI Toolkit, uGUI, or IMGUI, matching the framework the project already uses. Use when the user wants a menu, HUD, or editor window built, changed, styled, or explained.\"\r",
+      "topics": [
+        "ux"
+      ],
+      "engine": "unity",
+      "bytes": 15919,
+      "sha256": "9ba1f65b3c64b6b1c354c48565b71b155df0ba52e0371dfe2e1da2d99261a134",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/create-xr/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/create-xr/SKILL.md",
+      "source": "gdk",
+      "name": "create-xr\r",
+      "description": ">-\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 13966,
+      "sha256": "d4a76c74738fca09c1753805571644a123a92c15282c4f8b9e3e4bd2d3a161ed",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/fix-3d-physics-collisions/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/fix-3d-physics-collisions/SKILL.md",
+      "source": "gdk",
+      "name": "fix-3d-physics-collisions\r",
+      "description": "Diagnoses and fixes 3D PhysX collision, trigger, and raycast problems. Use when asked to fix OnCollisionEnter or OnTriggerEnter not firing, objects passing through each other, raycasts that miss, or a misbehaving MeshCollider.\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 20161,
+      "sha256": "e8392268a2501e2cff08ed543ff66b3d96c56c8404dfcf19fc8a6d9de0d96ba0",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/generate-editor-search-query/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/generate-editor-search-query/SKILL.md",
+      "source": "gdk",
+      "name": "generate-editor-search-query\r",
+      "description": "Generates Unity Search queries and opens the Search window to find assets or scene objects. Use when the user asks to find, filter, or list assets, GameObjects, components, or references in the Editor, not on disk.\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 13167,
+      "sha256": "619fb4452dfa933295bea3b770805fe483c95422d961fb574c500f388ba92d14",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/implement-in-app-purchases/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/implement-in-app-purchases/SKILL.md",
+      "source": "gdk",
+      "name": "implement-in-app-purchases\r",
+      "description": "Implements, configures, and debugs Unity In-App Purchases, including subscriptions, receipt validation, and direct-to-customer payments via Stripe or Coda. Use when asked about real-money purchases or microtransactions, or migrating from native store billing, RevenueCat, Adapty, Essential Kit, or UniPay.\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 15519,
+      "sha256": "499d69886559d0ab7f1dc4fa349f846b5931e428e564960a80667360d6106258",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/import-and-optimize-cad-models/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/import-and-optimize-cad-models/SKILL.md",
+      "source": "gdk",
+      "name": "import-and-optimize-cad-models\r",
+      "description": ">-\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 9237,
+      "sha256": "a60ecf3f07fa2b688b956cc9fe4285218deddc8d4fc3ccc7a4cb4c15a7fe946e",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/initialize-ai-navigation/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/initialize-ai-navigation/SKILL.md",
+      "source": "gdk",
+      "name": "initialize-ai-navigation\r",
+      "description": "Sets up and configures Unity AI Navigation, including NavMesh surfaces, agents, obstacles, and links. Use when the user asks about navigation meshes, pathfinding, patrol routes, or obstacle avoidance.\r",
+      "topics": [
+        "level"
+      ],
+      "engine": "unity",
+      "bytes": 14454,
+      "sha256": "a113e1d39b8c775f7244973c0e7add111d88e16418f252b244987ef30f07821f",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/instrument-game-telemetry/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/instrument-game-telemetry/SKILL.md",
+      "source": "gdk",
+      "name": "instrument-game-telemetry\r",
+      "description": "Adds telemetry events to a Unity game with the Insights Events package, covering retention, level difficulty and economy balance. Use to instrument, add, extend, retrofit or fix game analytics, telemetry or tracking, or to migrate from Firebase, GA4 or AppsFlyer. Not for querying or exporting data already collected.\r",
+      "topics": [
+        "fairness",
+        "progression",
+        "evaluation"
+      ],
+      "engine": "unity",
+      "bytes": 20711,
+      "sha256": "79c3bebf269d67b7cbb0b76026081b42446d16c982c4d76a05283b861050ae76",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/levelplay-unity-integration/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/levelplay-unity-integration/SKILL.md",
+      "source": "gdk",
+      "name": "levelplay-unity-integration\r",
+      "description": "Integrates LevelPlay mediation into a Unity game and proposes where ads belong. Make sure to use this skill when the user asks about adding rewarded, interstitial, or banner ads (even from one network or without naming LevelPlay), ad privacy settings, creating ad units, Android or iOS ad build failures, or migrating from Unity Ads or ironSource.\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 50053,
+      "sha256": "ed9885347c49c4d8ab8e9b183765a6e82ba06c9348e38c2acdc5afa5239a79f8",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/light-scene/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/light-scene/SKILL.md",
+      "source": "gdk",
+      "name": "light-scene\r",
+      "description": "Sets up, repairs and restyles the lighting of a Unity scene, from the first lights and bake to a new mood or lighting that changes over time. Make sure to use this skill when a scene needs lighting, or its lighting looks wrong or costs too much.\"\r",
+      "topics": [
+        "motivation"
+      ],
+      "engine": "unity",
+      "bytes": 18214,
+      "sha256": "9c46ad2fdc5ef811d408e6159fe446b088bc57db43d107f291b47922d06588c3",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/localize-unity-project/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/localize-unity-project/SKILL.md",
+      "source": "gdk",
+      "name": "localize-unity-project\r",
+      "description": "Sets up Unity Localization, including locales, String and Asset Tables, and CJK fonts. Use when the user wants to add languages or translate UI text.\r",
+      "topics": [
+        "ux"
+      ],
+      "engine": "unity",
+      "bytes": 20157,
+      "sha256": "3a587d74967597af2fc2e31f1d1e64ea3b60bc91d19141c4a6c2154d18e33204",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/manage-cloud-build/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/manage-cloud-build/SKILL.md",
+      "source": "gdk",
+      "name": "manage-cloud-build\r",
+      "description": "Sets up Unity Build Automation build targets and diagnoses failed cloud builds. Make sure to use this skill when the user wants to set up cloud builds for a project or asks why a cloud build failed, but not for local builds or Pipeline Automation.\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 7451,
+      "sha256": "fcc61dd7d859fdb0930b76935a00acd85ff1561f331714094d5437cd995e1257",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/manage-sprite-atlas/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/manage-sprite-atlas/SKILL.md",
+      "source": "gdk",
+      "name": "manage-sprite-atlas\r",
+      "description": "Manages SpriteAtlas assets through a prebuild pipeline, covering master and variant atlases, packing settings, and platform overrides. Use when asked to create or optimize sprite atlases.\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 20196,
+      "sha256": "dcfd85f3e205f51e6a1760c1abdf20993b741e0f7d76d9217e8f337a86b9d066",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/migrate-birp-to-urp/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/migrate-birp-to-urp/SKILL.md",
+      "source": "gdk",
+      "name": "migrate-birp-to-urp\r",
+      "description": "Plans, executes, and troubleshoots migration from the Built-in Render Pipeline to URP. Use when asked to convert a project, scene, material, or shader to URP, or to fix visuals broken by the change.\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 20304,
+      "sha256": "37bffa0b6ea933d56834225fae8a5ec93d18c54fa1841c0c11b0e65b0f785274",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/new-unity-project/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/new-unity-project/SKILL.md",
+      "source": "gdk",
+      "name": "new-unity-project\r",
+      "description": "Guides creating a new Unity project, from concept, platforms, and monetization to source control and packages. Use when the user asks to start a new game or prototype. Runs an opinionated paved path by default.\r",
+      "topics": [
+        "evaluation"
+      ],
+      "engine": "unity",
+      "bytes": 20736,
+      "sha256": "8d2e2988473d5d63a3075e42ca43b964be77f94d7caea8a08944f5e5f37b853e",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/optimize-audio/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/optimize-audio/SKILL.md",
+      "source": "gdk",
+      "name": "optimize-audio\r",
+      "description": "Optimizes audio memory, CPU cost, and playback quality through import settings and mixer configuration. Use when asked to reduce audio memory or Audio Mixer CPU cost, change clip Load Types, sample rates or codecs, or force 3D audio to mono.\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 20555,
+      "sha256": "387a4ffc9682101eebf8f6d4f8ef79acbd4728743f6f9d108f8d1fac03100497",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/optimize-text-mesh-pro/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/optimize-text-mesh-pro/SKILL.md",
+      "source": "gdk",
+      "name": "optimize-text-mesh-pro\r",
+      "description": "Optimizes TextMeshPro rendering, memory, and font setup, including font asset stacks, fallback atlases, SDF quality, and worldspace text. Use when the user asks about TextMeshPro font assets, CJK font fallbacks, or TMP memory, build size, quality or performance, not about translating text.\r",
+      "topics": [
+        "performance"
+      ],
+      "engine": "unity",
+      "bytes": 17840,
+      "sha256": "01b69e59ffda9ed398e3593be408aefda4c3ceca14b46ca36d3fee91ac5a54a3",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/optimize-web/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/optimize-web/SKILL.md",
+      "source": "gdk",
+      "name": "optimize-web\r",
+      "description": "Optimizes Unity WebGL and WebGPU builds for smaller downloads, faster loading, and smoother browser performance. Use when asked to shrink a web build, speed up its load, or fix stutter, memory or battery problems in the browser.\r",
+      "topics": [
+        "performance"
+      ],
+      "engine": "unity",
+      "bytes": 19304,
+      "sha256": "a1e6efde528bb175950a5ef6006a69f203b4c2ad054d2d6fc75e834bd1f58d8c",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/project-auditor-fixes/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/project-auditor-fixes/SKILL.md",
+      "source": "gdk",
+      "name": "project-auditor-fixes\r",
+      "description": "Runs a Project Auditor scan on a Unity project and fixes the reported issues in small, reviewable batches. Use when asked to audit a Unity project and fix the code, asset or settings issues Project Auditor finds.\"\r",
+      "topics": [
+        "evaluation"
+      ],
+      "engine": "unity",
+      "bytes": 14640,
+      "sha256": "31bffb1a219e05d3d2d898ed96623d6a1c0302e89025e2c7d88c6611f9f7df32",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/route-audio-to-mixer-groups/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/route-audio-to-mixer-groups/SKILL.md",
+      "source": "gdk",
+      "name": "route-audio-to-mixer-groups\r",
+      "description": "Routes Audio Sources into existing Audio Mixer Groups, classifying each source by what it plays. Use when the user asks about cleaning up mixer assignments, routing audio through a mixer, or which group a sound belongs in.\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 14916,
+      "sha256": "8fa975eea79ba6b8caa8d9afc71e085c3f356ab10f42e0b0ff9a59550d9cd6d9",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/scene-prefab-workflow/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/scene-prefab-workflow/SKILL.md",
+      "source": "gdk",
+      "name": "gdk-scene-prefab-workflow",
+      "description": "",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 604,
+      "sha256": "95fa9ebef10d4b7ddfef6bf2255f00070fb34f23a3b38985cf6211e255b3a63e",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/setup-vivox-voice-chat/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/setup-vivox-voice-chat/SKILL.md",
+      "source": "gdk",
+      "name": "setup-vivox-voice-chat\r",
+      "description": "Adds and configures in-game voice and text chat with Unity Vivox. Use when asked to add voice or text chat to a multiplayer game, such as team channels, proximity voice, mute controls or private messages.\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 16882,
+      "sha256": "46dc958506dce9dc6b18c5b854401cf2736417a3e7de0885af499c9c4a092ff1",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/shader-graph-create-custom-node/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/shader-graph-create-custom-node/SKILL.md",
+      "source": "gdk",
+      "name": "shader-graph-create-custom-node\r",
+      "description": "Generates custom Shader Graph nodes from HLSL code by reflection. Use when asked for a new Shader Graph node, or to make existing HLSL work as a reflected function node.\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 8450,
+      "sha256": "491f34e97e85207a767f1eec63901d9501900a369261f498e9ed862cd2e2f50d",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/shader-material-workflow/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/shader-material-workflow/SKILL.md",
+      "source": "gdk",
+      "name": "gdk-shader-material-workflow",
+      "description": "",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 582,
+      "sha256": "bb5eeeac30f920913dfcd78dc32852ff32dde71f01b84fb0312fccd24f9862ac",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/sprite-editor/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/sprite-editor/SKILL.md",
+      "source": "gdk",
+      "name": "sprite-editor\r",
+      "description": "Edits sprite rectangles, names, borders, pivots, outlines, and slicing in a texture's import data by generating C# Editor scripts. Use when asked to slice a sprite sheet or change sprite pivots, borders, or outlines by script.\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 14286,
+      "sha256": "2d9ff340b1790f4710d7f427796aeffbd6de2bdd9c1cdf085098fa98967842fd",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/sprite-segment-3x3grid/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/sprite-segment-3x3grid/SKILL.md",
+      "source": "gdk",
+      "name": "sprite-segment-3x3grid\r",
+      "description": "Segments a Sprite texture into a 3x3 grid and outputs a pattern of cells matching the center cell's color. Use when asked to analyze, compare, or document a sprite's structure or color distribution.\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 12999,
+      "sha256": "443ec61f0a5965147a6d9466ccaeb1566fc82769eec7cdfc04e2de0418d50834",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/transform-cli/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/transform-cli/SKILL.md",
+      "source": "gdk",
+      "name": "transform-cli\r",
+      "description": "Drives the Asset Transformer SDK (Pixyz) with Transform CLI, outside the Unity Editor. Make sure to use this skill when the user asks to convert (e.g. STEP to GLB), optimize, render or export CAD or 3D files, run a pxz script, or test an SDK build.\"\r",
+      "topics": [
+        "evaluation"
+      ],
+      "engine": "unity",
+      "bytes": 15574,
+      "sha256": "22d6b68ed2442c0db2387873addbf4832043ff3df0df693e9d12575240d9b2d5",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/unity-cli/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/unity-cli/SKILL.md",
+      "source": "gdk",
+      "name": "unity-cli\r",
+      "description": "Controls Unity Editors and projects from the command line, including a running Editor. Make sure to use this skill when the user asks to install or manage Editors, licenses, or projects, set up version control, build, test, edit scenes, run C#, look up the scripting API or manual for the project's Unity version, or run any unity command.\r",
+      "topics": [
+        "evaluation"
+      ],
+      "engine": "unity",
+      "bytes": 20692,
+      "sha256": "801e3d9ce73a61a8a5a4ce0cfdec1d5e486984263e81fd2e5a07eaac9a5ca688",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/unity-package-management/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/unity-package-management/SKILL.md",
+      "source": "gdk",
+      "name": "unity-package-management\r",
+      "description": "Adds, removes, upgrades, and finds Unity (UPM) packages from outside the Editor. Use for package installs, checking package IDs and versions, or choosing which packages a game needs.\r",
+      "topics": [
+        "motivation"
+      ],
+      "engine": "unity",
+      "bytes": 16667,
+      "sha256": "7735f7db5ddc1f96a22809b58966a3f558ac104d52f2d1d7679f657226f97f18",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/unity-pipeline/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/unity-pipeline/SKILL.md",
+      "source": "gdk",
+      "name": "unity-pipeline\r",
+      "description": "Controls a Unity Editor or dev Player through the com.unity.pipeline package to compile, run tests, evaluate C#, method-reload code, enter Play Mode and capture screenshots. Make sure to use this skill when the user asks to drive, test, debug or inspect a running Unity Editor or Player from the command line.\r",
+      "topics": [
+        "evaluation"
+      ],
+      "engine": "unity",
+      "bytes": 18671,
+      "sha256": "a6946e572045ed398f20261fa52c76851af20440d0870cb43803bcdfd0480e38",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/urp-postprocessing/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/urp-postprocessing/SKILL.md",
+      "source": "gdk",
+      "name": "urp-postprocessing\r",
+      "description": "Sets up, configures, and debugs URP post-processing with the Volume framework. Use when asked to add or tune effects such as bloom, tonemapping, depth of field, or to fix Volume overrides that don't display.\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 20225,
+      "sha256": "38317924ee5dc72c46d4710e0985f5d02a703214ed028988fba92161800ad007",
+      "policy": "native"
+    },
+    {
+      "id": "gdk:Assets/GDK/Skills/UnityOfficial/validate-urp-render-graph-renderer-feature/SKILL.md",
+      "path": "Assets/GDK/Skills/UnityOfficial/validate-urp-render-graph-renderer-feature/SKILL.md",
+      "source": "gdk",
+      "name": "validate-urp-render-graph-renderer-feature\r",
+      "description": "Reviews a Unity 6 URP ScriptableRendererFeature that uses the Render Graph API, checking resource wiring, material binding, execution structure, and best practices. Use when asked to review a URP Render Graph renderer feature.\r",
+      "topics": [
+        "evaluation"
+      ],
+      "engine": "unity",
+      "bytes": 19397,
+      "sha256": "51c09ca67005961f48399ba35510304c7ca597bd5ddaa3afe8e28e3087de2d47",
+      "policy": "native"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/router/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/router/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "router\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 10227,
+      "sha256": "87a0b639842fafd85b88d8ec27b28241ca2622e7ea043dce92d33da497ec55c6",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/ai-behavior-trees-utility-ai/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/ai-behavior-trees-utility-ai/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "ai-behavior-trees-utility-ai\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 10511,
+      "sha256": "cef89759c9abc932f7c1b058a7620dc7cc838ef01afeb0f3c6f8bd4b38801217",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/audio-design/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/audio-design/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "audio-design\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 12453,
+      "sha256": "99c14f888e6d9ca6ab0c5c1a447cbbaf2fb1e09fb2dfcfcb939671da1af30d11",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/camera-systems/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/camera-systems/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "camera-systems\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 10324,
+      "sha256": "51a58e98265521d5da9e78ab739818308bd9bddd6d9b2133b7fdc7e8b8d2a880",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/create-game-assets/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/create-game-assets/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "create-game-assets\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 13614,
+      "sha256": "244fac4ce89f60513506d5ae304915e1675493e8d9b2609afa7836dffe78f9c1",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/dialogue-systems/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/dialogue-systems/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "dialogue-systems\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 10934,
+      "sha256": "5fbbea82be3ddabc519ba3620146a8f743cfc672d9c67faa30e144fa187ac93b",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/game-ai/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/game-ai/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "game-ai\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 8060,
+      "sha256": "c887b81193036b877977b902a6e57d5276d257d6f1dfe54e9d51f66ce6c2cef9",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/game-feel/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/game-feel/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "game-feel\r",
+      "description": ">\r",
+      "topics": [
+        "juice"
+      ],
+      "engine": "generic",
+      "bytes": 11367,
+      "sha256": "d0d6c6e0a0dd0f9bed04c37ecfbfdaeccfe31ecd4a732e0b151ccacc7940676d",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/game-ui-ux/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/game-ui-ux/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "game-ui-ux\r",
+      "description": ">\r",
+      "topics": [
+        "ux"
+      ],
+      "engine": "generic",
+      "bytes": 11327,
+      "sha256": "9dbf6239c9a8ec6e2543940e6c52e9674291b0f27553896c7458be29b1d8ce85",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/game-visuals/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/game-visuals/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "game-visuals\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 5669,
+      "sha256": "f494677ba3c83d44bddb7cf0d5fd68bdcaf00a700d277cfe3d21c4f3baa7ee2d",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/input-systems/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/input-systems/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "input-systems\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 13931,
+      "sha256": "0abfba808803e9f98507e6946297027b70addf2b64c4920e6518c55338122a3e",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/level-design/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/level-design/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "level-design\r",
+      "description": ">\r",
+      "topics": [
+        "level"
+      ],
+      "engine": "generic",
+      "bytes": 12499,
+      "sha256": "091622e5bb14b195f3740c5e4a8e20c583d5fb59afe42817285b2a8e56fd0d9a",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/performance-optimization/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/performance-optimization/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "performance-optimization\r",
+      "description": ">\r",
+      "topics": [
+        "performance"
+      ],
+      "engine": "generic",
+      "bytes": 13630,
+      "sha256": "f4b966718228996ad87cf684c481f45b4756557f5520a920b7ecbacdf227b728",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/physics-tuning/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/physics-tuning/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "physics-tuning\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 12026,
+      "sha256": "8b8be4eef0ede95d3e732dbf5ee0cec53f1ff9631a8c09ab378350e23ba62416",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/procedural-gen/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/procedural-gen/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "procedural-gen\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 10715,
+      "sha256": "5d06e1ca205aa1ab16ae8e39deb8417d1dbc22e9f8c7e6ecf209a776a557a7a8",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/save-systems/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/save-systems/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "save-systems\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 12002,
+      "sha256": "4490bc70a8d1a83276dfee7435efd6500e6b3ef06868ea92c78022467b59aca7",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/shader-programming/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/shader-programming/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "shader-programming\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 10217,
+      "sha256": "355f1d13fbd30c0edb20dac6271cd6b1b886868fc048b16933d4a350cc82810c",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/ebitengine/ebitengine-game/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/ebitengine/ebitengine-game/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "ebitengine-game\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 14771,
+      "sha256": "f81636404e3a4c1887a5ccc7206f8a40d838a34f6818821b00e84a920b8c1813",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/genres/card-game/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/genres/card-game/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "card-game\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 9417,
+      "sha256": "a9fa82d2c317abca8aed83d5b2cd722e8934a4ea458ec0575aee7eabfb400c59",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/genres/fps-shooter/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/genres/fps-shooter/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "fps-shooter\r",
+      "description": ">\r",
+      "topics": [
+        "performance"
+      ],
+      "engine": "generic",
+      "bytes": 7766,
+      "sha256": "3debc70ff79d6f93f05f0de0df43d495b6102fa066bf95475808586e79f48c60",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/genres/platformer/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/genres/platformer/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "platformer\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 11664,
+      "sha256": "4038e520e5b307cd3689156b06bab0cb1656adc3cc479e937cd2a7cf8dbb8d8e",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/genres/puzzle/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/genres/puzzle/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "puzzle\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 6802,
+      "sha256": "9c70bcec3d5c460bd3111b83b651f90e5229f13b9c33cdfe69935e268261ddfd",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/genres/roguelike/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/genres/roguelike/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "roguelike\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 7418,
+      "sha256": "639650305426454209f32299a3e8d08c244ee65ff8dce03d8fc9e11c189e58ed",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/genres/rpg/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/genres/rpg/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "rpg\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 7612,
+      "sha256": "1f10b714e96abefde03c5ab3c54a9b68c736f23431b4a0be6639f7038607d471",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/genres/survival-crafting/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/genres/survival-crafting/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "survival-crafting\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 7384,
+      "sha256": "e1922912b9c032c89f0d16059935fbb916dc155f4f8adfbf67919499e9bef3ea",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/genres/tower-defense/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/genres/tower-defense/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "tower-defense\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 6820,
+      "sha256": "5a36c8c03b8637a96f63104931ca60743a614ba95351ff5dea12b25ad37dd79c",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/genres/visual-novel/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/genres/visual-novel/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "visual-novel\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 8320,
+      "sha256": "1cc1665508e5b3bf03564b4b7ae498a1244d6b93c34b4009c2e22cb4b853e822",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-2d-movement/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-2d-movement/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "godot-2d-movement\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 8140,
+      "sha256": "e7afe350cf1242c2a1e9bb1944f470a0f0944bd3abfb8b2ae430657e24710d94",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-3d-essentials/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-3d-essentials/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "godot-3d-essentials\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 8887,
+      "sha256": "c1c4103b1774f063dbbb7acb819ef09b9ccd1ad61e5d13eed63ef01aaad9dadc",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-animation/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-animation/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "godot-animation\r",
+      "description": ">\r",
+      "topics": [
+        "juice"
+      ],
+      "engine": "foreign",
+      "bytes": 8745,
+      "sha256": "e46727a9265a1c8160ee5281c878ab90bb7a76023672db351ad6f53437a7f4f4",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-audio/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-audio/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "godot-audio\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 7713,
+      "sha256": "c6399097b2415a4284ea2f1d78c577fb94d7e3e55a0b570192878bf081d3bad1",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-csharp/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-csharp/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "godot-csharp\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 9737,
+      "sha256": "8424a7354e5d08862cfcb38f68c0cb6c2d15678941c1b291f6de2408efce12b6",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-export/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-export/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "godot-export\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 7806,
+      "sha256": "498739a3de79f45b3ac710b74fdea008bbb8f7b53de185e9f1f2397360369d98",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-gdscript/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-gdscript/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "godot-gdscript\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 7824,
+      "sha256": "6b2ba8a6a3c1af701514b66ad0e3d32514b6dced072d152b19f00585018efacf",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-gdscript-headless-testing/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-gdscript-headless-testing/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "godot-gdscript-headless-testing\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 8680,
+      "sha256": "1c3ee383b552d9ae9cd3d08d89f4fc2b4822c2f3323b5960d028009e48696809",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-multiplayer/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-multiplayer/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "godot-multiplayer\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 13841,
+      "sha256": "d810529942db5c943670311d1ec819318485c974d14f9c8270e1c597ff9cf387",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-nodes-scenes/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-nodes-scenes/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "godot-nodes-scenes\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 9401,
+      "sha256": "b8c9d77ed1a75fd0ec0cacc7dc377b0cbadf16fe36ec387d515b89fc0a0fd818",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-physics/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-physics/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "godot-physics\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 11004,
+      "sha256": "97d1e446bdc94082bdc19bdfbc0e95f4a55f381bdfa136fbb1eeb3d0e2b73a78",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-resources/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-resources/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "godot-resources\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 8508,
+      "sha256": "934cabe089693b915c0637ff9aa30f17f72a6a6be8f9793f263f351c17c93162",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-shaders/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-shaders/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "godot-shaders\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 9790,
+      "sha256": "92c1dd75e69f10eb08413f07f584e8d2554f3e4db417b34b53848d866bc2625c",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-signals-groups/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-signals-groups/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "godot-signals-groups\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 8827,
+      "sha256": "8d21facbaec3e0b5381a1fdc15096ce4c4c370c2cac18c391c6248dbb3de2720",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-tilemap/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-tilemap/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "godot-tilemap\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 9509,
+      "sha256": "3a2a4e97a0d01595995a8a3c5064a8e782a3aadff6a07be9b12dd59544ab388e",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-ui-control/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-ui-control/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "godot-ui-control\r",
+      "description": ">\r",
+      "topics": [
+        "ux"
+      ],
+      "engine": "foreign",
+      "bytes": 11327,
+      "sha256": "3ba2ec02768fd96b52c326bb588d5cf845e5a71004a89f180a3ac853987d8c36",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/other-engines/bevy-ecs/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/other-engines/bevy-ecs/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "bevy-ecs\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 10221,
+      "sha256": "11d6727f58b5dada90e4c67456747a50a25ed66efa150eae5e39c71e7d53cbdc",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/other-engines/defold-core/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/other-engines/defold-core/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "defold-core\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 15842,
+      "sha256": "bcc9f42b2f3eb3b90f9a2868e8047ceabf1a094cd5ecc6642f7ae9864e77dcff",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/other-engines/love2d-core/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/other-engines/love2d-core/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "love2d-core\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 10366,
+      "sha256": "fd8e08ea42809218b182e40a8cc9fbf86eb989a7bdf537bc4dc09eff0f8c987f",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/other-engines/pygame-core/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/other-engines/pygame-core/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "pygame-core\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 9057,
+      "sha256": "d1729d1b885c57dd6f031b40368ad0245704ee457ee689220c4147d31b446a45",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/other-engines/roblox-characters/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/other-engines/roblox-characters/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "roblox-characters\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 10361,
+      "sha256": "c3c75453f72970afd292db0533d46a8d3094adf9d34dc90262c6f9c4b34e4bf4",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/other-engines/roblox-datastores/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/other-engines/roblox-datastores/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "roblox-datastores\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 10456,
+      "sha256": "e0b3aad709c839a82c464d7a792c81839016b3ac6b1fcc6a042e746d761e5121",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/other-engines/roblox-luau/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/other-engines/roblox-luau/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "roblox-luau\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 10308,
+      "sha256": "b601fc002bea7fcadb7c3d5323719467d91c03280f709143b5b279ac8d0ca669",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/other-engines/roblox-networking/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/other-engines/roblox-networking/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "roblox-networking\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 14708,
+      "sha256": "d9defbcda9e7d2836ddb31d56fe631229e8d9769970dc4ee8a614a8526db748d",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/other-engines/roblox-physics/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/other-engines/roblox-physics/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "roblox-physics\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 9673,
+      "sha256": "75a0db05b99a4851c205049a2a6286704a7610b0e5aef57f98bb54dc40a71811",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/other-engines/roblox-simulator-economy/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/other-engines/roblox-simulator-economy/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "roblox-simulator-economy\r",
+      "description": ">\r",
+      "topics": [
+        "progression"
+      ],
+      "engine": "foreign",
+      "bytes": 13410,
+      "sha256": "7b64d419c70862a4db3f9aba64c558efbd754cb521f0205c6a3f3dc0c5a4c585",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/other-engines/roblox-studio-workflow/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/other-engines/roblox-studio-workflow/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "roblox-studio-workflow\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 10689,
+      "sha256": "0ba4e573141395bbaa6aee29153608eb92786db6aee51383faa6f5711bfa6e84",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/other-engines/roblox-ui/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/other-engines/roblox-ui/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "roblox-ui\r",
+      "description": ">\r",
+      "topics": [
+        "ux"
+      ],
+      "engine": "foreign",
+      "bytes": 13530,
+      "sha256": "f4ca0e2c8559278deb6309322c2c1b84aaf88274d8417a92ef278da7a388ae16",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unity/unity-animation/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unity/unity-animation/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "unity-animation\r",
+      "description": ">\r",
+      "topics": [
+        "juice"
+      ],
+      "engine": "unity",
+      "bytes": 9616,
+      "sha256": "58679357480e0e61be2e043aad849e8fc5873c563b4007037d5d9ec45fe1834c",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unity/unity-build-pipeline/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unity/unity-build-pipeline/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "unity-build-pipeline\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 9531,
+      "sha256": "c0db82f0b88c8496915a9a00608464e8daceefc2c16811e10ebeba43d47ea7e5",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unity/unity-build-size/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unity/unity-build-size/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "unity-build-size\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 12955,
+      "sha256": "3d26ecb3046668df718187e03857071db90397087775eefb59415c70d6d51024",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unity/unity-csharp-scripting/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unity/unity-csharp-scripting/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "unity-csharp-scripting\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 11986,
+      "sha256": "904e9d25c22cccb3ca7040b0a96b325358e0c4fa7860eba5010ee9ad9de87c49",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unity/unity-input-system/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unity/unity-input-system/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "unity-input-system\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 10155,
+      "sha256": "98509b9dc287eab8547ba3da8745bc2e65d521e96637dbf17a9e00290ca2ec4c",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unity/unity-navmesh/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unity/unity-navmesh/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "unity-navmesh\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 11249,
+      "sha256": "d61b2a53bcc3f0bdddf66334f26797105f54a068288233db62501228972fa312",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unity/unity-physics/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unity/unity-physics/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "unity-physics\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 13544,
+      "sha256": "41b954c3631d044cf992cf146118be4873e52fde0ea459df7796e161bb427d60",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unity/unity-scriptableobjects/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unity/unity-scriptableobjects/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "unity-scriptableobjects\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 8628,
+      "sha256": "c0aaf45b399be21b3c2e6d3031481680b226478e8ceded79c24e55fbdbcd754d",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unity/unity-tilemap-2d/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unity/unity-tilemap-2d/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "unity-tilemap-2d\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "unity",
+      "bytes": 9664,
+      "sha256": "13bd99940055157fb27e421fa5ea6f8b26a58804ce8c33672a9bb9fc418805a4",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unreal/unreal-behavior-trees/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unreal/unreal-behavior-trees/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "unreal-behavior-trees\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 10804,
+      "sha256": "7a8dc4163995ae90b19265bf0f23882fb56adb258c2686cffd1b7aaeef78f7b8",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unreal/unreal-blueprints/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unreal/unreal-blueprints/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "unreal-blueprints\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 7721,
+      "sha256": "5197e550163aecc81491642da80c3e8f29ad568aa20cca615f99a0a6d4292e97",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unreal/unreal-cpp-gameplay/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unreal/unreal-cpp-gameplay/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "unreal-cpp-gameplay\r",
+      "description": ">\r",
+      "topics": [
+        "core_loop"
+      ],
+      "engine": "foreign",
+      "bytes": 9706,
+      "sha256": "a1d690f6899da42146eb9885ecc3c0651d1a0b00c71b80ea15309d8d3a986b10",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unreal/unreal-enhanced-input/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unreal/unreal-enhanced-input/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "unreal-enhanced-input\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 8817,
+      "sha256": "d9b7197530532c7b6efb839ae441bb3a702da366c160584b32e5f1ce6603159a",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unreal/unreal-niagara/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unreal/unreal-niagara/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "unreal-niagara\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 8855,
+      "sha256": "109224e2eb2432599ae4aefb3040acf0ff2ccdbe5a0abb1a1202ed07294bc0c0",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unreal/unreal-packaging/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unreal/unreal-packaging/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "unreal-packaging\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 8460,
+      "sha256": "1191c44544d88cabd0dbcf94695c177979e4853814039692327b5002704d67b6",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/web-engines/phaser-arcade-physics/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/web-engines/phaser-arcade-physics/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "phaser-arcade-physics\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 10045,
+      "sha256": "129429d0a3abce18e2bb910d6116531c8e8704ad85653f3d29d19bcd69cc364d",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/web-engines/phaser-core/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/web-engines/phaser-core/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "phaser-core\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "foreign",
+      "bytes": 13484,
+      "sha256": "d5889a46fffd14a47dab0a3eaadd61081b010cbd758b41a375b4fcc947a8762c",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/web-engines/pixijs-rendering/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/web-engines/pixijs-rendering/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "pixijs-rendering\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 12997,
+      "sha256": "3ee635c66bc8d720cd45795c4afc50a1cbfd4d5eb8e11225296acb332053ac25",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/web-engines/threejs-gltf-loading/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/web-engines/threejs-gltf-loading/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "threejs-gltf-loading\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 10831,
+      "sha256": "17f505dafc6a4819d1d8acbc4b9e79520032eca55d99e07e955b74dcb9757660",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/web-engines/threejs-materials-lighting/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/web-engines/threejs-materials-lighting/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "threejs-materials-lighting\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 9620,
+      "sha256": "81a9b76321e729328fc750f8159d12c8639af2cac4a3e0cca1cf7d43e92c5725",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/web-engines/threejs-scene-setup/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/web-engines/threejs-scene-setup/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "threejs-scene-setup\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 12783,
+      "sha256": "a3304224ca68221229fb6748d96cebcdcd97e39fe081f3e9d0d7eb9e9cf61b75",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/web-engines/web-game-playtest/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/web-engines/web-game-playtest/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "web-game-playtest\r",
+      "description": ">\r",
+      "topics": [
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 5651,
+      "sha256": "5831a6b8a11ebd6e1759d53db7b249954361017493a0978f85db2c1cdbb80a19",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/workflows/game-docs/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/workflows/game-docs/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "game-docs\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 9477,
+      "sha256": "bfde0273042fae1cf14b7e9f19d85e307022438ecbe2b527a283664cdf885a11",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/workflows/game-jam/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/workflows/game-jam/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "game-jam\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 10074,
+      "sha256": "4e06acad196e880a4aec44219a0263b2aab7a411d14b9739ef3279e34cf533b7",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/workflows/game-loop/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/workflows/game-loop/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "game-loop\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 7393,
+      "sha256": "2f119fb8cb1fd1283224a99243b69a16abd02369e6eeec7ccc5316a89246b5aa",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/workflows/itch-publish/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/workflows/itch-publish/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "itch-publish\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 9653,
+      "sha256": "5894f93090e138ec003dbe5581a786eab3d96375b20848bcd7ff8bbe6f0ad850",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/workflows/prototype-fast/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/workflows/prototype-fast/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "prototype-fast\r",
+      "description": ">\r",
+      "topics": [
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 7302,
+      "sha256": "4bae246f09814ea7b34dad02f7df7b70e7272354eb148f04a5e820fddfd34ba5",
+      "policy": "reference_only"
+    },
+    {
+      "id": "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/workflows/steam-publish/SKILL.md",
+      "path": "ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/workflows/steam-publish/SKILL.md",
+      "source": "awesome-gamedev-agent-skills",
+      "name": "steam-publish\r",
+      "description": ">\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 15443,
+      "sha256": "f31e3680504886159ca69e0b72646437710ad4283695fada424ac392716517a6",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/design-red-team-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/design-red-team-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "design-red-team-audit\r",
+      "description": "Adversarial design audit that stress-tests a game feature, system, pitch, roadmap item, or product idea by assuming failure and identifying the most credible reasons it would fail. Use when pressure-testing a concept before production, performing a pre-mortem, challenging a feature that sounds good on paper, exposing blind spots in design thinking, or getting a hostile-but-constructive critique wi",
+      "topics": [
+        "fairness",
+        "evaluation",
+        "production"
+      ],
+      "engine": "generic",
+      "bytes": 6902,
+      "sha256": "dcfb57ee939aa1f1534e95428cb3c68904edc45119980356997e4fc83eef5ed3",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/emotional-canvas-moodboard/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/emotional-canvas-moodboard/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "emotional-canvas-moodboard\r",
+      "description": "Turn a game-design emotional canvas into a curated visual moodboard by deriving image-search queries, gathering a candidate pool from the internet, saving the files locally, rejecting weak references, and rendering both an HTML board and a flattened JPG board. Use when a user wants a moodboard from an emotional canvas, wants visual references for a game concept, or wants a reusable workflow that t",
+      "topics": [
+        "motivation"
+      ],
+      "engine": "generic",
+      "bytes": 9803,
+      "sha256": "047c7c65581d9940b4824473adb290cd0230443467996d830f44716a31a8c56f",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-attribution-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-attribution-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-attribution-audit\r",
+      "description": "Audit a game, feature, combat scenario, progression step, failure state, onboarding beat, or reward outcome through the lens of attribution theory: how players explain success and failure. Use when evaluating whether players will blame themselves, the system, luck, or hidden rules; diagnosing perceived unfairness, learned helplessness, rage, or churn after losses; or identifying where clarity, con",
+      "topics": [
+        "juice",
+        "onboarding",
+        "fairness",
+        "progression",
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 7380,
+      "sha256": "dad3a7709c0c26d3e8bc6748a7af3f720c671ba33470ce415a76e2252a213617",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-bartle-archetype-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-bartle-archetype-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-bartle-archetype-audit\r",
+      "description": "Audit a game, feature, event, progression system, social system, live-ops loop, or onboarding flow through the lens of Bartle player archetypes: Achievers, Explorers, Socializers, and Killers. Use when evaluating who a design motivates, who it neglects, whether a feature over-serves one archetype at the expense of others, how a system will be perceived by different motivational player types, or wh",
+      "topics": [
+        "onboarding",
+        "progression",
+        "motivation",
+        "level",
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 7466,
+      "sha256": "4adfff0bb75a28c17ed3e4ca597ddc6c3fe5c961c0f256fd4d99607d3057f775",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-big-five-personality-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-big-five-personality-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-big-five-personality-audit\r",
+      "description": "Audit a game, feature, progression system, social system, live-ops loop, onboarding flow, monetization surface, or multiplayer space through the lens of the Big Five personality traits (OCEAN): Openness, Conscientiousness, Extraversion, Agreeableness, and Neuroticism. Use when evaluating which personality-style preferences a design feels comfortable for, which kinds of players it energizes or exha",
+      "topics": [
+        "onboarding",
+        "progression",
+        "motivation",
+        "level",
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 10752,
+      "sha256": "ed1d460591d10eb4f7364da06d8d9facaca8e835d754091399fbfa1fad051314",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-brainstorm-methods/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-brainstorm-methods/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-brainstorm-methods\r",
+      "description": "Apply established brainstorming and ideation methodologies to game design problems, features, systems, UX flows, live-ops ideas, content concepts, and stuck team discussions. Use when the user wants a specific brainstorming method rather than generic ideation, or when you should choose and run a method such as SCAMPER, How Might We, Crazy 8s, Six Thinking Hats, Brainwriting 6-3-5, Worst Possible I",
+      "topics": [
+        "ux"
+      ],
+      "engine": "generic",
+      "bytes": 4534,
+      "sha256": "117882471c12486a4def11d14b684685915e0e57004e87b262abef9292b2fbd2",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-core-loop-extractor/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-core-loop-extractor/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-core-loop-extractor\r",
+      "description": "Extract the actual core loop from a game, feature set, or pitch based on repeated player actions, feedback, rewards, and renewed motivation. Use when a team can list mechanics but cannot clearly articulate the repeatable loop that drives engagement, when a pitch sounds like disconnected features, when a design document lacks loop clarity, or when you need to test whether the claimed loop is cohere",
+      "topics": [
+        "juice",
+        "core_loop",
+        "motivation",
+        "evaluation",
+        "production"
+      ],
+      "engine": "generic",
+      "bytes": 6912,
+      "sha256": "22899d297347aebedc9a617eaa6f1842b6e6d258fd249e46d90f68e0499a89e7",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-craft-critique/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-craft-critique/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-craft-critique\r",
+      "description": "Critically analyze an existing, shipped, third-party or competitor game for craft lessons, using a layered method (adapted from Raph Koster's \"How I Analyze a Game\") that separates a game's systems from its surface experience, guesses the intent behind each layer, and checks whether those intents actually line up. Use this whenever the user wants to study a released game, competitor title, or refe",
+      "topics": [
+        "juice",
+        "production"
+      ],
+      "engine": "generic",
+      "bytes": 10516,
+      "sha256": "3d2593ef05b6e8fcdca1dd4ff90900b3eee0a84594b9e90010be850a522da05b",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-creative-unblocker/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-creative-unblocker/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-creative-unblocker\r",
+      "description": "Break game design creative block with oblique prompts, sideways reframing, and deliberately non-linear workflow moves. Use when a feature, mechanic, live-ops idea, UX flow, FTUE, economy layer, or prototype feels stale, overthought, equally uninspired in every direction, or trapped in circular discussion. Best when the team needs jolts, detours, provocations, and weird-but-useful next directions r",
+      "topics": [
+        "core_loop",
+        "onboarding",
+        "progression",
+        "motivation",
+        "ux",
+        "level",
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 4250,
+      "sha256": "ce8528904c32a42d74df0ee768217b20751bca30163186e6c2f08650c1a2b7b0",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-design-pillars-extractor/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-design-pillars-extractor/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-design-pillars-extractor\r",
+      "description": "Extract 3 to 5 actionable design pillars from a game, feature, loop, or system based on what the design actually rewards and prioritizes. Use when a team can describe mechanics but cannot clearly articulate the principles those mechanics serve, when pillars are vague, generic, or contradictory, or when you need a sharper set of tradeoff-driven pillars that can guide decisions and cut features.\r",
+      "topics": [
+        "core_loop"
+      ],
+      "engine": "generic",
+      "bytes": 6270,
+      "sha256": "98419578e877dd086685ae5bc0164fbbc4b4e75290ee9dff5ba0093629d4b1b6",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-emotional-canvas/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-emotional-canvas/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-emotional-canvas\r",
+      "description": "Define, refine, and evaluate the emotional identity, feeling, atmosphere, and vibe of a game, feature, event, region, or content theme. Use when shaping a game's emotional core, building a moodboard brief, clarifying the intended player feeling, checking whether a concept feels emotionally hollow, aligning art/audio/narrative around one emotional promise, or reviewing whether new content reinforce",
+      "topics": [
+        "motivation"
+      ],
+      "engine": "generic",
+      "bytes": 6883,
+      "sha256": "759ec161643e1650d0090654b141bec7a27b9e64c10fd32dbaac91b6114721f3",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-failure-loop-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-failure-loop-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-failure-loop-audit\r",
+      "description": "Audit a game, feature, encounter structure, roguelite run, puzzle sequence, onboarding path, or progression gate through the lens of its failure loop: what happens after the player fails, what they learn, what they lose, and why they would or would not try again. Use when diagnosing whether failure teaches, motivates, stalls, humiliates, exhausts, or ejects the player, or when tuning punishment, r",
+      "topics": [
+        "onboarding",
+        "fairness",
+        "progression",
+        "level",
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 7546,
+      "sha256": "d26f611aa8919d7048a2fab4818add4daec97f0a9282d46e692a72d9147b0888",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-fairness-frustration-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-fairness-frustration-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-fairness-frustration-audit\r",
+      "description": "Audit a game, feature, failure loop, combat encounter, reward system, progression wall, or high-variance mechanic for perceived fairness and frustration. Use when diagnosing whether players feel cheated, whether difficulty feels deserved, whether randomness, feedback, and challenge interact badly, or why a design remains technically functional yet still produces anger, blame, or refusal to retry.\r",
+      "topics": [
+        "juice",
+        "core_loop",
+        "fairness",
+        "progression",
+        "level",
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 7196,
+      "sha256": "c4f5afd25a170cfa73c65163f95171b24558735ad6686bb24d780f974169e7f3",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-fantasy-extractor/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-fantasy-extractor/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-fantasy-extractor\r",
+      "description": "Extract the core player fantasy from a game, feature, loop, or pitch based on what the design actually lets the player do, feel, and become. Use when a team can describe mechanics but cannot clearly articulate the fantasy those mechanics are supposed to deliver, when a concept feels emotionally vague, when a pitch names features instead of a player promise, or when you need to test whether the cla",
+      "topics": [
+        "core_loop",
+        "evaluation",
+        "production"
+      ],
+      "engine": "generic",
+      "bytes": 7363,
+      "sha256": "e41ef430f5c5164e329bd55ec74170e79a3eefb0b51ae107665cb7d760a57898",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-feature-prioritization/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-feature-prioritization/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-feature-prioritization\r",
+      "description": "Prioritize game design feature options by comparing expected impact, implementation cost, strategic fit, and roadmap context. Use when choosing between competing feature ideas, deciding what to do now versus later, ranking solution paths after ideation, or identifying which option is best immediately and which is better long-term.\r",
+      "topics": [
+        "juice",
+        "production"
+      ],
+      "engine": "generic",
+      "bytes": 2892,
+      "sha256": "926aa2a2e384afb9acedc1a63416e4781981194bacbbc9f3f49892b92f2b7ea2",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-five-options/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-five-options/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-five-options\r",
+      "description": "Generate and compare at least five game design solution options for a feature, system, UX issue, live-ops problem, or design challenge. Use when several ideas already exist, when a team needs broader comparison before choosing, or when one favorite answer is dominating too early and better alternatives may be getting ignored.\r",
+      "topics": [
+        "motivation",
+        "ux"
+      ],
+      "engine": "generic",
+      "bytes": 2517,
+      "sha256": "6b124be687442e7fa3eaf4cfb557031e7a6080a4e7cf76881dc2ea48db5767fc",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-flow-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-flow-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-flow-audit\r",
+      "description": "Audit a game, feature, level sequence, combat loop, progression curve, onboarding path, event structure, or return-player journey through the lens of Flow theory. Use when evaluating whether challenge and skill stay aligned over time, diagnosing boredom, anxiety, frustration spikes, difficulty cliffs, dead zones, or pacing drift, or identifying where a design stops feeling absorbing and starts fee",
+      "topics": [
+        "onboarding",
+        "fairness",
+        "progression",
+        "level",
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 6536,
+      "sha256": "bef84a2851850105e6870d12af924be158b6357a5892534c8b5b28a1d6f838d5",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-fogg-behavior-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-fogg-behavior-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-fogg-behavior-audit\r",
+      "description": "Audit a game feature, flow, event, onboarding step, progression action, monetization surface, retention mechanic, or social prompt using the Fogg Behavior Model: Motivation, Ability, Prompt. Use when evaluating whether a design actually causes the intended player behavior, diagnosing weak feature adoption, identifying friction or mistimed prompts, or understanding why a feature that seems valuable",
+      "topics": [
+        "core_loop",
+        "onboarding",
+        "progression",
+        "motivation",
+        "level",
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 5834,
+      "sha256": "054a4ad72f15c63ea4b5eb25673cc6365103e91d4b0b5a59be66c3a9c5667bbf",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-friction-journey-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-friction-journey-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-friction-journey-audit\r",
+      "description": "Audit a game, feature flow, economy path, onboarding journey, progression chain, or live-ops loop for friction quality and friction accumulation. Use when diagnosing where players stall, disengage, churn, or feel overloaded; when distinguishing productive challenge from harmful friction; or when evaluating whether constraints, waiting, confusion, resource pressure, or multi-step dependencies are c",
+      "topics": [
+        "onboarding",
+        "fairness",
+        "progression",
+        "level",
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 7326,
+      "sha256": "ec4b04b509a9134eafe5b15983e478341f0e915283a870683c74c7a09968e4d5",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-ftue-hero-journey-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-ftue-hero-journey-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-ftue-hero-journey-audit\r",
+      "description": "Audit a game's FTUE (First Time User Experience) through the lens of the Hero's Journey / monomyth. Use when reviewing onboarding, tutorial flow, first-session retention, first 30 seconds, early-session emotional hooks, mentor/tutorial character usage, first meaningful action, or whether an FTUE makes the player feel like the hero of the experience rather than a passive victim of UX chores.\r",
+      "topics": [
+        "onboarding",
+        "motivation",
+        "ux",
+        "level",
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 7005,
+      "sha256": "f353805587b39ca85ebd83b54e876be9f7b81ce544d9ea54ab3d156871763557",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-goal-density-and-immediacy-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-goal-density-and-immediacy-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-goal-density-and-immediacy-audit\r",
+      "description": "Audit a game, feature, progression loop, return-player experience, metagame layer, or session structure for density of goals, immediacy of goals, safe stopping points, and return triggers. Use when evaluating whether players can quickly find something meaningful to do, whether the game offers enough short-term, mid-term, and long-term goals, whether session lengths are flexible enough for real pla",
+      "topics": [
+        "progression",
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 9257,
+      "sha256": "543faceccac780eba4109bd8415ab56839c468272a5977ec1c930f2650fa6861",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-goal-framing/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-goal-framing/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-goal-framing\r",
+      "description": "Turn a vague feature idea or design direction into a clear game design goal with purpose, scope, fit, success criteria, and constraints. Use when a feature sounds promising but fuzzy, when a team cannot explain why something should exist, when success is unclear, or when a concept needs a stronger goal before ideation, evaluation, or prototyping.\r",
+      "topics": [
+        "motivation",
+        "production"
+      ],
+      "engine": "generic",
+      "bytes": 2815,
+      "sha256": "ed3660b31935611c39fdf045e234d6ff9bf1ec4a282792a997746c6534df0d67",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-granular-player-motivation-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-granular-player-motivation-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-granular-player-motivation-audit\r",
+      "description": "Audit a game, feature, progression system, social system, live-ops loop, monetization surface, or onboarding flow through a granular player motivation taxonomy. Use when evaluating which player motivation archetypes a design strongly serves, neglects, or actively repels; when comparing a concept against segments such as Steady Advancers, Curious Solvers, Competitive Achievers, Imaginative Creators",
+      "topics": [
+        "onboarding",
+        "progression",
+        "motivation",
+        "level",
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 18022,
+      "sha256": "9f219c3d07807c0fb04d0dc39b6f3b68514d578a54804bc87a40d15fbf12db52",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-grow-design/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-grow-design/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-grow-design\r",
+      "description": "Evaluate game features, feature pitches, live-ops ideas, UX changes, economy changes, roadmap choices, retention initiatives, monetization initiatives, and ambiguous design problems using the GROW model: Goal, Reality, Options, Will. Use when a team needs structure, clearer decision-making, better option generation, explicit tradeoff analysis, or a concrete recommendation and next-step plan instea",
+      "topics": [
+        "progression",
+        "motivation",
+        "ux",
+        "production"
+      ],
+      "engine": "generic",
+      "bytes": 8155,
+      "sha256": "3e85b9b11f8a1784c07daaf4a215e3b749b99278d303ae79620bebc5df87a65c",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-ideal-outcome-backcasting/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-ideal-outcome-backcasting/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-ideal-outcome-backcasting\r",
+      "description": "Start from the ideal player-facing result and work backward to the design steps, systems, and decisions required to reach it. Use when a team knows the kind of experience it wants but not how to structure the path there, when redesigning a feature around a stronger destination, or when clarifying what must be true for a concept to feel successful.\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 2788,
+      "sha256": "b51b1853f3ade0192bb1d9bdc5d2ab3c28e8d2c6f2925312113971c6a0e70a8e",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-kpi-coverage-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-kpi-coverage-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-kpi-coverage-audit\r",
+      "description": "Audit a game feature, roadmap candidate, UX improvement, support system, connective-tissue feature, or quality-of-life change for KPI coverage bias and measurement blind spots. Use when a team is overvaluing only directly attributable metrics, neglecting foundational work that is hard to measure, or struggling to justify features whose value is real but not cleanly tied to one headline KPI.\r",
+      "topics": [
+        "ux",
+        "evaluation",
+        "production"
+      ],
+      "engine": "generic",
+      "bytes": 5280,
+      "sha256": "542508c8d289d9e950e4eb64409fdb9ab279b019c4d8610fa5a80df1e529af81",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-leaderboard-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-leaderboard-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-leaderboard-audit\r",
+      "description": "Audit an existing leaderboard or competitive ranking system in a game for stagnation risk, scale problems, goal density, motivation quality, reward bracket design, group composition fairness, and top-of-ladder sustainability. Use when evaluating a leaderboard that feels flat, unfair, or disengaging; when reviewing a competitive feature before launch; or when diagnosing why a leaderboard isn't driv",
+      "topics": [
+        "fairness",
+        "progression",
+        "motivation",
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 11827,
+      "sha256": "2528ed60d7f6ec5d328fbd4a9d05f1523b273fa42fe404479c55728404239939",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-leaderboard-builder/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-leaderboard-builder/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-leaderboard-builder\r",
+      "description": "Design a complete leaderboard system from scratch for a game, feature, or competitive mode. Covers group structure, league ladder, round cadence, reward brackets, score design, group composition, and top-of-ladder sustainability. Use when starting a new competitive feature, when a basic leaderboard needs a full redesign, or when a team needs a concrete leaderboard specification to build from. Alwa",
+      "topics": [
+        "progression",
+        "motivation"
+      ],
+      "engine": "generic",
+      "bytes": 18774,
+      "sha256": "efd6e9b8ac70f19026541998fb6f8548b1b94ece8be5d8324dbce3e65ab259dd",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-molyneux-lens/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-molyneux-lens/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-molyneux-lens\r",
+      "description": "Stress-test a game concept, feature, system, or pitch through a deliberately provocative, ambition-seeking design lens inspired by Peter Molyneux-style overstatement. Use when a concept feels too safe, too polite, under-fantasized, mechanically competent but emotionally weak, or in need of sharp provocations that push fantasy, reactivity, and memorable moments before being grounded back into reali",
+      "topics": [
+        "core_loop",
+        "evaluation",
+        "production"
+      ],
+      "engine": "generic",
+      "bytes": 6601,
+      "sha256": "ed728a0eb460fdcbaad05236bed71f94ca19797abd60e44ab8d3053d91a87c32",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-multiplayer-feature-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-multiplayer-feature-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-multiplayer-feature-audit\r",
+      "description": "Audit a game, feature, live-ops layer, social system, or multiplayer concept for the quality and fit of its social design. Use when evaluating collaboration, competition, collaborate-to-compete structures, matchmaking, guilds/clubs, synchronous versus asynchronous play, realtime constraints, depth of social interaction, community formation, vanity/status systems, or how to add social play to a mos",
+      "topics": [
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 11352,
+      "sha256": "e54886ea4b27aedfa8d57349fe21b589438bf08d8aafda6506a3472228eb4b4e",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-novelty-spectrum-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-novelty-spectrum-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-novelty-spectrum-audit\r",
+      "description": "Evaluate a game design, feature proposal, system concept, pitch, or prototype on the novelty spectrum between too familiar and too novel. Use when assessing whether a concept has enough differentiation, whether it violates player expectations too strongly, how it balances familiarity and innovation, or whether its innovation pattern is best understood as incremental innovation, recombination, simp",
+      "topics": [
+        "evaluation",
+        "production"
+      ],
+      "engine": "generic",
+      "bytes": 5901,
+      "sha256": "ffee798bde742177496d8f2c4be598059e13d8264b27346005fd990a6c027fa0",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-one-page-design-doc/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-one-page-design-doc/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-one-page-design-doc\r",
+      "description": "Create a concise one-page game design document and export it as both markdown and PDF. Use when a user wants a one-page design doc, one-pager, pitchable design summary, or compact game concept sheet that captures identity, pillars, summary, features, interface, aesthetic direction, sound, audience, platform, and milestone plan on a single page.\r",
+      "topics": [
+        "ux",
+        "production"
+      ],
+      "engine": "generic",
+      "bytes": 7160,
+      "sha256": "fbad1d9d3a18d92d5efc396e7515a2c169fe6cea20c5baa1694f29d854af9c21",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-one-thing-to-remove/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-one-thing-to-remove/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-one-thing-to-remove\r",
+      "description": "Identify the single highest-leverage thing to remove from a game design, feature, system, UX flow, pitch, roadmap item, or prototype in order to improve it significantly. Use when a design feels bloated, muddy, overengineered, overly tutorialized, friction-heavy, or diluted by low-value mechanics, and you want a subtractive critique with rationale, tradeoffs, and a cleaner alternative.\r",
+      "topics": [
+        "onboarding",
+        "ux",
+        "level",
+        "evaluation",
+        "production"
+      ],
+      "engine": "generic",
+      "bytes": 4746,
+      "sha256": "6dd245ef5e0b6bcd7537b7cd25a7719060659b8037927e49916cffaeaf0a10a2",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-option-generation/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-option-generation/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-option-generation\r",
+      "description": "Generate multiple game design solution paths before committing to one direction. Use when a feature, live-ops idea, UX problem, economy issue, or design challenge feels too quickly narrowed, when a team is looping around one favorite answer, or when you need several credible options with tradeoffs instead of a single premature recommendation.\r",
+      "topics": [
+        "progression",
+        "ux"
+      ],
+      "engine": "generic",
+      "bytes": 2945,
+      "sha256": "8119eccae608796162e98981457f320f58ef08b0bcc7628c890b1dae42bd1bba",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-peak-end-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-peak-end-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-peak-end-audit\r",
+      "description": "Audit a game, feature, session, level, event, onboarding flow, reward sequence, or return-player experience through the lens of the peak-end rule. Use when evaluating which moments players are most likely to remember, whether the emotional high points are strong enough, whether endings, exits, and completions leave the right aftertaste, or why an experience with decent average quality is still rem",
+      "topics": [
+        "onboarding",
+        "progression",
+        "motivation",
+        "level",
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 7718,
+      "sha256": "f506b1960ccb0f7b509836bf9cd40b95fd4500badacf4d71fdcc9911bca06a16",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-perceived-randomness-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-perceived-randomness-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-perceived-randomness-audit\r",
+      "description": "Audit a game feature, combat system, loot table, reward loop, procedural system, chance mechanic, or uncertainty-driven design by how players are likely to perceive its randomness. Use when you need to evaluate whether a system will feel fair, streaky, rigged, sabotaging, manipulable, or skill-undermining; when players may misread independent events as patterned; or when randomness may sit too clo",
+      "topics": [
+        "core_loop",
+        "fairness",
+        "progression",
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 8430,
+      "sha256": "fd08aae7165746a3bcd2f06f8bc5a622ed115988dbcc11ac4e57c8739de3281c",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-pitch-deck-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-pitch-deck-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-pitch-deck-audit\r",
+      "description": "Audit a video game pitch deck, publisher deck, funding deck, or investor-facing game presentation for clarity, structure, persuasiveness, visual readability, business-case completeness, and publisher-fit. Use when reviewing a pitch deck before sending to publishers, polishing a deck for meetings, checking whether the deck answers the essential questions about who, what, why, when, budget, and oppo",
+      "topics": [
+        "evaluation",
+        "production"
+      ],
+      "engine": "generic",
+      "bytes": 7992,
+      "sha256": "950c261204fe00a8bcf32c2a8c80aed50c3f4733bd085150301f290152f51f5a",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-motivation-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-motivation-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-player-motivation-audit\r",
+      "description": "Audit a game, feature, live-ops system, progression loop, social feature, or monetization surface using a Self-Determination Theory-inspired motivation framework. Use when evaluating what kind of motivation a design creates, comparing alternative motivational profiles, diagnosing why a system feels sticky, hollow, exhausting, or dead, checking overreliance on rewards and grind, or assessing whethe",
+      "topics": [
+        "progression",
+        "motivation",
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 12994,
+      "sha256": "352d5dc3fc8819bf4ef11332854e1049fac0cd0ee59ba70f6bc79dd4400b4d77",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-need-satisfaction-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-need-satisfaction-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-player-need-satisfaction-audit\r",
+      "description": "Audit a game, feature, live-ops system, onboarding flow, progression loop, social feature, monetization flow, or return loop for player need satisfaction using Self-Determination Theory and the PENS lens. Use when evaluating whether a design is actually fun beyond surface KPIs, diagnosing weak retention or shallow engagement, comparing variants, identifying where a system denies autonomy, competen",
+      "topics": [
+        "onboarding",
+        "progression",
+        "motivation",
+        "level",
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 13081,
+      "sha256": "4cb6516e34a8a16cdb6db0f4a0954668aebe153d8fc731b4128fc7dff3a646af",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-persona-extractor/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-persona-extractor/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-player-persona-extractor\r",
+      "description": "Extract the ideal player persona and anti-persona for a game, feature, loop, or progression structure based on the design itself. Use when a team can describe mechanics but cannot clearly articulate who the design is truly for, which player motivations and tolerances it suits, which players it will alienate, or how audience fit should shape design decisions. Focus on behavioral and motivational pe",
+      "topics": [
+        "progression",
+        "motivation"
+      ],
+      "engine": "generic",
+      "bytes": 12475,
+      "sha256": "7d8c462a36bbf83d17d2e0c2bc196a648a2612ba7b37c07e905ebff3ae7fd44e",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-perspective-reframe/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-perspective-reframe/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-player-perspective-reframe\r",
+      "description": "Reframe a player's current situation to reveal new meaning, goals, roles, or playstyles without changing the underlying mechanics. Use when diagnosing stagnation, boredom, or mid/late-game disengagement; when designing re-engagement prompts, adaptive guidance, or dynamic missions; or when a player is technically able to continue but no longer sees the current state as interesting, valuable, or pur",
+      "topics": [
+        "motivation"
+      ],
+      "engine": "generic",
+      "bytes": 8157,
+      "sha256": "977796b6885de8d50ecb55d19c28043beabf40a9b8f6e857fc68021508b3de7c",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-segment-perception-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-segment-perception-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-player-segment-perception-audit\r",
+      "description": "Audit a game feature, live update, roadmap item, event, or content drop by how different player segments are likely to perceive it. Use when a feature is aimed at one cohort but visible to others, when update messaging may create excitement for players who cannot meaningfully access the feature, or when you need to understand how new, mid, and elder players will read the same feature differently.\r",
+      "topics": [
+        "evaluation",
+        "production"
+      ],
+      "engine": "generic",
+      "bytes": 5017,
+      "sha256": "9321cc6a3617e639e62f87634a3d6c04c496dd6c950f80b4eeb2cdb1325e32ea",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-values-mapper/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-values-mapper/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-player-values-mapper\r",
+      "description": "Infer a player's underlying values and motivational priorities from behavior, then translate those into design implications. Use when designing personalization, segmentation, dynamic guidance, live-ops targeting, adaptive missions, re-engagement strategies, or feature prioritization; when behavior suggests that what players actually care about differs from what the design assumes; or when a team n",
+      "topics": [
+        "motivation",
+        "production"
+      ],
+      "engine": "generic",
+      "bytes": 7208,
+      "sha256": "84a86f801821e1f823f9ce075255c3254f3fb40aaef3aa1906ee7f1e55f1e9d0",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-premium-pass-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-premium-pass-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-premium-pass-audit\r",
+      "description": "Audit an existing or proposed premium pass (battle pass, season pass) for value proposition integrity, progression health, free track balance, reward pacing, engagement loop quality, and economy impact. Use when evaluating a pass before launch, diagnosing why a pass is underperforming, reviewing a competitor's pass design, or stress-testing a proposed structure before committing to production.\r",
+      "topics": [
+        "juice",
+        "progression",
+        "motivation",
+        "level",
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 20305,
+      "sha256": "0875fa4119a015fef23e31611a5294281b0348e0fdd6fa8cd8426cf0395bf149",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-prosocial-session-chapters/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-prosocial-session-chapters/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-prosocial-session-chapters\r",
+      "description": "Design or audit prosocial experiences in session-based multiplayer games using a three-phase chapter model built around Setup, Little Loops, and Long Tail. Use when evaluating co-op games, team shooters, MOBAs, mission-based multiplayer, or other repeat-session formats; when planning how to prime trust before play, reinforce repeatable prosocial actions during play, and carry positive social momen",
+      "topics": [
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 8754,
+      "sha256": "241d3836f88a59b1f9267408de7277e53627e743738ec588d230045cdcfee001",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-prototype-intent-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-prototype-intent-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-prototype-intent-audit\r",
+      "description": "Audit a game feature, system concept, prototype plan, or preproduction proposal to determine whether the prototype is meant to sell the idea or reveal unknowns, and whether the prototype scope matches that intent. Use when teams are unclear about why they are prototyping, when a prototype risks becoming a demo in disguise, or when precious prototype time may be spent proving known strengths instea",
+      "topics": [
+        "evaluation",
+        "production"
+      ],
+      "engine": "generic",
+      "bytes": 4685,
+      "sha256": "aa633bca565581e658f6788587afe2023e0b83540ba034b1ca3b3fdfa897f494",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-prototyping-companion/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-prototyping-companion/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-prototyping-companion\r",
+      "description": "Track game design prototype ideas, branching outcomes, dead ends, baselines, and next experiments, and optionally generate a simple SVG visualization of prototype evolution. Use when a prototype leads to several possible follow-up paths, when the team needs to backtrack without losing learned branches, when exploring unknowns through multiple iterations, or when you want both a written prototype l",
+      "topics": [
+        "motivation",
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 4728,
+      "sha256": "deee26ad6cd1727778e209e181e2c6f95b5832456510fe996a6ac638d63850b2",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-roadblock-reframing/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-roadblock-reframing/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-roadblock-reframing\r",
+      "description": "Reframe a game design problem by isolating the main blocker, imagining it removed, and using that perspective to discover workaround paths. Use when a team is stuck on one obstacle, when discussion keeps collapsing into 'we can't because', or when a feature, system, or plan feels trapped by a single technical, UX, content, or production roadblock.\r",
+      "topics": [
+        "ux"
+      ],
+      "engine": "generic",
+      "bytes": 2713,
+      "sha256": "c80b171bf08658e7776194a3ac6e4df883f5b57d349c2bf4bd9d3d64cf481e3e",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-smart-goal-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-smart-goal-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-smart-goal-audit\r",
+      "description": "Audit game design goals, feature objectives, OKRs, initiative aims, or any stated design intent against the SMART criteria adapted for game design. Use when a user shares a design goal, player experience target, retention goal, or feature aim and wants it evaluated or rewritten. Trigger on phrases like \"audit my design goals\", \"is this a good design objective\", \"my feature goal is...\", \"we want pl",
+      "topics": [
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 6973,
+      "sha256": "99bae31b2a630fa761090f6430704fb06830687ea86b661ceb9c1daa4cbd5278",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-social-satisfaction-matrix/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-social-satisfaction-matrix/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-social-satisfaction-matrix\r",
+      "description": "Evaluate a game's social features and multiplayer elements by their potential to create social satisfaction versus social dissatisfaction. Use when auditing chat, voice, friend systems, gifting, lobbies, social hubs, guilds, reporting tools, cooperative mechanics, profile surfaces, or other social elements; when comparing which features are basic, critical, booster, or secondary; or when deciding ",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 8603,
+      "sha256": "23e73b7a2edcf0b3a0554a18393d9eb4e258e786b9cfe58fc4d15d7d88e3ffc1",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-systematizing-empathizing-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-systematizing-empathizing-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-systematizing-empathizing-audit\r",
+      "description": "Evaluate a game, feature, system, UX flow, progression loop, live-ops mechanic, monetization surface, or design concept on two axes: systematizing and empathizing. Use when you want to understand whether a design is structurally logic-driven or emotionally player-attuned, what kind of player personas it is likely to attract or repel, and what practical consequences follow from that positioning wit",
+      "topics": [
+        "core_loop",
+        "progression",
+        "ux",
+        "level",
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 6818,
+      "sha256": "c4e5e7fb2381364493d3a565ddb7fbd947ef18c49a7426663deb86d1f2b9f132",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-thinking-fast-and-slow-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-thinking-fast-and-slow-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-thinking-fast-and-slow-audit\r",
+      "description": "Audit a game, feature, combat system, economy loop, onboarding flow, puzzle, UI, or design proposal through the lens of fast versus slow thinking inspired by Thinking, Fast and Slow. Use when evaluating whether a design relies on rapid intuitive judgment or deliberate analytical reasoning, whether the intended mode matches the actual demand, where cognitive overload or under-stimulation appears, o",
+      "topics": [
+        "onboarding",
+        "progression",
+        "ux",
+        "level",
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 9700,
+      "sha256": "41bbaa745148c164e500c3178e449fd9d42ac1e2413e91df22333b856b2fbd90",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-transformative-reuse/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-transformative-reuse/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-transformative-reuse\r",
+      "description": "Solve game design problems by adapting, extending, recombining, or retuning what already exists instead of inventing from scratch. Use when building on live systems, reusing content pipelines, stretching feature value, reducing production cost, or finding a lower-risk way to achieve a new purpose with existing mechanics, UX, progression structures, or content.\r",
+      "topics": [
+        "progression",
+        "ux",
+        "production"
+      ],
+      "engine": "generic",
+      "bytes": 2835,
+      "sha256": "246ea82d2bd6e3fa51ed0925508bdeee3f6116455580e5322e1999cff2681acd",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-unknown-unknowns-prototyping/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-unknown-unknowns-prototyping/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-unknown-unknowns-prototyping\r",
+      "description": "Detect unknown unknowns in game design and decide what to prototype before committing to production. Use when a feature concept feels promising but underdefined, when the team disagrees about the real design problem, when a mechanic seems interesting but the source of interest is unclear, when a concept risks premature production commitment, or when the team needs to determine what should be proto",
+      "topics": [
+        "core_loop",
+        "motivation",
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 9898,
+      "sha256": "9c6119db2a16facd22ad87d196698709e03c5dfcaccc7c28a9d00cb5c1e25164",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-zeigarnik-effect-audit/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-design-zeigarnik-effect-audit/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-design-zeigarnik-effect-audit\r",
+      "description": "Audit a game, feature, task system, quest flow, event track, puzzle chain, progression layer, or return loop through the lens of the Zeigarnik effect: the tension created by incomplete, interrupted, or unresolved tasks. Use when evaluating whether a design creates healthy return motivation through open loops, whether it leaves players with productive unfinished business, or whether it turns incomp",
+      "topics": [
+        "progression",
+        "motivation",
+        "level",
+        "evaluation"
+      ],
+      "engine": "generic",
+      "bytes": 8299,
+      "sha256": "6a712308e6e89b4f99e301cc7b3dcd279a7b38f7a97bada11063646353914022",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-dev-budget-estimator/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-dev-budget-estimator/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-dev-budget-estimator\r",
+      "description": "Help a beginner or early-stage game team estimate the likely budget for a game concept based on scope, target milestone, current team, skill coverage, work model, and geography. Use when someone asks how much a game might cost, what budget range they should expect, whether their current team meaningfully reduces cost, what missing roles would add to budget, or how to estimate cost for a prototype,",
+      "topics": [
+        "evaluation",
+        "production"
+      ],
+      "engine": "generic",
+      "bytes": 7829,
+      "sha256": "95d438470ac424eeaf9ad0bceacb787d1fdf9ad95bc48340841b1d5c200d1aec",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-dev-first-steps/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-dev-first-steps/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-dev-first-steps\r",
+      "description": "Help a beginner or early-stage indie team turn a game idea into a practical starting plan. Use when someone asks how to start making a game, what to build first, how to approach development order, how to scope a concept for a solo dev, duo, or small team, or how to turn a rough game idea into a sensible first prototype or pitchable vertical slice. Ask a few core questions about the concept, team s",
+      "topics": [
+        "evaluation",
+        "production"
+      ],
+      "engine": "generic",
+      "bytes": 7678,
+      "sha256": "c342e617172184bf5bb0fc91ea0fc547b13b9e43e60c625161630c6e779f6fc6",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-dev-team-gap/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-dev-team-gap/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-dev-team-gap\r",
+      "description": "Help a beginner or early-stage game team figure out which roles, skills, or disciplines they are missing for a given game concept and target scope. Use when someone asks who they are missing, whether their current team can realistically build the project, what roles they still need, what the riskiest team gaps are, or what the minimum viable team would be if no team is described yet. Ask about the",
+      "topics": [
+        "production"
+      ],
+      "engine": "generic",
+      "bytes": 7683,
+      "sha256": "b04a2cd610379fbe348624c864947c976e0c5ffea2cf257265a789b38ada4989",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-dev-time-estimator/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/game-dev-time-estimator/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "game-dev-time-estimator\r",
+      "description": "Help a beginner or early-stage game team estimate the likely development time for a game concept based on scope, target milestone, current team, skill coverage, work model, and production constraints. Use when someone asks how long a game might take, whether their current team can hit a target date, what timeline range they should expect for a prototype, vertical slice, release, or live F2P projec",
+      "topics": [
+        "evaluation",
+        "production"
+      ],
+      "engine": "generic",
+      "bytes": 9072,
+      "sha256": "b0cb0130b34415a2c189beb5a08b0beeca59f94c30c5d7c8f1a492eab0cfb030",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/moodboard-generator/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/moodboard-generator/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "moodboard-generator\r",
+      "description": "Build a themed visual moodboard — sources candidate images from the web, curates them for color harmony, composition, and mood fit, and composes a properly designed board (not a plain photo grid) as an HTML artifact and a flattened PNG. Use this any time the user asks for a moodboard, mood board, visual reference board, inspiration board, style board, or aesthetic/color-palette collage for a theme",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 9773,
+      "sha256": "31ab83d27b30e8f9b43067ec926b4b7ff9ccdd52a246e401ef4c46916529f5c6",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/open-rpg-system-designer/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/open-rpg-system-designer/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "open-rpg-system-designer\"\r",
+      "description": "Design original tabletop or digital RPG systems using optional SRD 5.1 or 5.2.1 mechanics as documented design references, not as a replacement rulebook.\"\r",
+      "topics": [],
+      "engine": "generic",
+      "bytes": 4269,
+      "sha256": "2a553353d71a6966e331bc345325d617b25ef196b0f934ca903bfbb6b42ec165",
+      "policy": "reference_only"
+    },
+    {
+      "id": "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/software-team-conflict-patterns/SKILL.md",
+      "path": "ThirdParty/AgentSkills/game-design-skills-bundle/software-team-conflict-patterns/SKILL.md",
+      "source": "game-design-skills-bundle",
+      "name": "software-team-conflict-patterns\r",
+      "description": "Help analyze recurring conflict patterns on software or game projects by identifying likely collaboration archetypes, behavior patterns, project risks, and practical response strategies. Use when someone describes a teammate, lead, founder, stakeholder, client, producer, or collaborator whose recurring behavior is creating friction, slowing decisions, damaging trust, or disrupting execution. Focus",
+      "topics": [
+        "onboarding"
+      ],
+      "engine": "generic",
+      "bytes": 7320,
+      "sha256": "3ce0fb18568ac1a572e9baa7474caca05191b65924593f4de9837c0be59dfe3f",
+      "policy": "reference_only"
+    }
+  ],
+  "duplicates": [],
+  "overlap_candidates": [
+    {
+      "topic": "juice",
+      "native_references": [
+        "Assets\\GDK\\Skills\\GDK\\game-design-player-experience\\references\\game-feel-intensity-and-feedback-budget.md",
+        "Assets\\GDK\\Skills\\GDK\\game-design-player-experience\\references\\game-feel-techniques.md",
+        "Assets\\GDK\\Skills\\GDK\\game-design-player-experience\\references\\feedback-architecture.md"
+      ],
+      "native_skills": [
+        "feel-feedback"
+      ],
+      "external_candidates": [
+        "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/game-feel/SKILL.md",
+        "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-animation/SKILL.md",
+        "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unity/unity-animation/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-attribution-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-core-loop-extractor/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-craft-critique/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-fairness-frustration-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-feature-prioritization/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-premium-pass-audit/SKILL.md"
+      ],
+      "resolution": "prefer GDK; consult one external lens only when it adds a distinct question"
+    },
+    {
+      "topic": "core_loop",
+      "native_references": [
+        "Assets\\GDK\\Skills\\GDK\\game-design-player-experience\\references\\core-loop-and-motivation-analysis.md",
+        "Assets\\GDK\\Skills\\GDK\\game-design-player-experience\\references\\emotional-identity-and-design-pillars.md"
+      ],
+      "native_skills": [
+        "vertical-slice"
+      ],
+      "external_candidates": [
+        "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/unreal/unreal-cpp-gameplay/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-core-loop-extractor/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-creative-unblocker/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-design-pillars-extractor/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-fairness-frustration-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-fantasy-extractor/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-fogg-behavior-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-molyneux-lens/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-perceived-randomness-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-systematizing-empathizing-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-unknown-unknowns-prototyping/SKILL.md"
+      ],
+      "resolution": "prefer GDK; consult one external lens only when it adds a distinct question"
+    },
+    {
+      "topic": "onboarding",
+      "native_references": [
+        "Assets\\GDK\\Skills\\GDK\\game-design-player-experience\\references\\ftue-and-first-session-journey.md",
+        "Assets\\GDK\\Skills\\GDK\\game-design-player-experience\\references\\feature-adoption-and-friction.md"
+      ],
+      "native_skills": [
+        "quality-gate"
+      ],
+      "external_candidates": [
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-attribution-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-bartle-archetype-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-big-five-personality-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-creative-unblocker/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-failure-loop-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-flow-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-fogg-behavior-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-friction-journey-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-ftue-hero-journey-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-granular-player-motivation-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-one-thing-to-remove/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-peak-end-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-need-satisfaction-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-thinking-fast-and-slow-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/software-team-conflict-patterns/SKILL.md"
+      ],
+      "resolution": "prefer GDK; consult one external lens only when it adds a distinct question"
+    },
+    {
+      "topic": "fairness",
+      "native_references": [
+        "Assets\\GDK\\Skills\\GDK\\game-design-player-experience\\references\\fairness-attribution-and-failure.md",
+        "Assets\\GDK\\Skills\\GDK\\game-design-player-experience\\references\\pacing-difficulty-and-flow.md"
+      ],
+      "native_skills": [
+        "quality-gate"
+      ],
+      "external_candidates": [
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/design-red-team-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-attribution-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-failure-loop-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-fairness-frustration-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-flow-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-friction-journey-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-leaderboard-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-perceived-randomness-audit/SKILL.md"
+      ],
+      "resolution": "prefer GDK; consult one external lens only when it adds a distinct question"
+    },
+    {
+      "topic": "progression",
+      "native_references": [
+        "Assets\\GDK\\Skills\\GDK\\game-design-player-experience\\references\\reward-and-progression.md",
+        "Assets\\GDK\\Skills\\GDK\\game-design-player-experience\\references\\player-motivation-and-needs.md"
+      ],
+      "native_skills": [
+        "ui-shop-inventory"
+      ],
+      "external_candidates": [
+        "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/other-engines/roblox-simulator-economy/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-attribution-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-bartle-archetype-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-big-five-personality-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-creative-unblocker/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-failure-loop-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-fairness-frustration-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-flow-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-fogg-behavior-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-friction-journey-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-goal-density-and-immediacy-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-granular-player-motivation-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-grow-design/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-leaderboard-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-leaderboard-builder/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-option-generation/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-peak-end-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-perceived-randomness-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-motivation-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-need-satisfaction-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-persona-extractor/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-premium-pass-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-systematizing-empathizing-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-thinking-fast-and-slow-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-transformative-reuse/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-zeigarnik-effect-audit/SKILL.md"
+      ],
+      "resolution": "prefer GDK; consult one external lens only when it adds a distinct question"
+    },
+    {
+      "topic": "motivation",
+      "native_references": [
+        "Assets\\GDK\\Skills\\GDK\\game-design-player-experience\\references\\player-motivation-and-needs.md",
+        "Assets\\GDK\\Skills\\GDK\\game-design-player-experience\\references\\memory-peaks-and-open-goals.md"
+      ],
+      "native_skills": [],
+      "external_candidates": [
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/emotional-canvas-moodboard/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-bartle-archetype-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-big-five-personality-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-core-loop-extractor/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-creative-unblocker/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-emotional-canvas/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-five-options/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-fogg-behavior-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-ftue-hero-journey-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-goal-framing/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-granular-player-motivation-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-grow-design/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-leaderboard-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-leaderboard-builder/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-peak-end-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-motivation-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-need-satisfaction-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-persona-extractor/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-perspective-reframe/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-values-mapper/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-premium-pass-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-prototyping-companion/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-unknown-unknowns-prototyping/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-zeigarnik-effect-audit/SKILL.md"
+      ],
+      "resolution": "prefer GDK; consult one external lens only when it adds a distinct question"
+    },
+    {
+      "topic": "ux",
+      "native_references": [
+        "Assets\\GDK\\Skills\\GDK\\game-design-player-experience\\references\\game-ui-ux-and-information-hierarchy.md",
+        "Assets\\GDK\\Skills\\GDK\\game-design-player-experience\\references\\ux-onboarding-and-accessibility.md"
+      ],
+      "native_skills": [
+        "asset-template-selection"
+      ],
+      "external_candidates": [
+        "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/game-ui-ux/SKILL.md",
+        "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/godot/godot-ui-control/SKILL.md",
+        "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/other-engines/roblox-ui/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-brainstorm-methods/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-creative-unblocker/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-five-options/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-ftue-hero-journey-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-grow-design/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-kpi-coverage-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-one-page-design-doc/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-one-thing-to-remove/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-option-generation/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-roadblock-reframing/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-systematizing-empathizing-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-thinking-fast-and-slow-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-transformative-reuse/SKILL.md"
+      ],
+      "resolution": "prefer GDK; consult one external lens only when it adds a distinct question"
+    },
+    {
+      "topic": "level",
+      "native_references": [
+        "Assets\\GDK\\Skills\\GDK\\game-design-player-experience\\references\\level-experience-and-navigation.md",
+        "Assets\\GDK\\Skills\\GDK\\game-design-player-experience\\references\\flow-cognitive-load-and-session-structure.md"
+      ],
+      "native_skills": [
+        "vertical-slice"
+      ],
+      "external_candidates": [
+        "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/level-design/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-bartle-archetype-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-big-five-personality-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-creative-unblocker/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-failure-loop-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-fairness-frustration-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-flow-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-fogg-behavior-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-friction-journey-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-ftue-hero-journey-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-granular-player-motivation-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-one-thing-to-remove/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-peak-end-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-need-satisfaction-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-premium-pass-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-systematizing-empathizing-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-thinking-fast-and-slow-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-zeigarnik-effect-audit/SKILL.md"
+      ],
+      "resolution": "prefer GDK; consult one external lens only when it adds a distinct question"
+    },
+    {
+      "topic": "evaluation",
+      "native_references": [
+        "Assets\\GDK\\Skills\\GDK\\game-design-player-experience\\references\\playtest-evidence-and-replay.md",
+        "Assets\\GDK\\Skills\\GDK\\game-design-player-experience\\references\\prototyping-uncertainty-and-iteration.md"
+      ],
+      "native_skills": [
+        "quality-gate"
+      ],
+      "external_candidates": [
+        "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/web-engines/web-game-playtest/SKILL.md",
+        "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/workflows/prototype-fast/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/design-red-team-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-attribution-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-bartle-archetype-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-big-five-personality-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-core-loop-extractor/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-creative-unblocker/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-failure-loop-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-fairness-frustration-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-fantasy-extractor/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-flow-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-fogg-behavior-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-friction-journey-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-ftue-hero-journey-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-goal-density-and-immediacy-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-granular-player-motivation-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-kpi-coverage-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-leaderboard-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-molyneux-lens/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-multiplayer-feature-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-novelty-spectrum-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-one-thing-to-remove/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-peak-end-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-perceived-randomness-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-pitch-deck-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-motivation-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-need-satisfaction-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-segment-perception-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-premium-pass-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-prosocial-session-chapters/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-prototype-intent-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-prototyping-companion/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-smart-goal-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-systematizing-empathizing-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-thinking-fast-and-slow-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-unknown-unknowns-prototyping/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-zeigarnik-effect-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-dev-budget-estimator/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-dev-first-steps/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-dev-time-estimator/SKILL.md"
+      ],
+      "resolution": "prefer GDK; consult one external lens only when it adds a distinct question"
+    },
+    {
+      "topic": "production",
+      "native_references": [
+        "Assets\\GDK\\Skills\\GDK\\game-design-player-experience\\references\\feature-prioritization-and-reuse.md",
+        "Assets\\GDK\\Skills\\GDK\\game-design-player-experience\\references\\design-document-lifecycle.md"
+      ],
+      "native_skills": [
+        "vertical-slice"
+      ],
+      "external_candidates": [
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/design-red-team-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-core-loop-extractor/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-craft-critique/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-fantasy-extractor/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-feature-prioritization/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-goal-framing/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-grow-design/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-kpi-coverage-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-molyneux-lens/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-novelty-spectrum-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-one-page-design-doc/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-one-thing-to-remove/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-pitch-deck-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-segment-perception-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-player-values-mapper/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-prototype-intent-audit/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-design-transformative-reuse/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-dev-budget-estimator/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-dev-first-steps/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-dev-team-gap/SKILL.md",
+        "game-design-skills-bundle:ThirdParty/AgentSkills/game-design-skills-bundle/game-dev-time-estimator/SKILL.md"
+      ],
+      "resolution": "prefer GDK; consult one external lens only when it adds a distinct question"
+    },
+    {
+      "topic": "performance",
+      "native_references": [
+        "Assets\\GDK\\Skills\\GDK\\game-design-player-experience\\references\\performance-aware-game-presentation.md"
+      ],
+      "native_skills": [
+        "quality-gate"
+      ],
+      "external_candidates": [
+        "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/disciplines/performance-optimization/SKILL.md",
+        "awesome-gamedev-agent-skills:ThirdParty/AgentSkills/awesome-gamedev-agent-skills/skills/genres/fps-shooter/SKILL.md"
+      ],
+      "resolution": "prefer GDK; consult one external lens only when it adds a distinct question"
+    }
+  ],
+  "conflict_policy": {
+    "engine": "exclude foreign; review ambiguous",
+    "authority": "project AGENTS/user constraints and verified APIs > GDK > upstream design lens",
+    "semantic_conflicts": "manual review required; name/topic overlap is not a proven contradiction"
+  }
+}
