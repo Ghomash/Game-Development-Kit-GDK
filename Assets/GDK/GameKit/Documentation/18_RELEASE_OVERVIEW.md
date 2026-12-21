@@ -1,10 +1,9 @@
 # ۱۸ — نمای کلی نسخه ۱٫۳
 
-نسخه ۱٫۳ کیت GDK سه مرحله‌ی ۱۵، ۱۶ و ۱۷ را اضافه می‌کند:
+نسخه ۱٫۳ کیت GDK در شاخه پاک‌سازی‌شده مراحل ۱۵ و ۱۷ را نگه می‌دارد:
 
 - **مرحله ۱۵ — هوش Asset نسخه ۲:** جست‌وجوی هوشمند با دلیل امتیاز، تشخیص گروه‌های تکراری بر اساس اثر انگشت محتوا، و گزارش تحلیلی از کاتالوگ فعلی. اسکنر اصلی و `AssetScanReport.json` بدون تغییر باقی مانده‌اند.
-- **مرحله ۱۶ — سازنده‌ی بازی در Editor:** رجیستری ماژول‌ها، پریست‌ها، برنامه‌ساز آفلاین از روی متن درخواست، اعتبارسنج برنامه، تولید ایمن با تأیید و Manifest و Rollback، و داشبورد واحد.
-- **مرحله ۱۷ — QA و انتشار:** بررسی‌های آمادگی انتشار، مستندات ۱۸ تا ۲۸، به‌روزرسانی نسخه‌ی بسته و CHANGELOG.
+- **مرحله ۱۷ — QA و انتشار:** بررسی‌های آمادگی انتشار، مستندات انتشار باقی‌مانده، به‌روزرسانی نسخه‌ی بسته و CHANGELOG.
 
 ## وضعیت واقعی
 
@@ -15,5 +14,5 @@
 
 ## فایل‌های مرتبط
 
-- `19_TESTING_AND_QA.md` تا `28_EDITOR_TOOLS.md`
-- گزارش‌ها: `Stage15_AssetIntelligenceReport.json`، `Stage16_GameBuilderReport.json`، `Stage17_ReleaseReadinessReport.json`
+- `19_TESTING_AND_QA.md`، `20_BUILD_AND_PLATFORM.md`، `21_ASSET_INTELLIGENCE_V2.md` و `26_PACKAGING_AND_VERSIONING.md` تا `28_EDITOR_TOOLS.md`
+- گزارش‌ها: `Stage15_AssetIntelligenceReport.json`، `Stage17_ReleaseReadinessReport.json`

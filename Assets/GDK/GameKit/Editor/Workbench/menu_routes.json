@@ -232,13 +232,6 @@
       "description": "Invoke the original build using the selected build profile; may write a player build."
     },
     {
-      "oldPath": "Ghomash/GameKit/Checks/Build and Run Stage 8 Player Checks",
-      "newPath": "Ghomash/GDK/QA & Validation/Gameplay/Build and Run Player Checks",
-      "category": "QA & Validation",
-      "risk": "confirm",
-      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
-    },
-    {
       "oldPath": "Ghomash/GameKit/Checks/Rebuild Shop Trial Scene (Stage 7)",
       "newPath": "Ghomash/GDK/Samples & Demos/Rebuild Shop Trial Scene",
       "category": "Samples & Demos",
@@ -290,13 +283,6 @@
     {
       "oldPath": "Ghomash/GameKit/Checks/Stage 15 - Asset Intelligence",
       "newPath": "Ghomash/GDK/QA & Validation/Assets/Run Asset Intelligence Checks",
-      "category": "QA & Validation",
-      "risk": "confirm",
-      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
-    },
-    {
-      "oldPath": "Ghomash/GameKit/Checks/Stage 16 - Game Builder",
-      "newPath": "Ghomash/GDK/QA & Validation/Project/Run Game Builder Checks",
       "category": "QA & Validation",
       "risk": "confirm",
       "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
@@ -440,13 +426,6 @@
       "category": "QA & Validation",
       "risk": "confirm",
       "description": "Check ad provider configuration without claiming that live ads work."
-    },
-    {
-      "oldPath": "Ghomash/GameKit/Stage 16/Open Game Builder Dashboard",
-      "newPath": "Ghomash/GDK/Game Builder/Open Game Builder Dashboard",
-      "category": "Game Builder",
-      "risk": "open",
-      "description": "Open the existing Game Builder dashboard; no plan is applied by opening it."
     },
     {
       "oldPath": "Ghomash/GameKit/Template Library",

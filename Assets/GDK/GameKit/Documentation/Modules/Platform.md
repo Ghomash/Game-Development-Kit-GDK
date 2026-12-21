@@ -2,13 +2,13 @@
 
 ## نقش ماژول
 
-پوشه‌ی `Runtime/Platform` قراردادهای مستقل از Provider برای Remote Config، Consent، محتوا، Cloud/Auth و سرویس‌های پلتفرم را نگه می‌دارد. در Stage 13، تمرکز اصلی روی `RemoteConfigService` نوع‌دار با Schema/Validation/Cache/TTL/Active‌سازی مشخص و `ConsentSystem` است. هیچ Backend یا SDK خارجی در این ماژول داخل نشده و همه‌چیز از طریق Interface قابل Mock است.
+پوشه‌ی `Runtime/Platform` قراردادهای مستقل از Provider برای Remote Config، Consent، محتوا و سرویس‌های پلتفرم را نگه می‌دارد. در Stage 13، تمرکز اصلی روی `RemoteConfigService` نوع‌دار با Schema/Validation/Cache/TTL/Active‌سازی مشخص و `ConsentSystem` است. هیچ Backend یا SDK خارجی در این ماژول داخل نشده و همه‌چیز از طریق Interface قابل Mock است.
 
 ## فایل‌های کلیدی
 
 | فایل | نقش |
 |---|---|
-| `Runtime/Platform/CloudAndRemoteServices.cs` | `IRemoteConfigProvider`، `RemoteConfigSchema`/`RemoteConfigEntry` (در فایل جدا)، `RemoteConfigValidator`، `RemoteConfigValidation`، `RemoteConfigService`، `MockRemoteConfigProvider`، `CloudSaveService`، `AuthenticationService` |
+| `Runtime/Platform/RemoteConfigService.cs` | `IRemoteConfigProvider`، `RemoteConfigService`، Validator، Cache و Mock Provider |
 | `Runtime/Platform/RemoteConfigSchema.cs` | Asset اسکیما با `schemaVersion = 1`، `entries` و `Find(key)` |
 | `Runtime/Platform/RuntimeConfigOverride.cs` | Override محلی/داخلی نوع‌دار (`Set`، `TryGet*`، `Remove`، `Clear`) برای پیش‌نمایش و تست |
 | `Runtime/Platform/ConsentAndContentServices.cs` | `ConsentPurpose`، `ConsentState`، `ConsentSystem`، `ContentService`، `IContentProvider`، `ResourcesContentProvider` |
@@ -69,7 +69,6 @@ List<RemoteConfigSnapshotEntry> snapshot = remote.GetSnapshot();
 
 - `ConsentPurpose`: `Ads`، `Analytics`، `Notifications`. `ConsentSystem` با کلید ذخیره‌سازی `consent` (`SaveKey`) و `ConsentChanged` (فقط در تغییر واقعی) و متدهای `HasConsent`، `SetConsent`، `ResetConsent`، `CaptureJson`/`RestoreJson` کار می‌کند. `ConsentSystem.SetConsent` رویداد `consent_updated` را از طریق `AnalyticsService` ثبت می‌کند. Ads Flow پیش از نمایش هر Ad با `requireConsent=true` (پیش‌فرض) Consent `Ads` را Fail-Closed بررسی می‌کند؛ `AnalyticsService` نیز برای ارسال به Provider به `ConsentPurpose.Analytics` نیاز دارد.
 - `ContentService` با `IContentProvider` پیش‌فرض `ResourcesContentProvider` (بارگذاری از `Resources.Load`) کار می‌کند.
-- `CloudSaveService`/`AuthenticationService` روی `ICloudSaveProvider`/`IAuthProvider` و `PlatformServices` روی `IAdsService` (سازگاری)، `IAdProvider` (جدید Stage 14)، `IIapService`/`IIapRestoreService` و `INotificationService` قرار دارند؛ پیاده‌سازی واقعی Backend/Store/Notification در مخزن نیست.
 
 ## Authoring و Diagnostics
 
@@ -80,3 +79,6 @@ List<RemoteConfigSnapshotEntry> snapshot = remote.GetSnapshot();
 
 - `RunStage13()` در Edit Mode پوشش می‌دهد: وجود و اعتبارسنجی Schema پیش‌فرض، خطاهای Validator، مقدار پیش‌فرض پیش از Fetch، شکست Fetch، اعمال موفق مقادیر Immediate، رد مقدار خارج از بازه، Pending ماندن `NextSession` و فعال شدن در `BeginSession`، اولویت Override محلی و رد Override نامعتبر، انقضای TTL و بازگشت به Default، اعتبارسنجی ذخیره‌سازی/بازیابی نسخه‌دار و Diagnostics/Export قرمز‌شده.
 - **محدودیت‌ها:** هیچ Backend واقعی Remote Config یا Cloud/Auth فراخوانی نشده و فقط `MockRemoteConfigProvider` استفاده شده است. تست‌ها Edit Mode هستند و Fetch واقعی شبکه، Play Mode، هم‌زمانی چندنخی، زمان واقعی TTL بین Sessionها، Android/iOS و امنیت ذخیره‌سازی روی دستگاه بررسی نشده‌اند. ذخیره‌سازی Remote Config به‌صورت JSON محلی است (نه رمزنگاری‌شده) و نباید Secret در آن قرار گیرد.
+
+Cloud Save و Authentication اختصاصی GDK حذف شده‌اند. Remote Config و سایر قراردادهای مستقل Platform باقی‌اند.
+PlatformServices همچنان قراردادهای IAdsService، IAdProvider، IIapService/IIapRestoreService و INotificationService را برای Providerهای اختیاری فراهم می‌کند.

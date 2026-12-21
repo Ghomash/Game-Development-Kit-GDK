@@ -285,8 +285,6 @@ GDK/
 
 ## امکانات نسخه‌ی ۰٫۴ برای Demo و زیرساخت انتشار
 
-- `CloudSaveService` برای اتصال Save به سرویس ابری.
-- `AuthenticationService` برای اتصال ورود مهمان یا حساب کاربری.
 - `RemoteConfigService` برای دریافت مقادیر اقتصادی و Feature Flag از سرور.
 - `SaveMigrationRegistry` برای تبدیل Saveهای نسخه‌های قدیمی.
 
@@ -314,6 +312,5 @@ SDKهای تبلیغات و خرید باید در پروژه‌ی بازی به
 ## نسخه‌ی 1.3.0
 
 - مرحله ۱۵: هوش Asset نسخه ۲ — جست‌وجوی هوشمند، تحلیل تکراری‌ها و گزارش. راهنما در `21_ASSET_INTELLIGENCE_V2.md`.
-- مرحله ۱۶: سازنده‌ی بازی در Editor — ماژول‌ها، پریست‌ها، تولید ایمن با تأیید و Rollback، داشبورد. راهنما در `22_GAME_BUILDER.md` تا `25_AI_PLAN_CONTRACT.md`.
 - مرحله ۱۷: چک‌های آمادگی انتشار و مستندات `18_RELEASE_OVERVIEW.md` تا `28_EDITOR_TOOLS.md`.
 - محدودیت‌های واقعی (Build اندروید و تست دستگاه انجام نشده) در `27_RELEASE_CHECKLIST.md` و `Stage17_ReleaseReadinessReport.json` ثبت شده‌اند.

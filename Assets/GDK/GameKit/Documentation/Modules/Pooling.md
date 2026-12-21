@@ -2,15 +2,13 @@
 
 ## نقش ماژول
 
-`ObjectPoolService` تنها Pool عمومی پروژه است و مبنای `GameKitPoolService` سازگار و بازخوردهای Pooled افکت در `FeedbackManager` محسوب می‌شود. Pool مالکیت نمونه‌ها، Prewarm، سقف‌ها، Generation، پاک‌سازی Lifecycle و بازیابی Destruction خارجی را مدیریت می‌کند.
+`ObjectPoolService` تنها Pool عمومی پروژه است و مبنای بازخوردهای Pooled افکت در `FeedbackManager` محسوب می‌شود. Pool مالکیت نمونه‌ها، Prewarm، سقف‌ها، Generation، پاک‌سازی Lifecycle و بازیابی Destruction خارجی را مدیریت می‌کند.
 
 ## فایل‌های کلیدی
 
 | فایل | نقش |
 |---|---|
 | `Runtime/Pooling/ObjectPoolService.cs` | `IPooledObjectLifecycle`، `PooledObject`، `PoolDiagnostics` و `ObjectPoolService` |
-| `Runtime/Pooling/Stage12PoolLifecycleProbe.cs` | تنها برای تست Edit Mode (`#if UNITY_EDITOR`) جهت بررسی Hookهای `OnSpawnedFromPool`/`OnReturnedToPool` |
-| `Runtime/Production/GameKitProductionSystems.cs` | `GameKitPoolService` به‌عنوان Facade سازگار روی `ObjectPoolService` |
 
 ## قوانین Pool
 
@@ -35,6 +33,8 @@
 
 ## تست و محدودیت‌ها
 
-- بررسی‌های Edit Mode (`RunStage12`) شامل **۶۲ بررسی موفق و ۰ ناموفق** در کل مجموعه‌ی Stage 12 است؛ گزارش اصلی `Assets/GameKit/AI/Stage12_AudioFeedbackPerformanceReport.json` و آینه‌ی `Stage12_AudioFeedbackPoolingReport.json`.
-- پوشش Pool: Prewarm محدود، سقف Active و Overflow، Hit/Miss، Hookهای Spawn/Return، بازنشانی Scale و Rigidbody، Reuse با افزایش Generation، رد Generation کهنه، Release دوگانه، Release در Pool اشتباه، Destruction خارجی نمونه‌ی Active و Idle، سقف Idle و نابودی مازاد، `ClearPool`، تخریب مالک/سرویس، Smoke تست ۱۰۰۰ چرخه با بازاستفاده‌ی یک نمونه (بدون Assert زمان واقعی) و وجود Facade `GameKitPoolService`.
+- بررسی‌های Edit Mode (`RunStage12`) شامل گزارش تاریخی پیش از پاک‌سازی بود؛ شمارش نسخه جدید هنوز نیازمند اجرای Unity است؛ گزارش اصلی `Assets/GameKit/AI/Stage12_AudioFeedbackPerformanceReport.json` و آینه‌ی `Stage12_AudioFeedbackPoolingReport.json`.
+- پوشش Pool: Prewarm محدود، سقف Active و Overflow، Hit/Miss، بازنشانی Scale و Rigidbody، Reuse با افزایش Generation، رد Generation کهنه، Release دوگانه، Release در Pool اشتباه، Destruction خارجی نمونه‌ی Active و Idle، سقف Idle و نابودی مازاد، `ClearPool`، تخریب مالک/سرویس، Smoke تست ۱۰۰۰ چرخه با بازاستفاده‌ی یک نمونه (بدون Assert زمان واقعی).
 - **تست نشده / محدودیت‌ها:** Unload واقعی صحنه در Play Mode و رخداد واقعی `SceneManager.sceneUnloaded` برای Pool اجرا نشده و مسیر تخریب سرویس/مالک در Edit Mode شبیه‌سازی شده است. `Rigidbody2D` و اشیای فیزیک واقعی در شبیه‌سازی فیزیک Unity تست نشده‌اند. هیچ Pool موازی جدیدی ساخته نشده و رفتار Pool با صحنه‌های واقعی بازی فقط در حد Regressionهای قبلی بررسی شده است.
+
+تست اختصاصی Hookهای Spawn/Return حذف شده ولی API اصلی Lifecycle حفظ شده است.

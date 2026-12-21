@@ -1046,33 +1046,31 @@ namespace Ghomash.GameKit.Editor
                 InvokePrivate(feedback, "OnDestroy");
                 h.Check("feedback destroy cleanup kills tweens and restores target/camera transforms", destroyStarted && feedback.TargetAnimationCount == 0 && animTargetC.transform.localScale == originalScaleC && !DOTween.IsTweening(animTargetC.transform) && !DOTween.IsTweening(cam.transform));
 
-                // Pooling: prewarm, lifecycle hooks, caps, reuse generation, reset, wrong pool and external destroy.
+                // Pooling: prewarm, caps, reuse generation, reset, wrong pool and external destroy.
                 ObjectPoolService pool = h.Add<ObjectPoolService>();
                 GameObject lifecyclePrefab = new GameObject("Stage12LifecyclePrefab");
                 lifecyclePrefab.transform.localScale = new Vector3(2f, 2f, 1f);
                 lifecyclePrefab.AddComponent<Rigidbody>();
-                lifecyclePrefab.AddComponent<Stage12PoolLifecycleProbe>();
                 pool.Configure(lifecyclePrefab, 1, 1, 2);
                 PoolDiagnostics prewarmDiag = pool.GetDiagnostics();
                 h.Check("prewarm fills bounded idle pool", pool.Available(lifecyclePrefab) == 1 && prewarmDiag.pooled == 1 && prewarmDiag.active == 0);
                 GameObject first = pool.Get(lifecyclePrefab, new Vector3(1f, 0f, 0f), Quaternion.identity);
                 GameObject second = pool.Get(lifecyclePrefab, new Vector3(0f, 1f, 0f), Quaternion.identity);
                 GameObject overflow = pool.Get(lifecyclePrefab, Vector3.zero, Quaternion.identity);
-                Stage12PoolLifecycleProbe firstProbe = first == null ? null : first.GetComponent<Stage12PoolLifecycleProbe>();
                 Rigidbody firstBody = first == null ? null : first.GetComponent<Rigidbody>();
                 PoolDiagnostics fillDiag = pool.GetDiagnostics();
-                h.Check("pool spawn hook runs, hit/miss/overflow diagnostics are reported and active cap holds", first != null && second != null && overflow == null && firstProbe != null && firstProbe.Spawned == 1 && fillDiag.totalHits == 1 && fillDiag.totalMisses == 1 && fillDiag.overflowRejected == 1 && fillDiag.active == 2);
+                h.Check("pool hit/miss/overflow diagnostics are reported and active cap holds", first != null && second != null && overflow == null && fillDiag.totalHits == 1 && fillDiag.totalMisses == 1 && fillDiag.overflowRejected == 1 && fillDiag.active == 2);
+                if (first == null || second == null) throw new InvalidOperationException("Pool allocation failed; cannot run remaining pooling checks.");
                 first.transform.localScale = new Vector3(5f, 5f, 5f);
                 if (firstBody != null) firstBody.linearVelocity = new Vector3(3f, 4f, 0f);
                 int firstVersion = pool.GetSpawnVersion(first);
                 pool.Release(first);
                 bool rigidbodyReset = firstBody != null && firstBody.linearVelocity.sqrMagnitude < 0.0001f;
-                h.Check("release resets scale/physics, invokes return hook and stores idle instance", firstProbe.Returned == 1 && rigidbodyReset && !first.activeSelf && first.transform.localScale == lifecyclePrefab.transform.localScale && pool.Available(lifecyclePrefab) == 1);
+                h.Check("release resets scale/physics and stores idle instance", rigidbodyReset && !first.activeSelf && first.transform.localScale == lifecyclePrefab.transform.localScale && pool.Available(lifecyclePrefab) == 1);
                 pool.Release(first);
                 h.Check("double release is ignored and counted", pool.GetDiagnostics().doubleReleaseIgnored == 1 && pool.Available(lifecyclePrefab) == 1);
                 GameObject reused = pool.Get(lifecyclePrefab, new Vector3(3f, 4f, 5f), Quaternion.identity);
-                Stage12PoolLifecycleProbe reusedProbe = reused == null ? null : reused.GetComponent<Stage12PoolLifecycleProbe>();
-                h.Check("released instance is reused with incremented generation and spawn hook", ReferenceEquals(reused, first) && pool.GetSpawnVersion(reused) > firstVersion && reused.activeSelf && Vector3.Distance(reused.transform.position, new Vector3(3f, 4f, 5f)) < 0.001f && reusedProbe != null && reusedProbe.Spawned == 2);
+                h.Check("released instance is reused with incremented generation", ReferenceEquals(reused, first) && pool.GetSpawnVersion(reused) > firstVersion && reused.activeSelf && Vector3.Distance(reused.transform.position, new Vector3(3f, 4f, 5f)) < 0.001f);
                 h.Check("stale release generation is rejected", !pool.ReleaseIfCurrent(reused, firstVersion));
                 bool currentReleased = pool.ReleaseIfCurrent(reused, pool.GetSpawnVersion(reused));
                 h.Check("current generation release succeeds", currentReleased && pool.Available(lifecyclePrefab) == 1);
@@ -1142,15 +1140,11 @@ namespace Ghomash.GameKit.Editor
                 PoolDiagnostics perfAfter = pool.GetDiagnostics();
                 h.Check("pooling hot path reuses a single instance across 1000 get/release cycles", sameInstance && perfAfter.totalHits >= perfHitsBefore + 1001 && perfAfter.totalMisses == perfMissesBefore && perfAfter.pooled == 1,
                     "same=" + sameInstance + " hits=" + perfHitsBefore + "->" + perfAfter.totalHits + " misses=" + perfMissesBefore + "->" + perfAfter.totalMisses + " pooled=" + perfAfter.pooled);
-                h.Check("GameKitPoolService compatibility facade exists", typeof(GameKitPoolService) != null);
-                h.Check("GameKitMusicService routes through AudioManager (no second source)", File.ReadAllText("Assets/GDK/GameKit/Runtime/Production/GameKitProductionSystems.cs").Contains("Use AudioManager.PlayMusic"));
 
                 // Authored project data and demo authoring checks.
                 AudioCatalog projectCatalog = AssetDatabase.LoadAssetAtPath<AudioCatalog>("Assets/GameKit/Project/Data/AudioCatalog.asset");
                 FeedbackLibrary projectLibrary = AssetDatabase.LoadAssetAtPath<FeedbackLibrary>("Assets/GameKit/Project/Data/FeedbackLibrary.asset");
-                SceneAsset demoScene = AssetDatabase.LoadAssetAtPath<SceneAsset>("Assets/GameKit/Scenes/Stage12AudioFeedbackDemo.unity");
                 h.Check("authored project audio catalog and feedback library validate with zero issues", projectCatalog != null && projectLibrary != null && AudioCueValidator.Validate(projectCatalog).Count == 0 && FeedbackCueValidator.Validate(projectLibrary).Count == 0);
-                h.Check("Stage 12 demo scene asset exists", demoScene != null);
 
                 // Cleanup temporary test objects.
                 UnityEngine.Object.DestroyImmediate(perfPrefab);

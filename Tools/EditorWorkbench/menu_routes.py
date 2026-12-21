@@ -35,7 +35,6 @@ ROUTES={
 "AI/Create Starter Feature Recipe":"Game Builder/Create Starter Feature Recipe",
 "AI/Export Project Context":"AI & Automation/Export Project Context",
 "AI/Export Template Manifest":"AI & Automation/Export Template Manifest",
-"Stage 16/Open Game Builder Dashboard":"Game Builder/Open Game Builder Dashboard",
 "Create Bootstrap in Scene":"Game Builder/Create Bootstrap in Scene",
 "Create Project Template":"Game Builder/Create Project Template",
 "Setup Stages 8-14 Assets":"Gameplay Systems/Setup Core System Assets",
@@ -63,9 +62,7 @@ ROUTES={
 "Checks/Run Save Checks":"QA & Validation/Gameplay/Run Save Checks",
 "Checks/Run Shop Flow Checks (Stage 7)":"QA & Validation/Gameplay/Run Shop Flow Checks",
 "Checks/Rebuild Shop Trial Scene (Stage 7)":"Samples & Demos/Rebuild Shop Trial Scene",
-"Checks/Build and Run Stage 8 Player Checks":"QA & Validation/Gameplay/Build and Run Player Checks",
 "Checks/Stage 15 - Asset Intelligence":"QA & Validation/Assets/Run Asset Intelligence Checks",
-"Checks/Stage 16 - Game Builder":"QA & Validation/Project/Run Game Builder Checks",
 "Checks/Stage 17 - Release Readiness":"QA & Validation/Release/Run Release Readiness Checks",
 "Checks/Run Template Scene Checks":"QA & Validation/Templates/Run Template Scene Checks",
 "Checks/Run Template Scene Play Checks":"QA & Validation/Templates/Run Template Scene Play Checks",
@@ -75,8 +72,8 @@ ROUTES={
 "Apply Selected Build Profile":"Build & Release/Apply Selected Build Profile",
 "Build Selected Profile":"Build & Release/Build Selected Profile",
 }
-PREFIXES=[("Mini Game/","Samples & Demos/Mini Games/"),("AI/Visual Intelligence/","Visual Design/"),("AI/Graphics/","Visual Design/Graphics Reviews/"),("AI/Asset Inventory 3/","Assets/Integrations/"),("AI/Gateway/","AI & Automation/Gateway/"),("AI/","AI & Automation/"),("Stage 10/","Gameplay Systems/Tutorial & Dialogue/"),("Stage 11/","Visual Design/UI Flow/"),("Stage 12/","Gameplay Systems/Audio & Feedback/"),("Stage 13/","Gameplay Systems/Analytics/"),("Stage 14/","Gameplay Systems/Monetization/"),("Stage 16/","Game Builder/"),("Feedback/","Visual Design/Feedback/"),("Progression/","Gameplay Systems/Progression/"),("Templates/","Templates/"),("UI/","Visual Design/UI/"),("Checks/","QA & Validation/Other/")]
-READ_ONLY={"Asset Library","Template Library","AI/Visual Intelligence/Asset Knowledge Dashboard","AI/Visual Intelligence/Local Asset Analyzer","AI/Visual Intelligence/Recipe Builder","AI/Visual Intelligence/Quality Capture","Stage 16/Open Game Builder Dashboard","Stage 10/Tutorial, Dialogue & Localization Authoring","Stage 11/UI Flow & Scene Authoring","Templates/Imported Graphics Trial","Progression/Preview Objectives & Rewards"}
+PREFIXES=[("Mini Game/","Samples & Demos/Mini Games/"),("AI/Visual Intelligence/","Visual Design/"),("AI/Graphics/","Visual Design/Graphics Reviews/"),("AI/Asset Inventory 3/","Assets/Integrations/"),("AI/Gateway/","AI & Automation/Gateway/"),("AI/","AI & Automation/"),("Stage 10/","Gameplay Systems/Tutorial & Dialogue/"),("Stage 11/","Visual Design/UI Flow/"),("Stage 12/","Gameplay Systems/Audio & Feedback/"),("Stage 13/","Gameplay Systems/Analytics/"),("Stage 14/","Gameplay Systems/Monetization/"),("Feedback/","Visual Design/Feedback/"),("Progression/","Gameplay Systems/Progression/"),("Templates/","Templates/"),("UI/","Visual Design/UI/"),("Checks/","QA & Validation/Other/")]
+READ_ONLY={"Asset Library","Template Library","AI/Visual Intelligence/Asset Knowledge Dashboard","AI/Visual Intelligence/Local Asset Analyzer","AI/Visual Intelligence/Recipe Builder","AI/Visual Intelligence/Quality Capture","Stage 10/Tutorial, Dialogue & Localization Authoring","Stage 11/UI Flow & Scene Authoring","Templates/Imported Graphics Trial","Progression/Preview Objectives & Rewards"}
 DESCRIPTIONS={
 "Asset Library":"Browse registered assets in the existing Asset Library window.",
 "Template Library":"Browse GDK reusable templates and their contracts.",
@@ -92,7 +89,6 @@ DESCRIPTIONS={
 "AI/Gateway/Scan Project":"Invoke the existing AI Gateway project scan, retaining its original behavior.",
 "AI/Gateway/Suggest For Role":"Invoke the existing role suggestion command, with the original input and report behavior.",
 "AI/Gateway/Preview Pickup Demo":"Invoke the existing pickup planning/preview operation; inspect its report for actual status.",
-"Stage 16/Open Game Builder Dashboard":"Open the existing Game Builder dashboard; no plan is applied by opening it.",
 "Create Bootstrap in Scene":"Create the GDK bootstrap in the active scene; inspect scene and save changes explicitly.",
 "Build Selected Profile":"Invoke the original build using the selected build profile; may write a player build."
 }

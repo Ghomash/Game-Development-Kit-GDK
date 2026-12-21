@@ -159,3 +159,6 @@ AI Gateway نقطه ورود عملیاتی عامل به ابزارهای Edito
 ## ۱۴. Local Asset Intelligence V3 (current)
 
 Read Assets/GDK/Documentation/PackageDocs/VisualIntelligence/LocalAssetEngineV3.md. Use local_asset_v2.py analyze --specialist, search --include-v3, packages, groups, knowledge and graph --key to inspect fresh local assets, package coverage and inferred relationships. Respect approved user folder scope. Both catalog sources are candidates only; run Gateway validation and runtime tests separately.
+
+## محدوده پاک‌سازی دوم
+Stage16 قدیمی و APIهای تکراری Production حذف شده‌اند. برای مأموریت، موسیقی، Pool و Scene Flow از MissionSystem، AudioManager، ObjectPoolService و GameSceneManager استفاده کن. Cloud/Auth اختصاصی حذف شده است؛ Remote Config مستقل باقی است. QA قدیمی Windows Player حذف شده؛ آزمون Player واقعی جدید لازم است.

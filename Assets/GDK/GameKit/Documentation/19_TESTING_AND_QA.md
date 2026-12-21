@@ -12,12 +12,11 @@
 | ۱۳ | `GameKitStage11To14Checks.RunStage13()` | `Stage13_AnalyticsRemoteConfigLiveOpsReport.json` (آینه‌ی `Stage13_AnalyticsConsentRemoteLiveOpsReport.json`) |
 | ۱۴ | `GameKitStage11To14Checks.RunStage14()` | `Stage14_MonetizationAdsReport.json` و `Stage14_AdValidationReport.json` |
 | ۱۵ | منوی `Stage 15 - Asset Intelligence` | `Stage15_AssetIntelligenceReport.json` |
-| ۱۶ | منوی `Stage 16 - Game Builder` | `Stage16_GameBuilderReport.json` |
 | ۱۷ | منوی `Stage 17 - Release Readiness` | `Stage17_ReleaseReadinessReport.json` |
 
 ## پوشش Stage 12
 
-`RunStage12` در Edit Mode شامل **۶۲ بررسی موفق و ۰ ناموفق** است (اجرای `2026-12-19T18:25:54Z`) و Audio/Feedback/Settings/Pooling را پوشش می‌دهد: اعتبارسنجی Cue/Catalog، ذخیره/بازیابی و Bounds/NaN تنظیمات، Fallback نبود Clip/Cue/Mixer، Pool صدا و اولویت/سرکوب، Music/Ambient/Loop، Pause/Resume/Focus/Application Pause، Haptics (پشتیبانی‌شده/نشده/null/خطادار/خاموش)، Reduced Motion و Guard بازگشتی، Fallback کتابخانه‌ی Feedback، پاک‌سازی Tween در Disable/Destroy/هندلر Scene Unload، Pool Lifecycle/Generation/Double Release/Overflow/Clear/Owner Teardown، Smoke تست قطعی (۱۰۰۰ چرخه‌ی Pool و ۴۰۰ پخش صوتی) و اعتبارسنجی Assetهای پروژه.
+`RunStage12` در Edit Mode شامل گزارش تاریخی **۶۲ بررسی موفق و ۰ ناموفق** پیش از پاک‌سازی بود؛ نسخه فعلی نیازمند اجرای تازه است (اجرای تاریخی `2026-12-19T18:25:54Z`) و Audio/Feedback/Settings/Pooling را پوشش می‌دهد: اعتبارسنجی Cue/Catalog، ذخیره/بازیابی و Bounds/NaN تنظیمات، Fallback نبود Clip/Cue/Mixer، Pool صدا و اولویت/سرکوب، Music/Ambient/Loop، Pause/Resume/Focus/Application Pause، Haptics (پشتیبانی‌شده/نشده/null/خطادار/خاموش)، Reduced Motion و Guard بازگشتی، Fallback کتابخانه‌ی Feedback، پاک‌سازی Tween در Disable/Destroy/هندلر Scene Unload، Pool Generation/Double Release/Overflow/Clear/Owner Teardown، Smoke تست قطعی (۱۰۰۰ چرخه‌ی Pool و ۴۰۰ پخش صوتی) و اعتبارسنجی Assetهای پروژه.
 
 **محدودیت‌ها:** پخش واقعی صدا شنیده نشده، `.mixer` واقعی وجود ندارد/تست نشده، لرزش فیزیکی دستگاه و ظاهر بصری Feel/VFX/Shake بررسی نشده، Play Mode و Build واقعی اجرا نشده و Callbackهای OS/Scene Unload/Audio Device Reset فقط در Edit Mode با فراخوانی مستقیم Handler تست شده‌اند. جزئیات در `Modules/Audio.md`، `Modules/Feedback.md`، `Modules/Pooling.md` و `Modules/Settings.md` آمده است.
 
@@ -37,11 +36,12 @@
 
 1. اجرای چک‌های ۸ تا ۱۴ (از جمله `RunStage12`، `RunStage13` و `RunStage14`).
 2. اجرای چک ۱۵ (فقط کاتالوگ موجود را می‌خواند؛ اسکن کامل انجام نمی‌دهد).
-3. اجرای چک ۱۶ (فایل‌های موقت خود را در `Assets/GameKit/Generated/Stage16Check` پاک می‌کند).
-4. اجرای چک ۱۷ (به گزارش‌های مراحل قبلی از جمله `Stage12_AudioFeedbackPerformanceReport.json` و `Stage13_AnalyticsRemoteConfigLiveOpsReport.json` نیاز دارد).
+3. اجرای چک ۱۷ (به گزارش‌های مراحل قبلی از جمله `Stage12_AudioFeedbackPerformanceReport.json` و `Stage13_AnalyticsRemoteConfigLiveOpsReport.json` نیاز دارد).
 
 ## محدودیت‌ها
 
 - هنوز NUnit test assembly استاندارد برای GDK وجود ندارد؛ چک‌ها اسکریپت Editor هستند و به‌صورت دستی اجرا می‌شوند.
 - CI پیکربندی نشده است.
 - گزارش یک تست، فقط همان چیزی را نشان می‌دهد که تست واقعاً بررسی کرده است. Play Mode، Build و دستگاه واقعی پوشش داده نشده‌اند.
+
+آزمون Windows Player fresh/relaunch قبلی و بررسی Hook اختصاصی Pool حذف شده‌اند. گزارش‌های تاریخی به معنی تأیید نسخه پاک‌سازی‌شده نیستند.

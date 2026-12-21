@@ -5,20 +5,6 @@ using UnityEngine;
 
 namespace Ghomash.GameKit
 {
-    public interface ICloudSaveProvider
-    {
-        void Upload(string slotId, string json, Action<bool> completed);
-        void Download(string slotId, Action<bool, string> completed);
-    }
-
-    public interface IAuthProvider
-    {
-        bool IsSignedIn { get; }
-        string UserId { get; }
-        void SignInGuest(Action<bool> completed);
-        void SignOut();
-    }
-
     public interface IRemoteConfigProvider
     {
         void Fetch(Action<bool> completed);
@@ -26,52 +12,6 @@ namespace Ghomash.GameKit
         bool TryGetInt(string key, out int value);
         bool TryGetFloat(string key, out float value);
         bool TryGetBool(string key, out bool value);
-    }
-
-    public sealed class CloudSaveService : GameKitServiceBehaviour
-    {
-        public ICloudSaveProvider Provider { get; set; }
-
-        public void Upload(string slotId, Action<bool> completed = null)
-        {
-            SaveSystem save = GetService<SaveSystem>();
-            if (Provider == null || save == null)
-            {
-                if (completed != null) completed(false);
-                return;
-            }
-            save.Save();
-            string json = System.IO.File.ReadAllText(save.GetPath(save.ActiveSlot));
-            Provider.Upload(slotId, json, completed);
-        }
-
-        public void Download(string slotId, Action<bool> completed = null)
-        {
-            SaveSystem save = GetService<SaveSystem>();
-            if (Provider == null || save == null)
-            {
-                if (completed != null) completed(false);
-                return;
-            }
-            Provider.Download(slotId, delegate(bool success, string json)
-            {
-                if (success && !string.IsNullOrEmpty(json))
-                {
-                    System.IO.File.WriteAllText(save.GetPath(save.ActiveSlot), json);
-                    success = save.Load();
-                }
-                if (completed != null) completed(success);
-            });
-        }
-    }
-
-    public sealed class AuthenticationService : GameKitServiceBehaviour
-    {
-        public IAuthProvider Provider { get; set; }
-        public bool IsSignedIn { get { return Provider != null && Provider.IsSignedIn; } }
-        public string UserId { get { return Provider == null ? string.Empty : Provider.UserId; } }
-        public void SignInGuest(Action<bool> completed) { if (Provider == null) { if (completed != null) completed(false); return; } Provider.SignInGuest(completed); }
-        public void SignOut() { if (Provider != null) Provider.SignOut(); }
     }
 
     public enum RemoteConfigValueType { String, Int, Float, Bool }

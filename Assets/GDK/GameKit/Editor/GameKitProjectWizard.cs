@@ -145,8 +145,6 @@ namespace Ghomash.GameKit.Editor
             root.AddComponent<ContentService>();
             root.AddComponent<IapStoreService>();
             root.AddComponent<AdsFlowService>();
-            root.AddComponent<CloudSaveService>();
-            root.AddComponent<AuthenticationService>();
             root.AddComponent<RemoteConfigService>();
             root.AddComponent<RuntimeConfigOverride>();
             root.AddComponent<FeatureFlagSystem>();

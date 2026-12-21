@@ -39,7 +39,6 @@
 | `Ghomash/GameKit/AI/Create Starter Feature Recipe` | `Ghomash/GDK/Game Builder/Create Starter Feature Recipe` |
 | `Ghomash/GameKit/Create Bootstrap in Scene` | `Ghomash/GDK/Game Builder/Create Bootstrap in Scene` |
 | `Ghomash/GameKit/Create Project Template` | `Ghomash/GDK/Game Builder/Create Project Template` |
-| `Ghomash/GameKit/Stage 16/Open Game Builder Dashboard` | `Ghomash/GDK/Game Builder/Open Game Builder Dashboard` |
 
 ## Gameplay Systems
 
@@ -60,7 +59,6 @@
 | `Ghomash/GameKit/AI/Graphics/Verify Graphics Reviews` | `Ghomash/GDK/QA & Validation/Assets/Verify Graphics Reviews` |
 | `Ghomash/GameKit/AI/Visual Intelligence/Quality Capture` | `Ghomash/GDK/QA & Validation/Visual/Quality Capture` |
 | `Ghomash/GameKit/AI/Visual Intelligence/Validate Last Search` | `Ghomash/GDK/QA & Validation/Assets/Validate Last Visual Search` |
-| `Ghomash/GameKit/Checks/Build and Run Stage 8 Player Checks` | `Ghomash/GDK/QA & Validation/Gameplay/Build and Run Player Checks` |
 | `Ghomash/GameKit/Checks/Run Asset Library Checks` | `Ghomash/GDK/QA & Validation/Assets/Run Asset Library Checks` |
 | `Ghomash/GameKit/Checks/Run Role Suggestion Checks` | `Ghomash/GDK/QA & Validation/Assets/Run Role Suggestion Checks` |
 | `Ghomash/GameKit/Checks/Run Save Checks` | `Ghomash/GDK/QA & Validation/Gameplay/Run Save Checks` |
@@ -68,7 +66,6 @@
 | `Ghomash/GameKit/Checks/Run Template Scene Checks` | `Ghomash/GDK/QA & Validation/Templates/Run Template Scene Checks` |
 | `Ghomash/GameKit/Checks/Run Template Scene Play Checks` | `Ghomash/GDK/QA & Validation/Templates/Run Template Scene Play Checks` |
 | `Ghomash/GameKit/Checks/Stage 15 - Asset Intelligence` | `Ghomash/GDK/QA & Validation/Assets/Run Asset Intelligence Checks` |
-| `Ghomash/GameKit/Checks/Stage 16 - Game Builder` | `Ghomash/GDK/QA & Validation/Project/Run Game Builder Checks` |
 | `Ghomash/GameKit/Checks/Stage 17 - Release Readiness` | `Ghomash/GDK/QA & Validation/Release/Run Release Readiness Checks` |
 | `Ghomash/GameKit/Export Quality Gate Report` | `Ghomash/GDK/QA & Validation/Project/Export Quality Gate Report` |
 | `Ghomash/GameKit/Progression/Validate Mission Catalog` | `Ghomash/GDK/QA & Validation/Gameplay/Validate Mission Catalog` |

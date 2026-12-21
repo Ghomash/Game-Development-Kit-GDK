@@ -64,7 +64,7 @@ if (save != null) save.SaveSlot(0);
 | `Localization` | جدول زبان و اتصال LocalizedText به RTLTMPro | `LocalizationSystem` |
 | `Monetization` | تعریف IAP و Ad و جریان‌های خرید/تبلیغ | `MonetizationDefinitions`, `RewardedAdOffer` |
 | `Onboarding` | Tutorial و مراحل آموزش ذخیره‌شونده | `TutorialSystem` |
-| `Platform` | Cloud، Auth، Remote Config، Consent، Content، Interfaceهای پلتفرم (اعلان فقط قرارداد Provider) | `CloudAndRemoteServices`, `ConsentAndContentServices`, `PlatformServices` |
+| `Platform` | Remote Config، Consent، Content، Interfaceهای پلتفرم (اعلان فقط قرارداد Provider) | `RemoteConfigService`, `ConsentAndContentServices`, `PlatformServices` |
 | `Pooling` | استخر Object و چرخه‌ی Prewarm/Get/Release | `ObjectPoolService` |
 | `Profile` | پروفایل بازیکن، نام نمایشی و Avatar | `PlayerProfile` |
 | `Progression` | Achievement و Mission با Progress و Reward | `AchievementSystem`, `MissionSystem` |
@@ -107,8 +107,6 @@ if (save != null) save.SaveSlot(0);
 - `IIapService` و `IIapRestoreService`
 - `INotificationService`
 - `ILeaderboardProvider`
-- `ICloudSaveProvider`
-- `IAuthProvider`
 - `IRemoteConfigProvider`
 
 ## ابزارهای Editor

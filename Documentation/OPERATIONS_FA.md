@@ -28,3 +28,6 @@ python Tools/gdk_template_suite.py --unity "<Unity>" --project "<Project>" --out
 - Build and Verify Asset Templates و Verify Saved Asset Templates برای آزمون ارجاع دقیق Sprite/Audio/Effect؛ Imported Graphics Trial برای پکیج جدید.
 - سایر QAهای سیستم‌های Save، Progression، Scene Flow، Ads Configuration و Release را حفظ کنید. تست local/mock به معنی اتصال Backend واقعی نیست.
 - Memory Match، Rune Cascade، دموی عمومی و دموی Audio/Feedback قدیمی از مسیر اصلی حذف شده‌اند. از بازسازی آن‌ها صرفاً برای نمونه‌سازی پرهیز کنید؛ تاریخچه Git برای بازیابی در دسترس است.
+
+## پاک‌سازی دوم
+Stage16 (offline planner, dashboard, safe generator) و Windows Player fresh/relaunch قدیمی حذف شدند؛ GameFeatureRecipe، Template Engine و QA اصلی باقی‌اند. MissionSystem، AudioManager، ObjectPoolService و GameSceneManager را مستقیماً استفاده کنید. RemoteConfigService حفظ شده و Cloud/Auth اختصاصی حذف شده‌اند.

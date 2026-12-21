@@ -40,14 +40,13 @@ namespace Ghomash.GameKit.Editor
         private static readonly string[] RequiredDocs =
         {
             "18_RELEASE_OVERVIEW.md", "19_TESTING_AND_QA.md", "20_BUILD_AND_PLATFORM.md", "21_ASSET_INTELLIGENCE_V2.md",
-            "22_GAME_BUILDER.md", "23_SAFE_GENERATION.md", "24_MODULE_REGISTRY.md", "25_AI_PLAN_CONTRACT.md",
             "26_PACKAGING_AND_VERSIONING.md", "27_RELEASE_CHECKLIST.md", "28_EDITOR_TOOLS.md"
         };
         private static readonly string[] RequiredReports =
         {
             "Stage08_ProgressionReport.json", "Stage09_MissionsAchievementsReport.json", "Stage10_TutorialDialogueLocalizationReport.json",
             "Stage11_UIFlowSceneManagementReport.json", "Stage12_AudioFeedbackPerformanceReport.json", "Stage13_AnalyticsRemoteConfigLiveOpsReport.json",
-            "Stage14_MonetizationAdsReport.json", "Stage15_AssetIntelligenceReport.json", "Stage16_GameBuilderReport.json"
+            "Stage14_MonetizationAdsReport.json", "Stage15_AssetIntelligenceReport.json"
         };
 
         [MenuItem("Ghomash/GDK/QA & Validation/Release/Run Release Readiness Checks")]
@@ -123,7 +122,7 @@ namespace Ghomash.GameKit.Editor
                 else missingDocs.Add(RequiredDocs[i]);
             }
             report.documentationCount = docsPresent;
-            check("release_docs_18_to_28_exist", missingDocs.Count == 0, "present=" + docsPresent + "/" + RequiredDocs.Length + (missingDocs.Count == 0 ? "" : " missing=" + string.Join(",", missingDocs.ToArray())));
+            check("required_release_docs_exist", missingDocs.Count == 0, "present=" + docsPresent + "/" + RequiredDocs.Length + (missingDocs.Count == 0 ? "" : " missing=" + string.Join(",", missingDocs.ToArray())));
 
             string changelog = File.Exists(docsRoot + "/CHANGELOG.md") ? File.ReadAllText(docsRoot + "/CHANGELOG.md", Encoding.UTF8) : string.Empty;
             check("changelog_has_1_3_0", changelog.Contains("## 1.3.0"), "containsVersion=" + changelog.Contains("## 1.3.0"));
@@ -133,18 +132,18 @@ namespace Ghomash.GameKit.Editor
             var missingReports = new List<string>();
             for (int i = 0; i < RequiredReports.Length; i++)
                 if (!File.Exists("Assets/GameKit/AI/" + RequiredReports[i])) missingReports.Add(RequiredReports[i]);
-            check("stage_checks_reports_exist", missingReports.Count == 0, missingReports.Count == 0 ? "9 reports" : "missing=" + string.Join(",", missingReports.ToArray()));
-            check("stage_15_16_check_status_pass",
-                ReportHasZeroFailures("Assets/GameKit/AI/Stage15_AssetIntelligenceReport.json") && ReportHasZeroFailures("Assets/GameKit/AI/Stage16_GameBuilderReport.json"),
-                "Stage15/16 reports pass");
+            check("stage_checks_reports_exist", missingReports.Count == 0, missingReports.Count == 0 ? RequiredReports.Length + " reports" : "missing=" + string.Join(",", missingReports.ToArray()));
+            check("stage_15_check_status_pass",
+                ReportHasZeroFailures("Assets/GameKit/AI/Stage15_AssetIntelligenceReport.json"),
+                "Stage15 report passes");
             check("release_report_only_no_publish", true, "check is read-only; no build, tag, upload or publish was done");
 
             report.androidDeviceTested = false;
             report.published = false;
             report.limitations.Add("Android build and real device test were not run in Stage 17.");
             report.limitations.Add("Play Mode, visual look and audio playback were not verified by Stage 17 checks.");
-            report.limitations.Add("Ads/IAP/Cloud/Auth stay provider interfaces; Adivery native SDK is not in Gradle/AndroidManifest.");
-            report.limitations.Add("Stage 16 safe generator creates plan/config files only; it does not install scenes or prefabs.");
+            report.limitations.Add("Ads/IAP retain provider interfaces; Adivery native SDK is not in Gradle/AndroidManifest.");
+            report.limitations.Add("Automated offline game-plan generation and the former Windows fresh/relaunch QA are no longer included. A separate real player test is required.");
             report.limitations.Add("No publish, tag or upload was done.");
 
             EnsureFolder("Assets/GameKit/AI");
