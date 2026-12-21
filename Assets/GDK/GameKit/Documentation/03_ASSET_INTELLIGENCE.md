@@ -4,14 +4,14 @@
 
 - `AssetMetadata` برای توصیف هر Asset
 - `AssetCatalog` برای ذخیره و جست‌وجوی Metadata
-- `GameKitAssetCatalogBuilder` برای اسکن Assetهای پروژه از Unity Editor
+- `GameKitAssetScanner` برای اسکن Assetهای پروژه از Unity Editor
 - `TemplateDefinition` برای تعریف Template قابل استفاده‌ی مجدد
 - `TemplateLibrary` برای جست‌وجوی Templateها
 - `GameKitTemplateLibraryBuilder` برای ساخت مجموعه‌ی اولیه‌ی Templateها
 
 ## ساخت Catalog
 
-از منوی `Ghomash/GDK/Assets/Index/Build Asset Catalog` استفاده کن. Builder مسیرهای `Assets` را اسکن می‌کند و برای Prefab، Material، Shader، Texture، Audio، Scene، Font و ScriptableObject رکورد تولید می‌کند.
+از منوی `Ghomash/GDK/Assets/Index/Scan All Assets` استفاده کن. Scanner مسیرهای `Assets` را اسکن می‌کند و برای Prefab، Material، Shader، Texture، Audio، Scene، Font و ScriptableObject رکورد تولید می‌کند.
 
 برای هر رکورد موارد زیر ثبت می‌شود.
 

@@ -53,7 +53,7 @@ if (save != null) save.SaveSlot(0);
 | `Audio` | پخش موسیقی و SFX با Cue و Fade مبتنی بر DOTween | `AudioManager` |
 | `Content` | کاتالوگ صوتی و UI Theme به‌صورت ScriptableObject | `AudioCatalog`, `UIThemeSystem` |
 | `Core` | Runtime مرکزی، Bootstrap، قرارداد سرویس و Diagnostics | `GameKitBootstrap`, `GameKitDiagnostics`, `GameKitEvents`, `GameKitRuntime`, `IGameKitService` |
-| `Debug` | Overlay و کنترلر Demo برای تست سریع سرویس‌ها | `GameKitDebugOverlay`, `GameKitDemoController` |
+| `Debug` | Overlay برای تست سریع سرویس‌ها | `GameKitDebugOverlay` |
 | `Dialog` | تعریف و اجرای خط‌های دیالوگ و رویداد تکمیل | `DialogSystem` |
 | `Economy` | ارز، Energy و XP | `CurrencySystem`, `EnergySystem`, `XpSystem` |
 | `Feedback` | ترکیب صدا، VFX، لرزش، Shake و Animation Target | `FeedbackCue`, `FeedbackManager`, `FeedbackProfile` |
@@ -64,14 +64,13 @@ if (save != null) save.SaveSlot(0);
 | `Localization` | جدول زبان و اتصال LocalizedText به RTLTMPro | `LocalizationSystem` |
 | `Monetization` | تعریف IAP و Ad و جریان‌های خرید/تبلیغ | `MonetizationDefinitions`, `RewardedAdOffer` |
 | `Onboarding` | Tutorial و مراحل آموزش ذخیره‌شونده | `TutorialSystem` |
-| `Platform` | Cloud، Auth، Remote Config، Consent، Content، Notification و Interfaceهای پلتفرم | `CloudAndRemoteServices`, `ConsentAndContentServices`, `NotificationScheduler`, `PlatformServices` |
+| `Platform` | Cloud، Auth، Remote Config، Consent، Content، Interfaceهای پلتفرم (اعلان فقط قرارداد Provider) | `CloudAndRemoteServices`, `ConsentAndContentServices`, `PlatformServices` |
 | `Pooling` | استخر Object و چرخه‌ی Prewarm/Get/Release | `ObjectPoolService` |
 | `Profile` | پروفایل بازیکن، نام نمایشی و Avatar | `PlayerProfile` |
 | `Progression` | Achievement و Mission با Progress و Reward | `AchievementSystem`, `MissionSystem` |
 | `Project` | تنظیمات مرکزی پروژه و اعمال Theme/Audio/Localization | `GameKitProjectDefinition` |
 | `Rewards` | تحویل مرکزی Reward، Wheel و Chest | `RewardModels`, `RewardService`, `RewardGrantService` |
 | `Save` | Save Slot، AutoSave و Migration | `AutoSaveSystem`, `SaveMigration`, `SaveSystem` |
-| `Score` | Scoreboard محلی یا Provider بیرونی | `ScoreboardService` |
 | `Settings` | تنظیمات بازیکن و اتصال به Audio/Localization | `PlayerSettingsSystem` |
 | `Shop` | Offer، خرید با ارز و آیتم یک‌بارمصرف | `ShopSystem` |
 | `UI` | Viewهای واکنشی، Factory و Navigation/Screen Flow | `CurrencyView`, `FeedbackButton`, `FeedbackRelay`, `UIFactory`, `UIFlowManager`, `InventoryItemView`, `ProgressView`, `ShopItemView` |
@@ -119,7 +118,6 @@ if (save != null) save.SaveSlot(0);
 | ساخت Bootstrap | `Ghomash/GDK/Game Builder/Create Bootstrap in Scene` | ساخت Runtime و سرویس‌های پایه در Scene |
 | ساخت Template پروژه | `Ghomash/GDK/Game Builder/Create Project Template` | ساخت پوشه‌ها و Assetهای مرکزی پروژه |
 | اعتبارسنجی | `Ghomash/GDK/QA & Validation/Project/Validate Project` | بررسی اتصال Assetها، IDها، Audio، Feedback و Level |
-| ساخت Demo | `Ghomash/GDK/Samples & Demos/Create Demo Scene` | ساخت Scene نمایشی و UI تست |
 | Build Profile | منوی `Ghomash/GameKit/Build Profile` | ساخت، Apply و Build بر اساس Profile |
 
 ## الگوی افزودن سرویس جدید
@@ -150,7 +148,6 @@ if (save != null) save.SaveSlot(0);
 
 - IDهای Asset باید یکتا باشند. APIهای شناسه‌محور در صورت ID خالی یا Asset مفقود، معمولاً بدون Exception برمی‌گردند.
 - `SaveSystem` از `JsonUtility` استفاده می‌کند و برای داده‌های پیچیده‌تر باید مدل Serializable محدود به Unity انتخاب شود.
-- `ScoreboardService` و Providerهای Platform در حالت بدون Adapter، رفتار محلی یا Editor-safe دارند و آنلاین بودن را تضمین نمی‌کنند.
 - `GameKitDiagnostics` سرویس‌های ضروری را بررسی می‌کند اما جای تست کامل Build را نمی‌گیرد.
 - `DOTween` برای Fade صدا، Scene Transition و برخی Feedbackها لازم است و باید قبل از Compile در پروژه موجود باشد.
 

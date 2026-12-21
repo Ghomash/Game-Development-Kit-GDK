@@ -28,7 +28,6 @@
 | `Project` | [Project.md](Project.md) |
 | `Rewards` | [Rewards.md](Rewards.md) |
 | `Save` | [Save.md](Save.md) |
-| `Score` | [Score.md](Score.md) |
 | `Settings` | [Settings.md](Settings.md) |
 | `Shop` | [Shop.md](Shop.md) |
 | `UI` | [UI.md](UI.md) |

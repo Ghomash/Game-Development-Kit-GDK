@@ -8,13 +8,6 @@
       "description": "Check optional Asset Inventory 3 integration compatibility; it is not a mandatory dependency."
     },
     {
-      "oldPath": "Ghomash/GameKit/AI/Build Asset Catalog",
-      "newPath": "Ghomash/GDK/Assets/Index/Build Asset Catalog",
-      "category": "Assets",
-      "risk": "confirm",
-      "description": "Build the GDK asset catalog from the current project data."
-    },
-    {
       "oldPath": "Ghomash/GameKit/AI/Build Asset Manifest",
       "newPath": "Ghomash/GDK/Assets/Index/Build Asset Manifest",
       "category": "Assets",
@@ -246,20 +239,6 @@
       "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
     },
     {
-      "oldPath": "Ghomash/GameKit/Checks/Capture Memory Match Screenshots",
-      "newPath": "Ghomash/GDK/QA & Validation/Samples/Capture Memory Match Screenshots",
-      "category": "QA & Validation",
-      "risk": "confirm",
-      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
-    },
-    {
-      "oldPath": "Ghomash/GameKit/Checks/Capture Rune Cascade Screenshots",
-      "newPath": "Ghomash/GDK/QA & Validation/Samples/Capture Rune Cascade Screenshots",
-      "category": "QA & Validation",
-      "risk": "confirm",
-      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
-    },
-    {
       "oldPath": "Ghomash/GameKit/Checks/Rebuild Shop Trial Scene (Stage 7)",
       "newPath": "Ghomash/GDK/Samples & Demos/Rebuild Shop Trial Scene",
       "category": "Samples & Demos",
@@ -274,22 +253,8 @@
       "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
     },
     {
-      "oldPath": "Ghomash/GameKit/Checks/Run Memory Match Checks",
-      "newPath": "Ghomash/GDK/QA & Validation/Samples/Run Memory Match Checks",
-      "category": "QA & Validation",
-      "risk": "confirm",
-      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
-    },
-    {
       "oldPath": "Ghomash/GameKit/Checks/Run Role Suggestion Checks",
       "newPath": "Ghomash/GDK/QA & Validation/Assets/Run Role Suggestion Checks",
-      "category": "QA & Validation",
-      "risk": "confirm",
-      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
-    },
-    {
-      "oldPath": "Ghomash/GameKit/Checks/Run Rune Cascade Checks",
-      "newPath": "Ghomash/GDK/QA & Validation/Samples/Run Rune Cascade Checks",
       "category": "QA & Validation",
       "risk": "confirm",
       "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
@@ -358,13 +323,6 @@
       "description": "Create a build profile asset using the original tool."
     },
     {
-      "oldPath": "Ghomash/GameKit/Create Demo Scene",
-      "newPath": "Ghomash/GDK/Samples & Demos/Create Demo Scene",
-      "category": "Samples & Demos",
-      "risk": "confirm",
-      "description": "Run the existing demo scene creation workflow."
-    },
-    {
       "oldPath": "Ghomash/GameKit/Create Project Template",
       "newPath": "Ghomash/GDK/Game Builder/Create Project Template",
       "category": "Game Builder",
@@ -388,20 +346,6 @@
     {
       "oldPath": "Ghomash/GameKit/Mini Game/Build Gem Rush",
       "newPath": "Ghomash/GDK/Samples & Demos/Mini Games/Build Gem Rush",
-      "category": "Samples & Demos",
-      "risk": "confirm",
-      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
-    },
-    {
-      "oldPath": "Ghomash/GameKit/Mini Game/Build Memory Match",
-      "newPath": "Ghomash/GDK/Samples & Demos/Mini Games/Build Memory Match",
-      "category": "Samples & Demos",
-      "risk": "confirm",
-      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
-    },
-    {
-      "oldPath": "Ghomash/GameKit/Mini Game/Build Rune Cascade",
-      "newPath": "Ghomash/GDK/Samples & Demos/Mini Games/Build Rune Cascade",
       "category": "Samples & Demos",
       "risk": "confirm",
       "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
@@ -466,13 +410,6 @@
       "oldPath": "Ghomash/GameKit/Stage 11/Validate UI Flow & Scene Registries",
       "newPath": "Ghomash/GDK/QA & Validation/Project/Validate UI Flow & Scene Registries",
       "category": "QA & Validation",
-      "risk": "confirm",
-      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
-    },
-    {
-      "oldPath": "Ghomash/GameKit/Stage 12/Build Audio & Feedback Demo Scene",
-      "newPath": "Ghomash/GDK/Samples & Demos/Build Audio & Feedback Demo Scene",
-      "category": "Samples & Demos",
       "risk": "confirm",
       "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
     },

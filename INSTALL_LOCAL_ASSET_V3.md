@@ -1,3 +1,0 @@
-# GDK Local Asset Intelligence V3
-
-Extract into the GDK project root with Assets and Tools directories. Back up files first. Requires existing Visual Intelligence V3 phases 1–6. This archive includes the Local V1/V2 implementation and V3 upgrade; no need to apply local V1/V2 separately when phases 1–6 are installed. No vendor graphic assets included. See Assets/GDK/Documentation/PackageDocs/VisualIntelligence/LocalAssetEngineV3.md. Run Unity Local Asset Analyzer (include/exclude folders, generate previews, analyze), then Asset Knowledge Dashboard. Old catalog still readable; new analysis adds specialist fields. 55 Python tests passed; actual Unity and local Ollama not tested.

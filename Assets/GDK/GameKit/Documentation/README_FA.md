@@ -280,18 +280,16 @@ GDK/
 6. افزودن FeedbackButton به تمام دکمه‌های مهم.
 7. فعال‌کردن AutoSave و بررسی Save Slotها با Debug Overlay.
 8. اجرای Validate Project و رفع تمام خطاهای Console.
-9. اتصال Providerهای Analytics، Ads، IAP و Leaderboard.
+9. اتصال Providerهای Analytics، Ads و IAP.
 10. ساخت Demo Build روی دستگاه واقعی و بررسی مسیر کامل ورود، بازی، شکست، پاداش و خروج.
 
 ## امکانات نسخه‌ی ۰٫۴ برای Demo و زیرساخت انتشار
 
-- منوی `Ghomash/GDK/Samples & Demos/Create Demo Scene` یک Scene قابل‌اجرا می‌سازد که ارز، آیتم، XP، Save، Load و Feedback را نمایش می‌دهد.
 - `CloudSaveService` برای اتصال Save به سرویس ابری.
 - `AuthenticationService` برای اتصال ورود مهمان یا حساب کاربری.
 - `RemoteConfigService` برای دریافت مقادیر اقتصادی و Feature Flag از سرور.
 - `SaveMigrationRegistry` برای تبدیل Saveهای نسخه‌های قدیمی.
 
-برای ساخت Demo ابتدا `Create Project Template` و سپس `Create Demo Scene` را اجرا کنید.
 
 
 ## امکانات نسخه‌ی ۰٫۵ برای انتشار و درآمدزایی

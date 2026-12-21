@@ -100,7 +100,6 @@ namespace Ghomash.GameKit.Editor
             root.AddComponent<AutoSaveSystem>();
             root.AddComponent<GameKitDebugOverlay>();
             root.AddComponent<GameKitDiagnostics>();
-            root.AddComponent<GameKitAiWorkflow>();
             root.AddComponent<PlayerProfileSystem>();
             CurrencySystem currency = root.AddComponent<CurrencySystem>();
             InventorySystem inventory = root.AddComponent<InventorySystem>();
@@ -141,7 +140,6 @@ namespace Ghomash.GameKit.Editor
             root.AddComponent<ObjectPoolService>();
             root.AddComponent<LocalizationManager>();
             root.AddComponent<DialogSystem>();
-            root.AddComponent<ScoreboardService>();
             root.AddComponent<PlatformServices>();
             root.AddComponent<ConsentSystem>();
             root.AddComponent<ContentService>();
@@ -151,7 +149,6 @@ namespace Ghomash.GameKit.Editor
             root.AddComponent<AuthenticationService>();
             root.AddComponent<RemoteConfigService>();
             root.AddComponent<RuntimeConfigOverride>();
-            root.AddComponent<NotificationScheduler>();
             root.AddComponent<FeatureFlagSystem>();
             root.AddComponent<TutorialSystem>();
             root.AddComponent<LevelProgressionSystem>();

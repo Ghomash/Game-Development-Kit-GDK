@@ -34,3 +34,8 @@
 Thumbs.db
 .env
 .env.*
+
+# Generated Python artifacts and local migration backups
+__pycache__/
+*.py[cod]
+*.precomputed-backup

@@ -11,7 +11,6 @@
 | `GameKitMenu.cs` | منوی ساخت Bootstrap در Scene |
 | `GameKitProjectWizard.cs` | ساخت Template، پوشه‌ها، Assetها و Prefab ریشه |
 | `GameKitProjectValidator.cs` | بررسی سرویس‌ها و اتصال Assetهای Audio، Feedback و Level |
-| `GameKitDemoSceneWizard.cs` | ساخت Canvas، EventSystem، UI و Demo Scene |
 | `BuildProfileDefinition.cs` | مدل ScriptableObject برای تنظیمات Build |
 | `GameKitBuildProfileMenu.cs` | ساخت، Apply و Build با Profile انتخابی |
 
@@ -20,7 +19,6 @@
 - `Ghomash/GameKit/Create Bootstrap in Scene`
 - `Ghomash/GameKit/Create Project Template`
 - `Ghomash/GameKit/Validate Project`
-- `Ghomash/GameKit/Create Demo Scene`
 - منوهای Build Profile برای `Create Profile`، `Apply Selected Profile` و `Build Selected Profile`
 
 ## قرارداد توسعه

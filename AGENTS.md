@@ -60,7 +60,7 @@ GDK برای سیستم‌هایی مثل Currency، Inventory، Shop، Reward،
 - چه Scene، Prefab یا تنظیماتی تولید می‌کند.
 - نصب موفق و رفتار صحیح آن چگونه بررسی می‌شود.
 
-دموی اصلی: `Assets/GameKit/Scenes/GameKitDemo.unity`. قابلیت جدید را تا حد امکان با همان سرویس‌ها و الگوهای موجود بساز.
+نمونه‌های کاربردی Pickup و Gem Shop را برای بررسی اتصال سرویس‌ها نگه دار؛ از کپی مستقیم منطق نمونه در بازی جدید پرهیز کن.
 
 ---
 
@@ -119,19 +119,9 @@ AI Gateway نقطه ورود عملیاتی عامل به ابزارهای Edito
 
 ---
 
-## ۷. بررسی وضعیت فعلی (۱۱ دسامبر ۲۰۲۶)
+## ۷. وضعیت مبنا
 
-این بخش نتیجهٔ بررسی واقعی فایل‌ها است. اگر با متن بالا تفاوت داشت، این بخش را مبنا بگیر.
-
-- همهٔ مسیرهای بخش ۲ وجود دارند. صحنهٔ `Assets/GameKit/Scenes/GameKitDemo.unity` هم هست.
-- `PickupDemo.cs` در Runtime است: `Assets/GDK/GameKit/Runtime/Core/PickupDemo.cs`. صحنهٔ آن: `Assets/GameKit/AI/PickupDemo.unity`.
-- ارجاع `SessionState` در دو فایل Editor: `GameKitPickupPlayCheck.cs` و `GameKitTemplatePlaySuite.cs`.
-- وابستگی واقعی به Odin نیست. تنها یک رشته در `Assets/GDK/GameKit/Editor/GameKitAssetScanner.cs:357` برای تشخیص لایسنس وجود دارد.
-- `Assets/GameKit/AI/TemplatePlayModeReport.json` **وجود ندارد**. بقیهٔ خروجی‌ها هستند.
-- Asset Inventory 3 در `Assets` کد ندارد. فقط مستندات هست: `Assets/GDK/GameKit/Documentation/AssetInventory3`. هیچ فایلی با `namespace AssetInventory` پیدا نشد، ولی فایل‌های `AssetInventory*.csproj` در ریشه باقی مانده‌اند.
-- `LastAiGatewayResult.json` در آخرین اجرا: `"status": "planned"`، `"pickupCount": 0`. یعنی ساخت دمو فقط برنامه‌ریزی شده و اعمال نشده. تنها Asset ثبت‌شده `Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Pass/pass_btn_collect.png` است؛ همان گرافیک دکمهٔ UI.
-
----
+فهرست Git مبنای فعلی شامل AssetInventory و Workbench V1 است؛ خروجی‌های تولیدی Assets/GameKit در نسخه پاک‌سازی‌شده ثبت نشده‌اند و باید در پروژه Unity در صورت نیاز تولید شوند. وجود گزارش یا Scene را از روی ادعای تاریخی فرض نکن. منبع مستندات فعلی README.md و Documentation/OPERATIONS_FA.md است.
 
 ## ۸. دسترسی به ادیتور
 

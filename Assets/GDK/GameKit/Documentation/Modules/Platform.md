@@ -12,7 +12,6 @@
 | `Runtime/Platform/RemoteConfigSchema.cs` | Asset اسکیما با `schemaVersion = 1`، `entries` و `Find(key)` |
 | `Runtime/Platform/RuntimeConfigOverride.cs` | Override محلی/داخلی نوع‌دار (`Set`، `TryGet*`، `Remove`، `Clear`) برای پیش‌نمایش و تست |
 | `Runtime/Platform/ConsentAndContentServices.cs` | `ConsentPurpose`، `ConsentState`، `ConsentSystem`، `ContentService`، `IContentProvider`، `ResourcesContentProvider` |
-| `Runtime/Platform/NotificationScheduler.cs` | `NotificationDefinition`، `NotificationScheduler` |
 | `Runtime/Platform/PlatformServices.cs` | `IAdsService` (سازگاری قدیمی)، `IIapService`، `IIapRestoreService`، `INotificationService`، `PlatformServices` (`AdProvider` جدید برای Stage 14) |
 | `Editor/Stage13/Stage13Diagnostics.cs` | پنجره‌ی `Ghomash/GDK/Gameplay Systems/Analytics & Remote Config Diagnostics` و Export گزارش قرمز‌شده |
 
@@ -71,7 +70,6 @@ List<RemoteConfigSnapshotEntry> snapshot = remote.GetSnapshot();
 - `ConsentPurpose`: `Ads`، `Analytics`، `Notifications`. `ConsentSystem` با کلید ذخیره‌سازی `consent` (`SaveKey`) و `ConsentChanged` (فقط در تغییر واقعی) و متدهای `HasConsent`، `SetConsent`، `ResetConsent`، `CaptureJson`/`RestoreJson` کار می‌کند. `ConsentSystem.SetConsent` رویداد `consent_updated` را از طریق `AnalyticsService` ثبت می‌کند. Ads Flow پیش از نمایش هر Ad با `requireConsent=true` (پیش‌فرض) Consent `Ads` را Fail-Closed بررسی می‌کند؛ `AnalyticsService` نیز برای ارسال به Provider به `ConsentPurpose.Analytics` نیاز دارد.
 - `ContentService` با `IContentProvider` پیش‌فرض `ResourcesContentProvider` (بارگذاری از `Resources.Load`) کار می‌کند.
 - `CloudSaveService`/`AuthenticationService` روی `ICloudSaveProvider`/`IAuthProvider` و `PlatformServices` روی `IAdsService` (سازگاری)، `IAdProvider` (جدید Stage 14)، `IIapService`/`IIapRestoreService` و `INotificationService` قرار دارند؛ پیاده‌سازی واقعی Backend/Store/Notification در مخزن نیست.
-- `NotificationScheduler` تعریف اعلان را با `Schedule`/`Cancel`/`CancelAll` مدیریت می‌کند و به `INotificationService` واگذار می‌کند.
 
 ## Authoring و Diagnostics
 

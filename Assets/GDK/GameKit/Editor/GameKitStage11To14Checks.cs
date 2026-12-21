@@ -134,14 +134,14 @@ namespace Ghomash.GameKit.Editor
                 h.Check("pause/resume cycles end at normal timescale", Mathf.Approximately(Time.timeScale, 1f));
 
                 // Input System migration static checks
-                string[] builders = { "Assets/GDK/GameKit/Editor/GameKitMemoryMatchBuilder.cs", "Assets/GDK/GameKit/Editor/GameKitGemRushBuilder.cs", "Assets/GDK/GameKit/Editor/GameKitRuneCascadeBuilder.cs" };
+                string[] builders = { "Assets/GDK/GameKit/Editor/GameKitGemRushBuilder.cs" };
                 bool buildersUseInputSystem = true;
                 for (int i = 0; i < builders.Length; i++)
                 {
                     string source = File.Exists(builders[i]) ? File.ReadAllText(builders[i]) : string.Empty;
                     if (source.Contains("StandaloneInputModule") || !source.Contains("InputSystemUIInputModule")) buildersUseInputSystem = false;
                 }
-                h.Check("scene builders use InputSystemUIInputModule (no StandaloneInputModule)", buildersUseInputSystem);
+                h.Check("retained GemRush builder uses InputSystemUIInputModule (no StandaloneInputModule)", buildersUseInputSystem);
                 h.Check("UIInputNavigator uses Input System API", typeof(UIInputNavigator) != null && File.Exists("Assets/GDK/GameKit/Runtime/UI/Flow/UIInputNavigator.cs") && File.ReadAllText("Assets/GDK/GameKit/Runtime/UI/Flow/UIInputNavigator.cs").Contains("UnityEngine.InputSystem"));
 
                 RunStage11Extended(h, flow, registry, scenes, sceneRegistry, state);

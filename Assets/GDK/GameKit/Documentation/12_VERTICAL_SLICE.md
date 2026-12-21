@@ -1,33 +1,3 @@
-# Vertical Slice
+# Vertical Slice — نمونه کاربردی
 
-## جریان آماده‌شده
-
-Demo Scene با منوی `Ghomash/GDK/Samples & Demos/Create Demo Scene` ساخته می‌شود و شامل این مسیر است.
-
-```text
-دریافت ارز
-   ↓
-دریافت آیتم
-   ↓
-خرید آیتم از Shop
-   ↓
-نمایش وضعیت Inventory و Currency
-   ↓
-اجرای Feedback و Audio
-   ↓
-ذخیره و بارگذاری وضعیت
-```
-
-## داده‌های نمونه
-
-Project Template اکنون DemoItem، DemoShop، DemoOffer و مقدار اولیه 500 سکه را می‌سازد. Demo Scene دکمه‌های Currency، Collect Item، Buy Item، XP، Save، Load و Feedback دارد.
-
-## سناریوهای تست
-
-1. دریافت سکه و آیتم
-2. خرید Demo Offer با ارز کافی
-3. شکست خرید در کمبود ارز
-4. نمایش تعداد آیتم در Inventory
-5. Save و Load پس از تغییر وضعیت
-6. اجرای Feedback بعد از خرید موفق یا ناموفق
-7. اجرای Quality Gate و Export Context
+دموی عمومی قدیمی حذف شد. برای آزمون واقعی از Build Gem Shop Trial و Run Template Play Mode Checks استفاده کن. سناریو خرید موفق، خرید تکراری، اعتبار ناکافی، تغییر موجودی، صدا و افکت را بررسی می‌کند. برای Pickup از Gateway و ابزارهای Template Suite استفاده کن. ذخیره، بازیابی، Progression و Scene Flow را با QA اختصاصی هر سیستم بررسی کن. Build و Play Mode واقعی نیازمند اجرای Unity است.

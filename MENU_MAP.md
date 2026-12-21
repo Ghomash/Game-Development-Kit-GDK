@@ -14,7 +14,6 @@
 | Old route | New route |
 |---|---|
 | `Ghomash/GameKit/AI/Asset Inventory 3/Check Compatibility` | `Ghomash/GDK/Assets/Integrations/Check Asset Inventory 3 Compatibility` |
-| `Ghomash/GameKit/AI/Build Asset Catalog` | `Ghomash/GDK/Assets/Index/Build Asset Catalog` |
 | `Ghomash/GameKit/AI/Build Asset Manifest` | `Ghomash/GDK/Assets/Index/Build Asset Manifest` |
 | `Ghomash/GameKit/AI/Gateway/Inspect Packages` | `Ghomash/GDK/Assets/Inspect Packages` |
 | `Ghomash/GameKit/AI/Gateway/Search Assets` | `Ghomash/GDK/Assets/Search/Search Assets via Gateway` |
@@ -62,12 +61,8 @@
 | `Ghomash/GameKit/AI/Visual Intelligence/Quality Capture` | `Ghomash/GDK/QA & Validation/Visual/Quality Capture` |
 | `Ghomash/GameKit/AI/Visual Intelligence/Validate Last Search` | `Ghomash/GDK/QA & Validation/Assets/Validate Last Visual Search` |
 | `Ghomash/GameKit/Checks/Build and Run Stage 8 Player Checks` | `Ghomash/GDK/QA & Validation/Gameplay/Build and Run Player Checks` |
-| `Ghomash/GameKit/Checks/Capture Memory Match Screenshots` | `Ghomash/GDK/QA & Validation/Samples/Capture Memory Match Screenshots` |
-| `Ghomash/GameKit/Checks/Capture Rune Cascade Screenshots` | `Ghomash/GDK/QA & Validation/Samples/Capture Rune Cascade Screenshots` |
 | `Ghomash/GameKit/Checks/Run Asset Library Checks` | `Ghomash/GDK/QA & Validation/Assets/Run Asset Library Checks` |
-| `Ghomash/GameKit/Checks/Run Memory Match Checks` | `Ghomash/GDK/QA & Validation/Samples/Run Memory Match Checks` |
 | `Ghomash/GameKit/Checks/Run Role Suggestion Checks` | `Ghomash/GDK/QA & Validation/Assets/Run Role Suggestion Checks` |
-| `Ghomash/GameKit/Checks/Run Rune Cascade Checks` | `Ghomash/GDK/QA & Validation/Samples/Run Rune Cascade Checks` |
 | `Ghomash/GameKit/Checks/Run Save Checks` | `Ghomash/GDK/QA & Validation/Gameplay/Run Save Checks` |
 | `Ghomash/GameKit/Checks/Run Shop Flow Checks (Stage 7)` | `Ghomash/GDK/QA & Validation/Gameplay/Run Shop Flow Checks` |
 | `Ghomash/GameKit/Checks/Run Template Scene Checks` | `Ghomash/GDK/QA & Validation/Templates/Run Template Scene Checks` |
@@ -94,12 +89,8 @@
 | `Ghomash/GameKit/AI/Gateway/Compare Pickup Demo Dependencies` | `Ghomash/GDK/Samples & Demos/Pickup/Compare Dependencies` |
 | `Ghomash/GameKit/AI/Gateway/Preview Pickup Demo` | `Ghomash/GDK/Samples & Demos/Pickup/Preview Pickup Demo` |
 | `Ghomash/GameKit/Checks/Rebuild Shop Trial Scene (Stage 7)` | `Ghomash/GDK/Samples & Demos/Rebuild Shop Trial Scene` |
-| `Ghomash/GameKit/Create Demo Scene` | `Ghomash/GDK/Samples & Demos/Create Demo Scene` |
 | `Ghomash/GameKit/Mini Game/Build Gem Rush` | `Ghomash/GDK/Samples & Demos/Mini Games/Build Gem Rush` |
-| `Ghomash/GameKit/Mini Game/Build Memory Match` | `Ghomash/GDK/Samples & Demos/Mini Games/Build Memory Match` |
-| `Ghomash/GameKit/Mini Game/Build Rune Cascade` | `Ghomash/GDK/Samples & Demos/Mini Games/Build Rune Cascade` |
 | `Ghomash/GameKit/Stage 11/Build UI Flow Demo Scene` | `Ghomash/GDK/Samples & Demos/Build UI Flow Demo Scene` |
-| `Ghomash/GameKit/Stage 12/Build Audio & Feedback Demo Scene` | `Ghomash/GDK/Samples & Demos/Build Audio & Feedback Demo Scene` |
 | `Ghomash/GameKit/Templates/Build Gem Shop Trial` | `Ghomash/GDK/Samples & Demos/Build Gem Shop Trial` |
 | `Ghomash/GameKit/Templates/Imported Graphics Trial` | `Ghomash/GDK/Samples & Demos/Imported Graphics Trial` |
 
