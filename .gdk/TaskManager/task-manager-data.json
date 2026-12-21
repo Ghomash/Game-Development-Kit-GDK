@@ -1,0 +1,1162 @@
+{
+    "dataVersion": 8,
+    "boards": [
+        {
+            "id": "11a155daedac4966a51e3462af484a00",
+            "name": "GDK",
+            "lists": [
+                {
+                    "id": "84ef9a03b76c4c9896aa8d32c0154af4",
+                    "name": "Backlog",
+                    "cards": [],
+                    "wipLimit": 0,
+                    "collapsed": false
+                },
+                {
+                    "id": "3c63073e5f9f4c2ab87341810f7dff33",
+                    "name": "Ready",
+                    "cards": [],
+                    "wipLimit": 0,
+                    "collapsed": false
+                },
+                {
+                    "id": "b0ea92491cb34a9e8084290dab8d0e82",
+                    "name": "In Progress",
+                    "cards": [],
+                    "wipLimit": 3,
+                    "collapsed": false
+                },
+                {
+                    "id": "bebcd9c8bf9f47218133c65367c3bcaa",
+                    "name": "Review",
+                    "cards": [],
+                    "wipLimit": 3,
+                    "collapsed": false
+                },
+                {
+                    "id": "66663a8580ed48ce88c73fc54d58dbb6",
+                    "name": "QA",
+                    "cards": [],
+                    "wipLimit": 0,
+                    "collapsed": false
+                },
+                {
+                    "id": "c15d63f70eb546278269327fb5ad0413",
+                    "name": "Done",
+                    "cards": [],
+                    "wipLimit": 0,
+                    "collapsed": false
+                }
+            ],
+            "globalLabels": [
+                {
+                    "id": "30dfc4d10ab141df8688eaf5acf952fa",
+                    "name": "Bug",
+                    "color": {
+                        "r": 0.8999999761581421,
+                        "g": 0.2800000011920929,
+                        "b": 0.30000001192092896,
+                        "a": 1.0
+                    }
+                },
+                {
+                    "id": "6e8a8cc7dd7c463fba9b34f6d9e9574b",
+                    "name": "Feature",
+                    "color": {
+                        "r": 0.2800000011920929,
+                        "g": 0.5799999833106995,
+                        "b": 0.949999988079071,
+                        "a": 1.0
+                    }
+                },
+                {
+                    "id": "e2432764c690430487232b120a6e6fae",
+                    "name": "Gameplay",
+                    "color": {
+                        "r": 0.3499999940395355,
+                        "g": 0.7200000286102295,
+                        "b": 0.47999998927116394,
+                        "a": 1.0
+                    }
+                },
+                {
+                    "id": "c6407028530f436d8f8188b0478b7e8d",
+                    "name": "UI",
+                    "color": {
+                        "r": 0.550000011920929,
+                        "g": 0.4000000059604645,
+                        "b": 0.8999999761581421,
+                        "a": 1.0
+                    }
+                },
+                {
+                    "id": "3f6fef8b40bd4d7f9d269cdc6249beb5",
+                    "name": "Art",
+                    "color": {
+                        "r": 0.949999988079071,
+                        "g": 0.550000011920929,
+                        "b": 0.2800000011920929,
+                        "a": 1.0
+                    }
+                },
+                {
+                    "id": "492fa6949bf74bae987690a7f5e67e37",
+                    "name": "Audio",
+                    "color": {
+                        "r": 0.949999988079071,
+                        "g": 0.41999998688697815,
+                        "b": 0.6200000047683716,
+                        "a": 1.0
+                    }
+                },
+                {
+                    "id": "00db38f519134a36bce2fe152b96e60a",
+                    "name": "Code",
+                    "color": {
+                        "r": 0.25,
+                        "g": 0.7200000286102295,
+                        "b": 0.7799999713897705,
+                        "a": 1.0
+                    }
+                },
+                {
+                    "id": "4e9bddd30a5a43f4af08ff87df15ed3a",
+                    "name": "Physics",
+                    "color": {
+                        "r": 0.7200000286102295,
+                        "g": 0.5199999809265137,
+                        "b": 0.2800000011920929,
+                        "a": 1.0
+                    }
+                },
+                {
+                    "id": "8646544e00a94029a109b1521c00c38f",
+                    "name": "Level Design",
+                    "color": {
+                        "r": 0.3499999940395355,
+                        "g": 0.6800000071525574,
+                        "b": 0.8999999761581421,
+                        "a": 1.0
+                    }
+                },
+                {
+                    "id": "398a88937e904ae8be47be547bfd06f0",
+                    "name": "QA",
+                    "color": {
+                        "r": 0.5199999809265137,
+                        "g": 0.7400000095367432,
+                        "b": 0.3199999928474426,
+                        "a": 1.0
+                    }
+                },
+                {
+                    "id": "52069a5727f24dd7a436dfd4c0882707",
+                    "name": "Performance",
+                    "color": {
+                        "r": 0.949999988079071,
+                        "g": 0.7200000286102295,
+                        "b": 0.20000000298023224,
+                        "a": 1.0
+                    }
+                },
+                {
+                    "id": "65fa6ebd973b413bad0d24b49dc6f69d",
+                    "name": "Polish",
+                    "color": {
+                        "r": 0.75,
+                        "g": 0.44999998807907104,
+                        "b": 0.800000011920929,
+                        "a": 1.0
+                    }
+                },
+                {
+                    "id": "a05ad9134dd74fa0acbba0d10f6bd727",
+                    "name": "Important",
+                    "color": {
+                        "r": 0.949999988079071,
+                        "g": 0.3799999952316284,
+                        "b": 0.20000000298023224,
+                        "a": 1.0
+                    }
+                },
+                {
+                    "id": "27c30a7027554cec9a64663144286eca",
+                    "name": "Tech Debt",
+                    "color": {
+                        "r": 0.44999998807907104,
+                        "g": 0.47999998927116394,
+                        "b": 0.550000011920929,
+                        "a": 1.0
+                    }
+                }
+            ],
+            "sortMode": 0,
+            "showThumbnails": true,
+            "showSceneMarkers": true,
+            "cardDisplayMode": 0,
+            "cardDensity": 0,
+            "showLabels": true,
+            "showAssignee": true,
+            "showEstimate": true,
+            "showReferences": true,
+            "showDueDate": true,
+            "workspaceProfileId": "",
+            "savedFilters": [],
+            "milestones": [],
+            "templates": [
+                {
+                    "id": "376c06ac2a454a9099467b502b485675",
+                    "name": "Bug Report",
+                    "description": "",
+                    "type": 1,
+                    "priority": 2,
+                    "defaultListName": "Backlog",
+                    "estimateMinutes": 0,
+                    "defaultLabels": [],
+                    "checklist": [
+                        {
+                            "text": "Reproduce issue",
+                            "required": true
+                        },
+                        {
+                            "text": "Identify cause",
+                            "required": true
+                        },
+                        {
+                            "text": "Implement fix",
+                            "required": true
+                        },
+                        {
+                            "text": "Regression test",
+                            "required": true
+                        },
+                        {
+                            "text": "Verify",
+                            "required": true
+                        }
+                    ],
+                    "titleFormat": "Fix {ObjectName}",
+                    "descriptionFormat": "Expected:\n\nActual:\n\nReproduction steps:\n",
+                    "requireUnityReference": false
+                },
+                {
+                    "id": "bab3440fdd4445c09bb4d88132597cb7",
+                    "name": "Feature",
+                    "description": "",
+                    "type": 2,
+                    "priority": 1,
+                    "defaultListName": "Ready",
+                    "estimateMinutes": 0,
+                    "defaultLabels": [],
+                    "checklist": [
+                        {
+                            "text": "Define acceptance criteria",
+                            "required": true
+                        },
+                        {
+                            "text": "Prototype",
+                            "required": false
+                        },
+                        {
+                            "text": "Implement",
+                            "required": true
+                        },
+                        {
+                            "text": "QA",
+                            "required": true
+                        }
+                    ],
+                    "titleFormat": "Implement {ObjectName}",
+                    "descriptionFormat": "",
+                    "requireUnityReference": false
+                },
+                {
+                    "id": "fde370c8a5814445a9f00cddc376be9d",
+                    "name": "Vehicle Physics Bug",
+                    "description": "",
+                    "type": 1,
+                    "priority": 2,
+                    "defaultListName": "Backlog",
+                    "estimateMinutes": 0,
+                    "defaultLabels": [],
+                    "checklist": [
+                        {
+                            "text": "Reproduce on flat",
+                            "required": true
+                        },
+                        {
+                            "text": "Reproduce on slope",
+                            "required": true
+                        },
+                        {
+                            "text": "Check physics values",
+                            "required": true
+                        },
+                        {
+                            "text": "Fix",
+                            "required": true
+                        },
+                        {
+                            "text": "Test mobile",
+                            "required": true
+                        }
+                    ],
+                    "titleFormat": "Vehicle physics: {ObjectName}",
+                    "descriptionFormat": "Surface:\nSlope:\nSpeed:\nExpected:\nActual:\n",
+                    "requireUnityReference": false
+                },
+                {
+                    "id": "fd8d8061d46746bc80a1eeb1bcbda264",
+                    "name": "Art Asset",
+                    "description": "",
+                    "type": 4,
+                    "priority": 1,
+                    "defaultListName": "Backlog",
+                    "estimateMinutes": 0,
+                    "defaultLabels": [],
+                    "checklist": [
+                        {
+                            "text": "Concept",
+                            "required": true
+                        },
+                        {
+                            "text": "Create asset",
+                            "required": true
+                        },
+                        {
+                            "text": "Import settings",
+                            "required": true
+                        },
+                        {
+                            "text": "Integrate in game",
+                            "required": true
+                        },
+                        {
+                            "text": "QA",
+                            "required": true
+                        }
+                    ],
+                    "titleFormat": "Create {ObjectName}",
+                    "descriptionFormat": "",
+                    "requireUnityReference": false
+                },
+                {
+                    "id": "4ee9fa00994f436081b49e38ce3c0a4e",
+                    "name": "Level Design",
+                    "description": "",
+                    "type": 8,
+                    "priority": 1,
+                    "defaultListName": "Ready",
+                    "estimateMinutes": 0,
+                    "defaultLabels": [],
+                    "checklist": [
+                        {
+                            "text": "Blockout",
+                            "required": true
+                        },
+                        {
+                            "text": "Gameplay pass",
+                            "required": true
+                        },
+                        {
+                            "text": "Visual pass",
+                            "required": false
+                        },
+                        {
+                            "text": "Performance pass",
+                            "required": true
+                        },
+                        {
+                            "text": "QA",
+                            "required": true
+                        }
+                    ],
+                    "titleFormat": "Level work: {ObjectName}",
+                    "descriptionFormat": "",
+                    "requireUnityReference": false
+                },
+                {
+                    "id": "6d6dcbcf80e740a2920de9876944bef5",
+                    "name": "Performance Issue",
+                    "description": "",
+                    "type": 10,
+                    "priority": 2,
+                    "defaultListName": "Backlog",
+                    "estimateMinutes": 0,
+                    "defaultLabels": [],
+                    "checklist": [
+                        {
+                            "text": "Profile",
+                            "required": true
+                        },
+                        {
+                            "text": "Identify bottleneck",
+                            "required": true
+                        },
+                        {
+                            "text": "Optimize",
+                            "required": true
+                        },
+                        {
+                            "text": "Compare before/after",
+                            "required": true
+                        }
+                    ],
+                    "titleFormat": "Optimize {ObjectName}",
+                    "descriptionFormat": "Before:\nFPS:\nCPU:\nGPU:\nMemory:\nAfter:\n",
+                    "requireUnityReference": false
+                },
+                {
+                    "id": "55b727cb52554880a7d67b7d81829f55",
+                    "name": "QA Test",
+                    "description": "",
+                    "type": 9,
+                    "priority": 1,
+                    "defaultListName": "QA",
+                    "estimateMinutes": 0,
+                    "defaultLabels": [],
+                    "checklist": [
+                        {
+                            "text": "Happy path",
+                            "required": true
+                        },
+                        {
+                            "text": "Edge cases",
+                            "required": true
+                        },
+                        {
+                            "text": "Mobile test",
+                            "required": false
+                        },
+                        {
+                            "text": "Pass / Fail recorded",
+                            "required": true
+                        }
+                    ],
+                    "titleFormat": "QA: {ObjectName}",
+                    "descriptionFormat": "",
+                    "requireUnityReference": false
+                }
+            ]
+        },
+        {
+            "id": "10450578d75147609b6ccf6ce793453e",
+            "name": "New Board",
+            "lists": [
+                {
+                    "id": "c89f5a78b4ca4cd8b8f4a57def5d1d1e",
+                    "name": "Backlog",
+                    "cards": [],
+                    "wipLimit": 0,
+                    "collapsed": false
+                },
+                {
+                    "id": "fea1ebb0473a4cf1b11efe1ec81f5338",
+                    "name": "Ready",
+                    "cards": [],
+                    "wipLimit": 0,
+                    "collapsed": false
+                },
+                {
+                    "id": "6c041ed2f2c04ca3bf393aa7099a9f28",
+                    "name": "In Progress",
+                    "cards": [],
+                    "wipLimit": 3,
+                    "collapsed": false
+                },
+                {
+                    "id": "19c740caff3c4f32accf5471b1276b04",
+                    "name": "Review",
+                    "cards": [],
+                    "wipLimit": 3,
+                    "collapsed": false
+                },
+                {
+                    "id": "3887b3d4b245436fb00c81f26b70809c",
+                    "name": "QA",
+                    "cards": [],
+                    "wipLimit": 0,
+                    "collapsed": false
+                },
+                {
+                    "id": "e64b73e99e2f4a25b1fdb4192fe31b94",
+                    "name": "Done",
+                    "cards": [],
+                    "wipLimit": 0,
+                    "collapsed": false
+                }
+            ],
+            "globalLabels": [
+                {
+                    "id": "ba6518969b9a4e568fe70a4fdeb21d2c",
+                    "name": "Bug",
+                    "color": {
+                        "r": 0.8999999761581421,
+                        "g": 0.2800000011920929,
+                        "b": 0.30000001192092896,
+                        "a": 1.0
+                    }
+                },
+                {
+                    "id": "0e0c932ae4664340bba6d460735487c8",
+                    "name": "Feature",
+                    "color": {
+                        "r": 0.2800000011920929,
+                        "g": 0.5799999833106995,
+                        "b": 0.949999988079071,
+                        "a": 1.0
+                    }
+                },
+                {
+                    "id": "effec210103a4d38b49b6ae105b8c0f1",
+                    "name": "Gameplay",
+                    "color": {
+                        "r": 0.3499999940395355,
+                        "g": 0.7200000286102295,
+                        "b": 0.47999998927116394,
+                        "a": 1.0
+                    }
+                },
+                {
+                    "id": "ccc89a6b61034edba9b17a2e7d1c5dad",
+                    "name": "UI",
+                    "color": {
+                        "r": 0.550000011920929,
+                        "g": 0.4000000059604645,
+                        "b": 0.8999999761581421,
+                        "a": 1.0
+                    }
+                },
+                {
+                    "id": "fd109d08c1314e9c83eab8d8ba119d82",
+                    "name": "Art",
+                    "color": {
+                        "r": 0.949999988079071,
+                        "g": 0.550000011920929,
+                        "b": 0.2800000011920929,
+                        "a": 1.0
+                    }
+                },
+                {
+                    "id": "f556938f39764a5fafa1de8acb91aeb4",
+                    "name": "Audio",
+                    "color": {
+                        "r": 0.949999988079071,
+                        "g": 0.41999998688697815,
+                        "b": 0.6200000047683716,
+                        "a": 1.0
+                    }
+                },
+                {
+                    "id": "510f11be72d546708c634239377cd94e",
+                    "name": "Code",
+                    "color": {
+                        "r": 0.25,
+                        "g": 0.7200000286102295,
+                        "b": 0.7799999713897705,
+                        "a": 1.0
+                    }
+                },
+                {
+                    "id": "008e3b22c46b4b538ed1292cdf71f9b0",
+                    "name": "Physics",
+                    "color": {
+                        "r": 0.7200000286102295,
+                        "g": 0.5199999809265137,
+                        "b": 0.2800000011920929,
+                        "a": 1.0
+                    }
+                },
+                {
+                    "id": "2cc4a15f4dbd4eb995a4902ecd47b994",
+                    "name": "Level Design",
+                    "color": {
+                        "r": 0.3499999940395355,
+                        "g": 0.6800000071525574,
+                        "b": 0.8999999761581421,
+                        "a": 1.0
+                    }
+                },
+                {
+                    "id": "8ee1d87761784455bb99f8379b20fe8f",
+                    "name": "QA",
+                    "color": {
+                        "r": 0.5199999809265137,
+                        "g": 0.7400000095367432,
+                        "b": 0.3199999928474426,
+                        "a": 1.0
+                    }
+                },
+                {
+                    "id": "2de83dde19494347bd75ef0816bd9ddf",
+                    "name": "Performance",
+                    "color": {
+                        "r": 0.949999988079071,
+                        "g": 0.7200000286102295,
+                        "b": 0.20000000298023224,
+                        "a": 1.0
+                    }
+                },
+                {
+                    "id": "d4d1f3928441403db5a5b216813cad4f",
+                    "name": "Polish",
+                    "color": {
+                        "r": 0.75,
+                        "g": 0.44999998807907104,
+                        "b": 0.800000011920929,
+                        "a": 1.0
+                    }
+                },
+                {
+                    "id": "113f203ab84742548c3576c90bae140f",
+                    "name": "Important",
+                    "color": {
+                        "r": 0.949999988079071,
+                        "g": 0.3799999952316284,
+                        "b": 0.20000000298023224,
+                        "a": 1.0
+                    }
+                },
+                {
+                    "id": "255ee493008343fbae7474527223e276",
+                    "name": "Tech Debt",
+                    "color": {
+                        "r": 0.44999998807907104,
+                        "g": 0.47999998927116394,
+                        "b": 0.550000011920929,
+                        "a": 1.0
+                    }
+                }
+            ],
+            "sortMode": 0,
+            "showThumbnails": true,
+            "showSceneMarkers": true,
+            "cardDisplayMode": 0,
+            "cardDensity": 0,
+            "showLabels": true,
+            "showAssignee": true,
+            "showEstimate": true,
+            "showReferences": true,
+            "showDueDate": true,
+            "workspaceProfileId": "",
+            "savedFilters": [],
+            "milestones": [],
+            "templates": [
+                {
+                    "id": "c4f609334b0142bfac9727562c6b37c1",
+                    "name": "Bug Report",
+                    "description": "",
+                    "type": 1,
+                    "priority": 2,
+                    "defaultListName": "Backlog",
+                    "estimateMinutes": 0,
+                    "defaultLabels": [],
+                    "checklist": [
+                        {
+                            "text": "Reproduce issue",
+                            "required": true
+                        },
+                        {
+                            "text": "Identify cause",
+                            "required": true
+                        },
+                        {
+                            "text": "Implement fix",
+                            "required": true
+                        },
+                        {
+                            "text": "Regression test",
+                            "required": true
+                        },
+                        {
+                            "text": "Verify",
+                            "required": true
+                        }
+                    ],
+                    "titleFormat": "Fix {ObjectName}",
+                    "descriptionFormat": "Expected:\n\nActual:\n\nReproduction steps:\n",
+                    "requireUnityReference": false
+                },
+                {
+                    "id": "92d53fe8f7644adb97223123eb2df2eb",
+                    "name": "Feature",
+                    "description": "",
+                    "type": 2,
+                    "priority": 1,
+                    "defaultListName": "Ready",
+                    "estimateMinutes": 0,
+                    "defaultLabels": [],
+                    "checklist": [
+                        {
+                            "text": "Define acceptance criteria",
+                            "required": true
+                        },
+                        {
+                            "text": "Prototype",
+                            "required": false
+                        },
+                        {
+                            "text": "Implement",
+                            "required": true
+                        },
+                        {
+                            "text": "QA",
+                            "required": true
+                        }
+                    ],
+                    "titleFormat": "Implement {ObjectName}",
+                    "descriptionFormat": "",
+                    "requireUnityReference": false
+                },
+                {
+                    "id": "521ce23a358b4208ae15b289a526e7b4",
+                    "name": "Vehicle Physics Bug",
+                    "description": "",
+                    "type": 1,
+                    "priority": 2,
+                    "defaultListName": "Backlog",
+                    "estimateMinutes": 0,
+                    "defaultLabels": [],
+                    "checklist": [
+                        {
+                            "text": "Reproduce on flat",
+                            "required": true
+                        },
+                        {
+                            "text": "Reproduce on slope",
+                            "required": true
+                        },
+                        {
+                            "text": "Check physics values",
+                            "required": true
+                        },
+                        {
+                            "text": "Fix",
+                            "required": true
+                        },
+                        {
+                            "text": "Test mobile",
+                            "required": true
+                        }
+                    ],
+                    "titleFormat": "Vehicle physics: {ObjectName}",
+                    "descriptionFormat": "Surface:\nSlope:\nSpeed:\nExpected:\nActual:\n",
+                    "requireUnityReference": false
+                },
+                {
+                    "id": "faa2eb916da440e6a76568fb21715aad",
+                    "name": "Art Asset",
+                    "description": "",
+                    "type": 4,
+                    "priority": 1,
+                    "defaultListName": "Backlog",
+                    "estimateMinutes": 0,
+                    "defaultLabels": [],
+                    "checklist": [
+                        {
+                            "text": "Concept",
+                            "required": true
+                        },
+                        {
+                            "text": "Create asset",
+                            "required": true
+                        },
+                        {
+                            "text": "Import settings",
+                            "required": true
+                        },
+                        {
+                            "text": "Integrate in game",
+                            "required": true
+                        },
+                        {
+                            "text": "QA",
+                            "required": true
+                        }
+                    ],
+                    "titleFormat": "Create {ObjectName}",
+                    "descriptionFormat": "",
+                    "requireUnityReference": false
+                },
+                {
+                    "id": "a17c5154d7c2481a8afa4cd89ce2987c",
+                    "name": "Level Design",
+                    "description": "",
+                    "type": 8,
+                    "priority": 1,
+                    "defaultListName": "Ready",
+                    "estimateMinutes": 0,
+                    "defaultLabels": [],
+                    "checklist": [
+                        {
+                            "text": "Blockout",
+                            "required": true
+                        },
+                        {
+                            "text": "Gameplay pass",
+                            "required": true
+                        },
+                        {
+                            "text": "Visual pass",
+                            "required": false
+                        },
+                        {
+                            "text": "Performance pass",
+                            "required": true
+                        },
+                        {
+                            "text": "QA",
+                            "required": true
+                        }
+                    ],
+                    "titleFormat": "Level work: {ObjectName}",
+                    "descriptionFormat": "",
+                    "requireUnityReference": false
+                },
+                {
+                    "id": "48cf68abf92c4b4796be4c3a3dfe2491",
+                    "name": "Performance Issue",
+                    "description": "",
+                    "type": 10,
+                    "priority": 2,
+                    "defaultListName": "Backlog",
+                    "estimateMinutes": 0,
+                    "defaultLabels": [],
+                    "checklist": [
+                        {
+                            "text": "Profile",
+                            "required": true
+                        },
+                        {
+                            "text": "Identify bottleneck",
+                            "required": true
+                        },
+                        {
+                            "text": "Optimize",
+                            "required": true
+                        },
+                        {
+                            "text": "Compare before/after",
+                            "required": true
+                        }
+                    ],
+                    "titleFormat": "Optimize {ObjectName}",
+                    "descriptionFormat": "Before:\nFPS:\nCPU:\nGPU:\nMemory:\nAfter:\n",
+                    "requireUnityReference": false
+                },
+                {
+                    "id": "7677202996884635b022d9c3b7e24436",
+                    "name": "QA Test",
+                    "description": "",
+                    "type": 9,
+                    "priority": 1,
+                    "defaultListName": "QA",
+                    "estimateMinutes": 0,
+                    "defaultLabels": [],
+                    "checklist": [
+                        {
+                            "text": "Happy path",
+                            "required": true
+                        },
+                        {
+                            "text": "Edge cases",
+                            "required": true
+                        },
+                        {
+                            "text": "Mobile test",
+                            "required": false
+                        },
+                        {
+                            "text": "Pass / Fail recorded",
+                            "required": true
+                        }
+                    ],
+                    "titleFormat": "QA: {ObjectName}",
+                    "descriptionFormat": "",
+                    "requireUnityReference": false
+                }
+            ]
+        }
+    ],
+    "activeBoardId": "11a155daedac4966a51e3462af484a00",
+    "activeUser": "User",
+    "templates": [
+        {
+            "id": "9485d57fc1154902acefe91565cac020",
+            "name": "Bug Report",
+            "description": "",
+            "type": 1,
+            "priority": 2,
+            "defaultListName": "Backlog",
+            "estimateMinutes": 0,
+            "defaultLabels": [],
+            "checklist": [
+                {
+                    "text": "Reproduce issue",
+                    "required": true
+                },
+                {
+                    "text": "Identify cause",
+                    "required": true
+                },
+                {
+                    "text": "Implement fix",
+                    "required": true
+                },
+                {
+                    "text": "Regression test",
+                    "required": true
+                },
+                {
+                    "text": "Verify",
+                    "required": true
+                }
+            ],
+            "titleFormat": "Fix {ObjectName}",
+            "descriptionFormat": "Expected:\n\nActual:\n\nReproduction steps:\n",
+            "requireUnityReference": false
+        },
+        {
+            "id": "1b8c9122404b4fbea82d72648667a102",
+            "name": "Feature",
+            "description": "",
+            "type": 2,
+            "priority": 1,
+            "defaultListName": "Ready",
+            "estimateMinutes": 0,
+            "defaultLabels": [],
+            "checklist": [
+                {
+                    "text": "Define acceptance criteria",
+                    "required": true
+                },
+                {
+                    "text": "Prototype",
+                    "required": false
+                },
+                {
+                    "text": "Implement",
+                    "required": true
+                },
+                {
+                    "text": "QA",
+                    "required": true
+                }
+            ],
+            "titleFormat": "Implement {ObjectName}",
+            "descriptionFormat": "",
+            "requireUnityReference": false
+        },
+        {
+            "id": "4f5373922ec0470f98a110eadb790937",
+            "name": "Vehicle Physics Bug",
+            "description": "",
+            "type": 1,
+            "priority": 2,
+            "defaultListName": "Backlog",
+            "estimateMinutes": 0,
+            "defaultLabels": [],
+            "checklist": [
+                {
+                    "text": "Reproduce on flat",
+                    "required": true
+                },
+                {
+                    "text": "Reproduce on slope",
+                    "required": true
+                },
+                {
+                    "text": "Check physics values",
+                    "required": true
+                },
+                {
+                    "text": "Fix",
+                    "required": true
+                },
+                {
+                    "text": "Test mobile",
+                    "required": true
+                }
+            ],
+            "titleFormat": "Vehicle physics: {ObjectName}",
+            "descriptionFormat": "Surface:\nSlope:\nSpeed:\nExpected:\nActual:\n",
+            "requireUnityReference": false
+        },
+        {
+            "id": "83ca230c17644251879725f5010c9f52",
+            "name": "Art Asset",
+            "description": "",
+            "type": 4,
+            "priority": 1,
+            "defaultListName": "Backlog",
+            "estimateMinutes": 0,
+            "defaultLabels": [],
+            "checklist": [
+                {
+                    "text": "Concept",
+                    "required": true
+                },
+                {
+                    "text": "Create asset",
+                    "required": true
+                },
+                {
+                    "text": "Import settings",
+                    "required": true
+                },
+                {
+                    "text": "Integrate in game",
+                    "required": true
+                },
+                {
+                    "text": "QA",
+                    "required": true
+                }
+            ],
+            "titleFormat": "Create {ObjectName}",
+            "descriptionFormat": "",
+            "requireUnityReference": false
+        },
+        {
+            "id": "a0249ece2fa84ce3b613957bb5f4077f",
+            "name": "Level Design",
+            "description": "",
+            "type": 8,
+            "priority": 1,
+            "defaultListName": "Ready",
+            "estimateMinutes": 0,
+            "defaultLabels": [],
+            "checklist": [
+                {
+                    "text": "Blockout",
+                    "required": true
+                },
+                {
+                    "text": "Gameplay pass",
+                    "required": true
+                },
+                {
+                    "text": "Visual pass",
+                    "required": false
+                },
+                {
+                    "text": "Performance pass",
+                    "required": true
+                },
+                {
+                    "text": "QA",
+                    "required": true
+                }
+            ],
+            "titleFormat": "Level work: {ObjectName}",
+            "descriptionFormat": "",
+            "requireUnityReference": false
+        },
+        {
+            "id": "81462b6ec8b147bea7428c3e7d779a55",
+            "name": "Performance Issue",
+            "description": "",
+            "type": 10,
+            "priority": 2,
+            "defaultListName": "Backlog",
+            "estimateMinutes": 0,
+            "defaultLabels": [],
+            "checklist": [
+                {
+                    "text": "Profile",
+                    "required": true
+                },
+                {
+                    "text": "Identify bottleneck",
+                    "required": true
+                },
+                {
+                    "text": "Optimize",
+                    "required": true
+                },
+                {
+                    "text": "Compare before/after",
+                    "required": true
+                }
+            ],
+            "titleFormat": "Optimize {ObjectName}",
+            "descriptionFormat": "Before:\nFPS:\nCPU:\nGPU:\nMemory:\nAfter:\n",
+            "requireUnityReference": false
+        },
+        {
+            "id": "bdba6bd077764bb4823aedc21b596ce5",
+            "name": "QA Test",
+            "description": "",
+            "type": 9,
+            "priority": 1,
+            "defaultListName": "QA",
+            "estimateMinutes": 0,
+            "defaultLabels": [],
+            "checklist": [
+                {
+                    "text": "Happy path",
+                    "required": true
+                },
+                {
+                    "text": "Edge cases",
+                    "required": true
+                },
+                {
+                    "text": "Mobile test",
+                    "required": false
+                },
+                {
+                    "text": "Pass / Fail recorded",
+                    "required": true
+                }
+            ],
+            "titleFormat": "QA: {ObjectName}",
+            "descriptionFormat": "",
+            "requireUnityReference": false
+        }
+    ],
+    "workspaceProfiles": [],
+    "milestones": [],
+    "activity": [
+        {
+            "id": "1b1c40daadc346fb9ac936a440ca3db2",
+            "taskId": "58456b2968254649bf79af58822a2896",
+            "action": "Created",
+            "message": "Task created.",
+            "author": "User",
+            "timestamp": "2026-12-22 02:12:20"
+        },
+        {
+            "id": "58b9479d48d041079847303d992f003d",
+            "taskId": "1e26d6109eb84ef9b6a64718ea59a9da",
+            "action": "Created",
+            "message": "Created from Unity selection",
+            "author": "User",
+            "timestamp": "2026-12-22 02:13:16"
+        },
+        {
+            "id": "5ef8dd8a5dee40f9a349b1334b4cd105",
+            "taskId": "d41562025a3647958e3df688b247b253",
+            "action": "Created",
+            "message": "Created from Unity selection",
+            "author": "User",
+            "timestamp": "2026-12-22 02:13:22"
+        },
+        {
+            "id": "eeeff5936a304d5387a3df6f6d9c1405",
+            "taskId": "91de0cf166b94e4bb7c46224fcc85c8d",
+            "action": "Created",
+            "message": "Task created.",
+            "author": "User",
+            "timestamp": "2026-12-22 02:14:35"
+        },
+        {
+            "id": "60f081cc41ad414f920e9151ac2897ab",
+            "taskId": "08785cfb9798499791a34bda61e98d5f",
+            "action": "Created",
+            "message": "Task created.",
+            "author": "User",
+            "timestamp": "2026-12-22 02:14:37"
+        }
+    ]
+}

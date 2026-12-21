@@ -64,6 +64,12 @@ namespace PeakRallyTaskManagerV6
     }
 
     [Serializable]
+    internal class TaskPatchResponseFormat
+    {
+        public string type = "json_object";
+    }
+
+    [Serializable]
     internal class TaskPatchChatMessage
     {
         public string role;
