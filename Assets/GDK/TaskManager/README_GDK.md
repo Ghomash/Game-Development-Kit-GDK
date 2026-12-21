@@ -77,3 +77,28 @@
 ## نکات ادغام
 
 این پکیج به GameKit Runtime وابسته نیست. آن را به‌عنوان ابزار تولید و مدیریت پروژه در Editor در نظر بگیرید. اگر Gameplay به داده‌ی Task نیاز دارد، از Export/Import یا یک Adapter جدا استفاده کنید و Namespace ابزار را داخل Runtime مرجع ندهید.
+
+
+## Phase 2 – Attachment System
+
+See `PHASE2_IMPLEMENTATION.md` for attachment identity, Project/Hierarchy selection, drag-and-drop, roles, permissions, change detection, and the Unity verification checklist. Data schema is now version 7; existing references are migrated non-destructively.
+
+
+## Phase 3 additions
+
+See `PHASE3_IMPLEMENTATION.md` for durable per-task conversations, task references, relationship management, schema migration to v8, and Unity Editor UI entry points.
+
+
+## Phase 4 – Event & Context Infrastructure (v7.4.0)
+
+See `PHASE4_IMPLEMENTATION.md`. Adds a durable project-scoped event queue, task/conversation/attachment event capture, a processor registration contract, bounded AI context preparation, a context preview, and an event queue monitor. No AI provider is called in this phase.
+
+
+## Phase 5 – AI Integration (v7.5.0)
+
+See `PHASE5_IMPLEMENTATION.md`. Adds an asynchronous AI provider contract, an OpenAI-compatible HTTP provider, event-driven Task analysis, assistant replies in each Task conversation, and persisted advisory draft plans. No project execution is performed in this phase.
+
+
+## Phase 6 – Controlled Execution (v7.6.0)
+
+See `PHASE6_IMPLEMENTATION.md`. Adds AI-generated file patch proposals, diff review, per-patch approval, restricted text-file execution, backups, stale-file detection and guarded rollback. AI does not write files directly.

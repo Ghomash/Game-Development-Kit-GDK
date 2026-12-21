@@ -14,7 +14,7 @@ namespace PeakRallyTaskManagerV6
         public static event Action OnSaved;
         public static event Action<TaskChangeEvent> OnChanged { add => TaskEventBus.Changed += value; remove => TaskEventBus.Changed -= value; }
 
-        private const int CurrentVersion = 5;
+        private const int CurrentVersion = 8;
         private static TaskManagerData _data;
         private static bool _loaded;
         private static bool _saveQueued;
@@ -22,9 +22,13 @@ namespace PeakRallyTaskManagerV6
         private const double SaveDebounceSeconds = 0.45;
 
 #if UNITY_EDITOR
-        private static string FilePath => Path.Combine(Application.dataPath, "Editor", "TaskManagerData.json");
+        // Project-scoped storage lives outside Assets so Unity does not import task data.
+        private static string ProjectRoot => Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
+        private static string FilePath => Path.Combine(ProjectRoot, ".gdk", "TaskManager", "task-manager-data.json");
+        private static string LegacyFilePath => Path.Combine(Application.dataPath, "Editor", "TaskManagerData.json");
 #else
         private static string FilePath => Path.Combine(Application.persistentDataPath, "TaskManagerData.json");
+        private static string LegacyFilePath => null;
 #endif
         private static string BackupPath => FilePath + ".bak";
         private static string TempPath => FilePath + ".tmp";
@@ -49,8 +53,49 @@ namespace PeakRallyTaskManagerV6
         public static List<string> ValidateData()
         {
             if (!_loaded) Load();
-            var errors = new List<string>(); var ids = new HashSet<string>();
-            foreach (var board in _data.boards ?? new List<TaskBoard>()) { if (board == null) { errors.Add("Null board"); continue; } if (!ids.Add(board.id)) errors.Add("Duplicate board id: " + board.id); foreach (var list in board.lists ?? new List<TaskList>()) { if (list == null) { errors.Add("Null list"); continue; } if (!ids.Add(list.id)) errors.Add("Duplicate list id: " + list.id); foreach (var card in list.cards ?? new List<TaskCard>()) { if (card == null) { errors.Add("Null card"); continue; } if (!ids.Add(card.id)) errors.Add("Duplicate card id: " + card.id); foreach (var dependency in card.dependencyTaskIds ?? new List<string>()) if (dependency == card.id) errors.Add("Self dependency: " + card.id); } } }
+
+            var errors = new List<string>();
+            var ids = new HashSet<string>();
+            var taskIds = new HashSet<string>();
+
+            foreach (var board in _data.boards ?? new List<TaskBoard>())
+            {
+                if (board == null) { errors.Add("Null board"); continue; }
+                if (string.IsNullOrWhiteSpace(board.id)) errors.Add("Board has an empty id.");
+                else if (!ids.Add(board.id)) errors.Add("Duplicate entity id: " + board.id);
+
+                foreach (var list in board.lists ?? new List<TaskList>())
+                {
+                    if (list == null) { errors.Add("Null list in board: " + board.id); continue; }
+                    if (string.IsNullOrWhiteSpace(list.id)) errors.Add("List has an empty id.");
+                    else if (!ids.Add(list.id)) errors.Add("Duplicate entity id: " + list.id);
+
+                    foreach (var card in list.cards ?? new List<TaskCard>())
+                    {
+                        if (card == null) { errors.Add("Null task in list: " + list.id); continue; }
+                        if (string.IsNullOrWhiteSpace(card.id)) errors.Add("Task has an empty id.");
+                        else
+                        {
+                            if (!ids.Add(card.id)) errors.Add("Duplicate entity id: " + card.id);
+                            if (!taskIds.Add(card.id)) errors.Add("Duplicate task id: " + card.id);
+                        }
+                        if (string.IsNullOrWhiteSpace(card.title)) errors.Add("Task has an empty title: " + card.id);
+
+                        foreach (var dependency in card.dependencyTaskIds ?? new List<string>())
+                        {
+                            if (dependency == card.id) errors.Add("Self dependency: " + card.id);
+                        }
+                    }
+                }
+            }
+
+            foreach (var board in _data.boards ?? new List<TaskBoard>())
+            foreach (var list in board?.lists ?? new List<TaskList>())
+            foreach (var card in list?.cards ?? new List<TaskCard>())
+            foreach (var dependency in card?.dependencyTaskIds ?? new List<string>())
+                if (!string.IsNullOrWhiteSpace(dependency) && !taskIds.Contains(dependency))
+                    errors.Add("Missing dependency '" + dependency + "' referenced by task '" + card.id + "'.");
+
             return errors;
         }
 
@@ -67,9 +112,23 @@ namespace PeakRallyTaskManagerV6
         public static void Load()
         {
             _loaded = true;
-            _data = TryRead(FilePath) ?? TryRead(BackupPath) ?? new TaskManagerData();
+            _data = TryRead(FilePath) ?? TryRead(BackupPath);
+
+#if UNITY_EDITOR
+            // One-time, non-destructive migration from the previous V6 location.
+            bool migratedLegacyData = false;
+            if (_data == null)
+            {
+                _data = TryRead(LegacyFilePath) ?? TryRead(LegacyFilePath + ".bak");
+                migratedLegacyData = _data != null;
+            }
+#endif
+            if (_data == null) _data = new TaskManagerData();
             Migrate(_data);
             EnsureValidGraph(_data);
+#if UNITY_EDITOR
+            if (migratedLegacyData) Save();
+#endif
         }
 
         public static void MarkDirty(bool refresh = true)
@@ -115,9 +174,31 @@ namespace PeakRallyTaskManagerV6
             try
             {
                 File.WriteAllText(TempPath, json);
-                if (File.Exists(FilePath)) File.Copy(FilePath, BackupPath, true);
-                if (File.Exists(FilePath)) File.Delete(FilePath);
-                File.Move(TempPath, FilePath);
+                if (File.Exists(FilePath))
+                {
+                    try
+                    {
+                        // Atomic replacement where supported; preserves the previous file as backup.
+                        File.Replace(TempPath, FilePath, BackupPath);
+                    }
+                    catch (PlatformNotSupportedException)
+                    {
+                        File.Copy(FilePath, BackupPath, true);
+                        File.Copy(TempPath, FilePath, true);
+                        File.Delete(TempPath);
+                    }
+                    catch (IOException)
+                    {
+                        // Some Unity/Mono platforms do not implement File.Replace consistently.
+                        File.Copy(FilePath, BackupPath, true);
+                        File.Copy(TempPath, FilePath, true);
+                        File.Delete(TempPath);
+                    }
+                }
+                else
+                {
+                    File.Move(TempPath, FilePath);
+                }
                 _saveQueued = false;
                 OnSaved?.Invoke();
             }
@@ -250,6 +331,55 @@ namespace PeakRallyTaskManagerV6
                 }
                 data.dataVersion = 4;
             }
+            // Version 6 formalizes the project-scoped Task Manager repository.
+            // The serialized task graph remains backward-compatible; no task data is discarded.
+            if (data.dataVersion < 6)
+            {
+                data.boards ??= new List<TaskBoard>();
+                data.activity ??= new List<TaskActivityEntry>();
+                data.dataVersion = 6;
+            }
+
+            // Version 7 enriches existing Unity references with GUID/local-file identity
+            // while preserving legacy GlobalObjectId and path fields.
+            if (data.dataVersion < 7)
+            {
+                foreach (var board in data.boards ?? new List<TaskBoard>())
+                foreach (var list in board?.lists ?? new List<TaskList>())
+                foreach (var card in list?.cards ?? new List<TaskCard>())
+                foreach (var attachment in card?.attachments ?? new List<TaskAttachment>())
+                {
+                    if (attachment == null) continue;
+                    if (string.IsNullOrEmpty(attachment.attachmentId))
+                        attachment.attachmentId = Guid.NewGuid().ToString("N");
+                    if (string.IsNullOrEmpty(attachment.displayName))
+                        attachment.displayName = Path.GetFileNameWithoutExtension(attachment.assetPath);
+                    if (string.IsNullOrEmpty(attachment.assetGuid) ||
+                        string.IsNullOrEmpty(attachment.resourceType.ToString()))
+                    {
+                        if (TaskAttachmentResolver.RefreshIdentity(attachment))
+                            attachment.contentHash = TaskAttachmentResolver.ComputeFileHash(attachment.assetPath);
+                    }
+                }
+                data.dataVersion = 7;
+            }
+            // Version 8 introduces stable per-task conversation identifiers.
+            // Conversation transcripts remain in separate files and are created lazily.
+            if (data.dataVersion < 8)
+            {
+                foreach (var board in data.boards ?? new List<TaskBoard>())
+                foreach (var list in board?.lists ?? new List<TaskList>())
+                foreach (var card in list?.cards ?? new List<TaskCard>())
+                {
+                    if (card == null) continue;
+                    if (string.IsNullOrWhiteSpace(card.conversationId))
+                        card.conversationId = Guid.NewGuid().ToString("N");
+                    card.relatedTaskIds ??= new List<string>();
+                    card.dependencyTaskIds ??= new List<string>();
+                }
+                data.dataVersion = 8;
+            }
+
             if (data.templates == null) data.templates = new List<TaskTemplate>();
             if (data.workspaceProfiles == null) data.workspaceProfiles = new List<TaskWorkspaceProfile>();
             if (data.milestones == null) data.milestones = new List<TaskMilestone>();

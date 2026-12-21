@@ -378,11 +378,11 @@ namespace PeakRallyTaskManagerV6
 
         private void AddCard(TaskList list, TaskType type)
         {
-            if (list == null) return;
-            TaskHistory.CaptureBeforeChange();
-            var card = new TaskCard { title = "New Task", type = type, order = list.cards.Count };
-            list.cards.Add(card); selectedCard = card;
-            TaskDataManager.MarkChanged(card, false, TaskChangeKind.Created);
+            if (list == null || activeBoard == null) return;
+            var card = TaskRepository.CreateTask(
+                activeBoard.id, list.id, "New Task", string.Empty,
+                TaskPriority.Medium, type);
+            selectedCard = card;
             RefreshBoard();
             ShowCardDetails(card);
         }
@@ -396,8 +396,8 @@ namespace PeakRallyTaskManagerV6
             var card = template != null ? TaskTemplateService.CreateCard(template, TaskContextUtility.ObjectName(context), TaskContextUtility.SceneName(context), TaskContextUtility.ComponentName(context)) : new TaskCard { title = titleSeed ?? "New Task", type = type, priority = type == TaskType.Bug ? TaskPriority.High : TaskPriority.Medium };
             if (!string.IsNullOrWhiteSpace(titleSeed)) card.title = template != null && template.titleFormat != "" && titleSeed != "Console Error" ? card.title : titleSeed;
             if (context != null) { var a = TaskAttachment.FromObject(context); if (a != null) card.attachments.Add(a); }
-            card.order = list.cards.Count; list.cards.Add(card); selectedCard = card; TaskActivityService.Add(card, "Created", "Created from Unity context");
-            TaskDataManager.MarkChanged(card, false, TaskChangeKind.Created);
+            TaskRepository.AddTask(activeBoard.id, list.id, card, "Created from Unity context");
+            selectedCard = card;
             RefreshBoard(); ShowCardDetails(card);
             return card;
         }
@@ -406,12 +406,10 @@ namespace PeakRallyTaskManagerV6
         {
             if (obj == null) return;
             var list = GetPreferredList(); if (list == null) return;
-            TaskHistory.CaptureBeforeChange();
-            var card = new TaskCard { title = obj.name, type = type, order = list.cards.Count };
+            var card = new TaskCard { title = obj.name, type = type };
             var attachment = TaskAttachment.FromObject(obj); if (attachment != null) card.attachments.Add(attachment);
-            list.cards.Add(card); selectedCard = card;
-            TaskActivityService.Add(card, "Created", "Created from Unity selection");
-            TaskDataManager.MarkChanged(card, false, TaskChangeKind.Created);
+            TaskRepository.AddTask(activeBoard.id, list.id, card, "Created from Unity selection");
+            selectedCard = card;
             RefreshBoard();
             ShowCardDetails(card);
         }
@@ -620,6 +618,9 @@ namespace PeakRallyTaskManagerV6
             moreMenu.menu.AppendAction("Focus View", _ => FloatingMiniViewWindow.ShowWindow());
             moreMenu.menu.AppendAction("Board View Settings", _ => TaskBoardSettingsWindow.Open(activeBoard));
             moreMenu.menu.AppendAction("Task Manager Settings", _ => TaskManagerSettingsWindow.ShowWindow());
+            moreMenu.menu.AppendSeparator();
+            moreMenu.menu.AppendAction("Event Queue", _ => TaskEventQueueWindow.OpenWindow());
+            moreMenu.menu.AppendAction("AI Settings", _ => TaskAISettingsWindow.OpenWindow());
         }
 
         private void RenameBoard() => RenamePopup.Open(activeBoard.name, value => { if (!string.IsNullOrWhiteSpace(value)) { TaskHistory.CaptureBeforeChange(); activeBoard.name = value.Trim(); TaskDataManager.MarkBoardChanged(activeBoard); } }, "Board Name");
@@ -674,7 +675,10 @@ namespace PeakRallyTaskManagerV6
 
         private void MoveCard(TaskCard card, TaskList source, TaskList target)
         {
-            if (source == target) return; TaskHistory.CaptureBeforeChange(); source.cards.Remove(card); card.order = target.cards.Count; target.cards.Add(card); NormalizeOrders(source); NormalizeOrders(target); TaskDataManager.MarkChanged(card, true, TaskChangeKind.Moved);
+            if (card == null || source == null || target == null || source == target || activeBoard == null) return;
+            if (!TaskRepository.MoveTask(card.id, activeBoard.id, target.id)) return;
+            NormalizeOrders(source);
+            NormalizeOrders(target);
         }
 
         private TaskList FindList(TaskCard card) => TaskDataManager.Data.boards.SelectMany(b => b.lists ?? new List<TaskList>()).FirstOrDefault(l => l.cards.Contains(card));
@@ -684,7 +688,9 @@ namespace PeakRallyTaskManagerV6
         {
             var list = FindList(card); if (list == null) return;
             if (TaskManagerPreferences.ConfirmDelete && !EditorUtility.DisplayDialog("Delete Task", $"Delete '{card.title}'?", "Delete", "Cancel")) return;
-            TaskHistory.CaptureBeforeChange(); list.cards.Remove(card); NormalizeOrders(list); if (selectedCard == card) selectedCard = null; TaskDataManager.MarkBoardChanged(activeBoard);
+            if (selectedCard == card) selectedCard = null;
+            TaskRepository.DeleteTask(card.id);
+            NormalizeOrders(list);
         }
         private void DeleteSelectedCard() { if (selectedCard != null) DeleteCard(selectedCard); }
 
@@ -711,9 +717,28 @@ namespace PeakRallyTaskManagerV6
             AddDeadline(detailHost, card);
             AddTimer(detailHost, card);
             AddReferences(detailHost, card);
+            AddConversationSection(detailHost, card);
             AddDependencies(detailHost, card);
             AddComments(detailHost, card);
             AddActions(detailHost, card);
+        }
+
+        private void AddConversationSection(VisualElement host, TaskCard card)
+        {
+            var section = Section("AI Conversation & Task Links");
+            var description = new Label("Open the dedicated conversation for this task and reference related tasks.");
+            description.style.whiteSpace = WhiteSpace.Normal;
+            description.style.color = new Color(0.55f, 0.58f, 0.62f);
+            section.Add(description);
+
+            var row = new VisualElement { style = { flexDirection = FlexDirection.Row, marginTop = 5 } };
+            var open = new Button(() => TaskConversationWindow.Open(card.id)) { text = "Open Conversation" };
+            open.style.flexGrow = 1;
+            row.Add(open);
+            var relatedCount = (card.relatedTaskIds?.Count ?? 0) + (card.dependencyTaskIds?.Count ?? 0);
+            row.Add(new Label(relatedCount + " links") { style = { unityTextAlign = TextAnchor.MiddleRight, marginLeft = 8 } });
+            section.Add(row);
+            host.Add(section);
         }
 
         private VisualElement Section(string title)
@@ -947,10 +972,15 @@ namespace PeakRallyTaskManagerV6
 
         private void AddReferences(VisualElement root, TaskCard card)
         {
-            var box = Section("Unity References");
-            box.Add(new Label("Add a Project asset or Scene object. The reference is stored as a stable Unity GlobalObjectId when possible.") { style = { fontSize = 10, whiteSpace = WhiteSpace.Normal, color = new Color(0.5f, 0.53f, 0.57f), marginBottom = 5 } });
+            var box = Section("Attachments");
+            box.Add(new Label("Attach Project assets or Scene objects. References use Unity GUID / Local File ID or GlobalObjectId so moved assets can still be resolved.")
+            {
+                style = { fontSize = 10, whiteSpace = WhiteSpace.Normal, color = new Color(0.5f, 0.53f, 0.57f), marginBottom = 5 }
+            });
 
-            var objectField = new ObjectField("Add Reference")
+            // ObjectField opens Unity's native object picker (Asset Browser) and also
+            // accepts drag-and-drop from the Project and Hierarchy windows.
+            var objectField = new ObjectField("Browse / Select")
             {
                 objectType = typeof(UnityEngine.Object),
                 allowSceneObjects = true,
@@ -964,9 +994,44 @@ namespace PeakRallyTaskManagerV6
             });
             box.Add(objectField);
 
-            var drop = new VisualElement { style = { height = 42, backgroundColor = new Color(0.14f, 0.15f, 0.17f), alignItems = Align.Center, justifyContent = Justify.Center, borderTopLeftRadius = 6, borderTopRightRadius = 6, borderBottomLeftRadius = 6, borderBottomRightRadius = 6 } };
-            drop.Add(new Label("or drop Unity objects here"));
-            drop.RegisterCallback<DragUpdatedEvent>(_ => { DragAndDrop.visualMode = DragAndDrop.objectReferences != null && DragAndDrop.objectReferences.Length > 0 ? DragAndDropVisualMode.Copy : DragAndDropVisualMode.Rejected; });
+            var actionRow = new VisualElement { style = { flexDirection = FlexDirection.Row, marginBottom = 5 } };
+            actionRow.Add(new Button(() =>
+            {
+                var selected = Selection.objects;
+                if (selected == null || selected.Length == 0) return;
+                bool changed = false;
+                TaskHistory.CaptureBeforeChange();
+                foreach (var obj in selected) if (AddAttachmentInternal(card, obj)) changed = true;
+                if (changed) { TaskDataManager.MarkChanged(card, false); ShowCardDetails(card); RefreshCardVisual(card); }
+            }) { text = "Add Unity Selection" });
+            actionRow.Add(new Button(() => ValidateCardAttachments(card)) { text = "Check References", style = { marginLeft = 4 } });
+            box.Add(actionRow);
+
+            var drop = new VisualElement
+            {
+                style =
+                {
+                    minHeight = 48,
+                    backgroundColor = new Color(0.14f, 0.15f, 0.17f),
+                    alignItems = Align.Center,
+                    justifyContent = Justify.Center,
+                    borderTopLeftRadius = 6, borderTopRightRadius = 6,
+                    borderBottomLeftRadius = 6, borderBottomRightRadius = 6,
+                    borderLeftWidth = 1, borderRightWidth = 1,
+                    borderTopWidth = 1, borderBottomWidth = 1,
+                    borderLeftColor = new Color(0.25f, 0.48f, 0.72f),
+                    borderRightColor = new Color(0.25f, 0.48f, 0.72f),
+                    borderTopColor = new Color(0.25f, 0.48f, 0.72f),
+                    borderBottomColor = new Color(0.25f, 0.48f, 0.72f)
+                }
+            };
+            drop.Add(new Label("Drop assets from Project or objects from Hierarchy here"));
+            drop.RegisterCallback<DragUpdatedEvent>(_ =>
+            {
+                var objects = DragAndDrop.objectReferences;
+                bool valid = objects != null && objects.Any(o => o != null);
+                DragAndDrop.visualMode = valid ? DragAndDropVisualMode.Copy : DragAndDropVisualMode.Rejected;
+            });
             drop.RegisterCallback<DragPerformEvent>(_ =>
             {
                 var objects = DragAndDrop.objectReferences;
@@ -980,21 +1045,91 @@ namespace PeakRallyTaskManagerV6
             box.Add(drop);
 
             var listRoot = new VisualElement();
-            foreach (var a in (card.attachments ?? new List<TaskAttachment>()).ToList())
+            foreach (var attachment in (card.attachments ?? new List<TaskAttachment>()).Where(a => a != null).ToList())
             {
-                if (a == null) continue;
-                var local = a;
-                var row = new VisualElement { style = { flexDirection = FlexDirection.Row, alignItems = Align.Center, marginTop = 5, minHeight = 28 } };
+                var local = attachment;
+                var row = new VisualElement
+                {
+                    style =
+                    {
+                        flexDirection = FlexDirection.Row,
+                        alignItems = Align.Center,
+                        marginTop = 7,
+                        minHeight = 30,
+                        paddingBottom = 4,
+                        borderBottomWidth = 1,
+                        borderBottomColor = new Color(0.20f, 0.21f, 0.23f)
+                    }
+                };
+
                 var thumb = local.GetThumbnail();
-                if (thumb != null) row.Add(new Image { image = thumb, scaleMode = ScaleMode.ScaleToFit, style = { width = 26, height = 26, marginRight = 5 } });
-                var title = new Label(local.displayName + (local.IsValid() ? "" : " [Missing]")) { style = { flexGrow = 1, fontSize = 10, whiteSpace = WhiteSpace.Normal } };
-                row.Add(title);
+                row.Add(new Image
+                {
+                    image = thumb,
+                    scaleMode = ScaleMode.ScaleToFit,
+                    style = { width = 28, height = 28, marginRight = 6 }
+                });
+
+                var details = new VisualElement { style = { flexGrow = 1, minWidth = 80 } };
+                var state = TaskAttachmentResolver.GetState(local);
+                string stateText = state == TaskAttachmentState.Valid ? "Ready" :
+                    state == TaskAttachmentState.Changed ? "Changed since attachment" :
+                    state == TaskAttachmentState.PathMoved ? "Moved (identity resolved)" :
+                    state == TaskAttachmentState.Missing ? "Missing / unresolved" : "Unknown";
+                var title = new Label((local.displayName ?? "Unnamed resource") + " • " + stateText)
+                {
+                    style = { fontSize = 10, whiteSpace = WhiteSpace.Normal, color = state == TaskAttachmentState.Valid || state == TaskAttachmentState.PathMoved ? new Color(0.65f, 0.82f, 0.68f) : new Color(1f, 0.68f, 0.35f) }
+                };
+                details.Add(title);
+                details.Add(new Label($"{local.resourceType}  |  {local.assetPath ?? local.scenePath ?? "Scene Object"}")
+                {
+                    style = { fontSize = 9, whiteSpace = WhiteSpace.Normal, color = new Color(0.48f, 0.53f, 0.59f) }
+                });
+                row.Add(details);
+
                 row.Add(new Button(() => PingAttachment(local)) { text = "Ping" });
-                row.Add(new Button(() => FocusAttachment(local)) { text = "Open" });
-                row.Add(new Button(() => { TaskHistory.CaptureBeforeChange(); card.attachments.Remove(local); TaskDataManager.MarkChanged(card, false); ShowCardDetails(card); RefreshCardVisual(card); }) { text = "×" });
+                row.Add(new Button(() => FocusAttachment(local)) { text = "Open", style = { marginLeft = 2 } });
+                row.Add(new Button(() =>
+                {
+                    TaskHistory.CaptureBeforeChange();
+                    TaskAttachmentService.Remove(card, local);
+                    TaskDataManager.MarkChanged(card, false);
+                    ShowCardDetails(card);
+                    RefreshCardVisual(card);
+                }) { text = "×", style = { marginLeft = 2, width = 24 } });
                 listRoot.Add(row);
-                if (!string.IsNullOrEmpty(local.scenePath)) listRoot.Add(new Label($"Scene: {local.scenePath}\n{local.hierarchyPath}") { style = { marginLeft = 31, fontSize = 9, whiteSpace = WhiteSpace.Normal, color = new Color(0.5f, 0.55f, 0.6f) } });
+
+                var settings = new VisualElement { style = { flexDirection = FlexDirection.Row, alignItems = Align.Center, marginLeft = 34, marginTop = 2 } };
+                var roleField = new EnumField("Role", local.role) { style = { flexGrow = 1, minWidth = 150 } };
+                roleField.RegisterValueChangedCallback(e =>
+                {
+                    TaskHistory.CaptureBeforeChange();
+                    TaskAttachmentService.SetRole(local, (TaskAttachmentRole)e.newValue);
+                    TaskDataManager.MarkChanged(card, false);
+                });
+                settings.Add(roleField);
+
+                var editable = new Toggle("Allow edits") { value = local.permission == TaskAttachmentPermission.Editable };
+                editable.style.marginLeft = 8;
+                editable.RegisterValueChangedCallback(e =>
+                {
+                    TaskHistory.CaptureBeforeChange();
+                    TaskAttachmentService.SetPermission(local, e.newValue ? TaskAttachmentPermission.Editable : TaskAttachmentPermission.ReadOnly);
+                    TaskDataManager.MarkChanged(card, false);
+                });
+                settings.Add(editable);
+                listRoot.Add(settings);
+
+                if (!string.IsNullOrEmpty(local.scenePath) || !string.IsNullOrEmpty(local.hierarchyPath))
+                    listRoot.Add(new Label($"Scene: {local.scenePath}\n{local.hierarchyPath}")
+                    {
+                        style = { marginLeft = 34, fontSize = 9, whiteSpace = WhiteSpace.Normal, color = new Color(0.5f, 0.55f, 0.6f) }
+                    });
             }
+
+            if (listRoot.childCount == 0)
+                listRoot.Add(new Label("No attachments yet.") { style = { fontSize = 10, color = new Color(0.48f, 0.51f, 0.55f), marginTop = 6 } });
+
             box.Add(listRoot);
             root.Add(box);
         }
@@ -1002,12 +1137,7 @@ namespace PeakRallyTaskManagerV6
         private bool AddAttachmentInternal(TaskCard card, UnityEngine.Object obj)
         {
             if (obj == null) return false;
-            var att = TaskAttachment.FromObject(obj);
-            if (att == null) return false;
-            if (card.attachments == null) card.attachments = new List<TaskAttachment>();
-            if (card.attachments.Any(x => x != null && x.globalObjectIdString == att.globalObjectIdString)) return false;
-            card.attachments.Add(att);
-            return true;
+            return TaskAttachmentService.TryAdd(card, obj, out _);
         }
 
         private void AddAttachment(TaskCard card, UnityEngine.Object obj)
@@ -1020,6 +1150,13 @@ namespace PeakRallyTaskManagerV6
             RefreshCardVisual(card);
         }
 
+        private void ValidateCardAttachments(TaskCard card)
+        {
+            int missing = TaskAttachmentService.CountMissing(card.attachments);
+            EditorUtility.DisplayDialog("Attachment Check",
+                missing == 0 ? "All attachments can be resolved." : $"{missing} attachment(s) could not be resolved. They were kept so references are not silently lost.",
+                "OK");
+        }
 
         private void AddComments(VisualElement root, TaskCard card)
         {
@@ -1157,7 +1294,16 @@ namespace PeakRallyTaskManagerV6
 
         private void ValidateAllAttachments()
         {
-            int broken = 0; foreach (var list in activeBoard.lists) foreach (var card in list.cards) broken += card.attachments.RemoveAll(a => a == null || !a.IsValid()); if (broken > 0) TaskDataManager.MarkDirty(); EditorUtility.DisplayDialog("Reference Validation", broken == 0 ? "All references are valid." : $"Removed {broken} broken references.", "OK");
+            int broken = 0;
+            foreach (var list in activeBoard.lists)
+            foreach (var card in list.cards)
+            foreach (var attachment in card.attachments ?? new List<TaskAttachment>())
+                if (attachment == null || TaskAttachmentResolver.GetState(attachment) == TaskAttachmentState.Missing)
+                    broken++;
+
+            EditorUtility.DisplayDialog("Reference Validation",
+                broken == 0 ? "All references are valid." : $"{broken} reference(s) are missing or unresolved. They were preserved; no attachment was deleted.",
+                "OK");
         }
 
         public string GetTimerText(string cardId)

@@ -28,25 +28,36 @@ namespace PeakRallyTaskManagerV6
         public bool isDone;
     }
 
+    public enum TaskAttachmentRole { Editable, Reference, Context }
+    public enum TaskAttachmentPermission { ReadOnly, Editable }
+    public enum TaskAttachmentResourceType { Unknown, Asset, SceneObject, Script, Prefab, Scene, Material, Texture, Audio, Animation, ScriptableObject, GameObject, Component }
+
     [Serializable]
     public class TaskAttachment
     {
+        public string attachmentId = Guid.NewGuid().ToString("N");
         public string globalObjectIdString;
+        public string assetGuid;
+        public long localFileId;
         public string displayName;
         public string assetPath;
+        public string lastKnownPath;
+        public string contentHash;
         public int lineNumber = -1;
         public string scenePath;
         public string hierarchyPath;
         public string componentType;
+        public TaskAttachmentRole role = TaskAttachmentRole.Reference;
+        public TaskAttachmentPermission permission = TaskAttachmentPermission.ReadOnly;
+        public TaskAttachmentResourceType resourceType = TaskAttachmentResourceType.Unknown;
 
         public UnityEngine.Object GetObject()
         {
 #if UNITY_EDITOR
-            if (string.IsNullOrEmpty(globalObjectIdString)) return null;
-            if (UnityEditor.GlobalObjectId.TryParse(globalObjectIdString, out var id))
-                return UnityEditor.GlobalObjectId.GlobalObjectIdentifierToObjectSlow(id);
-#endif
+            return TaskAttachmentResolver.Resolve(this);
+#else
             return null;
+#endif
         }
 
         public bool IsValid() => GetObject() != null;
@@ -54,6 +65,10 @@ namespace PeakRallyTaskManagerV6
         public enum AttachmentType { Asset, SceneObject, Unknown }
         public AttachmentType GetAttachmentType()
         {
+            if (resourceType == TaskAttachmentResourceType.SceneObject || !string.IsNullOrEmpty(scenePath))
+                return AttachmentType.SceneObject;
+            if (!string.IsNullOrEmpty(assetGuid) || !string.IsNullOrEmpty(assetPath))
+                return AttachmentType.Asset;
             var obj = GetObject();
             if (obj == null) return AttachmentType.Unknown;
 #if UNITY_EDITOR
@@ -68,14 +83,29 @@ namespace PeakRallyTaskManagerV6
             if (obj == null) return null;
 #if UNITY_EDITOR
             var id = UnityEditor.GlobalObjectId.GetGlobalObjectIdSlow(obj);
+            var path = UnityEditor.AssetDatabase.GetAssetPath(obj);
+            string guid = null;
+            long localId = 0;
+            bool isAsset = UnityEditor.AssetDatabase.Contains(obj);
+            if (isAsset)
+                UnityEditor.AssetDatabase.TryGetGUIDAndLocalFileIdentifier(obj, out guid, out localId);
+
+            var go = obj as GameObject ?? (obj as Component)?.gameObject;
             var att = new TaskAttachment
             {
                 globalObjectIdString = id.ToString(),
+                assetGuid = guid,
+                localFileId = localId,
                 displayName = lineNumber >= 0 ? $"{obj.name}:{lineNumber}" : obj.name,
-                assetPath = UnityEditor.AssetDatabase.GetAssetPath(obj),
-                lineNumber = lineNumber
+                assetPath = path,
+                lastKnownPath = path,
+                lineNumber = lineNumber,
+                resourceType = TaskAttachmentResolver.GetResourceType(obj, isAsset),
+                role = TaskAttachmentRole.Reference,
+                permission = TaskAttachmentPermission.ReadOnly
             };
-            var go = obj as GameObject ?? (obj as Component)?.gameObject;
+            if (!string.IsNullOrEmpty(path) && System.IO.File.Exists(path))
+                att.contentHash = TaskAttachmentResolver.ComputeFileHash(path);
             if (go != null)
             {
                 if (go.scene.IsValid()) att.scenePath = go.scene.path;
@@ -100,13 +130,21 @@ namespace PeakRallyTaskManagerV6
 
         public TaskAttachment Clone() => new TaskAttachment
         {
+            attachmentId = attachmentId,
             globalObjectIdString = globalObjectIdString,
+            assetGuid = assetGuid,
+            localFileId = localFileId,
             displayName = displayName,
             assetPath = assetPath,
+            lastKnownPath = lastKnownPath,
+            contentHash = contentHash,
             lineNumber = lineNumber,
             scenePath = scenePath,
             hierarchyPath = hierarchyPath,
-            componentType = componentType
+            componentType = componentType,
+            role = role,
+            permission = permission,
+            resourceType = resourceType
         };
 
         public Texture2D GetThumbnail()
@@ -116,10 +154,8 @@ namespace PeakRallyTaskManagerV6
             if (obj == null) return null;
             if (obj is Texture2D tex) return tex;
             if (obj is Sprite sprite) return sprite.texture;
-
             var preview = UnityEditor.AssetPreview.GetAssetPreview(obj);
-            if (preview != null) return preview;
-            return UnityEditor.AssetPreview.GetMiniThumbnail(obj);
+            return preview != null ? preview : UnityEditor.AssetPreview.GetMiniThumbnail(obj);
 #else
             return null;
 #endif
@@ -139,6 +175,8 @@ namespace PeakRallyTaskManagerV6
     public class TaskCard
     {
         public string id = Guid.NewGuid().ToString("N");
+        // Stable conversation identity; conversation content is stored separately from task board data.
+        public string conversationId = "";
         public string title = "New Task";
         [TextArea] public string description = "";
         public TaskPriority priority = TaskPriority.Medium;
@@ -233,7 +271,7 @@ namespace PeakRallyTaskManagerV6
     [Serializable]
     public class TaskManagerData
     {
-        public int dataVersion = 4;
+        public int dataVersion = 8;
         public List<TaskBoard> boards = new List<TaskBoard>();
         public string activeBoardId;
         public string activeUser = "User";
