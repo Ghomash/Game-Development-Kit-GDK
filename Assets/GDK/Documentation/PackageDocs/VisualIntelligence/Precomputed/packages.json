@@ -1,0 +1,90 @@
+[
+  {
+    "id": "gui_kit",
+    "name": "GUI Kit Casual Game",
+    "description": "Bright cartoon casual game UI, robots, currencies, reward tracks, storefronts, menus, flags, HUD and reference screens.",
+    "use_cases": [
+      "mobile menus",
+      "HUD",
+      "reward and inventory UI",
+      "shop",
+      "character illustrations"
+    ],
+    "limitations": [
+      "layout references are not prefabs",
+      "controls and robot illustrations do not prove gameplay or animation"
+    ],
+    "counts": {
+      "assistant_source_image_observation": 1791,
+      "manifest_and_filename_inference_not_rendered": 284,
+      "subsprite_crop_pixels_only_no_visual_review": 72
+    },
+    "image_files": 932,
+    "image_observed": 932,
+    "categories": {
+      "vfx": 117,
+      "icon": 460,
+      "collection": 33,
+      "ui": 1197,
+      "item": 190,
+      "material": 52,
+      "character": 82,
+      "environment": 15,
+      "other": 1
+    },
+    "package_type": "ui_kit"
+  },
+  {
+    "id": "epic_toon_fx",
+    "name": "Epic Toon FX",
+    "description": "Cartoon effect prefabs, particle textures, comic text, emoticons, flame, cloud, lightning, portals and impact motifs.",
+    "use_cases": [
+      "combat feedback",
+      "magic effects",
+      "emotes",
+      "environmental particles"
+    ],
+    "limitations": [
+      "prefab motion and rendered color require timed Unity preview; texture visuals are not prefab visuals",
+      "eight FBX models are Git LFS pointers"
+    ],
+    "counts": {
+      "manifest_and_filename_inference_not_rendered": 860,
+      "assistant_source_image_observation": 170
+    },
+    "image_files": 170,
+    "image_observed": 170,
+    "categories": {
+      "vfx": 695,
+      "texture": 170,
+      "material": 165
+    },
+    "package_type": "vfx_kit"
+  },
+  {
+    "id": "allin1",
+    "name": "AllIn1SpriteShader",
+    "description": "Sprite shader toolkit with ramps, palettes, noise, normal and utility textures, material/shader source.",
+    "use_cases": [
+      "sprite shading",
+      "palette mapping",
+      "effect inputs"
+    ],
+    "limitations": [
+      "five PSD sources are Git LFS pointers in this snapshot",
+      "shader appearance and compatibility not rendered or tested"
+    ],
+    "counts": {
+      "assistant_source_image_observation": 49,
+      "manifest_and_filename_inference_not_rendered": 10
+    },
+    "image_files": 30,
+    "image_observed": 25,
+    "categories": {
+      "texture": 47,
+      "ui": 2,
+      "material": 10
+    },
+    "package_type": "shader_toolkit"
+  }
+]

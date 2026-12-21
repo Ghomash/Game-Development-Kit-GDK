@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "manifest_missing_path_records_by_folder": {
+    "Feel v5": 1406,
+    "RTLTMPro": 76,
+    "Runtime": 98,
+    "GUI Kit Casual Game": 16,
+    "Camera Filter Pack": 399,
+    "Editor": 54,
+    "DOTween": 237,
+    "outside_gdk": 56,
+    "Adivery ADS": 7,
+    "Packages": 2
+  },
+  "manifest_sha256": "61bf7e13c4703cfa0b61ec73db8924cc7c0fb2c40e7b231f38b3923bfe402557",
+  "image_files": 1132,
+  "reviewed_images": 1127,
+  "image_availability": {
+    "present": 1127,
+    "lfs_pointer_only": 5
+  },
+  "object_count": 3236,
+  "object_evidence": {
+    "assistant_source_image_observation": 2010,
+    "manifest_and_filename_inference_not_rendered": 1154,
+    "subsprite_crop_pixels_only_no_visual_review": 72
+  },
+  "kind_counts": {
+    "texture": 1127,
+    "sprite": 955,
+    "prefab": 872,
+    "sprite_atlas": 33,
+    "font": 21,
+    "material": 206,
+    "shader": 21,
+    "animation": 1
+  },
+  "missing_object_count": 18,
+  "groups": 4022,
+  "groups_with_multiple_members": 2817,
+  "edges": 27251,
+  "package_counts": {
+    "gui_kit": {
+      "assistant_source_image_observation": 1791,
+      "manifest_and_filename_inference_not_rendered": 284,
+      "subsprite_crop_pixels_only_no_visual_review": 72
+    },
+    "epic_toon_fx": {
+      "manifest_and_filename_inference_not_rendered": 860,
+      "assistant_source_image_observation": 170
+    },
+    "allin1": {
+      "assistant_source_image_observation": 49,
+      "manifest_and_filename_inference_not_rendered": 10
+    }
+  },
+  "limits": [
+    "Source images reviewed as a whole; sub-sprite crops not visually reviewed separately.",
+    "Unity runtime rendering was not performed.",
+    "Classification and possible application are suggested, not implemented functionality.",
+    "Source availability is the supplied checkout only."
+  ]
+}
