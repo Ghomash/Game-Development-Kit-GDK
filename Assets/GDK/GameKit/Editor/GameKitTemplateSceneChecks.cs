@@ -34,7 +34,7 @@ namespace Ghomash.GameKit.Editor
             public string[] results;
         }
 
-        [MenuItem("Ghomash/GameKit/Checks/Run Template Scene Checks")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Templates/Run Template Scene Checks")]
         public static void RunMenu()
         {
             Report report = Run();

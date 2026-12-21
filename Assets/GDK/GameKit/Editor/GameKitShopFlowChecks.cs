@@ -64,7 +64,7 @@ namespace Ghomash.GameKit.Editor
                 EditorApplication.update += Tick;
         }
 
-        [MenuItem("Ghomash/GameKit/Checks/Rebuild Shop Trial Scene (Stage 7)")]
+        [MenuItem("Ghomash/GDK/Samples & Demos/Rebuild Shop Trial Scene")]
         public static void RebuildShopTrialSceneMenu()
         {
             RebuildShopTrialScene();
@@ -105,7 +105,7 @@ namespace Ghomash.GameKit.Editor
             public static ItemDefinition Item;
         }
 
-        [MenuItem("Ghomash/GameKit/Checks/Run Shop Flow Checks (Stage 7)")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Gameplay/Run Shop Flow Checks")]
         public static void StartChecks()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || !string.IsNullOrEmpty(global::UnityEditor.SessionState.GetString(StateKey, "")))

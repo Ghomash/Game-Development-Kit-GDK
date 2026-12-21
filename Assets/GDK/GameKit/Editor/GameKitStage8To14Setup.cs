@@ -14,7 +14,7 @@ namespace Ghomash.GameKit.Editor
         private const string Data = "Assets/GameKit/Project/Data";
         private const string StageData = "Assets/GameKit/Project/Data/Stages8_14";
 
-        [MenuItem("Ghomash/GameKit/Setup Stages 8-14 Assets")]
+        [MenuItem("Ghomash/GDK/Gameplay Systems/Setup Core System Assets")]
         public static void Setup()
         {
             EnsureFolders();

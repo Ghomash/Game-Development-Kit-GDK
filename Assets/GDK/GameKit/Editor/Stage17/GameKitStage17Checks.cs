@@ -50,7 +50,7 @@ namespace Ghomash.GameKit.Editor
             "Stage14_MonetizationAdsReport.json", "Stage15_AssetIntelligenceReport.json", "Stage16_GameBuilderReport.json"
         };
 
-        [MenuItem("Ghomash/GameKit/Checks/Stage 17 - Release Readiness")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Release/Run Release Readiness Checks")]
         public static void RunMenu()
         {
             ReleaseReadinessReport report = RunAll();

@@ -40,7 +40,7 @@ namespace Ghomash.GameKit.Editor
         private const string LibraryPath = "Assets/GameKit/Project/Data/TemplateLibrary.asset";
         private const string ManifestPath = "Assets/GameKit/AI/TemplateManifest.json";
 
-        [MenuItem("Ghomash/GameKit/AI/Export Template Manifest")]
+        [MenuItem("Ghomash/GDK/AI & Automation/Export Template Manifest")]
         public static void ExportTemplateManifest()
         {
             SyncUiTemplates();

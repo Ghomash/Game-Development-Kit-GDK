@@ -20,7 +20,7 @@ namespace Ghomash.GameKit.Editor
         private string searchedQuery;
         private string status;
 
-        [MenuItem("Ghomash/GameKit/Templates/Imported Graphics Trial")]
+        [MenuItem("Ghomash/GDK/Samples & Demos/Imported Graphics Trial")]
         private static void Open() => GetWindow<GameKitExternalTemplateWindow>("Imported Graphics Trial");
 
         private void OnGUI()

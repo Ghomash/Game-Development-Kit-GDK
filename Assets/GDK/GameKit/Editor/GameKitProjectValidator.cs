@@ -30,7 +30,7 @@ namespace Ghomash.GameKit.Editor
 
     public static class GameKitProjectValidator
     {
-        [MenuItem("Ghomash/GameKit/Validate Project")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Project/Validate Project")]
         public static void ValidateMenu()
         {
             GameKitValidationReport report = ValidateQualityGate();
@@ -52,7 +52,7 @@ namespace Ghomash.GameKit.Editor
             return errors;
         }
 
-        [MenuItem("Ghomash/GameKit/Export Quality Gate Report")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Project/Export Quality Gate Report")]
         public static void ExportQualityGateReport()
         {
             GameKitValidationReport report = ValidateQualityGate();

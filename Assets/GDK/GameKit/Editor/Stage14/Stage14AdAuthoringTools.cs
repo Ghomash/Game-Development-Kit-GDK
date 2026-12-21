@@ -49,7 +49,7 @@ namespace Ghomash.GameKit.Editor
         public const string ProductionConfigPath = StageData + "/AdConfig_Production.asset";
         public const string ReportPath = "Assets/GameKit/AI/Stage14_AdValidationReport.json";
 
-        [MenuItem("Ghomash/GameKit/Stage 14/Validate Ad Provider Configuration")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Gameplay/Validate Ad Provider Configuration")]
         public static void ValidateMenu()
         {
             Stage14AdValidationReport report = ValidateAllAndLog();

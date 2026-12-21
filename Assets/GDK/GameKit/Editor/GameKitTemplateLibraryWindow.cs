@@ -29,7 +29,7 @@ namespace Ghomash.GameKit.Editor
         private string lastOutputPath = string.Empty;
         private TemplateSceneBuildResult lastBuildResult;
 
-        [MenuItem("Ghomash/GameKit/Template Library", priority = 16)]
+        [MenuItem("Ghomash/GDK/Templates/Browse Template Library", priority = 16)]
         public static void Open()
         {
             var window = GetWindow<GameKitTemplateLibraryWindow>("Template Library");

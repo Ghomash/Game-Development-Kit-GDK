@@ -11,7 +11,7 @@ namespace Ghomash.GameKit.Editor
         private const string Folder = "Assets/GameKit/AI";
         private const string LibraryPath = Folder + "/TemplateLibrary.asset";
 
-        [MenuItem("Ghomash/GameKit/AI/Create Standard Template Library")]
+        [MenuItem("Ghomash/GDK/Templates/Create Standard Template Library")]
         public static void CreateStandardTemplateLibrary()
         {
             EnsureFolder("Assets/GameKit");

@@ -11,7 +11,7 @@
 1. پوشه‌ی `GDK/GameKit` را داخل پوشه‌ی `Packages` پروژه‌ی Unity کپی کنید.
 2. اطمینان پیدا کنید که `DOTween` و `RTLTMPro` موجود در بسته‌ی همراه نیز در پروژه باشند.
 3. در اولین Scene یک GameObject با نام `GameKit` بسازید.
-4. روی آن `GameKitRuntime` و `GameKitBootstrap` را اضافه کنید. از منوی `Ghomash/GameKit/Create Bootstrap in Scene` نیز می‌توان این کار را خودکار انجام داد.
+4. روی آن `GameKitRuntime` و `GameKitBootstrap` را اضافه کنید. از منوی `Ghomash/GDK/Game Builder/Create Bootstrap in Scene` نیز می‌توان این کار را خودکار انجام داد.
 5. سرویس‌های موردنیاز را به همان GameObject یا یک GameObject دائمی اضافه کنید؛ مانند `CurrencySystem`، `InventorySystem`، `SaveSystem`، `AudioManager` و `FeedbackManager`.
 6. برای داده‌ها از منوی `Create/Ghomash/GameKit`، Asset بسازید و آن‌ها را به سرویس مربوط وصل کنید.
 
@@ -263,8 +263,8 @@ GDK/
 
 ## امکانات نسخه‌ی ۰٫۳ برای شروع سریع پروژه
 
-- منوی `Ghomash/GameKit/Create Project Template` ساختار پوشه‌ها، Assetهای پایه و Prefab ریشه‌ی GameKit را خودکار می‌سازد.
-- منوی `Ghomash/GameKit/Validate Project` شناسه‌های تکراری، Feedbackهای ناقص و پیکربندی مرکزی را بررسی می‌کند.
+- منوی `Ghomash/GDK/Game Builder/Create Project Template` ساختار پوشه‌ها، Assetهای پایه و Prefab ریشه‌ی GameKit را خودکار می‌سازد.
+- منوی `Ghomash/GDK/QA & Validation/Project/Validate Project` شناسه‌های تکراری، Feedbackهای ناقص و پیکربندی مرکزی را بررسی می‌کند.
 - `AutoSaveSystem` هنگام خروج، رفتن برنامه به Background و در بازه‌ی زمانی مشخص Save می‌گیرد.
 - `GameKitDebugOverlay` در Buildهای توسعه با کلید `F1` برای افزودن ارز و انرژی، Save/Load و بررسی FPS در دسترس است.
 
@@ -285,7 +285,7 @@ GDK/
 
 ## امکانات نسخه‌ی ۰٫۴ برای Demo و زیرساخت انتشار
 
-- منوی `Ghomash/GameKit/Create Demo Scene` یک Scene قابل‌اجرا می‌سازد که ارز، آیتم، XP، Save، Load و Feedback را نمایش می‌دهد.
+- منوی `Ghomash/GDK/Samples & Demos/Create Demo Scene` یک Scene قابل‌اجرا می‌سازد که ارز، آیتم، XP، Save، Load و Feedback را نمایش می‌دهد.
 - `CloudSaveService` برای اتصال Save به سرویس ابری.
 - `AuthenticationService` برای اتصال ورود مهمان یا حساب کاربری.
 - `RemoteConfigService` برای دریافت مقادیر اقتصادی و Feature Flag از سرور.

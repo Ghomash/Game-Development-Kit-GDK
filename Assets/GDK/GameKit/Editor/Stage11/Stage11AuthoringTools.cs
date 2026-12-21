@@ -61,7 +61,7 @@ namespace Ghomash.GameKit.Editor
         }
 
         /// <summary>Adds existing scene paths from registries to Build Settings without removing existing build scenes.</summary>
-        [MenuItem("Ghomash/GameKit/Stage 11/Register Scene Registry Scenes In Build Settings")]
+        [MenuItem("Ghomash/GDK/Build & Release/Register Scene Registry in Build Settings")]
         public static void EnsureRegisteredScenesInBuildSettings()
         {
             List<SceneRegistry> registries = FindAssets<SceneRegistry>();
@@ -277,7 +277,7 @@ namespace Ghomash.GameKit.Editor
         private UnityEditor.Editor selectedEditor;
         private Stage11ValidationReport report;
 
-        [MenuItem("Ghomash/GameKit/Stage 11/UI Flow & Scene Authoring")]
+        [MenuItem("Ghomash/GDK/Visual Design/UI Flow & Scene Authoring")]
         public static void Open()
         {
             Stage11AuthoringWindow window = GetWindow<Stage11AuthoringWindow>("Stage 11 Authoring");
@@ -286,7 +286,7 @@ namespace Ghomash.GameKit.Editor
             window.Show();
         }
 
-        [MenuItem("Ghomash/GameKit/Stage 11/Validate UI Flow & Scene Registries")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Project/Validate UI Flow & Scene Registries")]
         public static void ValidateMenu()
         {
             Stage11AuthoringTools.ValidateAllAndLog();

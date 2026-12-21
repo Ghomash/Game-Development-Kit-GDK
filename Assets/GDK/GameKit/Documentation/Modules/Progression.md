@@ -73,8 +73,8 @@
 
 ## Editor Validation و Preview
 
-- منوی `Ghomash/GameKit/Progression/Validate Mission Catalog`: کاتالوگ `Assets/GameKit/Project/Data/Stages8_14/MissionCatalog.asset` را با `ProgressionDefinitionValidator` اعتبارسنجی می‌کند و خطاها را در Console و پنجره Preview نشان می‌دهد.
-- منوی `Ghomash/GameKit/Progression/Preview Objectives & Rewards`: پنجره `GameKitProgressionPreviewWindow` را باز می‌کند و Mission/Achievementها، Objectiveها (نوع، aggregation، target، پارامترها)، Schedule، Prerequisite، Tierها، Rewardها و Validation Issueها را نمایش می‌دهد.
+- منوی `Ghomash/GDK/QA & Validation/Gameplay/Validate Mission Catalog`: کاتالوگ `Assets/GameKit/Project/Data/Stages8_14/MissionCatalog.asset` را با `ProgressionDefinitionValidator` اعتبارسنجی می‌کند و خطاها را در Console و پنجره Preview نشان می‌دهد.
+- منوی `Ghomash/GDK/Gameplay Systems/Progression/Preview Objectives & Rewards`: پنجره `GameKitProgressionPreviewWindow` را باز می‌کند و Mission/Achievementها، Objectiveها (نوع، aggregation، target، پارامترها)، Schedule، Prerequisite، Tierها، Rewardها و Validation Issueها را نمایش می‌دهد.
 - APIهای قابل استفاده در تست/ابزار: `GameKitProgressionPreview.Validate(catalog)` و `GameKitProgressionPreview.BuildPreview(catalog)`.
 - Validator در Runtime قرار دارد تا هم Editor و هم تست‌های Edit Mode از یک منطق استفاده کنند؛ Runtime هیچ ارجاعی به `UnityEditor` ندارد.
 

@@ -14,7 +14,7 @@
 | `Runtime/Platform/ConsentAndContentServices.cs` | `ConsentPurpose`، `ConsentState`، `ConsentSystem`، `ContentService`، `IContentProvider`، `ResourcesContentProvider` |
 | `Runtime/Platform/NotificationScheduler.cs` | `NotificationDefinition`، `NotificationScheduler` |
 | `Runtime/Platform/PlatformServices.cs` | `IAdsService` (سازگاری قدیمی)، `IIapService`، `IIapRestoreService`، `INotificationService`، `PlatformServices` (`AdProvider` جدید برای Stage 14) |
-| `Editor/Stage13/Stage13Diagnostics.cs` | پنجره‌ی `Ghomash/GameKit/Stage 13/Analytics & Remote Config Diagnostics` و Export گزارش قرمز‌شده |
+| `Editor/Stage13/Stage13Diagnostics.cs` | پنجره‌ی `Ghomash/GDK/Gameplay Systems/Analytics & Remote Config Diagnostics` و Export گزارش قرمز‌شده |
 
 ## Remote Config نوع‌دار
 
@@ -76,7 +76,7 @@ List<RemoteConfigSnapshotEntry> snapshot = remote.GetSnapshot();
 ## Authoring و Diagnostics
 
 - Asset اسکیمای Remote Config پروژه: `Assets/GameKit/Project/Data/Stages8_14/RemoteConfig.asset` با کلیدهای `shop_enabled` (Bool)، `daily_gift_coins` (Int، بازه‌ی ۰..۱۰۰۰، پیش‌فرض ۵۰)، `welcome_bonus` (Float، بازه‌ی ۰..۱۰، پیش‌فرض ۱٫۵، `NextSession`)، `welcome_message` (String با `allowedValues`: `hi`, `welcome`, `hello`).
-- پنجره‌ی `Ghomash/GameKit/Stage 13/Analytics & Remote Config Diagnostics` منبع هر مقدار، زمان Fetch، خطاهای Validation، Pending/Expired و مقادیر فعال را نشان می‌دهد و می‌تواند گزارش قرمز‌شده را در `Assets/GameKit/AI/Stage13_DiagnosticsExport.json` ذخیره کند.
+- پنجره‌ی `Ghomash/GDK/Gameplay Systems/Analytics & Remote Config Diagnostics` منبع هر مقدار، زمان Fetch، خطاهای Validation، Pending/Expired و مقادیر فعال را نشان می‌دهد و می‌تواند گزارش قرمز‌شده را در `Assets/GameKit/AI/Stage13_DiagnosticsExport.json` ذخیره کند.
 
 ## پوشش تست و محدودیت‌ها
 

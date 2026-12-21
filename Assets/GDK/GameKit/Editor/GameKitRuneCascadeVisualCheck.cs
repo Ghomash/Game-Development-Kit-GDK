@@ -50,7 +50,7 @@ namespace Ghomash.GameKit.Editor
                 EditorApplication.update += Tick;
         }
 
-        [MenuItem("Ghomash/GameKit/Checks/Capture Rune Cascade Screenshots")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Samples/Capture Rune Cascade Screenshots")]
         public static void StartCapture()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || !string.IsNullOrEmpty(global::UnityEditor.SessionState.GetString(StateKey, "")))

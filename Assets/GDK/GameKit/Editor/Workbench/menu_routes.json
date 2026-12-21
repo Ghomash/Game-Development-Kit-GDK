@@ -1,0 +1,571 @@
+{
+  "routes": [
+    {
+      "oldPath": "Ghomash/GameKit/AI/Asset Inventory 3/Check Compatibility",
+      "newPath": "Ghomash/GDK/Assets/Integrations/Check Asset Inventory 3 Compatibility",
+      "category": "Assets",
+      "risk": "confirm",
+      "description": "Check optional Asset Inventory 3 integration compatibility; it is not a mandatory dependency."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Build Asset Catalog",
+      "newPath": "Ghomash/GDK/Assets/Index/Build Asset Catalog",
+      "category": "Assets",
+      "risk": "confirm",
+      "description": "Build the GDK asset catalog from the current project data."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Build Asset Manifest",
+      "newPath": "Ghomash/GDK/Assets/Index/Build Asset Manifest",
+      "category": "Assets",
+      "risk": "confirm",
+      "description": "Generate or update the asset manifest used by AI discovery."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Create Standard Template Library",
+      "newPath": "Ghomash/GDK/Templates/Create Standard Template Library",
+      "category": "Templates",
+      "risk": "confirm",
+      "description": "Create the standard reusable template definitions using GDK's builder."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Create Starter Feature Recipe",
+      "newPath": "Ghomash/GDK/Game Builder/Create Starter Feature Recipe",
+      "category": "Game Builder",
+      "risk": "confirm",
+      "description": "Create the starter feature recipe using the existing authoring command."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Export Project Context",
+      "newPath": "Ghomash/GDK/AI & Automation/Export Project Context",
+      "category": "AI & Automation",
+      "risk": "confirm",
+      "description": "Export the project context for AI agents."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Export Template Manifest",
+      "newPath": "Ghomash/GDK/AI & Automation/Export Template Manifest",
+      "category": "AI & Automation",
+      "risk": "confirm",
+      "description": "Export the template contract manifest for AI discovery."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Gateway/Build AI Manifest",
+      "newPath": "Ghomash/GDK/AI & Automation/Gateway/Build AI Manifest",
+      "category": "AI & Automation",
+      "risk": "confirm",
+      "description": "Build the existing AI manifest through the Gateway."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Gateway/Build Pickup Demo",
+      "newPath": "Ghomash/GDK/Samples & Demos/Pickup/Build Pickup Demo",
+      "category": "Samples & Demos",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Gateway/Build Second Pickup Demo",
+      "newPath": "Ghomash/GDK/Samples & Demos/Pickup/Build Second Pickup Demo",
+      "category": "Samples & Demos",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Gateway/Compare Pickup Demo Dependencies",
+      "newPath": "Ghomash/GDK/Samples & Demos/Pickup/Compare Dependencies",
+      "category": "Samples & Demos",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Gateway/Inspect Packages",
+      "newPath": "Ghomash/GDK/Assets/Inspect Packages",
+      "category": "Assets",
+      "risk": "confirm",
+      "description": "Inspect available packages through the existing Gateway."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Gateway/Preview Pickup Demo",
+      "newPath": "Ghomash/GDK/Samples & Demos/Pickup/Preview Pickup Demo",
+      "category": "Samples & Demos",
+      "risk": "confirm",
+      "description": "Invoke the existing pickup planning/preview operation; inspect its report for actual status."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Gateway/Scan Project",
+      "newPath": "Ghomash/GDK/AI & Automation/Gateway/Scan Project",
+      "category": "AI & Automation",
+      "risk": "confirm",
+      "description": "Invoke the existing AI Gateway project scan, retaining its original behavior."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Gateway/Search Assets",
+      "newPath": "Ghomash/GDK/Assets/Search/Search Assets via Gateway",
+      "category": "Assets",
+      "risk": "confirm",
+      "description": "Search registered assets using the Gateway's original menu entry."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Gateway/Search Templates",
+      "newPath": "Ghomash/GDK/Templates/Search Templates via Gateway",
+      "category": "Templates",
+      "risk": "confirm",
+      "description": "Search registered template definitions using the Gateway's original menu entry."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Gateway/Suggest For Role",
+      "newPath": "Ghomash/GDK/Assets/Search/Suggest Assets for Role",
+      "category": "Assets",
+      "risk": "confirm",
+      "description": "Invoke the existing role suggestion command, with the original input and report behavior."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Gateway/Validate Active Scene",
+      "newPath": "Ghomash/GDK/QA & Validation/Project/Validate Active Scene",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Validate the active Unity scene with the existing Gateway."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Gateway/Validate Dependencies",
+      "newPath": "Ghomash/GDK/QA & Validation/Assets/Validate Dependencies",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Run the Gateway dependency validation against its current input."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Graphics/Export Graphics Catalog",
+      "newPath": "Ghomash/GDK/Visual Design/Graphics Reviews/Export Graphics Catalog",
+      "category": "Visual Design",
+      "risk": "confirm",
+      "description": "Export existing graphics review/catalog data."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Graphics/Refresh Curated Graphics Reviews",
+      "newPath": "Ghomash/GDK/Visual Design/Graphics Reviews/Refresh Curated Reviews",
+      "category": "Visual Design",
+      "risk": "confirm",
+      "description": "Refresh the project’s curated graphics review records."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Graphics/Seed Missing Graphics Reviews",
+      "newPath": "Ghomash/GDK/Visual Design/Graphics Reviews/Seed Missing Reviews",
+      "category": "Visual Design",
+      "risk": "confirm",
+      "description": "Populate missing review candidates using the existing graphics-review workflow."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Graphics/Verify Graphics Reviews",
+      "newPath": "Ghomash/GDK/QA & Validation/Assets/Verify Graphics Reviews",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Check the existing graphics-review data for validity."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Scan All Assets",
+      "newPath": "Ghomash/GDK/Assets/Index/Scan All Assets",
+      "category": "Assets",
+      "risk": "confirm",
+      "description": "Run the existing full asset scan. May take time and updates scan/catalog data."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Visual Intelligence/Asset Knowledge Dashboard",
+      "newPath": "Ghomash/GDK/Assets/Knowledge/Asset Knowledge Dashboard",
+      "category": "Assets",
+      "risk": "open",
+      "description": "Open the local asset knowledge UI for search, packages, groups, reviews and graph inspection."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Visual Intelligence/Extract All",
+      "newPath": "Ghomash/GDK/Visual Design/Previews/Extract All",
+      "category": "Visual Design",
+      "risk": "confirm",
+      "description": "Run full visual extraction; potentially expensive and writes preview evidence."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Visual Intelligence/Extract Pilot",
+      "newPath": "Ghomash/GDK/Visual Design/Previews/Extract Pilot",
+      "category": "Visual Design",
+      "risk": "confirm",
+      "description": "Run the existing pilot visual extraction workflow; writes preview evidence."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Visual Intelligence/Local Asset Analyzer",
+      "newPath": "Ghomash/GDK/Assets/Knowledge/Local Asset Analyzer",
+      "category": "Assets",
+      "risk": "open",
+      "description": "Open the folder-scoped local asset analysis tool. Configure Ollama and select scope there."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Visual Intelligence/Quality Capture",
+      "newPath": "Ghomash/GDK/QA & Validation/Visual/Quality Capture",
+      "category": "QA & Validation",
+      "risk": "open",
+      "description": "Open the visual quality window; captures are a separate action with saved-scene and Play Mode requirements."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Visual Intelligence/Recipe Builder",
+      "newPath": "Ghomash/GDK/Visual Design/Visual Recipe Builder",
+      "category": "Visual Design",
+      "risk": "open",
+      "description": "Open the visual recipe authoring window. Generation is a separate action inside it."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/AI/Visual Intelligence/Validate Last Search",
+      "newPath": "Ghomash/GDK/QA & Validation/Assets/Validate Last Visual Search",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Validate the last visual search through the existing Unity role validation."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Apply Selected Build Profile",
+      "newPath": "Ghomash/GDK/Build & Release/Apply Selected Build Profile",
+      "category": "Build & Release",
+      "risk": "confirm",
+      "description": "Apply the selected build profile to the Unity project settings."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Asset Library",
+      "newPath": "Ghomash/GDK/Assets/Browse Asset Library",
+      "category": "Assets",
+      "risk": "open",
+      "description": "Browse registered assets in the existing Asset Library window."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Build Selected Profile",
+      "newPath": "Ghomash/GDK/Build & Release/Build Selected Profile",
+      "category": "Build & Release",
+      "risk": "confirm",
+      "description": "Invoke the original build using the selected build profile; may write a player build."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Checks/Build and Run Stage 8 Player Checks",
+      "newPath": "Ghomash/GDK/QA & Validation/Gameplay/Build and Run Player Checks",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Checks/Capture Memory Match Screenshots",
+      "newPath": "Ghomash/GDK/QA & Validation/Samples/Capture Memory Match Screenshots",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Checks/Capture Rune Cascade Screenshots",
+      "newPath": "Ghomash/GDK/QA & Validation/Samples/Capture Rune Cascade Screenshots",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Checks/Rebuild Shop Trial Scene (Stage 7)",
+      "newPath": "Ghomash/GDK/Samples & Demos/Rebuild Shop Trial Scene",
+      "category": "Samples & Demos",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Checks/Run Asset Library Checks",
+      "newPath": "Ghomash/GDK/QA & Validation/Assets/Run Asset Library Checks",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Checks/Run Memory Match Checks",
+      "newPath": "Ghomash/GDK/QA & Validation/Samples/Run Memory Match Checks",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Checks/Run Role Suggestion Checks",
+      "newPath": "Ghomash/GDK/QA & Validation/Assets/Run Role Suggestion Checks",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Checks/Run Rune Cascade Checks",
+      "newPath": "Ghomash/GDK/QA & Validation/Samples/Run Rune Cascade Checks",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Checks/Run Save Checks",
+      "newPath": "Ghomash/GDK/QA & Validation/Gameplay/Run Save Checks",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Checks/Run Shop Flow Checks (Stage 7)",
+      "newPath": "Ghomash/GDK/QA & Validation/Gameplay/Run Shop Flow Checks",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Checks/Run Template Scene Checks",
+      "newPath": "Ghomash/GDK/QA & Validation/Templates/Run Template Scene Checks",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Checks/Run Template Scene Play Checks",
+      "newPath": "Ghomash/GDK/QA & Validation/Templates/Run Template Scene Play Checks",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Checks/Stage 15 - Asset Intelligence",
+      "newPath": "Ghomash/GDK/QA & Validation/Assets/Run Asset Intelligence Checks",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Checks/Stage 16 - Game Builder",
+      "newPath": "Ghomash/GDK/QA & Validation/Project/Run Game Builder Checks",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Checks/Stage 17 - Release Readiness",
+      "newPath": "Ghomash/GDK/QA & Validation/Release/Run Release Readiness Checks",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Create Bootstrap in Scene",
+      "newPath": "Ghomash/GDK/Game Builder/Create Bootstrap in Scene",
+      "category": "Game Builder",
+      "risk": "confirm",
+      "description": "Create the GDK bootstrap in the active scene; inspect scene and save changes explicitly."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Create Build Profile",
+      "newPath": "Ghomash/GDK/Build & Release/Create Build Profile",
+      "category": "Build & Release",
+      "risk": "confirm",
+      "description": "Create a build profile asset using the original tool."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Create Demo Scene",
+      "newPath": "Ghomash/GDK/Samples & Demos/Create Demo Scene",
+      "category": "Samples & Demos",
+      "risk": "confirm",
+      "description": "Run the existing demo scene creation workflow."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Create Project Template",
+      "newPath": "Ghomash/GDK/Game Builder/Create Project Template",
+      "category": "Game Builder",
+      "risk": "confirm",
+      "description": "Run the original project-template creation wizard."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Export Quality Gate Report",
+      "newPath": "Ghomash/GDK/QA & Validation/Project/Export Quality Gate Report",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Export the existing project quality gate report."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Feedback/Create Standard Feel Presets",
+      "newPath": "Ghomash/GDK/Visual Design/Feedback/Create Standard Feel Presets",
+      "category": "Visual Design",
+      "risk": "confirm",
+      "description": "Create standard feedback presets using the existing Feel integration."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Mini Game/Build Gem Rush",
+      "newPath": "Ghomash/GDK/Samples & Demos/Mini Games/Build Gem Rush",
+      "category": "Samples & Demos",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Mini Game/Build Memory Match",
+      "newPath": "Ghomash/GDK/Samples & Demos/Mini Games/Build Memory Match",
+      "category": "Samples & Demos",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Mini Game/Build Rune Cascade",
+      "newPath": "Ghomash/GDK/Samples & Demos/Mini Games/Build Rune Cascade",
+      "category": "Samples & Demos",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Progression/Preview Objectives & Rewards",
+      "newPath": "Ghomash/GDK/Gameplay Systems/Progression/Preview Objectives & Rewards",
+      "category": "Gameplay Systems",
+      "risk": "open",
+      "description": "Open a preview of mission objectives and rewards."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Progression/Validate Mission Catalog",
+      "newPath": "Ghomash/GDK/QA & Validation/Gameplay/Validate Mission Catalog",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Setup Stages 8-14 Assets",
+      "newPath": "Ghomash/GDK/Gameplay Systems/Setup Core System Assets",
+      "category": "Gameplay Systems",
+      "risk": "confirm",
+      "description": "Run the original combined setup for the core systems formerly grouped as stages 8–14."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Stage 10/Tutorial, Dialogue & Localization Authoring",
+      "newPath": "Ghomash/GDK/Gameplay Systems/Tutorial, Dialogue & Localization",
+      "category": "Gameplay Systems",
+      "risk": "open",
+      "description": "Open the authoring workspace for tutorial graphs, branching dialogue and localization."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Stage 10/Validate Tutorial, Dialogue & Localization",
+      "newPath": "Ghomash/GDK/QA & Validation/Gameplay/Validate Tutorial, Dialogue & Localization",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Stage 11/Build UI Flow Demo Scene",
+      "newPath": "Ghomash/GDK/Samples & Demos/Build UI Flow Demo Scene",
+      "category": "Samples & Demos",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Stage 11/Register Scene Registry Scenes In Build Settings",
+      "newPath": "Ghomash/GDK/Build & Release/Register Scene Registry in Build Settings",
+      "category": "Build & Release",
+      "risk": "confirm",
+      "description": "Register scenes from the project scene registry in build settings."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Stage 11/UI Flow & Scene Authoring",
+      "newPath": "Ghomash/GDK/Visual Design/UI Flow & Scene Authoring",
+      "category": "Visual Design",
+      "risk": "open",
+      "description": "Open the existing authoring workspace for screens, navigation and scene registry."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Stage 11/Validate UI Flow & Scene Registries",
+      "newPath": "Ghomash/GDK/QA & Validation/Project/Validate UI Flow & Scene Registries",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Stage 12/Build Audio & Feedback Demo Scene",
+      "newPath": "Ghomash/GDK/Samples & Demos/Build Audio & Feedback Demo Scene",
+      "category": "Samples & Demos",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Stage 12/Setup Audio & Feedback Assets",
+      "newPath": "Ghomash/GDK/Gameplay Systems/Audio & Feedback/Setup Assets",
+      "category": "Gameplay Systems",
+      "risk": "confirm",
+      "description": "Run the audio and feedback asset setup workflow."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Stage 12/Validate Audio & Feedback",
+      "newPath": "Ghomash/GDK/QA & Validation/Gameplay/Validate Audio & Feedback",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Stage 13/Analytics & Remote Config Diagnostics",
+      "newPath": "Ghomash/GDK/Gameplay Systems/Analytics & Remote Config Diagnostics",
+      "category": "Gameplay Systems",
+      "risk": "confirm",
+      "description": "Open or run the existing analytics and remote-configuration diagnostics."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Stage 14/Validate Ad Provider Configuration",
+      "newPath": "Ghomash/GDK/QA & Validation/Gameplay/Validate Ad Provider Configuration",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Check ad provider configuration without claiming that live ads work."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Stage 16/Open Game Builder Dashboard",
+      "newPath": "Ghomash/GDK/Game Builder/Open Game Builder Dashboard",
+      "category": "Game Builder",
+      "risk": "open",
+      "description": "Open the existing Game Builder dashboard; no plan is applied by opening it."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Template Library",
+      "newPath": "Ghomash/GDK/Templates/Browse Template Library",
+      "category": "Templates",
+      "risk": "open",
+      "description": "Browse GDK reusable templates and their contracts."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Templates/Build Gem Shop Trial",
+      "newPath": "Ghomash/GDK/Samples & Demos/Build Gem Shop Trial",
+      "category": "Samples & Demos",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Templates/Build and Verify Asset Templates",
+      "newPath": "Ghomash/GDK/Templates/Build and Verify Asset Templates",
+      "category": "Templates",
+      "risk": "confirm",
+      "description": "Build and verify reusable asset templates using the original builder."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Templates/Imported Graphics Trial",
+      "newPath": "Ghomash/GDK/Samples & Demos/Imported Graphics Trial",
+      "category": "Samples & Demos",
+      "risk": "open",
+      "description": "Open the imported-graphics trial window. Preview and build are separate operations."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Templates/Run Template Play Mode Checks",
+      "newPath": "Ghomash/GDK/QA & Validation/Templates/Run Template Play Mode Checks",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Templates/Verify Saved Asset Templates",
+      "newPath": "Ghomash/GDK/QA & Validation/Templates/Verify Saved Asset Templates",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Runs the existing GDK command with its original inputs, validation and behavior. See its own output for the result."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/UI/Create Functional UI Templates",
+      "newPath": "Ghomash/GDK/Templates/UI/Create Functional UI Templates",
+      "category": "Templates",
+      "risk": "confirm",
+      "description": "Create the functional UI template assets via the existing UI builder."
+    },
+    {
+      "oldPath": "Ghomash/GameKit/Validate Project",
+      "newPath": "Ghomash/GDK/QA & Validation/Project/Validate Project",
+      "category": "QA & Validation",
+      "risk": "confirm",
+      "description": "Run the existing GDK project validation; inspect its report or Console."
+    }
+  ]
+}

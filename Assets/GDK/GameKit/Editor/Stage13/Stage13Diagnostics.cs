@@ -251,7 +251,7 @@ namespace Ghomash.GameKit.Editor
         private Vector2 scroll;
         private Stage13DiagnosticsReport report;
 
-        [MenuItem("Ghomash/GameKit/Stage 13/Analytics & Remote Config Diagnostics")]
+        [MenuItem("Ghomash/GDK/Gameplay Systems/Analytics & Remote Config Diagnostics")]
         public static void Open()
         {
             Stage13AnalyticsDiagnosticsWindow window = GetWindow<Stage13AnalyticsDiagnosticsWindow>(false, "Stage 13 Diagnostics", true);

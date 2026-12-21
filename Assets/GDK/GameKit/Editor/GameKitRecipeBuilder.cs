@@ -7,7 +7,7 @@ namespace Ghomash.GameKit.Editor
 {
     public static class GameKitRecipeBuilder
     {
-        [MenuItem("Ghomash/GameKit/AI/Create Starter Feature Recipe")]
+        [MenuItem("Ghomash/GDK/Game Builder/Create Starter Feature Recipe")]
         public static void CreateStarterRecipe()
         {
             EnsureFolder("Assets/GameKit");

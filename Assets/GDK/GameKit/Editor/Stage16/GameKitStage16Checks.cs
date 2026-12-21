@@ -14,7 +14,7 @@ namespace Ghomash.GameKit.Editor
         public const string ReportPath = "Assets/GameKit/AI/Stage16_GameBuilderReport.json";
         private const string TestRoot = "Assets/GameKit/Generated/Stage16Check";
 
-        [MenuItem("Ghomash/GameKit/Checks/Stage 16 - Game Builder")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Project/Run Game Builder Checks")]
         public static void RunMenu()
         {
             StageReportData report = RunAll();

@@ -9,7 +9,7 @@ namespace Ghomash.GameKit.Editor
     public static class GameKitUITemplateBuilder
     {
         private const string Root = "Assets/GameKit/UI/Templates";
-        [MenuItem("Ghomash/GameKit/UI/Create Functional UI Templates")]
+        [MenuItem("Ghomash/GDK/Templates/UI/Create Functional UI Templates")]
         public static void CreateFunctionalTemplates()
         {
             EnsureFolder("Assets/GDK/GameKit/UI");

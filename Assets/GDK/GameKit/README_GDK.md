@@ -116,10 +116,10 @@ if (save != null) save.SaveSlot(0);
 
 | ابزار | مسیر دسترسی | کار |
 |---|---|---|
-| ساخت Bootstrap | `Ghomash/GameKit/Create Bootstrap in Scene` | ساخت Runtime و سرویس‌های پایه در Scene |
-| ساخت Template پروژه | `Ghomash/GameKit/Create Project Template` | ساخت پوشه‌ها و Assetهای مرکزی پروژه |
-| اعتبارسنجی | `Ghomash/GameKit/Validate Project` | بررسی اتصال Assetها، IDها، Audio، Feedback و Level |
-| ساخت Demo | `Ghomash/GameKit/Create Demo Scene` | ساخت Scene نمایشی و UI تست |
+| ساخت Bootstrap | `Ghomash/GDK/Game Builder/Create Bootstrap in Scene` | ساخت Runtime و سرویس‌های پایه در Scene |
+| ساخت Template پروژه | `Ghomash/GDK/Game Builder/Create Project Template` | ساخت پوشه‌ها و Assetهای مرکزی پروژه |
+| اعتبارسنجی | `Ghomash/GDK/QA & Validation/Project/Validate Project` | بررسی اتصال Assetها، IDها، Audio، Feedback و Level |
+| ساخت Demo | `Ghomash/GDK/Samples & Demos/Create Demo Scene` | ساخت Scene نمایشی و UI تست |
 | Build Profile | منوی `Ghomash/GameKit/Build Profile` | ساخت، Apply و Build بر اساس Profile |
 
 ## الگوی افزودن سرویس جدید

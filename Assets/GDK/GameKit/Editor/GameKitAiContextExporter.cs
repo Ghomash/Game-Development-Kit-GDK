@@ -32,7 +32,7 @@ namespace Ghomash.GameKit.Editor
         private const string ExportFolder = "Assets/GameKit/AI";
         private const string ExportPath = ExportFolder + "/GDK_AI_PROJECT_CONTEXT.json";
 
-        [MenuItem("Ghomash/GameKit/AI/Export Project Context")]
+        [MenuItem("Ghomash/GDK/AI & Automation/Export Project Context")]
         public static void Export()
         {
             EnsureFolder("Assets/GameKit");

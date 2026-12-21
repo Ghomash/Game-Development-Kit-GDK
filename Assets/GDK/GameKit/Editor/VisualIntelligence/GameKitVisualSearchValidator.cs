@@ -40,7 +40,7 @@ namespace Ghomash.GameKit.Editor
             using(var sha=System.Security.Cryptography.SHA256.Create())
             using(var f=File.OpenRead(path))return BitConverter.ToString(sha.ComputeHash(f)).Replace("-","").ToLowerInvariant();
         }
-        [MenuItem("Ghomash/GameKit/AI/Visual Intelligence/Validate Last Search")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Assets/Validate Last Visual Search")]
         public static void ValidateMenu()
         {
             try { var r=ValidateLast();Debug.Log("Visual search: "+r.status+"; accepted "+r.passed+", rejected "+r.rejected); }

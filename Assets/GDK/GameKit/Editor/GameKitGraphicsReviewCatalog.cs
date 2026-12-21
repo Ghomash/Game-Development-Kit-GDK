@@ -209,25 +209,25 @@ namespace Ghomash.GameKit.Editor
                 "vfx", "effect", "orb", "glow", "blue", "magic", "loot", "epic-toon-fx")
         };
 
-        [MenuItem("Ghomash/GameKit/AI/Graphics/Seed Missing Graphics Reviews", priority = 60)]
+        [MenuItem("Ghomash/GDK/Visual Design/Graphics Reviews/Seed Missing Reviews", priority = 60)]
         public static void SeedMissingMenu()
         {
             Seed(false);
         }
 
-        [MenuItem("Ghomash/GameKit/AI/Graphics/Refresh Curated Graphics Reviews", priority = 61)]
+        [MenuItem("Ghomash/GDK/Visual Design/Graphics Reviews/Refresh Curated Reviews", priority = 61)]
         public static void RefreshCuratedMenu()
         {
             Seed(true);
         }
 
-        [MenuItem("Ghomash/GameKit/AI/Graphics/Export Graphics Catalog", priority = 62)]
+        [MenuItem("Ghomash/GDK/Visual Design/Graphics Reviews/Export Graphics Catalog", priority = 62)]
         public static void ExportCatalogMenu()
         {
             ExportCatalog();
         }
 
-        [MenuItem("Ghomash/GameKit/AI/Graphics/Verify Graphics Reviews", priority = 63)]
+        [MenuItem("Ghomash/GDK/QA & Validation/Assets/Verify Graphics Reviews", priority = 63)]
         public static void VerifyMenu()
         {
             Verify();

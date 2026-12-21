@@ -282,7 +282,7 @@ namespace Ghomash.GameKit.Editor
             EditorGUIUtility.PingObject(asset);
         }
 
-        [MenuItem("Ghomash/GameKit/Stage 10/Validate Tutorial, Dialogue & Localization")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Gameplay/Validate Tutorial, Dialogue & Localization")]
         public static void ValidateAllMenu()
         {
             Stage10ValidationReport report = ValidateAllAndLog();
@@ -313,7 +313,7 @@ namespace Ghomash.GameKit.Editor
         private Stage10ValidationReport report;
         private string status = string.Empty;
 
-        [MenuItem("Ghomash/GameKit/Stage 10/Tutorial, Dialogue & Localization Authoring")]
+        [MenuItem("Ghomash/GDK/Gameplay Systems/Tutorial, Dialogue & Localization")]
         public static void Open()
         {
             Stage10AuthoringWindow window = GetWindow<Stage10AuthoringWindow>();

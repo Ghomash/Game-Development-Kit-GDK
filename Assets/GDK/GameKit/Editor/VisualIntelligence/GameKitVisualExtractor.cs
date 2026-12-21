@@ -49,9 +49,9 @@ namespace Ghomash.GameKit.Editor
             public string status, output, profile;
         }
 
-        [MenuItem("Ghomash/GameKit/AI/Visual Intelligence/Extract Pilot")]
+        [MenuItem("Ghomash/GDK/Visual Design/Previews/Extract Pilot")]
         public static void Pilot() { Run("all", 0, 3, false, false); }
-        [MenuItem("Ghomash/GameKit/AI/Visual Intelligence/Extract All")]
+        [MenuItem("Ghomash/GDK/Visual Design/Previews/Extract All")]
         public static void All() { Run("all", 0, int.MaxValue, false, false); }
 
         // Unity -batchmode -projectPath ... -executeMethod

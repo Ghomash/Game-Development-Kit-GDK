@@ -44,7 +44,7 @@
 
 ## Editor Authoring
 
-- تب Localization در پنجره‌ی `Ghomash/GameKit/Stage 10/Tutorial, Dialogue & Localization Authoring` نمای کلی زبان‌ها/کلیدها/مقادیر و ویرایش صریح در Inspector را نشان می‌دهد.
+- تب Localization در پنجره‌ی `Ghomash/GDK/Gameplay Systems/Tutorial, Dialogue & Localization` نمای کلی زبان‌ها/کلیدها/مقادیر و ویرایش صریح در Inspector را نشان می‌دهد.
 - `Validate All` کلیدهای مورد نیاز Tutorial/Dialog را از Assetها جمع می‌کند و نبود کلید یا ترجمه را بدون تغییر یا بازنویسی خودکار ترجمه‌ها گزارش می‌کند (`Stage10_AuthoringValidationReport.json`).
 
 ## محدودیت‌ها

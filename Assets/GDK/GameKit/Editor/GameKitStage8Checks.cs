@@ -41,7 +41,7 @@ namespace Ghomash.GameKit.Editor
             public string finishedAtUtc;
         }
 
-        [MenuItem("Ghomash/GameKit/Checks/Build and Run Stage 8 Player Checks")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Gameplay/Build and Run Player Checks")]
         public static void BuildAndRun()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)

@@ -72,7 +72,7 @@ namespace Ghomash.GameKit.Editor
             return faces.ToArray();
         }
 
-        [MenuItem("Ghomash/GameKit/Mini Game/Build Memory Match")]
+        [MenuItem("Ghomash/GDK/Samples & Demos/Mini Games/Build Memory Match")]
         public static void Build()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)

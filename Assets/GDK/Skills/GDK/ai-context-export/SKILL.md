@@ -12,7 +12,7 @@ risk: low
 1. Project Definition را پیدا کن.
 2. Asset Catalog و Template Library را به‌روزرسانی کن.
 3. Quality Gate را اجرا کن.
-4. منوی `Ghomash/GameKit/AI/Export Project Context` را اجرا کن.
+4. منوی `Ghomash/GDK/AI & Automation/Export Project Context` را اجرا کن.
 5. فایل JSON خروجی را بخوان و قبل از هر تغییر، Asset، Template و خطاهای Validation را بررسی کن.
 
 ## قواعد

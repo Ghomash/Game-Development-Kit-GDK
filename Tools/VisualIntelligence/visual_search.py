@@ -77,6 +77,9 @@ def fresh_obs(root,r,records):
         result.append(obs)
     return result,provenance
 def build_index(root):
+    # GDK_PRECOMPUTED_INTEGRATION_V1
+    from precomputed_search import load_snapshot, validate as validate_precomputed, v3_fields
+    precomputed=load_snapshot(root); precomputed_hashes={}
     catalog=all_catalog(root)
     manifest_path=root/"Assets/GameKit/AI/AssetManifest.json"
     manifest={r["objectKey"]:r for r in load_json(manifest_path)["assets"]}
@@ -104,6 +107,12 @@ def build_index(root):
         if r["kind"] not in ("sprite","preview_reference"):palette=[]
         obs,prov=fresh_obs(root,r,observations.get(key,[]))
         fieldspec=fields(r,m,obs)
+        pre=precomputed.get(key)
+        if pre and validate_precomputed(root,pre,manifest,precomputed_hashes):
+            fieldspec+=v3_fields(pre)
+            prov.append("precomputed:"+pre["evidence"])
+            if pre.get("reference_only") and r.get("production_candidate",True):
+                r=dict(r,production_candidate=False)
         row={"key":key,"kind":r["kind"],"package":r["package"],"name":r["name"],"path":r["path"],"guid":r["guid"],"local_id":r.get("local_id",""),
             "source_sha256":r["source_sha256"],"meta_sha256":r["meta_sha256"],"domain":m.get("domain"),"platform":m.get("platform"),
             "supports2D":m.get("supports2D"),"supports3D":m.get("supports3D"),"loop":m.get("loopsParticles") if r["kind"] in ("vfx_prefab","prefab") and any("ParticleSystem" in c for c in r.get("components_v2",[])) else None,

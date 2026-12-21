@@ -25,7 +25,7 @@ namespace Ghomash.GameKit.Editor
         public const string FeedbackLibraryPath = "Assets/GameKit/Project/Data/FeedbackLibrary.asset";
         public const string SceneRegistryPath = "Assets/GameKit/Project/Data/Stages8_14/SceneRegistry.asset";
 
-        [MenuItem("Ghomash/GameKit/Stage 12/Build Audio & Feedback Demo Scene")]
+        [MenuItem("Ghomash/GDK/Samples & Demos/Build Audio & Feedback Demo Scene")]
         public static void BuildDemoScene()
         {
             AudioCatalog catalog = AssetDatabase.LoadAssetAtPath<AudioCatalog>(AudioCatalogPath);

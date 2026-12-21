@@ -44,7 +44,7 @@ namespace Ghomash.GameKit.Editor
         private AudioClip playingClip;
         private string catalogStamp = string.Empty;
 
-        [MenuItem("Ghomash/GameKit/Asset Library", priority = 15)]
+        [MenuItem("Ghomash/GDK/Assets/Browse Asset Library", priority = 15)]
         public static void Open()
         {
             var window = GetWindow<GameKitAssetLibraryWindow>("Asset Library");

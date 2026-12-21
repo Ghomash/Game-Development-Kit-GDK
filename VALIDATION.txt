@@ -1,0 +1,9 @@
+Base audited: Git 8ffcdbd, 70 source files + 7 installed Visual Intelligence editor files.
+Native routes: 81 distinct Ghomash/GameKit paths, 0 unresolved attributes in audited sources.
+Dry run -> apply -> second dry run: 81 routes -> 0 pending.
+55 editor source files changed; 6 installed documentation/CLI files with exact references updated; 61 files rollback restored.
+4 Assets/Create/Ghomash/GameKit registrations preserved.
+Python safety tests: 4 passed (shortcut/priority/validator/comment/BOM, collisions, unresolved constant expression, rollback conflicting changes).
+Precomputed browser input schema verified against all 3,236 prior ZIP rows.
+C# lexical delimiters checked; Unity compiler, domain reload, dockable UI rendering and command dispatch NOT tested (Unity not installed here).
+Local user test entry point: Ghomash.GameKit.Editor.Workbench.GdkWorkbenchSmokeCheck.Run.

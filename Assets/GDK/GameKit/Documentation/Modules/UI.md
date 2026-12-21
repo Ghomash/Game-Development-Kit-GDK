@@ -35,7 +35,7 @@
 
 ## Authoring و اعتبارسنجی
 
-- منوها: `Ghomash/GameKit/Stage 11/UI Flow & Scene Authoring`، `Ghomash/GameKit/Stage 11/Validate UI Flow & Scene Registries`، `Ghomash/GameKit/Stage 11/Register Scene Registry Scenes In Build Settings`، `Ghomash/GameKit/Stage 11/Build UI Flow Demo Scene`.
+- منوها: `Ghomash/GDK/Visual Design/UI Flow & Scene Authoring`، `Ghomash/GDK/QA & Validation/Project/Validate UI Flow & Scene Registries`، `Ghomash/GDK/Build & Release/Register Scene Registry in Build Settings`، `Ghomash/GDK/Samples & Demos/Build UI Flow Demo Scene`.
 - ابزار Authoring هرگز Asset یا Prefab موجود را بازنویسی نمی‌کند؛ ساخت نمونه‌ها با نام یکتا انجام می‌شود.
 - اعتبارسنجی شامل Screenهای تکراری، Prefab گمشده، مدت انیمیشن منفی/نامعتبر، Modal بدون Input Block، تضاد پرچم Modal، بازه‌ی `sortingOrder`، Scene تکراری/مسیر نامعتبر/نبودن در Build Settings و حالت بارگذاری ناشناخته است.
 - خروجی اعتبارسنجی در `Assets/GameKit/AI/Stage11_AuthoringValidationReport.json` نوشته می‌شود. Sceneهای Registry باید در Build Settings فعال باشند.

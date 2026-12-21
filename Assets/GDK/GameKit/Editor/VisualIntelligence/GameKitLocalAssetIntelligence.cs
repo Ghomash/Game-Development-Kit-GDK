@@ -237,7 +237,7 @@ namespace Ghomash.GameKit.Editor
         static bool Running{get{try{return worker!=null&&!worker.HasExited;}catch(InvalidOperationException){return false;}}}
         const string Prefix="GDK.LocalAssets.";
         string Key(string field)=>Prefix+Application.dataPath+"."+field;
-        [MenuItem("Ghomash/GameKit/AI/Visual Intelligence/Local Asset Analyzer")]
+        [MenuItem("Ghomash/GDK/Assets/Knowledge/Local Asset Analyzer")]
         static void Open()=>GetWindow<GameKitLocalAssetIntelligence>("Local Asset Analyzer");
         void OnEnable()
         {

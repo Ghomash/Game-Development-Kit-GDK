@@ -33,14 +33,14 @@ namespace Ghomash.GameKit.Editor
         public const string ProjectPath = "Assets/GameKit/Project/Data/GameProject.asset";
         public const string ReportPath = "Assets/GameKit/AI/Stage12_AuthoringValidationReport.json";
 
-        [MenuItem("Ghomash/GameKit/Stage 12/Setup Audio & Feedback Assets")]
+        [MenuItem("Ghomash/GDK/Gameplay Systems/Audio & Feedback/Setup Assets")]
         public static void SetupAssets()
         {
             GameKitStage8To14Setup.Setup();
             ValidateAllAndLog();
         }
 
-        [MenuItem("Ghomash/GameKit/Stage 12/Validate Audio & Feedback")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Gameplay/Validate Audio & Feedback")]
         public static void ValidateMenu()
         {
             Stage12AuthoringReport report = ValidateAllAndLog();

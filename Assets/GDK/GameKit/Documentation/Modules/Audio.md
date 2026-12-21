@@ -44,7 +44,7 @@
 
 - Assetهای Catalog/Cue در `Assets/GameKit/Audio/Cues/` و `Assets/GameKit/Project/Data/AudioCatalog.asset` قرار دارند (از جمله `ui_click`، `ui_error`، `success`، `ambient_nature` و `ui_loop`).
 - `AudioCueValidator.Validate(catalog)` کدهای `duplicate_cue_id`، `invalid_cue_id`، `missing_clip`، `invalid_volume`/`invalid_volume_range`، `invalid_pitch_range`، `invalid_cooldown`، `invalid_spatial_blend`، `invalid_priority`، `unknown_bus` و `null_cue` را تشخیص می‌دهد.
-- منوهای Editor: `Ghomash/GameKit/Stage 12/Setup Audio & Feedback Assets`، `Validate Audio & Feedback` و `Build Audio & Feedback Demo Scene` (در `Editor/Stage12/Stage12AudioFeedbackAuthoringTools.cs` و `Stage12DemoBuilder.cs`). گزارش اعتبارسنجی در `Assets/GameKit/AI/Stage12_AuthoringValidationReport.json` نوشته می‌شود.
+- منوهای Editor: `Ghomash/GDK/Gameplay Systems/Audio & Feedback/Setup Assets`، `Validate Audio & Feedback` و `Build Audio & Feedback Demo Scene` (در `Editor/Stage12/Stage12AudioFeedbackAuthoringTools.cs` و `Stage12DemoBuilder.cs`). گزارش اعتبارسنجی در `Assets/GameKit/AI/Stage12_AuthoringValidationReport.json` نوشته می‌شود.
 - دمو: `Assets/GameKit/Scenes/Stage12AudioFeedbackDemo.unity` با Scene ID `stage12audiofeedbackdemo` در `SceneRegistry` و Build Settings ثبت شده است. دکمه‌ها Cueهای Click/Success/Failure/Reward/Warning/Damage، Music/Ambient/Loop، Mute/Volume، Reduced Motion/Haptics و Pool Burst را اجرا می‌کنند.
 
 ## تست و محدودیت‌ها

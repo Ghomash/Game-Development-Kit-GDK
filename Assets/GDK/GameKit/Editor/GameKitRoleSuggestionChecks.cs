@@ -26,7 +26,7 @@ namespace Ghomash.GameKit.Editor
             public string[] results;
         }
 
-        [MenuItem("Ghomash/GameKit/Checks/Run Role Suggestion Checks")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Assets/Run Role Suggestion Checks")]
         public static void RunMenu()
         {
             Report report = Run();

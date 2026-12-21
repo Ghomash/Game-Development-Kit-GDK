@@ -12,7 +12,7 @@ namespace Ghomash.GameKit.Editor
         private const string Folder = "Assets/GameKit/AI";
         private const string CatalogPath = Folder + "/AssetCatalog.asset";
 
-        [MenuItem("Ghomash/GameKit/AI/Build Asset Catalog")]
+        [MenuItem("Ghomash/GDK/Assets/Index/Build Asset Catalog")]
         public static void BuildAssetCatalog()
         {
             EnsureFolder("Assets/GameKit");

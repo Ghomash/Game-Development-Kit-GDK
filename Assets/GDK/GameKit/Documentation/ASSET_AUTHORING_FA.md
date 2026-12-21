@@ -53,9 +53,9 @@ Assets/GameKit/
 
 ## ساخت خودکار Template
 
-از منوی Unity مسیر `Ghomash/GameKit/Create Project Template` را اجرا کنید. این دستور پوشه‌ی `Assets/GameKit`، Project Definition، Feedback Library، Audio Catalog، UI Theme، Localization Table، Feature Flag، Tutorial و Prefab `GameKitRoot` را ایجاد می‌کند.
+از منوی Unity مسیر `Ghomash/GDK/Game Builder/Create Project Template` را اجرا کنید. این دستور پوشه‌ی `Assets/GameKit`، Project Definition، Feedback Library، Audio Catalog، UI Theme، Localization Table، Feature Flag، Tutorial و Prefab `GameKitRoot` را ایجاد می‌کند.
 
-پس از اتصال فایل‌های واقعی، مسیر `Ghomash/GameKit/Validate Project` را اجرا کنید تا شناسه‌های تکراری و Assetهای ناقص در Console مشخص شوند.
+پس از اتصال فایل‌های واقعی، مسیر `Ghomash/GDK/QA & Validation/Project/Validate Project` را اجرا کنید تا شناسه‌های تکراری و Assetهای ناقص در Console مشخص شوند.
 
 ## Assetهای درآمدزایی و انتشار
 

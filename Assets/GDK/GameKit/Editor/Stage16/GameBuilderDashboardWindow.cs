@@ -18,7 +18,7 @@ namespace Ghomash.GameKit.Editor
         private int selectedPresetIndex;
         private Vector2 scroll;
 
-        [MenuItem("Ghomash/GameKit/Stage 16/Open Game Builder Dashboard", priority = 40)]
+        [MenuItem("Ghomash/GDK/Game Builder/Open Game Builder Dashboard", priority = 40)]
         public static void Open()
         {
             GameBuilderDashboardWindow window = GetWindow<GameBuilderDashboardWindow>(false, "Game Builder", true);

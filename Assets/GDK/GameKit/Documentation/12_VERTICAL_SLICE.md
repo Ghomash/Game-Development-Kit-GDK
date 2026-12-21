@@ -2,7 +2,7 @@
 
 ## جریان آماده‌شده
 
-Demo Scene با منوی `Ghomash/GameKit/Create Demo Scene` ساخته می‌شود و شامل این مسیر است.
+Demo Scene با منوی `Ghomash/GDK/Samples & Demos/Create Demo Scene` ساخته می‌شود و شامل این مسیر است.
 
 ```text
 دریافت ارز

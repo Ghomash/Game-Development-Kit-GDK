@@ -36,7 +36,7 @@ namespace Ghomash.GameKit.Editor
     {
         private const string OutputPath = GameKitAssetScanner.Root + "/LastAiGatewayResult.json";
 
-        [MenuItem("Ghomash/GameKit/AI/Gateway/Scan Project", priority = 40)]
+        [MenuItem("Ghomash/GDK/AI & Automation/Gateway/Scan Project", priority = 40)]
         public static void ScanProject() => ScanProject("Assets");
 
         public static AiGatewayResult ScanProject(string scope)
@@ -63,22 +63,22 @@ namespace Ghomash.GameKit.Editor
             return result;
         }
 
-        [MenuItem("Ghomash/GameKit/AI/Gateway/Search Assets", priority = 41)]
+        [MenuItem("Ghomash/GDK/Assets/Search/Search Assets via Gateway", priority = 41)]
         public static void SearchAssetsMenu() { SearchAssets("ui vfx feedback", 12); }
 
-        [MenuItem("Ghomash/GameKit/AI/Gateway/Search Templates", priority = 42)]
+        [MenuItem("Ghomash/GDK/Templates/Search Templates via Gateway", priority = 42)]
         public static void SearchTemplatesMenu() { SearchTemplates("ui", 12); }
 
-        [MenuItem("Ghomash/GameKit/AI/Gateway/Inspect Packages", priority = 43)]
+        [MenuItem("Ghomash/GDK/Assets/Inspect Packages", priority = 43)]
         public static void InspectPackageMenu() { ScanProject(); }
 
-        [MenuItem("Ghomash/GameKit/AI/Gateway/Validate Dependencies", priority = 44)]
+        [MenuItem("Ghomash/GDK/QA & Validation/Assets/Validate Dependencies", priority = 44)]
         public static void ValidateDependenciesMenu() { Write(ValidateDependencies()); }
 
-        [MenuItem("Ghomash/GameKit/AI/Gateway/Validate Active Scene", priority = 45)]
+        [MenuItem("Ghomash/GDK/QA & Validation/Project/Validate Active Scene", priority = 45)]
         public static void ValidateSceneMenu() { Write(ValidateScene()); }
 
-        [MenuItem("Ghomash/GameKit/AI/Gateway/Build AI Manifest", priority = 46)]
+        [MenuItem("Ghomash/GDK/AI & Automation/Gateway/Build AI Manifest", priority = 46)]
         public static void BuildManifestMenu() { GameKitAssetScanner.BuildManifest(); Write(Result("BuildManifest", "AI asset manifest rebuilt.")); }
 
         public static AiGatewayResult SearchAssets(string query, int limit = 20) =>
@@ -146,7 +146,7 @@ namespace Ghomash.GameKit.Editor
             return result;
         }
 
-        [MenuItem("Ghomash/GameKit/AI/Gateway/Suggest For Role")]
+        [MenuItem("Ghomash/GDK/Assets/Search/Suggest Assets for Role")]
         public static void SuggestForRoleMenu()
         {
             AiGatewayResult result = SuggestForRole("shoptrial", "shoptrial.icon", 5);
@@ -294,10 +294,10 @@ namespace Ghomash.GameKit.Editor
 
         private const string PickupScenePath = GameKitAssetScanner.Root + "/PickupDemo.unity";
 
-        [MenuItem("Ghomash/GameKit/AI/Gateway/Preview Pickup Demo")]
+        [MenuItem("Ghomash/GDK/Samples & Demos/Pickup/Preview Pickup Demo")]
         public static void PreviewPickupDemoMenu() => BuildPickupDemo(false);
 
-        [MenuItem("Ghomash/GameKit/AI/Gateway/Build Pickup Demo")]
+        [MenuItem("Ghomash/GDK/Samples & Demos/Pickup/Build Pickup Demo")]
         public static void BuildPickupDemoMenu() => BuildPickupDemo(true);
 
         public static AiGatewayResult BuildPickupDemo(bool apply, string pickupKey = null,
@@ -306,7 +306,7 @@ namespace Ghomash.GameKit.Editor
             return BuildPickupVariant(PickupScenePath, apply, pickupKey, soundKey, effectKey);
         }
 
-        [MenuItem("Ghomash/GameKit/AI/Gateway/Build Second Pickup Demo")]
+        [MenuItem("Ghomash/GDK/Samples & Demos/Pickup/Build Second Pickup Demo")]
         public static void BuildSecondPickupDemoMenu()
         {
             BuildPickupVariant(GameKitAssetScanner.Root + "/PickupDemoVariant.unity", true,
@@ -315,7 +315,7 @@ namespace Ghomash.GameKit.Editor
                 "Assets/GDK/Assets/Epic Toon FX/Prefabs/Interactive/Loot/ItemSparkle/ItemSparkleBlue.prefab");
         }
 
-        [MenuItem("Ghomash/GameKit/AI/Gateway/Compare Pickup Demo Dependencies")]
+        [MenuItem("Ghomash/GDK/Samples & Demos/Pickup/Compare Dependencies")]
         public static void ComparePickupDemoDependencies() =>
             CompareSceneDependencies(PickupScenePath, GameKitAssetScanner.Root + "/PickupDemoVariant.unity");
 

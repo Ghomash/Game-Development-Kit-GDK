@@ -65,10 +65,10 @@ namespace Ghomash.GameKit.Editor
             public List<TemplateCheck> templates = new List<TemplateCheck>();
         }
 
-        [MenuItem("Ghomash/GameKit/Templates/Build and Verify Asset Templates")]
+        [MenuItem("Ghomash/GDK/Templates/Build and Verify Asset Templates")]
         public static void BuildAndVerify() => Run(true);
 
-        [MenuItem("Ghomash/GameKit/Templates/Verify Saved Asset Templates")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Templates/Verify Saved Asset Templates")]
         public static void VerifySaved() => Run(false);
 
         private static void Run(bool build)

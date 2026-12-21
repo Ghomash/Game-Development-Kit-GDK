@@ -2,7 +2,7 @@
 
 ## Templateهای اولیه
 
-از منوی `Ghomash/GameKit/AI/Create Standard Template Library` این Templateها ایجاد می‌شوند.
+از منوی `Ghomash/GDK/Templates/Create Standard Template Library` این Templateها ایجاد می‌شوند.
 
 - Main Menu
 - HUD

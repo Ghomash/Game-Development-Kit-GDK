@@ -18,7 +18,7 @@ namespace Ghomash.GameKit.Editor
         internal const string DataFolder = "Assets/GameKit/Templates/Data";
         internal const int DemoSaveSlot = 10;
 
-        [MenuItem("Ghomash/GameKit/Templates/Build Gem Shop Trial")]
+        [MenuItem("Ghomash/GDK/Samples & Demos/Build Gem Shop Trial")]
         private static void Build()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)

@@ -1,6 +1,6 @@
 # ۲۲ — سازنده‌ی بازی (مرحله ۱۶)
 
-داشبورد از منوی `Ghomash/GameKit/Stage 16/Open Game Builder Dashboard` باز می‌شود.
+داشبورد از منوی `Ghomash/GDK/Game Builder/Open Game Builder Dashboard` باز می‌شود.
 
 ## بخش‌های داشبورد
 

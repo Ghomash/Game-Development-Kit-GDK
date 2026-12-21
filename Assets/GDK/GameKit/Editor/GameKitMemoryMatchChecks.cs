@@ -75,7 +75,7 @@ namespace Ghomash.GameKit.Editor
                 EditorApplication.update += Tick;
         }
 
-        [MenuItem("Ghomash/GameKit/Checks/Run Memory Match Checks")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Samples/Run Memory Match Checks")]
         public static void StartChecks()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || !string.IsNullOrEmpty(global::UnityEditor.SessionState.GetString(StateKey, "")))

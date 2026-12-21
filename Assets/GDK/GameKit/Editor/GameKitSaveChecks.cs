@@ -20,7 +20,7 @@ namespace Ghomash.GameKit.Editor
             public string[] results;
         }
 
-        [MenuItem("Ghomash/GameKit/Checks/Run Save Checks")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Gameplay/Run Save Checks")]
         public static void RunMenu()
         {
             Report report = Run();

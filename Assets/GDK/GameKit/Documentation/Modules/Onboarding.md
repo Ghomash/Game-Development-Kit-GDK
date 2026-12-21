@@ -35,8 +35,8 @@ Tutorial داده‌محور، گراف مراحل، شرط‌ها، شاخه‌
 
 ## Editor Authoring و Validation
 
-- منوی `Ghomash/GameKit/Stage 10/Tutorial, Dialogue & Localization Authoring` یک EditorWindow با تب‌های Tutorials/Dialogues/Localization، لیست خوانای مراحل/نودها/شاخه‌ها، اعتبارسنجی تجمعی و Inspector اصلی برای ویرایش صریح ارائه می‌کند.
-- `Ghomash/GameKit/Stage 10/Validate Tutorial, Dialogue & Localization` اعتبارسنجی همه‌ی Assetها (شامل کلیدهای لازم Localization) را اجرا و در `Assets/GameKit/AI/Stage10_AuthoringValidationReport.json` می‌نویسد.
+- منوی `Ghomash/GDK/Gameplay Systems/Tutorial, Dialogue & Localization` یک EditorWindow با تب‌های Tutorials/Dialogues/Localization، لیست خوانای مراحل/نودها/شاخه‌ها، اعتبارسنجی تجمعی و Inspector اصلی برای ویرایش صریح ارائه می‌کند.
+- `Ghomash/GDK/QA & Validation/Gameplay/Validate Tutorial, Dialogue & Localization` اعتبارسنجی همه‌ی Assetها (شامل کلیدهای لازم Localization) را اجرا و در `Assets/GameKit/AI/Stage10_AuthoringValidationReport.json` می‌نویسد.
 - `Assets/Create/Ghomash/GameKit/Stage 10/Sample Tutorial Graph` و `Sample Branching Dialogue` نمونه‌ی قابل ویرایش می‌سازند. ابزارها هیچ ترجمه یا Asset موجودی را بی‌صدا بازنویسی نمی‌کنند.
 - `TutorialValidator` تکراری‌بودن ID، نوع‌های ناقص، هدف/رویداد/اکشن گم‌شده، شرط optional بدون شرط، شاخه‌های نامعتبر/تکراری/گم‌شده و Cycleها را گزارش می‌کند.
 

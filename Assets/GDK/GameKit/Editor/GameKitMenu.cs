@@ -7,7 +7,7 @@ namespace Ghomash.GameKit.Editor
 {
     public static class GameKitMenu
     {
-        [MenuItem("Ghomash/GameKit/Create Bootstrap in Scene")]
+        [MenuItem("Ghomash/GDK/Game Builder/Create Bootstrap in Scene")]
         public static void CreateBootstrap()
         {
             GameObject root = new GameObject("GameKit");

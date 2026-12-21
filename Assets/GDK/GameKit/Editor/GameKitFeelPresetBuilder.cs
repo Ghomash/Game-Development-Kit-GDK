@@ -10,7 +10,7 @@ namespace Ghomash.GameKit.Editor
     {
         private const string Folder = "Assets/GameKit/Feedback/Feel";
 
-        [MenuItem("Ghomash/GameKit/Feedback/Create Standard Feel Presets")]
+        [MenuItem("Ghomash/GDK/Visual Design/Feedback/Create Standard Feel Presets")]
         public static void CreateStandardPresets()
         {
             EnsureFolder("Assets/GameKit");

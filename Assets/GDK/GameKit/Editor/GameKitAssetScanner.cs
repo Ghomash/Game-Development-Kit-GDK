@@ -38,7 +38,7 @@ namespace Ghomash.GameKit.Editor
         private const string ReportPath = Root + "/AssetScanReport.json";
         private const string ThumbnailRoot = Root + "/Thumbnails";
 
-        [MenuItem("Ghomash/GameKit/AI/Scan All Assets", priority = 20)]
+        [MenuItem("Ghomash/GDK/Assets/Index/Scan All Assets", priority = 20)]
         public static void ScanAllAssets() => ScanAssets("Assets");
 
         public static AssetScanReport ScanAssets(string scope)
@@ -157,7 +157,7 @@ namespace Ghomash.GameKit.Editor
             return report;
         }
 
-        [MenuItem("Ghomash/GameKit/AI/Build Asset Manifest", priority = 21)]
+        [MenuItem("Ghomash/GDK/Assets/Index/Build Asset Manifest", priority = 21)]
         public static void BuildManifest()
         {
             if (!File.Exists(ToAbsolute(ReportPath))) ScanAllAssets();

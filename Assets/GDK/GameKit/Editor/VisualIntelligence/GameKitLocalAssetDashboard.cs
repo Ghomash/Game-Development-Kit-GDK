@@ -31,7 +31,7 @@ namespace Ghomash.GameKit.Editor
         Vector2 scroll,outputScroll; Process command,worker;
         readonly object sync=new object();readonly StringBuilder commandLog=new StringBuilder(),workerLog=new StringBuilder();
         bool parseSearch;string knowledgeMode="",pendingKnowledge="",group="";KnowledgeNode[] knowledgeNodes=Array.Empty<KnowledgeNode>();GraphResult graphResult;
-        [MenuItem("Ghomash/GameKit/AI/Visual Intelligence/Asset Knowledge Dashboard")]
+        [MenuItem("Ghomash/GDK/Assets/Knowledge/Asset Knowledge Dashboard")]
         static void Open()=>GetWindow<GameKitLocalAssetDashboard>("Asset Knowledge");
         void OnEnable(){python=EditorPrefs.GetString("GDK.LocalAssets."+Application.dataPath+".python","python");}
         static bool Active(Process p){try{return p!=null&&!p.HasExited;}catch{return false;}}

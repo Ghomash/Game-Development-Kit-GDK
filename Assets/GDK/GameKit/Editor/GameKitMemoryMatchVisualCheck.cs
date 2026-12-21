@@ -51,7 +51,7 @@ namespace Ghomash.GameKit.Editor
                 EditorApplication.update += Tick;
         }
 
-        [MenuItem("Ghomash/GameKit/Checks/Capture Memory Match Screenshots")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Samples/Capture Memory Match Screenshots")]
         public static void StartCapture()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || !string.IsNullOrEmpty(global::UnityEditor.SessionState.GetString(StateKey, "")))

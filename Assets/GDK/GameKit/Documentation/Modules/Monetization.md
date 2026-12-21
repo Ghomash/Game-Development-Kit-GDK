@@ -14,7 +14,7 @@
 | `Runtime/Monetization/MonetizationDefinitions.cs` | `IapProductDefinition`، `IapStoreService`، `LegacyAdsProviderAdapter`، `AdsFlowService` |
 | `Runtime/Monetization/RewardedAdOffer.cs` | `RewardedAdOffer` (Asset) و `MonetizationFlow` |
 | `Integrations/Adivery/AdiveryAdProvider.cs` | Adapter ایزوله‌ی `AdiveryAdProvider` و Bootstrap صحنه‌ای `AdiveryAdBootstrap` (اسمبلی `Ghomash.GameKit.Integrations.Adivery`) |
-| `Editor/Stage14/Stage14AdAuthoringTools.cs` | Validation در Editor: منوی `Ghomash/GameKit/Stage 14/Validate Ad Provider Configuration` و گزارش `Assets/GameKit/AI/Stage14_AdValidationReport.json` |
+| `Editor/Stage14/Stage14AdAuthoringTools.cs` | Validation در Editor: منوی `Ghomash/GDK/QA & Validation/Gameplay/Validate Ad Provider Configuration` و گزارش `Assets/GameKit/AI/Stage14_AdValidationReport.json` |
 | `Assets/GameKit/Project/Data/Stages8_14/AdConfig_Test.asset` | Config تست با Provider نوع `Mock` و سه Placement |
 | `Assets/GameKit/Project/Data/Stages8_14/AdConfig_Production.asset` | Config تولیدی با Provider نوع `Adivery`؛ **Placeholder** بدون `appId` تا زمان وارد کردن Credential واقعی |
 | `Documentation/29_MONETIZATION_PLATFORM_SETUP.md` | راهنمای Setup پلتفرم، Consent/Privacy و محدودیت‌های Adivery |
@@ -66,7 +66,7 @@
 
 ## Authoring و Validation در Editor
 
-- منوی `Ghomash/GameKit/Stage 14/Validate Ad Provider Configuration` هر دو Config تست و Production را بررسی و گزارش را در `Assets/GameKit/AI/Stage14_AdValidationReport.json` می‌نویسد. Config تست پاک است و Config تولیدی به‌خاطر `missing_app_id` (و `production_not_configured`) علامت می‌خورد.
+- منوی `Ghomash/GDK/QA & Validation/Gameplay/Validate Ad Provider Configuration` هر دو Config تست و Production را بررسی و گزارش را در `Assets/GameKit/AI/Stage14_AdValidationReport.json` می‌نویسد. Config تست پاک است و Config تولیدی به‌خاطر `missing_app_id` (و `production_not_configured`) علامت می‌خورد.
 - هیچ `appId` یا Secret در سورس Hard-Code نشده است؛ `appId` فقط از Asset مربوط به محیط خوانده می‌شود. `AdConfig_Test` با `providerKind=Mock` و `environment=Test` از اجرای Play Mode بدون شبکه امن است و `mock_in_production` مانع استفاده از Mock در Config تولیدی می‌شود.
 - تست‌ها در `Assets/GDK/GameKit/Editor/GameKitStage11To14Checks.cs` (`RunStage14`) قرار دارند و گزارش در `Assets/GameKit/AI/Stage14_MonetizationAdsReport.json` نوشته می‌شود.
 

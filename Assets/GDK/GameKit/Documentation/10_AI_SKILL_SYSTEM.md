@@ -11,9 +11,9 @@
 ## ابزارهای Editor
 
 ```text
-Ghomash/GameKit/AI/Export Project Context
+Ghomash/GDK/AI & Automation/Export Project Context
 Ghomash/GameKit/Validate Quality Gate
-Ghomash/GameKit/Export Quality Gate Report
+Ghomash/GDK/QA & Validation/Project/Export Quality Gate Report
 ```
 
 فایل Context شامل نسخه Package، شناسه پروژه، Asset IDها، Template IDها، Skillهای موجود، خطاها و Warningهای Validation است. این فایل قرارداد ورودی برای AI یا Unity MCP است.

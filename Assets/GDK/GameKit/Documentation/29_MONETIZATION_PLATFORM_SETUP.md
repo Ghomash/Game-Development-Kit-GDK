@@ -15,7 +15,7 @@
 1. Asset `Assets/GameKit/Project/Data/Stages8_14/AdConfig_Test.asset` با `providerKind=Mock`، `environment=Test` و سه Placement (`rewarded_ad`، `interstitial_ad`، `banner_ad`) در پروژه هست و Validator آن را بدون خطا می‌بیند.
 2. در صحنه/سرویس، `AdsFlowService` را با `AdConfig_Test` مقداردهی کنید (`Configure` یا فیلد Serialized)؛ Provider `Mock` به‌صورت خودکار ساخته می‌شود و برای اجرای Checkهای Edit Mode و تست‌های جریان تبلیغ نیازی به شبکه یا SDK واقعی نیست.
 3. برای تست دستی، از `MockAdProvider` با گزینه‌های `AutoComplete`، `DuplicateNextCallback`، `DefaultRewardedOutcome`، `InitSucceeds`، `HoldInitCallback`/`CompleteHeldInitialization` و `EmitPendingRewarded`/`EmitPendingInterstitial` استفاده کنید (یا در Play Mode با Mock Config کار کنید).
-4. منوی `Ghomash/GameKit/Stage 14/Validate Ad Provider Configuration` را اجرا کنید؛ انتظار: Config تست `issueCount=0`، Config تولیدی دارای حداقل یک خطا تا زمان وارد کردن `appId` واقعی و `productionReady=false`.
+4. منوی `Ghomash/GDK/QA & Validation/Gameplay/Validate Ad Provider Configuration` را اجرا کنید؛ انتظار: Config تست `issueCount=0`، Config تولیدی دارای حداقل یک خطا تا زمان وارد کردن `appId` واقعی و `productionReady=false`.
 
 ## ۲. تفکیک Test و Production و مدیریت Secret
 
@@ -42,7 +42,7 @@
 3. **AndroidManifest**: Activity/Provider/Permission/Query موردنیاز SDK را طبق مستندات رسمی در Manifest پروژه اضافه کنید. در حال حاضر Manifest/تنظیمات Adivery در پروژه وجود ندارد.
 4. **تنظیمات Build و ProGuard/R8**: `minSdk`/`compileSdk`/`targetSdk` و قواعد Keep/ProGuard پیشنهادی رسمی را بررسی و اعمال کنید.
 5. **Config و Bootstrap صحنه**: در Boot Scene یک GameObject با `AdiveryAdBootstrap` (در `Integrations/Adivery/AdiveryAdProvider.cs`) قرار دهید و فیلد `config` آن را به Asset محیط Production (نه Test) وصل کنید. `AdiveryAdBootstrap` در `Awake` نمونه‌ی `AdiveryAdProvider` را در `PlatformServices.AdProvider` نصب و `AdsFlowService.Configure(config)` را صدا می‌زند. مطمئن شوید صحنه‌ی Demo/Test همچنان `Mock` می‌ماند.
-6. **App ID و Placement ID واقعی**: `AdConfig_Production.asset` را با `appId` معتبر Android و Placementهای واقعی شبکه پر کنید (بدون Commit کردن Secret؛ `appId` در Asset محلی/CI). سپس `Ghomash/GameKit/Stage 14/Validate Ad Provider Configuration` باید `productionReady=true` بدهد.
+6. **App ID و Placement ID واقعی**: `AdConfig_Production.asset` را با `appId` معتبر Android و Placementهای واقعی شبکه پر کنید (بدون Commit کردن Secret؛ `appId` در Asset محلی/CI). سپس `Ghomash/GDK/QA & Validation/Gameplay/Validate Ad Provider Configuration` باید `productionReady=true` بدهد.
 7. **تست واقعی روی دستگاه/Emulator Android**:
    - Initialize موفق/ناموفق/Timeout و رفتار روی پلتفرم غیر Android (`Unavailable`).
    - بارگذاری واقعی `PrepareRewardedAd`/`PrepareInterstitialAd` و بررسی `IsLoaded` پیش از `Show`.
@@ -60,6 +60,6 @@
 ## ۶. Verify و گزارش‌ها
 
 - تست‌های Edit Mode: `GameKitStage11To14Checks.RunStage14()` در `Assets/GDK/GameKit/Editor/GameKitStage11To14Checks.cs` (گزارش `Assets/GameKit/AI/Stage14_MonetizationAdsReport.json`).
-- Validation در Editor: `Ghomash/GameKit/Stage 14/Validate Ad Provider Configuration` → `Assets/GameKit/AI/Stage14_AdValidationReport.json`.
-- Diagnostics مرتبط Stage 13: `Ghomash/GameKit/Stage 13/Analytics & Remote Config Diagnostics` → Export در `Assets/GameKit/AI/Stage13_DiagnosticsExport.json` (برای بررسی وضعیت Provider/Consent؛ جزئیات در `Modules/Analytics.md`).
+- Validation در Editor: `Ghomash/GDK/QA & Validation/Gameplay/Validate Ad Provider Configuration` → `Assets/GameKit/AI/Stage14_AdValidationReport.json`.
+- Diagnostics مرتبط Stage 13: `Ghomash/GDK/Gameplay Systems/Analytics & Remote Config Diagnostics` → Export در `Assets/GameKit/AI/Stage13_DiagnosticsExport.json` (برای بررسی وضعیت Provider/Consent؛ جزئیات در `Modules/Analytics.md`).
 - گزارش‌های فوق فقط شواهد Edit Mode با Provider `Mock` هستند و جای تست دستگاه/android build را نمی‌گیرند.

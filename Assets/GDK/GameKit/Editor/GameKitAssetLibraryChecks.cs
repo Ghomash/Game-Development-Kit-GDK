@@ -24,7 +24,7 @@ namespace Ghomash.GameKit.Editor
             public string[] results;
         }
 
-        [MenuItem("Ghomash/GameKit/Checks/Run Asset Library Checks")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Assets/Run Asset Library Checks")]
         public static void RunMenu()
         {
             Report report = Run();

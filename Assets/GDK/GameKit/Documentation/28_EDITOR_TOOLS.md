@@ -4,10 +4,10 @@
 
 | منو | کار |
 | --- | --- |
-| `Ghomash/GameKit/Checks/Stage 15 - Asset Intelligence` | اجرای چک‌های هوش Asset نسخه ۲ |
-| `Ghomash/GameKit/Checks/Stage 16 - Game Builder` | اجرای چک‌های سازنده‌ی بازی |
-| `Ghomash/GameKit/Checks/Stage 17 - Release Readiness` | اجرای چک‌های آمادگی انتشار |
-| `Ghomash/GameKit/Stage 16/Open Game Builder Dashboard` | باز کردن داشبورد سازنده‌ی بازی |
+| `Ghomash/GDK/QA & Validation/Assets/Run Asset Intelligence Checks` | اجرای چک‌های هوش Asset نسخه ۲ |
+| `Ghomash/GDK/QA & Validation/Project/Run Game Builder Checks` | اجرای چک‌های سازنده‌ی بازی |
+| `Ghomash/GDK/QA & Validation/Release/Run Release Readiness Checks` | اجرای چک‌های آمادگی انتشار |
+| `Ghomash/GDK/Game Builder/Open Game Builder Dashboard` | باز کردن داشبورد سازنده‌ی بازی |
 
 ## پنجره‌ها و ابزارهای قبلی
 

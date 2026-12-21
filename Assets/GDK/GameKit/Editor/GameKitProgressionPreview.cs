@@ -91,7 +91,7 @@ namespace Ghomash.GameKit.Editor
             return text.ToString();
         }
 
-        [MenuItem("Ghomash/GameKit/Progression/Validate Mission Catalog")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Gameplay/Validate Mission Catalog")]
         public static void ValidateCatalogMenu()
         {
             MissionCatalog catalog = AssetDatabase.LoadAssetAtPath<MissionCatalog>(CatalogPath);
@@ -106,7 +106,7 @@ namespace Ghomash.GameKit.Editor
             GameKitProgressionPreviewWindow.ShowWindow();
         }
 
-        [MenuItem("Ghomash/GameKit/Progression/Preview Objectives & Rewards")]
+        [MenuItem("Ghomash/GDK/Gameplay Systems/Progression/Preview Objectives & Rewards")]
         public static void PreviewMenu()
         {
             GameKitProgressionPreviewWindow.ShowWindow();

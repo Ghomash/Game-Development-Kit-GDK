@@ -13,7 +13,7 @@ namespace Ghomash.GameKit.Editor
     {
         public const string ReportPath = "Assets/GameKit/AI/Stage15_AssetIntelligenceReport.json";
 
-        [MenuItem("Ghomash/GameKit/Checks/Stage 15 - Asset Intelligence")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Assets/Run Asset Intelligence Checks")]
         public static void RunMenu()
         {
             StageReportData report = RunAll();

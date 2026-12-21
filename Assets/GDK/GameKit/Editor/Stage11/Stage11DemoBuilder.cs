@@ -23,7 +23,7 @@ namespace Ghomash.GameKit.Editor
         public const string ScreenRegistryPath = "Assets/GameKit/Project/Data/Stages8_14/UIScreenRegistry.asset";
         public const string SceneRegistryPath = "Assets/GameKit/Project/Data/Stages8_14/SceneRegistry.asset";
 
-        [MenuItem("Ghomash/GameKit/Stage 11/Build UI Flow Demo Scene")]
+        [MenuItem("Ghomash/GDK/Samples & Demos/Build UI Flow Demo Scene")]
         public static void BuildDemoScene()
         {
             UIScreenRegistry screenRegistry = AssetDatabase.LoadAssetAtPath<UIScreenRegistry>(ScreenRegistryPath);

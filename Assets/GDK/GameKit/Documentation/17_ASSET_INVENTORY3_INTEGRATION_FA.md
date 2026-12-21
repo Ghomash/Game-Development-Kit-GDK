@@ -59,7 +59,7 @@ private DragAndDropVisualMode OnProjectWindowDrop(int dragInstanceId, string pat
 
 ## نحوه استفاده پیشنهادی
 
-1. ابتدا `Ghomash/GameKit/AI/Scan All Assets` را اجرا کنید.
+1. ابتدا `Ghomash/GDK/Assets/Index/Scan All Assets` را اجرا کنید.
 2. سپس در صورت نیاز، پکیج Asset Inventory 3 را در یک Branch جداگانه Import کنید.
 3. خطاهای Compile را به Callbackهای Drag and Drop و APIهای تغییرکرده محدود کنید.
 4. Preview Cache و Dependency Analysis را با Asset Scanner GDK مقایسه کنید.

@@ -18,7 +18,7 @@
 
 ## Functional UI templates
 
-Use `Ghomash/GameKit/UI/Create Functional UI Templates` from the Unity Editor. The command creates four prefabs under `Assets/GameKit/UI/Templates`.
+Use `Ghomash/GDK/Templates/UI/Create Functional UI Templates` from the Unity Editor. The command creates four prefabs under `Assets/GameKit/UI/Templates`.
 
 - `CurrencyHudTemplate` listens to `CurrencySystem.Changed` and updates balances immediately.
 - `InventoryScreenTemplate` builds item cards, shows stack counts and displays item details on selection.

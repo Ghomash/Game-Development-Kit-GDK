@@ -11,7 +11,7 @@
 
 ## ساخت Catalog
 
-از منوی `Ghomash/GameKit/AI/Build Asset Catalog` استفاده کن. Builder مسیرهای `Assets` را اسکن می‌کند و برای Prefab، Material، Shader، Texture، Audio، Scene، Font و ScriptableObject رکورد تولید می‌کند.
+از منوی `Ghomash/GDK/Assets/Index/Build Asset Catalog` استفاده کن. Builder مسیرهای `Assets` را اسکن می‌کند و برای Prefab، Material، Shader، Texture، Audio، Scene، Font و ScriptableObject رکورد تولید می‌کند.
 
 برای هر رکورد موارد زیر ثبت می‌شود.
 
@@ -40,10 +40,10 @@ List<AssetMetadata> results = catalogs.SearchAssets("combat explosion", 10);
 از این توضیحات و لیبل‌ها در پنجره‌ی `Asset Library`، رتبه‌بندی جست‌وجوی `AI Gateway` و پیشنهاددهنده‌ی نقش‌ها (`Suggest For Role`) استفاده می‌شود.
 
 - پنجره‌ی Asset Library: انتخاب Asset، دیدن Preview و ویرایش دستی Labels و Description.
-- منوی `Ghomash/GameKit/AI/Graphics/Seed Missing Graphics Reviews`: ثبت توضیح و لیبل‌های مجموعه‌ی گرافیک‌های GDK (رابط کاربری مشترک، رونی‌ها، جواهرهای فروشگاه، کارت‌ها و افکت‌های Epic Toon FX).
-- منوی `Ghomash/GameKit/AI/Graphics/Refresh Curated Graphics Reviews`: به‌روزرسانی همان مجموعه بدون دست‌زدن به سایر یادداشت‌های دستی.
-- منوی `Ghomash/GameKit/AI/Graphics/Export Graphics Catalog`: ساخت `Assets/GameKit/AI/GraphicsCatalog.md`.
-- منوی `Ghomash/GameKit/AI/Graphics/Verify Graphics Reviews`: بررسی زنده‌بودن همه‌ی بازبینی‌ها و آزمون جست‌وجوی Gateway با لیبل‌ها؛ خروجی در `Assets/GameKit/AI/GraphicsReviewsReport.md`.
+- منوی `Ghomash/GDK/Visual Design/Graphics Reviews/Seed Missing Reviews`: ثبت توضیح و لیبل‌های مجموعه‌ی گرافیک‌های GDK (رابط کاربری مشترک، رونی‌ها، جواهرهای فروشگاه، کارت‌ها و افکت‌های Epic Toon FX).
+- منوی `Ghomash/GDK/Visual Design/Graphics Reviews/Refresh Curated Reviews`: به‌روزرسانی همان مجموعه بدون دست‌زدن به سایر یادداشت‌های دستی.
+- منوی `Ghomash/GDK/Visual Design/Graphics Reviews/Export Graphics Catalog`: ساخت `Assets/GameKit/AI/GraphicsCatalog.md`.
+- منوی `Ghomash/GDK/QA & Validation/Assets/Verify Graphics Reviews`: بررسی زنده‌بودن همه‌ی بازبینی‌ها و آزمون جست‌وجوی Gateway با لیبل‌ها؛ خروجی در `Assets/GameKit/AI/GraphicsReviewsReport.md`.
 
 ## محدودیت فعلی
 

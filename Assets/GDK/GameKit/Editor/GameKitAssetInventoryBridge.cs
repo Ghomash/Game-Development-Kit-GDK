@@ -30,7 +30,7 @@ namespace Ghomash.GameKit.Editor
         public static string DescribeDragEntity(int instanceId) { return "InstanceID:" + instanceId; }
 #endif
 
-        [MenuItem("Ghomash/GameKit/AI/Asset Inventory 3/Check Compatibility")]
+        [MenuItem("Ghomash/GDK/Assets/Integrations/Check Asset Inventory 3 Compatibility")]
         public static void CheckCompatibility()
         {
             Debug.Log("[GameKit][AssetInventory3] Package " + PackageVersion + " is retained as an optional Editor integration. Stable asset identity uses GUID. Unity 6 callback mode uses EntityId: " + UsesEntityIdCallbacks);

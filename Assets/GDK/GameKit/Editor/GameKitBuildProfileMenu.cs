@@ -8,7 +8,7 @@ namespace Ghomash.GameKit.Editor
 {
     public static class GameKitBuildProfileMenu
     {
-        [MenuItem("Ghomash/GameKit/Create Build Profile")]
+        [MenuItem("Ghomash/GDK/Build & Release/Create Build Profile")]
         public static void CreateProfile()
         {
             const string folder = "Assets/GameKit/Project/Data";
@@ -24,7 +24,7 @@ namespace Ghomash.GameKit.Editor
             Selection.activeObject = profile;
         }
 
-        [MenuItem("Ghomash/GameKit/Apply Selected Build Profile")]
+        [MenuItem("Ghomash/GDK/Build & Release/Apply Selected Build Profile")]
         public static void ApplySelectedProfile()
         {
             BuildProfileDefinition profile = Selection.activeObject as BuildProfileDefinition;
@@ -33,7 +33,7 @@ namespace Ghomash.GameKit.Editor
             EditorUtility.DisplayDialog("GameKit", "Build profile applied.", "OK");
         }
 
-        [MenuItem("Ghomash/GameKit/Build Selected Profile")]
+        [MenuItem("Ghomash/GDK/Build & Release/Build Selected Profile")]
         public static void BuildSelectedProfile()
         {
             BuildProfileDefinition profile = Selection.activeObject as BuildProfileDefinition;

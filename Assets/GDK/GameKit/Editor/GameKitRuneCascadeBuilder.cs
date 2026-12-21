@@ -75,7 +75,7 @@ namespace Ghomash.GameKit.Editor
             return sprites.ToArray();
         }
 
-        [MenuItem("Ghomash/GameKit/Mini Game/Build Rune Cascade")]
+        [MenuItem("Ghomash/GDK/Samples & Demos/Mini Games/Build Rune Cascade")]
         public static void Build()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)

@@ -14,7 +14,7 @@ namespace Ghomash.GameKit.Editor
         private const string Audio = Root + "/Audio/Cues";
         private const string Feedback = Root + "/Feedback/Cues";
 
-        [MenuItem("Ghomash/GameKit/Create Project Template")]
+        [MenuItem("Ghomash/GDK/Game Builder/Create Project Template")]
         public static void CreateProjectTemplate()
         {
             EnsureFolders();

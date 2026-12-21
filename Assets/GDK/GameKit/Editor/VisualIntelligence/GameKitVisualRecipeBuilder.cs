@@ -40,7 +40,7 @@ namespace Ghomash.GameKit.Editor
         }
         [Serializable] public sealed class RecipeFile { public int schema_version; public Recipe[] items; }
         [Serializable] public sealed class Receipt { public string recipeId,status,output,unityVersion,pipeline,message;public string[] assets; }
-        [MenuItem("Ghomash/GameKit/AI/Visual Intelligence/Recipe Builder")]
+        [MenuItem("Ghomash/GDK/Visual Design/Visual Recipe Builder")]
         static void Open(){GetWindow<GameKitVisualRecipeBuilder>("Visual Recipes");}
         void OnGUI()
         {

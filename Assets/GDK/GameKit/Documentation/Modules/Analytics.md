@@ -72,7 +72,7 @@ string redacted = analytics.ExportRedacted();           // فقط نام روی�
 
 ## Diagnostics / Dashboard
 
-- منوی Editor: `Ghomash/GameKit/Stage 13/Analytics & Remote Config Diagnostics` پنجره‌ی `Stage13AnalyticsDiagnosticsWindow` را باز می‌کند (Refresh دستی و Export).
+- منوی Editor: `Ghomash/GDK/Gameplay Systems/Analytics & Remote Config Diagnostics` پنجره‌ی `Stage13AnalyticsDiagnosticsWindow` را باز می‌کند (Refresh دستی و Export).
 - پنجره وضعیت Provider Analytics و Remote Config، Consentهای سه‌گانه، تعداد صف/رویدادهای محلی/ارسال/خطا/سرریز/مسدودشده با Consent/تکراری‌ها را نمایش می‌دهد؛ فقط نام، زمان و `attempts` رویدادهای صف را نشان می‌دهد و Payload را نمایش نمی‌دهد.
 - بخش Remote Config شامل Provider، زمان آخرین Fetch، وضعیت Fetch، خطاهای Validation، و برای هر کلید مقدار فعال، Source (`Default`/`LocalOverride`/`Cache`/`Remote` در Snapshot؛ در عمل Snapshot از `Default`/`LocalOverride`/`Remote` استفاده می‌کند)، Expired و مقدار Pending است. بخش LiveOps آخرین زمان UTC، هشدار Clock Rollback و رویدادهای فعال، و بخش Feature Flags پرچم‌های فعال/غیرفعال را نشان می‌دهد.
 - `Export Redacted Diagnostics` گزارش `Stage13DiagnosticsReport` را در `Assets/GameKit/AI/Stage13_DiagnosticsExport.json` می‌نویسد: Payloadهای Analytics حذف می‌شوند (فقط نام رویداد/زمان/تلاش)، کلیدهای حساس Remote Config با `[redacted]` جایگزین می‌شوند و خطاهای حاوی مقدار خام Config با Redaction نوشته می‌شوند. این گزارش هیچ Secret یا Payload حساسی ندارد.

@@ -76,7 +76,7 @@ namespace Ghomash.GameKit.Editor
                 EditorApplication.update += Tick;
         }
 
-        [MenuItem("Ghomash/GameKit/Checks/Run Rune Cascade Checks")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Samples/Run Rune Cascade Checks")]
         public static void StartChecks()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || !string.IsNullOrEmpty(global::UnityEditor.SessionState.GetString(StateKey, "")))

@@ -8,7 +8,7 @@
 
 با اجرای منوی زیر فایل زیر ساخته یا به‌روزرسانی می‌شود.
 
-`Ghomash/GameKit/AI/Export Template Manifest`
+`Ghomash/GDK/AI & Automation/Export Template Manifest`
 
 خروجی در مسیر زیر قرار می‌گیرد.
 

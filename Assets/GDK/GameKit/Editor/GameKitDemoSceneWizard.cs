@@ -19,7 +19,7 @@ namespace Ghomash.GameKit.Editor
         private const string PrefabPath = "Assets/GameKit/Prefabs/GameKitRoot.prefab";
         private const string ShopPath = "Assets/GameKit/Project/Data/DemoShop.asset";
 
-        [MenuItem("Ghomash/GameKit/Create Demo Scene")]
+        [MenuItem("Ghomash/GDK/Samples & Demos/Create Demo Scene")]
         public static void CreateDemoScene()
         {
             GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);

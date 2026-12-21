@@ -59,7 +59,7 @@ namespace Ghomash.GameKit.Editor
                 EditorApplication.update += Tick;
         }
 
-        [MenuItem("Ghomash/GameKit/Checks/Run Template Scene Play Checks")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Templates/Run Template Scene Play Checks")]
         public static void StartChecks()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || !string.IsNullOrEmpty(global::UnityEditor.SessionState.GetString(StateKey, "")))

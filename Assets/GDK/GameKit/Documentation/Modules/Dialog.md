@@ -29,7 +29,7 @@
 
 ## Editor Authoring و Validation
 
-- تب Dialogues در پنجره‌ی `Ghomash/GameKit/Stage 10/Tutorial, Dialogue & Localization Authoring` گراف خوانا (Nodeها، Choiceها، شرط/دستور/مقصد) را نمایش می‌دهد و ویرایش را به Inspector استاندارد می‌سپارد.
+- تب Dialogues در پنجره‌ی `Ghomash/GDK/Gameplay Systems/Tutorial, Dialogue & Localization` گراف خوانا (Nodeها، Choiceها، شرط/دستور/مقصد) را نمایش می‌دهد و ویرایش را به Inspector استاندارد می‌سپارد.
 - دکمه/منوی `Validate All` علاوه بر Validator دیالوگ، وجود کلیدهای Localization مربوط به متن Node/Choice را در جدول‌ها بررسی می‌کند.
 - `Assets/Create/Ghomash/GameKit/Stage 10/Sample Branching Dialogue` نمونه‌ی شاخه‌دار قابل ویرایش می‌سازد. Asset موجود بازنویسی نمی‌شود.
 

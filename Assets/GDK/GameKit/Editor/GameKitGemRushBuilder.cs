@@ -48,7 +48,7 @@ namespace Ghomash.GameKit.Editor
             return gems.ToArray();
         }
 
-        [MenuItem("Ghomash/GameKit/Mini Game/Build Gem Rush")]
+        [MenuItem("Ghomash/GDK/Samples & Demos/Mini Games/Build Gem Rush")]
         private static void Build()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)

@@ -35,7 +35,7 @@ namespace Ghomash.GameKit.Editor
             EditorApplication.playModeStateChanged+=OnPlayState;
             EditorApplication.update+=Poll;
         }
-        [MenuItem("Ghomash/GameKit/AI/Visual Intelligence/Quality Capture")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Visual/Quality Capture")]
         static void Open(){GetWindow<GameKitVisualQualityCapture>("Visual Quality");}
         void OnGUI()
         {
