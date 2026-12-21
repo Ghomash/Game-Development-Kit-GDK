@@ -27,7 +27,7 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
         bool Fresh => ScopeMatches && observedRevision == GdkLocalAssetImportNotice.Revision &&
             !string.IsNullOrEmpty(state.lastScanUtc);
         bool IsActive(DiscoveryRecord r) => Fresh && r.active && DiscoveryScopePolicy.Allows(Scope, r.path);
-        readonly GUIContent[] tabs = { new GUIContent("Scope"), new GUIContent("Explorer"), new GUIContent("Previews"), new GUIContent("Selection / Issues"), new GUIContent("AI Analysis"), new GUIContent("Human Review"), new GUIContent("Retrieval") };
+        readonly GUIContent[] tabs = { new GUIContent("Scope"), new GUIContent("Explorer"), new GUIContent("Previews"), new GUIContent("Selection / Issues"), new GUIContent("AI Analysis"), new GUIContent("Human Review"), new GUIContent("Retrieval"), new GUIContent("Agent Gateway") };
 
         [MenuItem("Ghomash/GDK/Assets/Knowledge/Asset Intelligence Studio")]
         static void Open()
@@ -74,7 +74,7 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
         }
         void Tick()
         {
-            if (scanner == null) { TickPreviews(); TickAi(); TickRetrieval(); return; }
+            if (scanner == null) { TickPreviews(); TickAi(); TickRetrieval(); TickAgentGateway(); return; }
             try {
                 double deadline = EditorApplication.timeSinceStartup + 0.015;
                 do {
@@ -96,7 +96,7 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
         {
             if (state == null) return;
             EditorGUILayout.LabelField("GDK · Asset Intelligence", EditorStyles.boldLabel);
-            EditorGUILayout.LabelField("Release 5  /  Discovery, Previews, Local AI, Review & Retrieval", EditorStyles.miniLabel);
+            EditorGUILayout.LabelField("Release 6  /  Discovery, Previews, Local AI, Review, Retrieval & Agent Gateway", EditorStyles.miniLabel);
             if (loadFailed)
             {
                 EditorGUILayout.HelpBox(message + "\nClose the window and recover the original catalog or its .bak file before continuing.", MessageType.Error);
@@ -129,7 +129,8 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
                 else if (tab == 3) SelectionGUI();
                 else if (tab == 4) AiAnalysisGUI();
                 else if (tab == 5) HumanReviewGUI();
-                else RetrievalGUI();
+                else if (tab == 6) RetrievalGUI();
+                else AgentGatewayGUI();
             }
         }
 

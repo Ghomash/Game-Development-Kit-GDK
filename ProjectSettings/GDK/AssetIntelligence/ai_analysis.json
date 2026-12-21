@@ -1,0 +1,763 @@
+{
+    "schemaVersion": 1,
+    "records": [
+        {
+            "analysisId": "fd3ecbc5337a448a8651573c409ddd83",
+            "objectKey": "3191730e352f0497aa312254cbdd9df8:21300000",
+            "assetPath": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Particle/Texture/fx_circle_line_blue.png",
+            "assetName": "fx_circle_line_blue",
+            "categoryFromUnity": "Sprite",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-21T23:07:51.7126080Z",
+            "sourceDependencyHash": "fd024f1a3f514bcd5cb69da5ab3e1b5b",
+            "previewFingerprint": "8daee08ec44dbda7f61720c4443bed7b637d7fc3a28d281ac25b268de791a2ce",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A bright cyan circular ring with a white outline, centered on a black background.\",\n  \"category\": \"UI Element\",\n  \"subcategory\": \"Button\",\n  \"tags\": [\n    \"circle\",\n    \"ring\",\n    \"ui button\",\n    \"blue\",\n    \"cyan\",\n    \"outline\"\n  ],\n  \"labels\": [\n    \"circle\",\n    \"ring\",\n    \"ui button\"\n  ],\n  \"graphicStyle\": \"flat\",\n  \"potentialUsage\": [\n    \"UI button\",\n    \"loading indicator\",\n    \"progress ring\",\n    \"menu selection highlight\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"cyan\",\n      \"white\"\n    ],\n    \"visualComplexity\": \"low\",\n    \"shapeLanguage\": \"circular\",\n    \"composition\": \"centered ring on black background\",\n    \"motionDescription\": \"static\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.95,\n    \"style\": 0.95,\n    \"subject\": 0.95,\n    \"usage\": 0.85\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "d9e3c0937337e0ff5f3ef7669ac6a52b00771d8e16b538f92d2dd7fa3da071a9",
+            "result": {
+                "caption": "A bright cyan circular ring with a white outline, centered on a black background.",
+                "category": "UI Element",
+                "subcategory": "Button",
+                "tags": [
+                    "circle",
+                    "ring",
+                    "ui button",
+                    "blue",
+                    "cyan",
+                    "outline"
+                ],
+                "labels": [
+                    "circle",
+                    "ring",
+                    "ui button"
+                ],
+                "graphicStyle": "flat",
+                "potentialUsage": [
+                    "UI button",
+                    "loading indicator",
+                    "progress ring",
+                    "menu selection highlight"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "cyan",
+                        "white"
+                    ],
+                    "visualComplexity": "low",
+                    "shapeLanguage": "circular",
+                    "composition": "centered ring on black background",
+                    "motionDescription": "static"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.949999988079071,
+                    "style": 0.949999988079071,
+                    "subject": 0.949999988079071,
+                    "usage": 0.8500000238418579
+                }
+            },
+            "previewFiles": [
+                "generation-61d58030cec04cfba6a71b9015924f39/frame_000.png"
+            ]
+        },
+        {
+            "analysisId": "2900ea8d2040466fa4a516c95efcec79",
+            "objectKey": "67305741c643f45a69932e6470cb7b5c:21300000",
+            "assetPath": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Particle/Texture/fx_glow.png",
+            "assetName": "fx_glow",
+            "categoryFromUnity": "Sprite",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-21T23:08:01.7027412Z",
+            "sourceDependencyHash": "fdc05f312b8d5f95511d3e2dbbb96bdd",
+            "previewFingerprint": "61fef49940b5db451e7ed0f7aca6fa73b6ee45e83598e7a1ee139f9043c6d170",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A white circular sprite with a transparent background, likely representing a glow effect.\",\n  \"category\": \"effect\",\n  \"subcategory\": \"glow\",\n  \"tags\": [\n    \"glow\",\n    \"effect\",\n    \"particle\"\n  ],\n  \"labels\": [\n    \"circle\",\n    \"sprite\"\n  ],\n  \"graphicStyle\": \"solid white circle on transparent background\",\n  \"potentialUsage\": [\n    \"as a glow effect for UI elements\",\n    \"as a particle effect emitter\",\n    \"as a visual indicator in a game interface\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"white\"\n    ],\n    \"visualComplexity\": \"low\",\n    \"shapeLanguage\": \"circle\",\n    \"composition\": \"single solid shape\",\n    \"motionDescription\": \"static\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.95,\n    \"style\": 0.98,\n    \"subject\": 0.95,\n    \"usage\": 0.85\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "2a9dd8a193fee901e40ad3052e8f3106c71d33f360bb927507c5654794d9478d",
+            "result": {
+                "caption": "A white circular sprite with a transparent background, likely representing a glow effect.",
+                "category": "effect",
+                "subcategory": "glow",
+                "tags": [
+                    "glow",
+                    "effect",
+                    "particle"
+                ],
+                "labels": [
+                    "circle",
+                    "sprite"
+                ],
+                "graphicStyle": "solid white circle on transparent background",
+                "potentialUsage": [
+                    "as a glow effect for UI elements",
+                    "as a particle effect emitter",
+                    "as a visual indicator in a game interface"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "white"
+                    ],
+                    "visualComplexity": "low",
+                    "shapeLanguage": "circle",
+                    "composition": "single solid shape",
+                    "motionDescription": "static"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.949999988079071,
+                    "style": 0.9800000190734863,
+                    "subject": 0.949999988079071,
+                    "usage": 0.8500000238418579
+                }
+            },
+            "previewFiles": [
+                "generation-52add8ffe5b647e88e7b1b69cb632cd3/frame_000.png"
+            ]
+        },
+        {
+            "analysisId": "1c5f9626d0d94064bca02f10075757e2",
+            "objectKey": "5c8f1d6936b5344509ed8a53218cf670:21300000",
+            "assetPath": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Particle/Texture/fx_rotate_line_small.png",
+            "assetName": "fx_rotate_line_small",
+            "categoryFromUnity": "Sprite",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-21T23:08:11.7577413Z",
+            "sourceDependencyHash": "33bbcfc2cc1401e092ded1edfafbd154",
+            "previewFingerprint": "680372fcc181200d83716d7319dc7a6d1f1c01b6d1227554f5d25249b28fed38",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A white circular shape with black angular cutouts, appearing as a stylized rotating line effect.\",\n  \"category\": \"particle\",\n  \"subcategory\": \"effect\",\n  \"tags\": [\n    \"rotate\",\n    \"line\",\n    \"small\",\n    \"particle\"\n  ],\n  \"labels\": [\n    \"sprite\",\n    \"particle effect\"\n  ],\n  \"graphicStyle\": \"stylized\",\n  \"potentialUsage\": [\n    \"rotating line indicator\",\n    \"particle trail effect\",\n    \"UI loading animation\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"white\",\n      \"black\"\n    ],\n    \"visualComplexity\": \"low\",\n    \"shapeLanguage\": \"geometric\",\n    \"composition\": \"central white form with angular black cutouts\",\n    \"motionDescription\": \"rotating line effect\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.95,\n    \"style\": 0.9,\n    \"subject\": 0.85,\n    \"usage\": 0.8\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "179c89a3d1822d797a392a3d3c643b78a558c8db5ac5fc33c806e6a4b55bfdca",
+            "result": {
+                "caption": "A white circular shape with black angular cutouts, appearing as a stylized rotating line effect.",
+                "category": "particle",
+                "subcategory": "effect",
+                "tags": [
+                    "rotate",
+                    "line",
+                    "small",
+                    "particle"
+                ],
+                "labels": [
+                    "sprite",
+                    "particle effect"
+                ],
+                "graphicStyle": "stylized",
+                "potentialUsage": [
+                    "rotating line indicator",
+                    "particle trail effect",
+                    "UI loading animation"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "white",
+                        "black"
+                    ],
+                    "visualComplexity": "low",
+                    "shapeLanguage": "geometric",
+                    "composition": "central white form with angular black cutouts",
+                    "motionDescription": "rotating line effect"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.949999988079071,
+                    "style": 0.8999999761581421,
+                    "subject": 0.8500000238418579,
+                    "usage": 0.800000011920929
+                }
+            },
+            "previewFiles": [
+                "generation-b62d5ac3801e4135a30f1b93a6bc5fe7/frame_000.png"
+            ]
+        },
+        {
+            "analysisId": "3baf9f077cab462d96d405831c113efe",
+            "objectKey": "676c6af8ea4934e71841025db9817c7f:21300000",
+            "assetPath": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Particle/Texture/fx_special_particle_green.png",
+            "assetName": "fx_special_particle_green",
+            "categoryFromUnity": "Sprite",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-21T23:08:22.1253925Z",
+            "sourceDependencyHash": "0a242664f4ac7c4a1829164ae87dec55",
+            "previewFingerprint": "685281d098284167e378246b85938a96d3d956e9f6e731bf9437493bddd82b3e",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A bright green star-shaped particle effect centered on a solid green background.\",\n  \"category\": \"particle\",\n  \"subcategory\": \"effect\",\n  \"tags\": [\n    \"green\",\n    \"star\",\n    \"sparkle\",\n    \"particle\",\n    \"effect\"\n  ],\n  \"labels\": [\n    \"particle effect\",\n    \"green star\",\n    \"sparkle\"\n  ],\n  \"graphicStyle\": \"flat\",\n  \"potentialUsage\": [\n    \"ui feedback\",\n    \"power-up indicator\",\n    \"special ability visual\",\n    \"achievement notification\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"green\"\n    ],\n    \"visualComplexity\": \"low\",\n    \"shapeLanguage\": \"star\",\n    \"composition\": \"centered\",\n    \"motionDescription\": \"static\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.85\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "41602057e15e41907b292ac04daf7654cad89cb4fcdc473d41b0307757288635",
+            "result": {
+                "caption": "A bright green star-shaped particle effect centered on a solid green background.",
+                "category": "particle",
+                "subcategory": "effect",
+                "tags": [
+                    "green",
+                    "star",
+                    "sparkle",
+                    "particle",
+                    "effect"
+                ],
+                "labels": [
+                    "particle effect",
+                    "green star",
+                    "sparkle"
+                ],
+                "graphicStyle": "flat",
+                "potentialUsage": [
+                    "ui feedback",
+                    "power-up indicator",
+                    "special ability visual",
+                    "achievement notification"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "green"
+                    ],
+                    "visualComplexity": "low",
+                    "shapeLanguage": "star",
+                    "composition": "centered",
+                    "motionDescription": "static"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.8500000238418579
+                }
+            },
+            "previewFiles": [
+                "generation-2891d9ea0ca24737a5976b06c461810e/frame_000.png"
+            ]
+        },
+        {
+            "analysisId": "c58d1cf5c6e142f09a31136462397c63",
+            "objectKey": "8233dff429464498185129b2457a136a:21300000",
+            "assetPath": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Particle/Texture/fx_special_particle_white.png",
+            "assetName": "fx_special_particle_white",
+            "categoryFromUnity": "Sprite",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-21T23:08:32.1225118Z",
+            "sourceDependencyHash": "56b0640bde2aca32ba2451d1f11bb095",
+            "previewFingerprint": "e45cc39ef557ca0db2034ce3e451a0c595945507766ff515a2b86b9a35778b61",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A white, irregularly shaped polygonal sprite with a black outline.\",\n  \"category\": \"particle\",\n  \"subcategory\": \"special\",\n  \"tags\": [\n    \"white\",\n    \"particle\",\n    \"special\"\n  ],\n  \"labels\": [\n    \"sprite\",\n    \"particle effect\"\n  ],\n  \"graphicStyle\": \"outline\",\n  \"potentialUsage\": [\n    \"special particle effect\",\n    \"ui particle effect\",\n    \"particle trail\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"white\",\n      \"black\"\n    ],\n    \"visualComplexity\": \"low\",\n    \"shapeLanguage\": \"polygonal\",\n    \"composition\": \"solid white shape with black border\",\n    \"motionDescription\": \"static\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.95,\n    \"style\": 0.9,\n    \"subject\": 0.85,\n    \"usage\": 0.8\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "32bf59cb79c08f9b71bf51b08e9f76190aed4b403405ec973d4e63c1ab0e4797",
+            "result": {
+                "caption": "A white, irregularly shaped polygonal sprite with a black outline.",
+                "category": "particle",
+                "subcategory": "special",
+                "tags": [
+                    "white",
+                    "particle",
+                    "special"
+                ],
+                "labels": [
+                    "sprite",
+                    "particle effect"
+                ],
+                "graphicStyle": "outline",
+                "potentialUsage": [
+                    "special particle effect",
+                    "ui particle effect",
+                    "particle trail"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "white",
+                        "black"
+                    ],
+                    "visualComplexity": "low",
+                    "shapeLanguage": "polygonal",
+                    "composition": "solid white shape with black border",
+                    "motionDescription": "static"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.949999988079071,
+                    "style": 0.8999999761581421,
+                    "subject": 0.8500000238418579,
+                    "usage": 0.800000011920929
+                }
+            },
+            "previewFiles": [
+                "generation-59663052d36f456c899a7ed16b70cd61/frame_000.png"
+            ]
+        },
+        {
+            "analysisId": "97f9aaf4127e4c95b3cb6ca36b03409c",
+            "objectKey": "9782c5ee18b484de3b3636148d0b9f51:21300000",
+            "assetPath": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Particle/Texture/fx_star_red.png",
+            "assetName": "fx_star_red",
+            "categoryFromUnity": "Sprite",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-21T23:08:41.7759198Z",
+            "sourceDependencyHash": "3b7ceaf96785816ed8771d2652bd4962",
+            "previewFingerprint": "da3857c455fc98c9556a0445568aafb9de494b40222bb1243bd1c9c3ccd45245",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A red hexagonal background with a white starburst in the center.\",\n  \"category\": \"UI\",\n  \"subcategory\": \"Particle\",\n  \"tags\": [\n    \"star\",\n    \"red\",\n    \"ui\",\n    \"particle\"\n  ],\n  \"labels\": [\n    \"star\",\n    \"red\",\n    \"hexagon\"\n  ],\n  \"graphicStyle\": \"flat\",\n  \"potentialUsage\": [\n    \"UI effect indicator\",\n    \"particle effect emitter\",\n    \"highlight marker\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"red\",\n      \"white\"\n    ],\n    \"visualComplexity\": \"low\",\n    \"shapeLanguage\": \"geometric\",\n    \"composition\": \"central subject on background\",\n    \"motionDescription\": \"\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.95,\n    \"style\": 0.9,\n    \"subject\": 0.9,\n    \"usage\": 0.8\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "7e09bd60660e63192804038e6b67146f410791ece5de87592bd75dc84f7daba3",
+            "result": {
+                "caption": "A red hexagonal background with a white starburst in the center.",
+                "category": "UI",
+                "subcategory": "Particle",
+                "tags": [
+                    "star",
+                    "red",
+                    "ui",
+                    "particle"
+                ],
+                "labels": [
+                    "star",
+                    "red",
+                    "hexagon"
+                ],
+                "graphicStyle": "flat",
+                "potentialUsage": [
+                    "UI effect indicator",
+                    "particle effect emitter",
+                    "highlight marker"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "red",
+                        "white"
+                    ],
+                    "visualComplexity": "low",
+                    "shapeLanguage": "geometric",
+                    "composition": "central subject on background",
+                    "motionDescription": ""
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.949999988079071,
+                    "style": 0.8999999761581421,
+                    "subject": 0.8999999761581421,
+                    "usage": 0.800000011920929
+                }
+            },
+            "previewFiles": [
+                "generation-b91bbd2f94d94afb98af19c553b7327f/frame_000.png"
+            ]
+        },
+        {
+            "analysisId": "ad19bd6bcaf842e783ffe1c1ea3342db",
+            "objectKey": "fdc50b669b6d94f47b470dd60a16ea6d:21300000",
+            "assetPath": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Preview/LockScreen.png",
+            "assetName": "LockScreen",
+            "categoryFromUnity": "Sprite",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-21T23:08:55.1723801Z",
+            "sourceDependencyHash": "47dd6453a0b19654bd41d8897e9f2202",
+            "previewFingerprint": "5318b68e94cd9325bfb145b864f67ffe9ea9c31704c8e8918b8d6c64c722810a",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A blue cartoon hero with a telescope head and red overalls, asleep on a dark blue background with a time display and touch prompt.\",\n  \"category\": \"UI Element\",\n  \"subcategory\": \"Lock Screen\",\n  \"tags\": [\n    \"hero\",\n    \"telescope\",\n    \"asleep\",\n    \"touch to wake\",\n    \"time display\",\n    \"casual game\",\n    \"lock screen\"\n  ],\n  \"labels\": [\n    \"hero\",\n    \"telescope\",\n    \"asleep\",\n    \"touch to wake\",\n    \"time display\",\n    \"casual game\",\n    \"lock screen\"\n  ],\n  \"graphicStyle\": \"Cartoon\",\n  \"potentialUsage\": [\n    \"Lock screen for casual mobile game\",\n    \"Game over screen with hero animation\",\n    \"Pause screen with interactive hero\",\n    \"Level start screen with wake-up mechanic\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"blue\",\n      \"red\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Cartoon\",\n    \"composition\": \"Central subject with text overlay\",\n    \"motionDescription\": \"Static image with implied animation via touch prompt\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.95,\n    \"style\": 0.9,\n    \"subject\": 0.9,\n    \"usage\": 0.85\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "8e43c5f4b1480997378fc2345a0d553360bf94bfa451fa0c3b3314ce1f170ad9",
+            "result": {
+                "caption": "A blue cartoon hero with a telescope head and red overalls, asleep on a dark blue background with a time display and touch prompt.",
+                "category": "UI Element",
+                "subcategory": "Lock Screen",
+                "tags": [
+                    "hero",
+                    "telescope",
+                    "asleep",
+                    "touch to wake",
+                    "time display",
+                    "casual game",
+                    "lock screen"
+                ],
+                "labels": [
+                    "hero",
+                    "telescope",
+                    "asleep",
+                    "touch to wake",
+                    "time display",
+                    "casual game",
+                    "lock screen"
+                ],
+                "graphicStyle": "Cartoon",
+                "potentialUsage": [
+                    "Lock screen for casual mobile game",
+                    "Game over screen with hero animation",
+                    "Pause screen with interactive hero",
+                    "Level start screen with wake-up mechanic"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "blue",
+                        "red"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Cartoon",
+                    "composition": "Central subject with text overlay",
+                    "motionDescription": "Static image with implied animation via touch prompt"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.949999988079071,
+                    "style": 0.8999999761581421,
+                    "subject": 0.8999999761581421,
+                    "usage": 0.8500000238418579
+                }
+            },
+            "previewFiles": [
+                "generation-798be9bbfb8247499bf1e3b3a5c4bd5e/frame_000.png"
+            ]
+        },
+        {
+            "analysisId": "aabd206e1518496faadac06575eb9179",
+            "objectKey": "797bb6239061a4518b30773c0364f8e3:21300000",
+            "assetPath": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Preview/PlayBattleVS.png",
+            "assetName": "PlayBattleVS",
+            "categoryFromUnity": "Sprite",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-21T23:09:07.3202175Z",
+            "sourceDependencyHash": "a773ac25c3c71ce7964acf44c44e1b4c",
+            "previewFingerprint": "3c6841e38fae580f2a87c375f3510c255df43d0ffa4c13db776a38cd6a09ef0f",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A versus battle preview showing two cartoon characters: a white robot with orange and purple accents on the left, and a ninja-like character with a red cannon on the right.\",\n  \"category\": \"game_ui\",\n  \"subcategory\": \"battle_preview\",\n  \"tags\": [\n    \"vs\",\n    \"battle\",\n    \"character\",\n    \"robot\",\n    \"ninja\",\n    \"preview\"\n  ],\n  \"labels\": [\n    \"Player 1\",\n    \"Muffinroom\",\n    \"Lv.3\",\n    \"Lv.2\"\n  ],\n  \"graphicStyle\": \"cartoon\",\n  \"potentialUsage\": [\n    \"battle screen\",\n    \"match preview\",\n    \"player vs player interface\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"green\",\n      \"blue\",\n      \"white\",\n      \"orange\",\n      \"purple\",\n      \"red\"\n    ],\n    \"visualComplexity\": \"low\",\n    \"shapeLanguage\": \"cartoon\",\n    \"composition\": \"split-screen with central vs text\",\n    \"motionDescription\": \"static\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.95,\n    \"style\": 0.9,\n    \"subject\": 0.9,\n    \"usage\": 0.85\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "93d1793a6c4d867e30478bd40a3e30996bac8315ede5d3d68e5b098ec15895a4",
+            "result": {
+                "caption": "A versus battle preview showing two cartoon characters: a white robot with orange and purple accents on the left, and a ninja-like character with a red cannon on the right.",
+                "category": "game_ui",
+                "subcategory": "battle_preview",
+                "tags": [
+                    "vs",
+                    "battle",
+                    "character",
+                    "robot",
+                    "ninja",
+                    "preview"
+                ],
+                "labels": [
+                    "Player 1",
+                    "Muffinroom",
+                    "Lv.3",
+                    "Lv.2"
+                ],
+                "graphicStyle": "cartoon",
+                "potentialUsage": [
+                    "battle screen",
+                    "match preview",
+                    "player vs player interface"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "green",
+                        "blue",
+                        "white",
+                        "orange",
+                        "purple",
+                        "red"
+                    ],
+                    "visualComplexity": "low",
+                    "shapeLanguage": "cartoon",
+                    "composition": "split-screen with central vs text",
+                    "motionDescription": "static"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.949999988079071,
+                    "style": 0.8999999761581421,
+                    "subject": 0.8999999761581421,
+                    "usage": 0.8500000238418579
+                }
+            },
+            "previewFiles": [
+                "generation-8f5086baeb904d5dbc43aec566cd12f1/frame_000.png"
+            ]
+        },
+        {
+            "analysisId": "34fb16214f7847b08c4fc05e37dfdfe8",
+            "objectKey": "dd1bab5834e92402aab2617df104352a:21300000",
+            "assetPath": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Preview/PlayPause.png",
+            "assetName": "PlayPause",
+            "categoryFromUnity": "Sprite",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-21T23:09:19.8790678Z",
+            "sourceDependencyHash": "20a1d01705cd9eba586c43cae10af0b2",
+            "previewFingerprint": "2c069318ff92ac2777b6b411aee947d433e8f353f3d490f0fdf17ee7d039658a",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"Game pause screen with four interactive buttons: Settings, Continue, Restart, and Give Up, overlaid on a dark forest battle scene.\",\n  \"category\": \"UI\",\n  \"subcategory\": \"Pause Menu\",\n  \"tags\": [\n    \"pause\",\n    \"menu\",\n    \"gameover\",\n    \"settings\",\n    \"continue\",\n    \"restart\",\n    \"giveup\"\n  ],\n  \"labels\": [\n    \"Pause\",\n    \"Whispering Woods 3-1\",\n    \"Settings\",\n    \"Continue\",\n    \"Restart\",\n    \"Give Up\"\n  ],\n  \"graphicStyle\": \"flat\",\n  \"potentialUsage\": [\n    \"Casual game pause screen\",\n    \"Level retry interface\",\n    \"Game settings overlay\",\n    \"Quick exit button\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"dark blue\",\n      \"black\",\n      \"white\",\n      \"yellow\"\n    ],\n    \"visualComplexity\": \"low\",\n    \"shapeLanguage\": \"geometric\",\n    \"composition\": \"centered buttons over background\",\n    \"motionDescription\": \"static\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.92\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "487175f743a3da9ba8021883089357eb392a6107d2ee156ee22627c75bae4a2b",
+            "result": {
+                "caption": "Game pause screen with four interactive buttons: Settings, Continue, Restart, and Give Up, overlaid on a dark forest battle scene.",
+                "category": "UI",
+                "subcategory": "Pause Menu",
+                "tags": [
+                    "pause",
+                    "menu",
+                    "gameover",
+                    "settings",
+                    "continue",
+                    "restart",
+                    "giveup"
+                ],
+                "labels": [
+                    "Pause",
+                    "Whispering Woods 3-1",
+                    "Settings",
+                    "Continue",
+                    "Restart",
+                    "Give Up"
+                ],
+                "graphicStyle": "flat",
+                "potentialUsage": [
+                    "Casual game pause screen",
+                    "Level retry interface",
+                    "Game settings overlay",
+                    "Quick exit button"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "dark blue",
+                        "black",
+                        "white",
+                        "yellow"
+                    ],
+                    "visualComplexity": "low",
+                    "shapeLanguage": "geometric",
+                    "composition": "centered buttons over background",
+                    "motionDescription": "static"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9200000166893005
+                }
+            },
+            "previewFiles": [
+                "generation-997a5b1f63b3497989f6f462385fb962/frame_000.png"
+            ]
+        },
+        {
+            "analysisId": "abbf4f227ebf4ee48222717e6cf12ecd",
+            "objectKey": "10152c78e8059493dbf76dbda4bb7f51:21300000",
+            "assetPath": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Preview/PlayType2.png",
+            "assetName": "PlayType2",
+            "categoryFromUnity": "Sprite",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-21T23:09:32.1250307Z",
+            "sourceDependencyHash": "fe6bb63320b099e7090f892c3af52a71",
+            "previewFingerprint": "f3e89d18f440345e7103f5bd21a93a17b076cafb6c59a728d8a42dd2748f3382",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A 2D cartoon battle scene with multiple characters in a forest setting, featuring health bars, a minimap, and action buttons.\",\n  \"category\": \"game_ui\",\n  \"subcategory\": \"battle_ui\",\n  \"tags\": [\n    \"battle\",\n    \"forest\",\n    \"cartoon\",\n    \"health_bar\",\n    \"minimap\",\n    \"action_buttons\"\n  ],\n  \"labels\": [\n    \"Whispering Woods\",\n    \"4/100\",\n    \"X4\",\n    \"AUTO\"\n  ],\n  \"graphicStyle\": \"cartoon 2d\",\n  \"potentialUsage\": [\n    \"battle HUD\",\n    \"game over screen\",\n    \"pause menu\",\n    \"character selection screen\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"blue\",\n      \"purple\",\n      \"orange\",\n      \"green\"\n    ],\n    \"visualComplexity\": \"medium\",\n    \"shapeLanguage\": \"cartoon\",\n    \"composition\": \"battle scene with characters and UI elements\",\n    \"motionDescription\": \"static\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.95,\n    \"style\": 0.9,\n    \"subject\": 0.85,\n    \"usage\": 0.8\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "edd80bcf0db073e2279a637631460cdf9583c62643e8f28fd5435b80978fcda1",
+            "result": {
+                "caption": "A 2D cartoon battle scene with multiple characters in a forest setting, featuring health bars, a minimap, and action buttons.",
+                "category": "game_ui",
+                "subcategory": "battle_ui",
+                "tags": [
+                    "battle",
+                    "forest",
+                    "cartoon",
+                    "health_bar",
+                    "minimap",
+                    "action_buttons"
+                ],
+                "labels": [
+                    "Whispering Woods",
+                    "4/100",
+                    "X4",
+                    "AUTO"
+                ],
+                "graphicStyle": "cartoon 2d",
+                "potentialUsage": [
+                    "battle HUD",
+                    "game over screen",
+                    "pause menu",
+                    "character selection screen"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "blue",
+                        "purple",
+                        "orange",
+                        "green"
+                    ],
+                    "visualComplexity": "medium",
+                    "shapeLanguage": "cartoon",
+                    "composition": "battle scene with characters and UI elements",
+                    "motionDescription": "static"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.949999988079071,
+                    "style": 0.8999999761581421,
+                    "subject": 0.8500000238418579,
+                    "usage": 0.800000011920929
+                }
+            },
+            "previewFiles": [
+                "generation-55e4c141ebca4df2880b69f6a536ed2e/frame_000.png"
+            ]
+        },
+        {
+            "analysisId": "c664631e8b764221bfbf298e60b4d298",
+            "objectKey": "37992aed153f5402bafaa322238c9dfa:21300000",
+            "assetPath": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Preview/PopupName.png",
+            "assetName": "PopupName",
+            "categoryFromUnity": "Sprite",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-21T23:09:44.0114367Z",
+            "sourceDependencyHash": "bfacbdb18f01a736775e9883a2c66a1c",
+            "previewFingerprint": "1f71f3fca2d0f23359c193824e8cac90f0a816199a5496b8a32df4503414e7b3",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A game popup dialog indicating a username is already in use, showing the name 'King' and an 'Ok' button.\",\n  \"category\": \"UI Element\",\n  \"subcategory\": \"Popup\",\n  \"tags\": [\n    \"username\",\n    \"error\",\n    \"game popup\",\n    \"casual game\"\n  ],\n  \"labels\": [\n    \"Username\",\n    \"King\",\n    \"Ok\",\n    \"The name is already used.\"\n  ],\n  \"graphicStyle\": \"blue background with white text and grey button\",\n  \"potentialUsage\": [\n    \"Username validation popup\",\n    \"Name change confirmation\",\n    \"Account creation error message\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"blue\",\n      \"white\",\n      \"grey\"\n    ],\n    \"visualComplexity\": \"low\",\n    \"shapeLanguage\": \"rectangular\",\n    \"composition\": \"centered dialog with title, input field, and button\",\n    \"motionDescription\": \"static\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.92\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "229d69d1033bd9b65a78f7457b6c4cd92dd4c769c66abc603c9e656b84bd4b3a",
+            "result": {
+                "caption": "A game popup dialog indicating a username is already in use, showing the name 'King' and an 'Ok' button.",
+                "category": "UI Element",
+                "subcategory": "Popup",
+                "tags": [
+                    "username",
+                    "error",
+                    "game popup",
+                    "casual game"
+                ],
+                "labels": [
+                    "Username",
+                    "King",
+                    "Ok",
+                    "The name is already used."
+                ],
+                "graphicStyle": "blue background with white text and grey button",
+                "potentialUsage": [
+                    "Username validation popup",
+                    "Name change confirmation",
+                    "Account creation error message"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "blue",
+                        "white",
+                        "grey"
+                    ],
+                    "visualComplexity": "low",
+                    "shapeLanguage": "rectangular",
+                    "composition": "centered dialog with title, input field, and button",
+                    "motionDescription": "static"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9200000166893005
+                }
+            },
+            "previewFiles": [
+                "generation-cc9db9a6e3a94728bf86707e81cab192/frame_000.png"
+            ]
+        }
+    ],
+    "attempts": [
+        {
+            "objectKey": "3191730e352f0497aa312254cbdd9df8:21300000",
+            "utc": "2026-12-21T23:07:51.7191551Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "67305741c643f45a69932e6470cb7b5c:21300000",
+            "utc": "2026-12-21T23:08:01.7197111Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "5c8f1d6936b5344509ed8a53218cf670:21300000",
+            "utc": "2026-12-21T23:08:11.7733934Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "676c6af8ea4934e71841025db9817c7f:21300000",
+            "utc": "2026-12-21T23:08:22.1394152Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "8233dff429464498185129b2457a136a:21300000",
+            "utc": "2026-12-21T23:08:32.1369819Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "9782c5ee18b484de3b3636148d0b9f51:21300000",
+            "utc": "2026-12-21T23:08:41.7898908Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "fdc50b669b6d94f47b470dd60a16ea6d:21300000",
+            "utc": "2026-12-21T23:08:55.1920436Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "797bb6239061a4518b30773c0364f8e3:21300000",
+            "utc": "2026-12-21T23:09:07.3404648Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "dd1bab5834e92402aab2617df104352a:21300000",
+            "utc": "2026-12-21T23:09:19.8947733Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "10152c78e8059493dbf76dbda4bb7f51:21300000",
+            "utc": "2026-12-21T23:09:32.1409669Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "37992aed153f5402bafaa322238c9dfa:21300000",
+            "utc": "2026-12-21T23:09:44.0259248Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        }
+    ]
+}
