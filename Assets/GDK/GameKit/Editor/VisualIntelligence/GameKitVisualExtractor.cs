@@ -230,6 +230,20 @@ namespace Ghomash.GameKit.Editor
                 Cam.transform.LookAt(b.center);
                 Cam.orthographicSize=extent*1.12f;
             }
+            // Local analysis only: project all bounds corners into the camera plane.
+            // Legacy Phase 1-6 callers retain FrameBounds unchanged.
+            public void FrameBoundsTight(Bounds b,Vector3 direction)
+            {
+                FrameBounds(b,direction);
+                float extent=0f;
+                for(int x=-1;x<=1;x+=2)for(int y=-1;y<=1;y+=2)for(int z=-1;z<=1;z+=2)
+                {
+                    Vector3 corner=b.center+Vector3.Scale(b.extents,new Vector3(x,y,z));
+                    Vector3 local=Cam.transform.InverseTransformPoint(corner);
+                    extent=Mathf.Max(extent,Mathf.Abs(local.y),Mathf.Abs(local.x));
+                }
+                Cam.orthographicSize=Mathf.Max(.001f,extent*1.16f);
+            }
             public Frame Render(string dir,string name,string view,float time=0,int particles=0,string parameter="",float value=0)
             {
                 Texture2D tex=null;

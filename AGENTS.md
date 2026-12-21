@@ -165,3 +165,7 @@ AI Gateway نقطه ورود عملیاتی عامل به ابزارهای Edito
 ## ۱۳. Local Asset Intelligence V2 (current)
 
 برای کار با بانک دانش بصری ابتدا LocalAssetEngineV2.md و Skill visual-intelligence را بخوان. از local_asset_v2.py search --query "..." --include-v3 برای جستجوی مشترک و get --key برای اطلاعات استفاده کن. global catalog با آخرین scope تحلیل فرق دارد؛ پوشه خارج scope را تحلیل نکن. مدل محلی فقط شواهد بصری و زمینه‌ای پیشنهاد می‌دهد؛ نتیجه و review هرگز جایگزین Gateway یا تست Play Mode نیست. برای MCP محلی از gdk_asset_gateway.py serve استفاده کن؛ get_preview تنها در صورت مجاز بودن ارسال تصویر به کلاینت. برای نقش واقعی، gdk_asset_gateway.py prepare با کلید و template/role سپس Unity Validate Last Search. هیچ فرآیند ساخت یا تغییر خودکار صحنه توسط MCP فعال نیست.
+
+## ۱۴. Local Asset Intelligence V3 (current)
+
+Read Assets/GDK/Documentation/PackageDocs/VisualIntelligence/LocalAssetEngineV3.md. Use local_asset_v2.py analyze --specialist, search --include-v3, packages, groups, knowledge and graph --key to inspect fresh local assets, package coverage and inferred relationships. Respect approved user folder scope. Both catalog sources are candidates only; run Gateway validation and runtime tests separately.

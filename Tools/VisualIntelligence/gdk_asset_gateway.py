@@ -17,6 +17,8 @@ TOOLS=[
  spec("get_relationships","Get inferred and dependency-file relationships for asset.",{"key":prop()},("key",)),
  spec("compose_asset_set","Propose coherent candidate set by requested visual categories. No binding.",{"query":prop(maxLength=1000),"roles":prop(maxLength=200),"style":prop()},("query","roles")),
  spec("list_recipes","List source-validated authored V3 recipes. Not compiled or applied.",{"query":prop(maxLength=1000)}),
+ spec("package_knowledge","Summarize analyzed package subset and coverage.",{"query":prop(maxLength=1000)}),
+ spec("asset_families","List inferred asset families within scope.",{"query":prop(maxLength=1000)}),
  spec("project_workflow","Get GDK workflows and file paths for Unity Gateway, recipe builder, visual quality gate.",{}),
  spec("analysis_status","Read persisted job progress.",{"job":prop()})]
 SPEC={x["name"]:x for x in TOOLS}
@@ -47,7 +49,13 @@ def dispatch(root,db,name,args,base_inc=(),base_exc=()):
                 return {"__image__":image(root,frames[idx],768),"mimeType":"image/png"}
             return r
         if name=="find_similar_assets":return similar(root,db,items,key,a.top)
-        return [r for r in relationships(root,db,items) if key in (r["from"],r["to"])]
+        from local_asset_knowledge import knowledge
+        return [r for r in knowledge(root,db,items)["edges"] if key in (r["from"],r["to"])]
+    if name in ("package_knowledge","asset_families"):
+        from local_asset_knowledge import knowledge
+        data=knowledge(root,db,items)
+        from visual_search import tokens
+        return [n for n in data["nodes"] if n["kind"]==("package" if name=="package_knowledge" else "group") and (not a.query or all(t in set(tokens(n)) for t in tokens(a.query)))][:100]
     if name=="compose_asset_set":return compose(root,db,items,a)
     if name=="list_recipes":
         if base_inc or base_exc:raise ValueError("recipe listing unavailable for restricted catalog session")
@@ -77,7 +85,7 @@ def rpc(root,db,msg,inc,exc):
     method=msg.get("method");params=msg.get("params") or {};id=msg.get("id")
     if "id" not in msg:return None
     try:
-        if method=="initialize":result={"protocolVersion":"2025-03-26" if params.get("protocolVersion") not in ("2024-11-05","2025-03-26","2025-06-18") else params["protocolVersion"],"capabilities":{"tools":{"listChanged":False}},"serverInfo":{"name":"gdk-asset-intelligence","version":"2.0"}}
+        if method=="initialize":result={"protocolVersion":"2025-03-26" if params.get("protocolVersion") not in ("2024-11-05","2025-03-26","2025-06-18") else params["protocolVersion"],"capabilities":{"tools":{"listChanged":False}},"serverInfo":{"name":"gdk-asset-intelligence","version":"3.0"}}
         elif method=="ping":result={}
         elif method=="tools/list":result={"tools":TOOLS}
         elif method=="tools/call":

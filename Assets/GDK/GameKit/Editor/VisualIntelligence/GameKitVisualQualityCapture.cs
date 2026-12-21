@@ -108,7 +108,7 @@ namespace Ghomash.GameKit.Editor
                                 var p=so.GetIterator();
                                 while(p.NextVisible(true))
                                 {
-                                    if(p.propertyType==SerializedPropertyType.ObjectReference&&p.objectReferenceValue==null&&p.objectReferenceInstanceIDValue!=0)
+                                    if (p.propertyType == SerializedPropertyType.ObjectReference && p.objectReferenceValue == null && p.objectReferenceEntityIdValue != EntityId.None)
                                         list.Add(new VisualQualityProbe.Issue{code="broken_serialized_reference",severity="error",objectPath=s.path+"/"+t.name,message=component.GetType().Name+"."+p.propertyPath});
                                     if(list.Count>=500)return list;
                                 }

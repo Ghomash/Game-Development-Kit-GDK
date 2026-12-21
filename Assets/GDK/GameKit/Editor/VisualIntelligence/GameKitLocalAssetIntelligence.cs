@@ -14,7 +14,7 @@ namespace Ghomash.GameKit.Editor
     public static partial class GameKitVisualExtractor
     {
         public const string LocalRoot="Library/GDKVisualIntelligence/local_assets";
-        const string LocalProfile="local-asset-preview-v2";
+        const string LocalProfile="local-asset-preview-v3";
         [Serializable] public class LocalFrame { public string path,sha256,view; public float seconds,nonBackgroundFraction; }
         [Serializable] public class LocalItem
         {
@@ -92,7 +92,7 @@ namespace Ghomash.GameKit.Editor
                     float[] times=new[]{0f,.2f,.4f,.6f,.8f,1f}.Select(x=>x*clip.length).Distinct().ToArray();
                     Bounds bounds=renderers[0].bounds;
                     foreach(float t in times){clip.SampleAnimation(clone,t);foreach(var rr in renderers)bounds.Encapsulate(rr.bounds);}
-                    preview.FrameBounds(bounds,new Vector3(1,.6f,-1));
+                    preview.FrameBoundsTight(bounds,new Vector3(1,.6f,-1));
                     for(int i=0;i<times.Length;i++){clip.SampleAnimation(clone,times[i]);r.frames.Add(preview.Render(dir,"pose_"+i.ToString("D2"),"oblique",times[i]));}
                     r.evidence="E3_sampled_imported_animation_same_file_rig_unverified_motion";
                 }
@@ -119,8 +119,8 @@ namespace Ghomash.GameKit.Editor
                 var renderers=go.GetComponentsInChildren<Renderer>(false).Where(x=>x.enabled).ToArray();
                 if(renderers.Length==0)throw new InvalidOperationException("No visible renderer");
                 var bounds=renderers[0].bounds;foreach(var rr in renderers)bounds.Encapsulate(rr.bounds);
-                preview.FrameBounds(bounds,new Vector3(1,.6f,-1));r.frames.Add(preview.Render(dir,"oblique","oblique"));
-                if(obj is GameObject){preview.FrameBounds(bounds,Vector3.back);r.frames.Add(preview.Render(dir,"front","front"));preview.FrameBounds(bounds,Vector3.forward);r.frames.Add(preview.Render(dir,"back","back"));}
+                preview.FrameBoundsTight(bounds,new Vector3(1,.6f,-1));r.frames.Add(preview.Render(dir,"oblique","oblique"));
+                if(obj is GameObject){preview.FrameBoundsTight(bounds,Vector3.back);r.frames.Add(preview.Render(dir,"front","front"));preview.FrameBoundsTight(bounds,Vector3.forward);r.frames.Add(preview.Render(dir,"back","back"));preview.FrameBoundsTight(bounds,Vector3.right);r.frames.Add(preview.Render(dir,"side","side"));preview.FrameBoundsTight(bounds,new Vector3(-1,.8f,-1));r.frames.Add(preview.Render(dir,"alternate","alternate"));}
                 } finally {if(temporary!=null)Object.DestroyImmediate(temporary);}
             }
         }
@@ -289,7 +289,7 @@ namespace Ghomash.GameKit.Editor
             }
             if(GUILayout.Button("Copy CLI analysis command"))
             {
-                Save();EditorGUIUtility.systemCopyBuffer="python Tools/VisualIntelligence/local_asset_v2.py analyze --model "+model;message="Command copied. Run from project root.";
+                Save();EditorGUIUtility.systemCopyBuffer="python Tools/VisualIntelligence/local_asset_v2.py analyze --specialist --max-frames 6 --model "+model;message="Command copied. Run from project root.";
             }
             EditorGUI.EndDisabledGroup();
             if(Running)EditorGUILayout.LabelField("Ollama analysis running...");
@@ -304,7 +304,7 @@ namespace Ghomash.GameKit.Editor
                     string root=Directory.GetParent(Application.dataPath).FullName;
                     string log=Path.GetFullPath(LogPath);
                     File.WriteAllText(log,"");
-                    var info=new System.Diagnostics.ProcessStartInfo{FileName=python,Arguments="Tools/VisualIntelligence/local_asset_v2.py analyze --model "+model,WorkingDirectory=root,UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true};
+                    var info=new System.Diagnostics.ProcessStartInfo{FileName=python,Arguments="Tools/VisualIntelligence/local_asset_v2.py analyze --specialist --max-frames 6 --model "+model,WorkingDirectory=root,UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true};
                     worker?.Dispose();worker=new System.Diagnostics.Process{StartInfo=info};
                     worker.OutputDataReceived+=(o,e)=>{if(e.Data!=null)lock(LogLock)File.AppendAllText(log,e.Data+Environment.NewLine);};
                     worker.ErrorDataReceived+=(o,e)=>{if(e.Data!=null)lock(LogLock)File.AppendAllText(log,e.Data+Environment.NewLine);};

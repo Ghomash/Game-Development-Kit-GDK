@@ -1,0 +1,96 @@
+test_conflicting_category (test_local_asset_engine.LocalTests.test_conflicting_category) ... ok
+test_context_fingerprint (test_local_asset_engine.LocalTests.test_context_fingerprint) ... ok
+test_loopback_end_to_end (test_local_asset_engine.LocalTests.test_loopback_end_to_end) ... {"key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:21300000", "status": "success", "message": ""}
+{"key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:21300000", "status": "cached", "message": ""}
+ok
+test_outside_scope_manifest (test_local_asset_engine.LocalTests.test_outside_scope_manifest) ... ok
+test_scope_boundary (test_local_asset_engine.LocalTests.test_scope_boundary) ... ok
+test_scope_narrow (test_local_asset_engine.LocalTests.test_scope_narrow) ... ok
+test_stale_preview (test_local_asset_engine.LocalTests.test_stale_preview) ... ok
+test_static_motion_gated (test_local_asset_engine.LocalTests.test_static_motion_gated) ... ok
+test_cross_package_graph_and_scope (test_local_asset_knowledge.KnowledgeTests.test_cross_package_graph_and_scope) ... /workspace/scratch/6c332cf081ec/GDK/Tools/VisualIntelligence/local_asset_v2.py:177: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  rgb=im.convert("RGB");rgb.thumbnail((96,96));px=list(rgb.getdata())
+{"job":"2c468242dbad444c8fbc1a4086e80356","key":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:21300000","status":"success","error":null}
+{"job":"2c468242dbad444c8fbc1a4086e80356","key":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:21300000","status":"success","error":null}
+/workspace/scratch/6c332cf081ec/GDK/Tools/VisualIntelligence/local_asset_v2.py:274: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  for r,g,b in im.getdata():bins[(r//64)*16+(g//64)*4+b//64]+=1
+/workspace/scratch/6c332cf081ec/GDK/Tools/VisualIntelligence/local_asset_v2.py:275: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  n=sum(bins);gray=list(im.convert("L").resize((9,8),Image.Resampling.LANCZOS).getdata())
+ok
+test_preview_letterbox_and_provenance (test_local_asset_knowledge.KnowledgeTests.test_preview_letterbox_and_provenance) ... ok
+test_specialist_schemas_and_worker (test_local_asset_knowledge.KnowledgeTests.test_specialist_schemas_and_worker) ... /workspace/scratch/6c332cf081ec/GDK/Tools/VisualIntelligence/local_asset_knowledge.py:59: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  rgb=im.convert("RGB");alpha=im.getchannel("A");px=list(rgb.getdata());ap=list(alpha.getdata())
+/workspace/scratch/6c332cf081ec/GDK/Tools/VisualIntelligence/local_asset_knowledge.py:64: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  occupied=sum(x>0 for x in mask.getdata())/len(px)
+{"job":"b9706a54135f4f1e8c5e24e9cdd9d9ad","key":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:21300000","status":"success","error":null}
+ok
+test_v3_merge_and_scope (test_local_asset_knowledge.KnowledgeTests.test_v3_merge_and_scope) ... {"job":"b4c5dbbf37b9405ca9536640a2d25fe2","key":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:21300000","status":"success","error":null}
+ok
+test_blind_conflict_retains_context (test_local_asset_v2.V2Tests.test_blind_conflict_retains_context) ... {"job":"be716f6f99cc4472afbcd82925524fc0","key":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:21300000","status":"success","error":null}
+ok
+test_cache_and_stale (test_local_asset_v2.V2Tests.test_cache_and_stale) ... {"job":"821845c582164350a183285e0f4b6eea","key":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:21300000","status":"success","error":null}
+{"job":"c7e17eda914140f2b7d69bd0ce0e8cb5","key":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:21300000","status":"cached","error":null}
+ok
+test_cancel_and_retry (test_local_asset_v2.V2Tests.test_cancel_and_retry) ... {"job":"7a1cbd7e235a4d75b839c171bd46c6b6","key":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:21300000","status":"success","error":null}
+ok
+test_clip_adapter_and_preview_tool (test_local_asset_v2.V2Tests.test_clip_adapter_and_preview_tool) ... {"job":"53ec7d37abdd4c828640008da529b81a","key":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:21300000","status":"success","error":null}
+ok
+test_embedding_similarity_relationships_compose (test_local_asset_v2.V2Tests.test_embedding_similarity_relationships_compose) ... {"job":"1faa49bd660d44ec86d7029b0e2c2223","key":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:21300000","status":"success","error":null}
+{"job":"1faa49bd660d44ec86d7029b0e2c2223","key":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:21300000","status":"success","error":null}
+ok
+test_gateway_handoff_requires_manifest_identity (test_local_asset_v2.V2Tests.test_gateway_handoff_requires_manifest_identity) ... {"job":"a8f64af060c04e048c6560be29a0b41d","key":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:21300000","status":"success","error":null}
+ok
+test_global_catalog_retains_prior_scopes (test_local_asset_v2.V2Tests.test_global_catalog_retains_prior_scopes) ... {"job":"c130211c64d84a3ba14a66d800757e96","key":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:21300000","status":"success","error":null}
+{"job":"b522523d79df4ec0b6cc28311a25d81e","key":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:21300000","status":"success","error":null}
+ok
+test_mcp_scope_and_contract (test_local_asset_v2.V2Tests.test_mcp_scope_and_contract) ... {"job":"45ca98de934d470582a2fc1b2e4d21f8","key":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:21300000","status":"success","error":null}
+ok
+test_pause_resume_and_limit (test_local_asset_v2.V2Tests.test_pause_resume_and_limit) ... {"job":"615248f01ea740fc981d7aba9d782d69","key":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:21300000","status":"success","error":null}
+{"job":"615248f01ea740fc981d7aba9d782d69","key":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:21300000","status":"success","error":null}
+ok
+test_recover_running_task (test_local_asset_v2.V2Tests.test_recover_running_task) ... {"job":"6e4fefe81601482bb7afcdcba01e83cd","key":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:21300000","status":"success","error":null}
+ok
+test_review_is_independent_and_reject_filters (test_local_asset_v2.V2Tests.test_review_is_independent_and_reject_filters) ... {"job":"989e84f2ba544e4f91ef42c20a2f4e56","key":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:21300000","status":"success","error":null}
+ok
+test_scan_history_registers_without_latest_analysis (test_local_asset_v2.V2Tests.test_scan_history_registers_without_latest_analysis) ... ok
+test_visual_reference_and_benchmark (test_local_asset_v2.V2Tests.test_visual_reference_and_benchmark) ... {"job":"c61d68d827d14afdb452a85769973d42","key":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:21300000","status":"success","error":null}
+ok
+test_layout_mockups (test_phase34.Phase34Tests.test_layout_mockups) ... ok
+test_model_schema_and_motion_gate (test_phase34.Phase34Tests.test_model_schema_and_motion_gate) ... ok
+test_pixels_alpha (test_phase34.Phase34Tests.test_pixels_alpha) ... /workspace/scratch/6c332cf081ec/GDK/Tools/VisualIntelligence/visual_vision.py:46: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  visible=[(r,g,b) for r,g,b,a in rgba.getdata() if a>=32]
+ok
+test_provider_payloads_on_loopback_stub (test_phase34.Phase34Tests.test_provider_payloads_on_loopback_stub) ... ok
+test_recipe_counts_and_source_references (test_phase34.Phase34Tests.test_recipe_counts_and_source_references) ... ok
+test_recipe_invalid_reference (test_phase34.Phase34Tests.test_recipe_invalid_reference) ... ok
+test_remote_requires_opt_in (test_phase34.Phase34Tests.test_remote_requires_opt_in) ... ok
+test_sample_observations_provenance (test_phase34.Phase34Tests.test_sample_observations_provenance) ... ok
+test_source_stale_and_prefab_without_render (test_phase34.Phase34Tests.test_source_stale_and_prefab_without_render) ... ok
+test_error_not_waivable (test_phase56.Gate.test_error_not_waivable) ... /workspace/scratch/6c332cf081ec/GDK/Tools/VisualIntelligence/visual_quality.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px=list(im.getdata()); mag=sum(r>=210 and b>=180 and g<=75 and r-g>=130 and b-g>=100 for r,g,b in px)/len(px)
+ok
+test_missing_receipt (test_phase56.Gate.test_missing_receipt) ... ok
+test_mockup_never_runtime (test_phase56.Gate.test_mockup_never_runtime) ... ok
+test_provider_loopback (test_phase56.Gate.test_provider_loopback) ... ok
+test_review_pass (test_phase56.Gate.test_review_pass) ... ok
+test_review_required (test_phase56.Gate.test_review_required) ... ok
+test_stale_scene (test_phase56.Gate.test_stale_scene) ... ok
+test_tampered_frame (test_phase56.Gate.test_tampered_frame) ... ok
+test_warning_requires_explicit_review (test_phase56.Gate.test_warning_requires_explicit_review) ... ok
+test_wrong_review (test_phase56.Gate.test_wrong_review) ... ok
+test_benchmark (test_phase56.Retrieval.test_benchmark) ... ok
+test_color_evidence (test_phase56.Retrieval.test_color_evidence) ... ok
+test_context_isolation (test_phase56.Retrieval.test_context_isolation) ... ok
+test_exclude_reference (test_phase56.Retrieval.test_exclude_reference) ... ok
+test_no_match (test_phase56.Retrieval.test_no_match) ... ok
+test_reference_palette (test_phase56.Retrieval.test_reference_palette) ... ok
+test_role_excludes_recipes (test_phase56.Retrieval.test_role_excludes_recipes) ... ok
+test_atlas_tiles_identity (test_visual_intelligence.VisualTests.test_atlas_tiles_identity) ... ok
+test_roles_and_reference_exclusion (test_visual_intelligence.VisualTests.test_roles_and_reference_exclusion) ... ok
+test_shader_sweeps_and_dependencies (test_visual_intelligence.VisualTests.test_shader_sweeps_and_dependencies) ... ok
+test_snapshot_identity_and_hashes (test_visual_intelligence.VisualTests.test_snapshot_identity_and_hashes) ... ok
+
+----------------------------------------------------------------------
+Ran 55 tests in 12.068s
+
+OK

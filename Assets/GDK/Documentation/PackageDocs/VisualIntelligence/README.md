@@ -43,3 +43,6 @@ Package commercial version is unknown; source revision and hashes are recorded i
 - Choose actual target context (UI, world sprite, VFX), design and budget. If the graphics device is unavailable or a prefab needs a custom script, report this and ask for a targeted Unity run.
 - For shader effects, `guid:KEYWORD` is a synthetic **effect identifier**, not a Unity object key; resolve the shader by GUID, the keyword by declaration and test a material instance.
 - Never silently substitute a UI button sprite for a world collectible merely because the name matches.
+
+## Local Asset Intelligence V3
+See [LocalAssetEngineV3.md](LocalAssetEngineV3.md) for smart previews, specialist schemas, package knowledge, inferred asset families, dashboard and federated retrieval.

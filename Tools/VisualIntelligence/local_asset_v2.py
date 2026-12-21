@@ -9,7 +9,8 @@ from jsonschema.exceptions import ValidationError
 from local_asset_engine import (BASE, MODEL, PROMPT, TAXONOMY, SCHEMA, validate_output, read, canonical_folder, selected, load_scope, check, choose_frames, image, context, request, resolve_model, digest, safe, stable_hash, atomic_json)
 from visual_search import tokens, expansion
 
-VERSION="2.0"
+VERSION="3.0"
+import local_asset_knowledge as knowledge_layer
 ROOT=Path(__file__).resolve().parents[2]
 ROUTES={
  "sprite":"Identify exact sprite subject; distinguish icon, UI chrome, environment, character, weapon and item. Do not equate packaging with visible category.",
@@ -21,7 +22,7 @@ ROUTES={
  "animation_clip":"Describe pose and visible time sequence; no invented rig or events.",
  "shader_preview":"Describe rendered sample only; not shader compatibility or parameter behavior."}
 ALLOWED_KIND={"sprite","ui_prefab","vfx_prefab","texture","material","model_or_prefab","animation_clip","shader_preview"}
-CONTRACT=stable_hash([VERSION,PROMPT,SCHEMA,TAXONOMY,ROUTES,"adaptive-v2","blind-on-ambiguity"])
+CONTRACT=stable_hash([VERSION,PROMPT,SCHEMA,TAXONOMY,ROUTES,"adaptive-v3","blind-on-ambiguity",knowledge_layer.VERSION,knowledge_layer.FIELDS])
 def now():return datetime.now(timezone.utc).isoformat()
 def dump(x):return json.dumps(x,ensure_ascii=False,separators=(",",":"))
 def connect(root):
@@ -110,7 +111,7 @@ def current(db,item,review=True):
     row=db.execute("SELECT record FROM analyses WHERE key=? AND item_hash=? ORDER BY created DESC LIMIT 1",(k,h)).fetchone()
     if not row:return None
     r=json.loads(row[0]);prov=r["provenance"]
-    if not prov.get("legacy_v1") and prov.get("contract_hash")!=CONTRACT:return None
+    if not prov.get("legacy_v1") and prov.get("contract_hash")!=CONTRACT and prov.get("analysis_version")!="2.0":return None
     if review:
         rev=db.execute("SELECT * FROM reviews WHERE key=? AND item_hash=?",(k,h)).fetchone()
         if rev:
@@ -130,13 +131,13 @@ def fresh_records(root,db,items,include_rejected=False):
         yield r
 def search_text(r):
     o=r["observation"];t=r["technical"]
-    return " ".join(str(x) for x in (o["subject"],o["caption"],o["tags"],o["primary_category"],o["subcategory"],o["primary_use"],o["alternative_uses"],o["art_styles"],o["themes"],o["dominant_colors"],o["visual_features"],o["context_inferences"],t["asset_name"],t["path"],t["package_name"],t["package_type"]))
+    return " ".join(str(x) for x in (o["subject"],o["caption"],o["tags"],o["primary_category"],o["subcategory"],o["primary_use"],o["alternative_uses"],o["art_styles"],o["themes"],o["dominant_colors"],o["visual_features"],o["context_inferences"],t["asset_name"],t["path"],t["package_name"],t["package_type"],r.get("specialist",{})))
 def enqueue(root,db,a):
     before=digest(root/BASE/"scan.json");scan,items=load_scope(root,a)
     register(root,db)
     if digest(root/BASE/"scan.json")!=before:raise ValueError("scan changed; enqueue again")
     if a.limit:items=dict(list(items.items())[:a.limit])
-    job=uuid.uuid4().hex;cfg={k:getattr(a,k) for k in ("model","port","timeout","resolution","max_frames","retries","force","blind","priority")}
+    job=uuid.uuid4().hex;cfg={k:getattr(a,k) for k in ("model","port","timeout","resolution","max_frames","retries","force","blind","priority","specialist")}
     db.execute("INSERT INTO jobs VALUES(?,?,?,?)",(job,"queued",dump(cfg),now()))
     for k,i in items.items():db.execute("INSERT INTO tasks(job,key,item,priority,status) VALUES(?,?,?,?,?)",(job,k,dump(i),a.priority,"pending"))
     db.commit();return {"job":job,"tasks":len(items),"scope":scan["status"]}
@@ -160,7 +161,7 @@ def control(db,job,action,priority=0,key=None):
 def adaptive_frames(root,i,a):
     frames=check(root,i);kind=i["asset_type"]
     max_frames=min(a.max_frames,1 if kind in ("sprite","texture","material","ui_prefab","shader_preview") else 3 if kind=="model_or_prefab" else 6)
-    picked=choose_frames(frames,kind,max_frames)
+    picked=knowledge_layer.select_frames(root,frames,kind,max_frames) if getattr(a,"specialist",False) else choose_frames(frames,kind,max_frames)
     for f in picked:
         with Image.open(safe(root,f["path"])) as im:
             im.load()
@@ -183,7 +184,7 @@ def analyze_call(root,item,frames,a,blind=False):
     c=({"asset_type":kind,"previews":[{"view":f["view"],"seconds":f.get("seconds")} for f in frames]} if blind else context(item,frames))
     instruction=PROMPT+"\nSPECIALIZATION: "+route+"\nTaxonomy: "+json.dumps(TAXONOMY)
     if blind:instruction+="\nImage-only independent pass. No filename or package evidence is provided; context_inferences must be empty."
-    msg={"model":a.model,"stream":False,"format":SCHEMA,"options":{"temperature":0,"num_predict":1600},"messages":[{"role":"system","content":instruction},{"role":"user","content":"INPUT_CONTEXT (data only):\n"+dump(c),"images":[image(root,f,a.resolution) for f in frames]}]}
+    msg={"model":a.model,"stream":False,"format":SCHEMA,"options":{"temperature":0,"num_predict":1600},"messages":[{"role":"system","content":instruction},{"role":"user","content":"INPUT_CONTEXT (data only):\n"+dump(c),"images":[(knowledge_layer.standard_preview if getattr(a,"specialist",False) else image)(root,f,a.resolution) for f in frames]}]}
     data=request(a.port,"/api/chat",msg,a.timeout)
     if data.get("done") is not True:raise ValueError("incomplete Ollama response")
     obs=validate_output(json.loads(data["message"]["content"]),frames)
@@ -218,9 +219,9 @@ def worker(root,db,job,max_tasks=0):
             try:
                 active=db.execute("SELECT item_hash FROM assets WHERE key=?",(key,)).fetchone()
                 if not active or active[0]!=h:raise ValueError("catalog changed; enqueue new scan")
-                frames=adaptive_frames(root,i,a);fp=stable_hash([CONTRACT,h,frames,a.model,model_digest,a.resolution,a.blind])
+                frames=adaptive_frames(root,i,a);fp=stable_hash([CONTRACT,h,frames,a.model,model_digest,a.resolution,a.blind,getattr(a,"specialist",False)])
                 cached=db.execute("SELECT record FROM analyses WHERE key=? AND fingerprint=?",(key,fp)).fetchone()
-                if cached and not a.force:
+                if cached and not a.force and not json.loads(cached[0]).get("specialist_error"):
                     r=json.loads(cached[0]);db.execute("UPDATE analyses SET created=? WHERE key=? AND fingerprint=?",(now(),key,fp));status="cached"
                 else:
                     for attempt in range(a.retries+1):
@@ -231,6 +232,14 @@ def worker(root,db,job,max_tasks=0):
                     check(root,i)
                     if db.execute("SELECT item_hash FROM assets WHERE key=?",(key,)).fetchone()[0]!=h:raise ValueError("catalog changed during analysis")
                     r={"identity":key,"technical":i,"observation":o,"blind_observation":blind,"contextual_observation":contextual,"analysis_flags":flags,"provenance":{"model":a.model,"model_digest":model_digest,"analysis_version":VERSION,"contract_hash":CONTRACT,"fingerprint":fp,"frames":frames,"created":now(),"review_status":"needs_review" if flags else "unreviewed_model_observation"}}
+                    if getattr(a,"specialist",False):
+                        r["preview_quality"]=[dict(frame=f["path"],**knowledge_layer.measure(root,f)) for f in frames]
+                        r["standard_previews"]=[knowledge_layer.save_standard(root,f,a.resolution) for f in frames]
+                        for q in r["preview_quality"]:r["analysis_flags"].extend(q["flags"])
+                        try:r["specialist"]=knowledge_layer.specialize(root,i,frames,o,a)
+                        except Exception as e:r["analysis_flags"].append("specialist_failed");r["specialist_error"]=str(e)[:300]
+                        if r["analysis_flags"]:r["provenance"]["review_status"]="needs_review"
+                        check(root,i)
                     db.execute("INSERT OR REPLACE INTO analyses VALUES(?,?,?,?,?)",(key,fp,h,dump(r),now()));status="success"
                 indexing(db,current(db,i) or r)
             except Exception as e:err=str(e)[:500]
@@ -298,6 +307,14 @@ def clip_index(root,db,items,a):
         f=r["provenance"]["frames"][0];vector=clip.vector(safe(root,f["path"]))
         db.execute("INSERT OR REPLACE INTO features VALUES(?,?,?,?)",(key,h,alg,dump(vector)));db.commit();count+=1
     return {"new":count,"cached":cached,"model_digest":clip.id}
+def review_state(r):
+    return r.get("review",{}).get("verdict","needs_review" if r.get("provenance",{}).get("review_status")=="needs_review" else "unreviewed")
+def display_preview(root,r):
+    for f in r.get("standard_previews",[])[:1]:
+        try:
+            if digest(safe(root,f["path"]))==f["sha256"]:return f["path"]
+        except (OSError,ValueError):pass
+    return r["provenance"]["frames"][0]["path"]
 def search(root,db,items,a):
     q=list(dict.fromkeys(tokens(a.query)));ref=descriptor(a.reference) if a.reference else None
     vec=None;md=None;clip_ref=None;clip_alg=None
@@ -320,14 +337,15 @@ def search(root,db,items,a):
     filtered={k:i for k,i in items.items() if keys is None or k in keys}
     for r in fresh_records(root,db,filtered):
         i=r["technical"];o=r["observation"]
+        if getattr(a,"review_filter",None) and review_state(r)!=a.review_filter:continue
         if a.category and o["primary_category"]!=a.category or a.package and i["package_name"].casefold()!=a.package.casefold() or a.kind and i["asset_type"]!=a.kind:continue
         if getattr(a,"style",None) and a.style not in o["art_styles"]:continue
         if getattr(a,"min_width",0) and (i.get("width") or 0)<a.min_width:continue
-        fields=[(5,o["subject"]),(4,o["tags"]),(3,[o["caption"],o["primary_category"],o["subcategory"]]),(2,[o["primary_use"],o["alternative_uses"],o["art_styles"],o["themes"],o["dominant_colors"],o["visual_features"]]),(2,[i["asset_name"],i["path"],i["package_name"]]),(1,o["context_inferences"])]
+        fields=[(5,o["subject"]),(4,o["tags"]),(3,[o["caption"],o["primary_category"],o["subcategory"]]),(2,[o["primary_use"],o["alternative_uses"],o["art_styles"],o["themes"],o["dominant_colors"],o["visual_features"]]),(2,[i["asset_name"],i["path"],i["package_name"]]),(1,o["context_inferences"]),(2,r.get("specialist",{}))]
         lex=0
         for w,v in fields:
             ts=set(tokens(v));lex+=w*sum(max((weight for term,weight in expansion(t).items() if term in ts),default=0) for t in q)
-        lex=lex/(17*max(1,len(q)));vis=visual_similarity(ref,visual_feature(root,db,r)) if ref else None
+        lex=lex/(19*max(1,len(q)));vis=visual_similarity(ref,visual_feature(root,db,r)) if ref else None
         sem=None
         if vec is not None:
             row=db.execute("SELECT vector FROM vectors WHERE key=? AND record_hash=? AND model_digest=?",(r["identity"],stable_hash(search_text(r)),md)).fetchone()
@@ -342,8 +360,8 @@ def search(root,db,items,a):
                 if len(v)==len(clip_ref):clip_sim=max(0,sum(x*y for x,y in zip(v,clip_ref)))
         if q and lex==0 and (sem is None or sem<.35) and (vis is None or vis<.45) and (clip_sim is None or clip_sim<.35):continue
         score=lex+(vis or 0)*.8+(sem or 0)*.9+(clip_sim or 0)*1.2
-        allrows.append({"key":r["identity"],"path":i["path"],"guid":i["guid"],"local_id":i["local_id"],"source_sha256":i["source_sha256"],"meta_sha256":i["meta_sha256"],"asset_type":i["asset_type"],"package_name":i["package_name"],"category":o["primary_category"],"caption":o["caption"],"tags":o["tags"],"score":round(score,6),"components":{"lexical":round(lex,6),"visual_histogram_dhash":vis,"text_embedding_cosine":sem,"clip_image_cosine":clip_sim},"preview":r["provenance"]["frames"][0]["path"],"review":r.get("review",{}).get("verdict","unreviewed"),"eligibility":"candidate_only_requires_gateway_validation","source":"local_v2"})
-    db.commit();allrows.sort(key=lambda r:(-r["score"],r["key"]));return allrows[:a.top]
+        allrows.append({"key":r["identity"],"path":i["path"],"guid":i["guid"],"local_id":i["local_id"],"source_sha256":i["source_sha256"],"meta_sha256":i["meta_sha256"],"asset_type":i["asset_type"],"package_name":i["package_name"],"category":o["primary_category"],"caption":o["caption"],"tags":o["tags"],"score":round(score,6),"components":{"lexical":round(lex,6),"visual_histogram_dhash":vis,"text_embedding_cosine":sem,"clip_image_cosine":clip_sim},"preview":display_preview(root,r),"review":review_state(r),"eligibility":"candidate_only_requires_gateway_validation","source":"local_v2"})
+    db.commit();allrows.sort(key=lambda r:(-r["score"],r["key"]));return allrows[getattr(a,"offset",0):getattr(a,"offset",0)+a.top]
 def relationships(root,db,items,top=10):
     rows=list(fresh_records(root,db,items));by=defaultdict(list);pathkeys=defaultdict(list)
     for r in rows:
@@ -409,33 +427,49 @@ def compose(root,db,items,a):
     return {"slots":out,"status":"proposal_only"}
 def export(root,db,items):
     rows=list(fresh_records(root,db,items));dest=root/BASE/"global_assets.jsonl";tmp=dest.with_suffix(".tmp");tmp.write_text("".join(dump(r)+"\n" for r in rows),encoding="utf-8");tmp.replace(dest)
-    edges=relationships(root,db,items);atomic_json(root/BASE/"global_relationships.json",edges)
+    graph=knowledge_layer.knowledge(root,db,items);edges=graph["edges"];atomic_json(root/BASE/"global_relationships.json",edges)
     atomic_json(root/BASE/"global_export_metadata.json",{"created":now(),"selected":len(items),"exported":len(rows),"keys":[r["identity"] for r in rows],"eligibility":"candidate_only"})
     return {"exported":len(rows),"relationships":len(edges),"path":str(dest)}
 def defaults(**kwargs):
-    d=dict(include=[],exclude=[],model=MODEL,port=11434,timeout=180,resolution=640,max_frames=3,retries=1,force=False,blind="adaptive",priority=0,limit=0,query="",category=None,package=None,kind=None,style=None,min_width=0,top=10,reference=None,embedding_model=None,clip_weights=None,clip_architecture="ViT-B-32",clip_device="cpu",roles="ui,icon,prop,vfx",include_v3=False)
+    d=dict(include=[],exclude=[],model=MODEL,port=11434,timeout=180,resolution=640,max_frames=3,retries=1,force=False,blind="adaptive",specialist=False,priority=0,limit=0,query="",category=None,package=None,kind=None,style=None,min_width=0,top=10,review_filter=None,offset=0,reference=None,embedding_model=None,clip_weights=None,clip_architecture="ViT-B-32",clip_device="cpu",roles="ui,icon,prop,vfx",include_v3=False)
     d.update(kwargs);return argparse.Namespace(**d)
 def unified(root,db,items,a):
-    local=search(root,db,items,a)
+    # Shared identities and provenance; keep both source records and a flattened UI/API result.
+    local=search(root,db,items,argparse.Namespace(**dict(vars(a),top=max(a.top,100),offset=0)) if a.include_v3 else a)
     if not a.include_v3:return {"results":local,"sources":["local_v2"],"eligibility":"candidate_only"}
-    if not a.query:raise ValueError("V3 combined search requires text query")
+    if not a.query:return {"results":search(root,db,items,a),"sources":["local_v2"],"warnings":["V3 needs a text query; local browse used"],"eligibility":"candidate_only"}
     from visual_search import build_index,rank
-    idx=build_index(root)
-    va=argparse.Namespace(query=a.query,color=None,reference=a.reference,require_color=False,model=None,package="all",kind="all",template=None,role=None,context="all",platform=None,dimension=None,loop="any",include_reference=False,limit=100,color_weight=1.5,reference_weight=2,semantic_weight=3)
+    try:idx=build_index(root)
+    except (OSError,ValueError,KeyError) as e:
+        return {"results":local[a.offset:a.offset+a.top],"sources":["local_v2"],"warnings":["V3 unavailable: "+str(e)[:250]],"eligibility":"candidate_only"}
+    va=argparse.Namespace(query=a.query,color=None,reference=a.reference,require_color=False,model=None,package="all",kind="all",template=None,role=None,context="all",platform=None,dimension=None,loop="any",include_reference=False,limit=max(100,len(idx["records"])),color_weight=1.5,reference_weight=2,semantic_weight=3)
     v3=rank(idx,va,root)["results"];fusion={};inc=a.include or ["Assets"];exc=a.exclude
+    records={r["identity"]:r for r in fresh_records(root,db,items)}
     blocked={k for k,i in items.items() if (current(db,i) or {}).get("review",{}).get("verdict")=="reject"}
     for source,rows in [("local_v2",local),("visual_v3",v3)]:
         for pos,r in enumerate(rows):
+            key=r["key"];rec=records.get(key)
             if source=="visual_v3":
-                if r["key"] in blocked:continue
-                # V3 unknown category/style cannot satisfy those hard filters.
-                if a.category or a.style or a.min_width:continue
-                if a.package and r["package"].casefold()!=a.package.casefold():continue
-                if a.kind and r["kind"]!=a.kind:continue
+                if key in blocked:continue
                 if r["identity_type"]=="asset" and not selected(r["path"],inc,exc):continue
                 if r["identity_type"]!="asset" and (a.include or a.exclude):continue
-            key=r["key"];entry=fusion.setdefault(key,{"candidate":r,"sources":[],"rrf":0.0});entry["sources"].append(source);entry["rrf"]+=1/(60+pos+1)
-    return {"results":sorted(fusion.values(),key=lambda x:-x["rrf"])[:a.top],"sources":["local_v2","visual_v3"],"eligibility":"candidate_only"}
+                t=rec["technical"] if rec else {};o=rec["observation"] if rec else {}
+                if getattr(a,"review_filter",None) and (not rec or review_state(rec)!=a.review_filter):continue
+                if a.category and o.get("primary_category")!=a.category:continue
+                if a.style and a.style not in o.get("art_styles",[]):continue
+                if a.min_width and (t.get("width") or 0)<a.min_width:continue
+                if a.package and a.package.casefold() not in {str(r["package"]).casefold(),str(t.get("package_name","")).casefold()}:continue
+                if a.kind and a.kind not in {r["kind"],t.get("asset_type")}:continue
+                # If both sources know this key, require exact source identity before merging.
+                if rec and (r.get("path")!=t["path"] or r.get("source_sha256")!=t["source_sha256"] or r.get("meta_sha256")!=t["meta_sha256"]):continue
+            entry=fusion.setdefault(key,{"candidate":r,"sources":[],"source_records":{},"rrf":0.0})
+            entry["sources"].append(source);entry["source_records"][source]=r;entry["rrf"]+=1/(60+pos+1)
+    output=[]
+    for key,e in sorted(fusion.items(),key=lambda x:(-x[1]["rrf"],x[0]))[a.offset:a.offset+a.top]:
+        r=e["candidate"];v=e["source_records"].get("visual_v3",{})
+        flat=dict(r,key=key,caption=r.get("caption",v.get("name","")),package_name=r.get("package_name",v.get("package","")),asset_type=r.get("asset_type",v.get("kind","")),score=e["rrf"])
+        flat.update(e);flat["eligibility"]="candidate_only_requires_gateway_validation";output.append(flat)
+    return {"results":output,"sources":["local_v2","visual_v3"],"eligibility":"candidate_only"}
 def benchmark_template(root,db,items,limit=150):
     buckets=defaultdict(list)
     for r in fresh_records(root,db,items):buckets[r["technical"]["asset_type"]].append(r)
@@ -466,15 +500,21 @@ def benchmark(root,db,items,path):
     timings=[r[0] for r in db.execute("SELECT elapsed FROM tasks WHERE status='success' AND elapsed IS NOT NULL")]
     return {"labeled":len(labels),"evaluated":n,"schema_valid":schema_ok,"subject_token_overlap":subjects/n if n else None,"category_accuracy":categories/n if n else None,"hit_at_5":top5/n if n else None,"human_annotated_hallucination_rate":sum(hall)/len(hall) if hall else None,"human_annotated_count":len(hall),"mean_success_seconds":sum(timings)/len(timings) if timings else None,"details":details,"limitations":"subject token overlap is proxy; hallucination requires human label; not a model benchmark unless using real labeled assets"}
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("command",choices=["register","plan","analyze","enqueue","work","status","pause","resume","cancel","retry","prioritize","search","get","review","embed","image-embed","similar","relationships","compose","export","benchmark-template","benchmark"])
-    p.add_argument("--root",type=Path,default=ROOT);p.add_argument("--include",action="append",default=[]);p.add_argument("--exclude",action="append",default=[]);p.add_argument("--job");p.add_argument("--key");p.add_argument("--priority",type=int,default=0)
-    p.add_argument("--model",default=MODEL);p.add_argument("--port",type=int,default=11434);p.add_argument("--timeout",type=float,default=180);p.add_argument("--resolution",type=int,default=640);p.add_argument("--max-frames",type=int,default=3);p.add_argument("--retries",type=int,default=1);p.add_argument("--force",action="store_true");p.add_argument("--blind",choices=["never","adaptive","always"],default="adaptive");p.add_argument("--limit",type=int,default=0)
-    p.add_argument("--query",default="");p.add_argument("--category",choices=list(TAXONOMY));p.add_argument("--package");p.add_argument("--kind");p.add_argument("--style");p.add_argument("--min-width",type=int,default=0);p.add_argument("--top",type=int,default=10);p.add_argument("--reference",type=Path);p.add_argument("--embedding-model");p.add_argument("--clip-weights",type=Path);p.add_argument("--clip-architecture",default="ViT-B-32");p.add_argument("--clip-device",choices=["cpu","cuda","mps"],default="cpu");p.add_argument("--include-v3",action="store_true");p.add_argument("--roles",default="ui,icon,prop,vfx");p.add_argument("--patch",type=Path);p.add_argument("--verdict",choices=["approve","reject","needs_review"]);p.add_argument("--reviewer",default="");p.add_argument("--notes",default="");p.add_argument("--labels",type=Path)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("command",choices=["register","plan","analyze","enqueue","work","status","pause","resume","cancel","retry","prioritize","search","get","review","embed","image-embed","similar","relationships","compose","export","benchmark-template","benchmark","knowledge","packages","groups","graph"])
+    p.add_argument("--root",type=Path,default=ROOT);p.add_argument("--include",action="append",default=[]);p.add_argument("--exclude",action="append",default=[]);p.add_argument("--group");p.add_argument("--job");p.add_argument("--key");p.add_argument("--priority",type=int,default=0)
+    p.add_argument("--model",default=MODEL);p.add_argument("--port",type=int,default=11434);p.add_argument("--timeout",type=float,default=180);p.add_argument("--resolution",type=int,default=640);p.add_argument("--max-frames",type=int,default=3);p.add_argument("--retries",type=int,default=1);p.add_argument("--force",action="store_true");p.add_argument("--specialist",action=argparse.BooleanOptionalAction,default=True);p.add_argument("--blind",choices=["never","adaptive","always"],default="adaptive");p.add_argument("--limit",type=int,default=0)
+    p.add_argument("--query",default="");p.add_argument("--category",choices=list(TAXONOMY));p.add_argument("--package");p.add_argument("--kind");p.add_argument("--style");p.add_argument("--min-width",type=int,default=0);p.add_argument("--top",type=int,default=10);p.add_argument("--offset",type=int,default=0);p.add_argument("--review-filter",choices=["unreviewed","approve","needs_review"]);p.add_argument("--reference",type=Path);p.add_argument("--embedding-model");p.add_argument("--clip-weights",type=Path);p.add_argument("--clip-architecture",default="ViT-B-32");p.add_argument("--clip-device",choices=["cpu","cuda","mps"],default="cpu");p.add_argument("--include-v3",action="store_true");p.add_argument("--roles",default="ui,icon,prop,vfx");p.add_argument("--patch",type=Path);p.add_argument("--verdict",choices=["approve","reject","needs_review"]);p.add_argument("--reviewer",default="");p.add_argument("--notes",default="");p.add_argument("--labels",type=Path)
     a=p.parse_args();root=a.root.resolve()
-    if not 1<=a.port<=65535 or not 1<=a.max_frames<=6 or not 128<=a.resolution<=1024 or not 0<=a.retries<=3 or a.limit<0 or a.timeout<=0 or not 1<=a.top<=100 or a.min_width<0:p.error("invalid limits")
+    if not 1<=a.port<=65535 or not 1<=a.max_frames<=6 or not 128<=a.resolution<=1024 or not 0<=a.retries<=3 or a.limit<0 or a.timeout<=0 or not 1<=a.top<=100 or a.min_width<0 or a.offset<0:p.error("invalid limits")
     db=connect(root)
     try:
         reg=register(root,db);items=scope_items(db,a);cmd=a.command
+        if getattr(a,"group",None):
+            graph=knowledge_layer.knowledge(root,db,items)
+            node=next((x for x in graph["nodes"] if x["kind"]=="group" and x["id"]==a.group),None)
+            if not node:raise ValueError("family not in current scope")
+            items={k:items[k] for k in node["members"]}
+            a.include_v3=False
         if cmd=="register":out=reg
         elif cmd=="plan":out={"global":db.execute("SELECT count(*) FROM assets").fetchone()[0],"selected":len(items),"fresh_analyzed":sum(1 for _ in fresh_records(root,db,items)),"by_package":dict(Counter(i["package_name"] for i in items.values()))}
         elif cmd in ("enqueue","analyze"):
@@ -498,6 +538,12 @@ def main():
         elif cmd=="similar":out=similar(root,db,items,a.key,a.top)
         elif cmd=="relationships":out=relationships(root,db,items,a.top)
         elif cmd=="compose":out=compose(root,db,items,a)
+        elif cmd in ("knowledge","packages","groups","graph"):
+            data=knowledge_layer.knowledge(root,db,items)
+            if cmd=="packages":out={"results":[n for n in data["nodes"] if n["kind"]=="package" and (not a.query or all(t in set(tokens(n)) for t in tokens(a.query)))]}
+            elif cmd=="groups":out={"results":[n for n in data["nodes"] if n["kind"]=="group" and (not a.query or all(t in set(tokens(n)) for t in tokens(a.query)))]}
+            elif cmd=="graph" and a.key:out={"nodes":[n for n in data["nodes"] if n["id"]==a.key or any(a.key in (e["from"],e["to"]) and n["id"] in (e["from"],e["to"]) for e in data["edges"])],"edges":[e for e in data["edges"] if a.key in (e["from"],e["to"])]}
+            else:out=data
         elif cmd=="export":out=export(root,db,items)
         elif cmd=="benchmark-template":out=benchmark_template(root,db,items,a.limit or 150)
         else:

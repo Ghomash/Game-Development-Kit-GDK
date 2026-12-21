@@ -10,3 +10,6 @@ Read PackageDocs/VisualIntelligence/README.md, Retrieval.md, QualityGate.md. Sea
 
 ## Local Asset Intelligence V2
 Read LocalAssetEngineV2.md. Prefer local_asset_v2.py search --query ... --include-v3 for cumulative catalog plus legacy V3 candidates; use get/compose for grounded proposals. For a live role handoff call gdk_asset_gateway.py prepare with exact key/template/role and execute the existing Unity validator. Do not confuse human metadata review with role approval. Local stdio MCP is optional, scope-restricted. Do not transmit previews to a remote AI client without permission. Persistent queue only processes user-selected scan scope.
+
+### Local Asset Intelligence V3
+Read LocalAssetEngineV3.md. Use specialized analysis, package and families graph, scope-constrained search with --include-v3. Graph relationships and model evidence are inferred; validate exact identity and role in Unity.
