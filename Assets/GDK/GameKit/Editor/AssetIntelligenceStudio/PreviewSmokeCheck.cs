@@ -197,6 +197,52 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
                 Require(audioReceipt != null && PreviewRepository.ValidFrames(audioReceipt) && audioReceipt.frames.Count == 2,
                     "Audio preview invalid: " + (audioReceipt == null ? "no receipt" : audioReceipt.frames.Count + " frames"));
 
+                // Background selection: Auto resolves per rendered kind, legacy fingerprints stay
+                // stable, sprite/texture/audio signatures ignore background, and scene previews
+                // are regenerated with the resolved camera clear color recorded in the receipt.
+                var autoSettings = JsonUtility.FromJson<PreviewSettings>(JsonUtility.ToJson(settings));
+                autoSettings.background = PreviewBackgroundPreset.Auto;
+                Require(PreviewBackgroundResolver.Resolve(autoSettings, PreviewBackgroundKind.Particles) == PreviewBackgroundResolver.Black,
+                    "Auto particle background mismatch.");
+                Require(PreviewBackgroundResolver.Resolve(autoSettings, PreviewBackgroundKind.Object3D) == PreviewBackgroundResolver.NeutralGray,
+                    "Auto 3D background mismatch.");
+                Require(PreviewBackgroundResolver.Resolve(autoSettings, PreviewBackgroundKind.Default) == PreviewBackgroundResolver.LegacyDarkSlate,
+                    "Auto default background mismatch.");
+                Require(!PreviewRepository.SettingsEquivalent(settings, autoSettings, "isolated-scene-render-v3"),
+                    "Scene background change did not change scene settings signature.");
+                Require(PreviewRepository.SettingsEquivalent(settings, autoSettings, "sprite-uv-alpha"),
+                    "Background change should not invalidate sprite previews.");
+                Require(!PreviewRepository.SettingsEquivalent(
+                    new PreviewSettings { background = PreviewBackgroundPreset.Custom, backgroundColor = Color.red },
+                    new PreviewSettings { background = PreviewBackgroundPreset.Custom, backgroundColor = Color.blue },
+                    "isolated-scene-render-v3"), "Custom background color change did not change scene signature.");
+                var autoState = DiscoveryStore.Copy(state);
+                autoState.selectedKeys.Clear();
+                autoState.selectedKeys.Add(sprite.objectKey);
+                autoState.selectedKeys.Add(childRecord.objectKey);
+                var autoJob = new PreviewJob(autoState, autoSettings, false, GdkLocalAssetImportNotice.Revision);
+                while (!autoJob.Step()) { }
+                Require(autoJob.Cached == 1 && autoJob.Ready == 1 && autoJob.Failed == 0 && autoJob.Unsupported == 0,
+                    "Auto background job failed (cached=" + autoJob.Cached + ", ready=" + autoJob.Ready +
+                    ", failed=" + autoJob.Failed + ", unsupported=" + autoJob.Unsupported + "): " + autoJob.LastMessage);
+                var autoChild = PreviewRepository.Load(childRecord.objectKey);
+                Require(autoChild != null && PreviewRepository.ValidFrames(autoChild) && autoChild.fingerprint != childReceipt.fingerprint,
+                    "Scene background change did not regenerate particle preview.");
+                Require(!string.IsNullOrEmpty(autoChild.background) &&
+                    autoChild.background.IndexOf("Auto (VFX/particles)", StringComparison.Ordinal) >= 0 &&
+                    autoChild.background.IndexOf("#000000", StringComparison.Ordinal) >= 0,
+                    "Particle background was not recorded: " + autoChild.background);
+                var bgTex = new Texture2D(2, 2);
+                try
+                {
+                    Require(bgTex.LoadImage(File.ReadAllBytes(PreviewRepository.FramePath(childRecord.objectKey, autoChild.frames[0]))),
+                        "Background PNG load failed.");
+                    var corner = bgTex.GetPixel(0, 0);
+                    Require(corner.r < .004f && corner.g < .004f && corner.b < .004f,
+                        "Auto VFX preview corner was not black: " + corner);
+                }
+                finally { Object.DestroyImmediate(bgTex); }
+
                 // Cancel while several sessions are still active: partial output must be discarded
                 // while every previously published receipt remains intact.
                 var cancelActive = new PreviewJob(parallelState, settings, true, GdkLocalAssetImportNotice.Revision, 3);
@@ -222,7 +268,7 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
                 try { new PreviewJob(state, settings, false, GdkLocalAssetImportNotice.Revision - 1); }
                 catch (InvalidOperationException) { staleRejected = true; }
                 Require(staleRejected, "Stale editor revision accepted.");
-                Debug.Log("GDK Preview smoke check PASS: FFT, aspect, exact Sprite selection, alpha, cache, settings invalidation, cancel, stale revision, nested particle prefab target, particle sampling, SpriteAtlas contact sheet, cooperative concurrency, per-asset progress, active cancellation, background audio analysis.");
+                Debug.Log("GDK Preview smoke check PASS: FFT, aspect, exact Sprite selection, alpha, cache, settings invalidation, cancel, stale revision, nested particle prefab target, particle sampling, SpriteAtlas contact sheet, cooperative concurrency, per-asset progress, active cancellation, background audio analysis, preview background presets/auto and legacy signature compatibility.");
             } finally {
                 foreach (var key in cacheKeys) {
                     var dir = PreviewRepository.AssetFolder(key);

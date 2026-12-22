@@ -84,6 +84,7 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
                         ". " + aiMessage;
                     aiJob.Dispose(); aiJob = null;
                     aiState = AiAnalysisRepository.Load();
+                    AfterReviewAiFinished();
                 }
             } catch (Exception ex) {
                 aiMessage = "AI queue stopped: " + ex.Message;

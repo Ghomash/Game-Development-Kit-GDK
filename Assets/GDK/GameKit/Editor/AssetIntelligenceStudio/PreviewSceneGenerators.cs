@@ -71,14 +71,18 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
         public Camera Camera => utility.camera;
         public StudioRender()
         {
-            Camera.clearFlags = CameraClearFlags.SolidColor;
-            Camera.backgroundColor = new Color(.13f, .16f, .20f, 1);
+            SetBackground(PreviewBackgroundResolver.LegacyDarkSlate);
             Camera.orthographic = true; Camera.nearClipPlane = .01f; Camera.farClipPlane = 10000;
             Camera.allowHDR = false; Camera.allowMSAA = false;
             utility.ambientColor = Color.gray;
             utility.lights[0].intensity = 1.15f;
             utility.lights[0].transform.rotation = Quaternion.Euler(35, 40, 0);
             utility.lights[1].intensity = .7f;
+        }
+        public void SetBackground(Color color)
+        {
+            Camera.clearFlags = CameraClearFlags.SolidColor;
+            Camera.backgroundColor = PreviewBackgroundResolver.Normalized(color);
         }
         public void Frame(Bounds bounds, Vector3 direction)
         {
@@ -175,6 +179,14 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
         public bool CanGenerate(Object asset) => asset is GameObject || asset is Material || asset is Shader || asset is Mesh;
         static readonly Vector3[] Views = { Vector3.back, Vector3.right, Vector3.forward, new Vector3(1,.6f,-1) };
         static readonly string[] ViewNames = { "Front", "Side", "Back", "Oblique" };
+
+        internal static bool Has3DGeometry(Renderer[] renderers) =>
+            renderers != null && renderers.Any(r => r is MeshRenderer || r is SkinnedMeshRenderer);
+        static void ApplyBackground(PreviewContext ctx, StudioRender preview, PreviewBackgroundKind kind)
+        {
+            preview.SetBackground(PreviewBackgroundResolver.Resolve(ctx.settings, kind));
+            ctx.receipt.background = PreviewBackgroundResolver.Describe(ctx.settings, kind);
+        }
 
         public void Generate(PreviewContext ctx)
         {
@@ -330,9 +342,13 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
                 }
             }
 
-            if (!StudioRender.TryBounds(focus.GetComponentsInChildren<Renderer>(false), out var bounds) &&
-                !StudioRender.TryBounds(clone.GetComponentsInChildren<Renderer>(false), out bounds))
+            var focusRenderers = focus.GetComponentsInChildren<Renderer>(false);
+            var allRenderers = clone.GetComponentsInChildren<Renderer>(false);
+            if (!StudioRender.TryBounds(focusRenderers, out var bounds) &&
+                !StudioRender.TryBounds(allRenderers, out bounds))
                 throw new PreviewUnsupportedException("No visible renderer in preview target. The selected object has no drawable geometry.");
+            ApplyBackground(ctx, preview, Has3DGeometry(focusRenderers) || Has3DGeometry(allRenderers)
+                ? PreviewBackgroundKind.Object3D : PreviewBackgroundKind.Default);
 
             for (int i = 0; i < Views.Length; i++) {
                 ctx.Check(ViewNames[i], (float)i / Views.Length);
@@ -366,6 +382,7 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
             var corners = new Vector3[4]; rect.GetWorldCorners(corners);
             var bounds = new Bounds(corners[0], Vector3.zero);
             foreach (var corner in corners) bounds.Encapsulate(corner);
+            ApplyBackground(ctx, preview, PreviewBackgroundKind.Default);
             preview.Frame(bounds, Vector3.back);
             preview.Render(ctx, ctx.settings.uiSize, "UI · static authored layout");
             ctx.receipt.evidence = "Static world-space Canvas preview." + note;
@@ -493,6 +510,7 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
                 if (!visible)
                     throw new PreviewUnsupportedException("No sampled visible particles; scripted, delayed or emission-free effect not captured.");
             }
+            ApplyBackground(ctx, preview, PreviewBackgroundKind.Particles);
             preview.Frame(bounds, Vector3.back);
             for (int i = 0; i < times.Length; i++)
             {
@@ -543,6 +561,7 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
             }
             try {
                 if (mat.shader == null || !mat.shader.isSupported) throw new PreviewUnsupportedException("Material shader unsupported.");
+                ApplyBackground(ctx, preview, PreviewBackgroundKind.Object3D);
                 for (int i = 0; i < (source == null ? 2 : 4); i++) {
                     ctx.Check("Calibration", (float)i / (source == null ? 2 : 4));
                     Mesh mesh = source ?? MakeCalibration(i == 0);
@@ -587,6 +606,9 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
                 var clone = PreviewPrefabPolicy.Instantiate(preview.utility, ctx.rig);
                 var renderers = clone.GetComponentsInChildren<Renderer>(false);
                 Bounds bounds = StudioRender.BoundsOf(renderers);
+                var backgroundKind = SceneImageGenerator.Has3DGeometry(renderers) ? PreviewBackgroundKind.Object3D : PreviewBackgroundKind.Default;
+                preview.SetBackground(PreviewBackgroundResolver.Resolve(ctx.settings, backgroundKind));
+                ctx.receipt.background = PreviewBackgroundResolver.Describe(ctx.settings, backgroundKind);
                 var times = Enumerable.Range(0, ctx.settings.animationFrames).Select(i => clip.length * i / (ctx.settings.animationFrames-1)).Distinct().ToArray();
                 for (int i = 0; i < times.Length; i++) {
                     ctx.Check("Animation bounds", .4f*i/times.Length);

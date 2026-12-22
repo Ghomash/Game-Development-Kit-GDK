@@ -29989,6 +29989,68 @@
                 "generation-9cf22bfdf07c475eb6229857ce08d2a3/frame_005.png",
                 "generation-9cf22bfdf07c475eb6229857ce08d2a3/frame_007.png"
             ]
+        },
+        {
+            "analysisId": "3abc9c2716034af4a310efb69a5b2c33",
+            "objectKey": "acb0d31becb6bb044b26b81accdf03ff:143734",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs 2D/Blood/Green/GreenBloodDripping2D.prefab",
+            "assetName": "GreenBloodDripping2D",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T11:29:31.6784742Z",
+            "sourceDependencyHash": "f8832ed7508e4c77a15165eba4c0a44b",
+            "previewFingerprint": "3b0420edcab1cf0e0998b7664c07a22cc5500924cd71c513693614599d21d9ce",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A 2D green blood dripping particle effect, shown in a sequence of four frames depicting the motion of droplets falling vertically.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Blood\",\n  \"tags\": [\n    \"green\",\n    \"blood\",\n    \"dripping\",\n    \"2d\",\n    \"particle\",\n    \"effect\"\n  ],\n  \"labels\": [\n    \"GreenBloodDripping2D\"\n  ],\n  \"graphicStyle\": \"2D particle effect\",\n  \"potentialUsage\": [\n    \"Blood splatter on 2D surfaces\",\n    \"Environmental damage effects\",\n    \"Character injury visual feedback\",\n    \"UI element accentuation\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"green\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Vertical streaks and droplets\",\n    \"composition\": \"Single vertical line of particles against black background\",\n    \"motionDescription\": \"Particles fall vertically in a continuous sequence, with varying sizes and slight variations in spacing and orientation\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.9\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "bbb3f3d764045ddd55944288596663c86fde17799ecfd01c9c7f3e0c340fb754",
+            "result": {
+                "caption": "A 2D green blood dripping particle effect, shown in a sequence of four frames depicting the motion of droplets falling vertically.",
+                "category": "VFX",
+                "subcategory": "Blood",
+                "tags": [
+                    "green",
+                    "blood",
+                    "dripping",
+                    "2d",
+                    "particle",
+                    "effect"
+                ],
+                "labels": [
+                    "GreenBloodDripping2D"
+                ],
+                "graphicStyle": "2D particle effect",
+                "potentialUsage": [
+                    "Blood splatter on 2D surfaces",
+                    "Environmental damage effects",
+                    "Character injury visual feedback",
+                    "UI element accentuation"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "green"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Vertical streaks and droplets",
+                    "composition": "Single vertical line of particles against black background",
+                    "motionDescription": "Particles fall vertically in a continuous sequence, with varying sizes and slight variations in spacing and orientation"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.8999999761581421
+                }
+            },
+            "previewFiles": [
+                "generation-ec0ffb98e19949f1b4784c15adfce698/frame_000.png",
+                "generation-ec0ffb98e19949f1b4784c15adfce698/frame_002.png",
+                "generation-ec0ffb98e19949f1b4784c15adfce698/frame_005.png",
+                "generation-ec0ffb98e19949f1b4784c15adfce698/frame_007.png"
+            ]
         }
     ],
     "attempts": [
@@ -33348,6 +33410,20 @@
         {
             "objectKey": "625fd74b8294443449d2aded4ac87947:112506",
             "utc": "2026-12-22T10:57:54.0718525Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "625fd74b8294443449d2aded4ac87947:170980",
+            "utc": "2026-12-22T10:58:05.7501243Z",
+            "status": "cancelled",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "User cancelled the analysis queue; any previously saved analysis is retained."
+        },
+        {
+            "objectKey": "acb0d31becb6bb044b26b81accdf03ff:143734",
+            "utc": "2026-12-22T11:29:31.6819700Z",
             "status": "completed",
             "model": "qwen3-vl:4b-instruct",
             "message": "Analysis saved."

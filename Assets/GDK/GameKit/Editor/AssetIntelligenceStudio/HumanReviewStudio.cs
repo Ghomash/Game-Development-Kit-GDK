@@ -63,6 +63,98 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
             reviewInspectorScroll = Vector2.zero;
             LoadReviewImage();
         }
+        void StartReviewPreview(DiscoveryRecord asset)
+        {
+            if (asset == null) return;
+            if (scanner != null || previewJob != null || aiJob != null || ollamaProbe != null) {
+                reviewMessage = "Another queue or connection test is running. Wait for it to finish or cancel it first.";
+                return;
+            }
+            if (!Fresh || !IsActive(asset)) {
+                reviewMessage = "Rescan the active scope before regenerating a preview.";
+                return;
+            }
+            if (reviewDirty) {
+                reviewMessage = "Save, approve, reject or discard review edits before regenerating the preview.";
+                return;
+            }
+            try {
+                previewSettings.Validate();
+                PreviewRepository.SaveSettings(previewSettings);
+                var single = DiscoveryStore.Copy(state);
+                single.selectedKeys.Clear();
+                single.selectedKeys.Add(asset.objectKey);
+                previewJob = new PreviewJob(single, previewSettings, true, observedRevision, 1);
+                message = "Regenerating preview for " + asset.name + " with current preview settings…";
+                reviewMessage = "Preview regeneration started for " + asset.name +
+                    ". The existing preview stays visible until the new generation is published; AI analysis of this asset will be needed again.";
+            } catch (Exception ex) {
+                previewJob?.Dispose(); previewJob = null;
+                reviewMessage = "Preview regeneration not started: " + ex.Message;
+            }
+        }
+        void StartReviewAnalysis(DiscoveryRecord asset)
+        {
+            if (asset == null) return;
+            if (scanner != null || previewJob != null || aiJob != null || ollamaProbe != null) {
+                reviewMessage = "Another queue or connection test is running. Wait for it to finish or cancel it first.";
+                return;
+            }
+            if (!Fresh || !IsActive(asset)) {
+                reviewMessage = "Rescan the active scope before AI re-analysis.";
+                return;
+            }
+            if (reviewDirty) {
+                reviewMessage = "Save, approve, reject or discard review edits before AI re-analysis.";
+                return;
+            }
+            if (reviewEvidence == null || reviewEvidence.receipt == null) {
+                reviewMessage = "No saved valid preview is available for this asset. Regenerate its preview first.";
+                return;
+            }
+            try {
+                ollamaSettings.Validate();
+                AiAnalysisRepository.SaveSettings(ollamaSettings);
+                var single = DiscoveryStore.Copy(state);
+                single.selectedKeys.Clear();
+                single.selectedKeys.Add(asset.objectKey);
+                aiState = AiAnalysisRepository.Load();
+                aiJob = new OllamaAnalysisJob(single, ollamaSettings, observedRevision, skipCurrent: false);
+                if (aiJob.Total == 0) {
+                    var why = string.IsNullOrEmpty(aiJob.SkipSummary) ? "no eligible preview" : aiJob.SkipSummary;
+                    aiJob.Dispose(); aiJob = null;
+                    reviewMessage = "AI re-analysis was not queued: " + why + ".";
+                    return;
+                }
+                aiMessage = "Re-analyzing " + asset.name + " with local Ollama (ignoring the current saved analysis)…";
+                reviewMessage = "AI re-analysis started for " + asset.name +
+                    " using the saved preview and local Ollama. The existing saved analysis stays visible until the new result is committed.";
+            } catch (Exception ex) {
+                aiJob?.Dispose(); aiJob = null;
+                reviewMessage = "AI re-analysis not started: " + ex.Message;
+            }
+        }
+        void AfterReviewPreviewFinished()
+        {
+            if (tab != 5 || reviewCatalog == null) return;
+            if (reviewDirty) {
+                reviewMessage = "Preview queue finished. Save or discard review edits, then reload saved data to inspect the updated preview.";
+                return;
+            }
+            OpenReviewAsset(reviewKey);
+            reviewMessage = "Preview step finished. " + (message ?? "");
+        }
+        void AfterReviewAiFinished()
+        {
+            if (tab != 5 || reviewCatalog == null) return;
+            if (reviewDirty) {
+                reviewMessage = "AI queue finished. Save or discard review edits, then reload saved data to inspect the updated analysis.";
+                return;
+            }
+            reviewAi = AiAnalysisRepository.Load();
+            OpenReviewAsset(reviewKey);
+            reviewMessage = "AI step finished. " + (aiMessage ?? "");
+        }
         void LoadReviewImage()
         {
             ClearReviewImage();
@@ -168,11 +260,15 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
                     GUILayout.Label("Analyzed: " + reviewAnalysis.analyzedUtc, EditorStyles.wordWrappedLabel);
                     GUILayout.Label("Analysis ID: " + reviewAnalysis.analysisId, EditorStyles.wordWrappedLabel);
                 }
-                using (new EditorGUI.DisabledScope(!IsActive(asset) || reviewDirty))
-                    if (GUILayout.Button("Select this asset for reanalysis") &&
-                        EditorUtility.DisplayDialog("Change AI selection?", "Replace the current selection with this asset, then open the AI Analysis tab. No request is sent yet.", "Continue", "Cancel")) {
-                        state.selectedKeys.Clear(); state.selectedKeys.Add(asset.objectKey); Changed(); tab = 4;
-                    }
+                bool reviewBusy = !IsActive(asset) || reviewDirty || scanner != null || previewJob != null || aiJob != null || ollamaProbe != null;
+                using (new EditorGUI.DisabledScope(reviewBusy))
+                    if (GUILayout.Button("Regenerate this asset's preview (current settings)"))
+                        StartReviewPreview(asset);
+                using (new EditorGUI.DisabledScope(reviewBusy || reviewEvidence == null || reviewEvidence.receipt == null))
+                    if (GUILayout.Button("Re-analyze this asset with AI (local Ollama)"))
+                        StartReviewAnalysis(asset);
+                if (reviewDirty) EditorGUILayout.HelpBox("Save or discard review edits before regenerating the preview or re-analyzing with AI.", MessageType.Info);
+                if (previewJob != null || aiJob != null) EditorGUILayout.HelpBox("Queue running. Progress and Cancel are shown at the top of the window.", MessageType.Info);
             } else GUILayout.Label("Choose an asset from the browser.");
             EditorGUILayout.EndScrollView();
             EditorGUILayout.EndVertical();

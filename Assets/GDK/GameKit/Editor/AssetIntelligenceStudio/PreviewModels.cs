@@ -12,17 +12,83 @@ using Object = UnityEngine.Object;
 
 namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
 {
+    public enum PreviewBackgroundPreset
+    {
+        DarkSlate = 0,
+        Black = 1,
+        NeutralGray = 2,
+        LightGray = 3,
+        Custom = 4,
+        Auto = 5
+    }
+    public enum PreviewBackgroundKind { Default, Particles, Object3D }
+    public static class PreviewBackgroundResolver
+    {
+        public static readonly Color LegacyDarkSlate = new Color(.13f, .16f, .20f, 1f);
+        public static readonly Color Black = new Color(0f, 0f, 0f, 1f);
+        public static readonly Color NeutralGray = new Color(.25f, .25f, .25f, 1f);
+        public static readonly Color LightGray = new Color(.72f, .72f, .72f, 1f);
+        public static Color Normalized(Color color)
+        {
+            if (float.IsNaN(color.r) || float.IsInfinity(color.r) || float.IsNaN(color.g) || float.IsInfinity(color.g) ||
+                float.IsNaN(color.b) || float.IsInfinity(color.b)) return LegacyDarkSlate;
+            return new Color(Mathf.Clamp01(color.r), Mathf.Clamp01(color.g), Mathf.Clamp01(color.b), 1f);
+        }
+        public static Color Resolve(PreviewSettings settings, PreviewBackgroundKind kind)
+        {
+            if (settings == null) return LegacyDarkSlate;
+            switch (settings.background)
+            {
+                case PreviewBackgroundPreset.Black: return Black;
+                case PreviewBackgroundPreset.NeutralGray: return NeutralGray;
+                case PreviewBackgroundPreset.LightGray: return LightGray;
+                case PreviewBackgroundPreset.Custom: return Normalized(settings.backgroundColor);
+                case PreviewBackgroundPreset.Auto:
+                    if (kind == PreviewBackgroundKind.Particles) return Black;
+                    if (kind == PreviewBackgroundKind.Object3D) return NeutralGray;
+                    return LegacyDarkSlate;
+                default: return LegacyDarkSlate;
+            }
+        }
+        public static string Hex(Color color)
+        {
+            var c = Normalized(color);
+            return "#" + ColorUtility.ToHtmlStringRGB(c);
+        }
+        public static string Describe(PreviewSettings settings, PreviewBackgroundKind kind)
+        {
+            var color = Resolve(settings, kind);
+            if (settings == null || settings.background == PreviewBackgroundPreset.DarkSlate)
+                return "Dark Slate (legacy) · " + Hex(color);
+            if (settings.background == PreviewBackgroundPreset.Auto)
+                return "Auto (" + (kind == PreviewBackgroundKind.Particles ? "VFX/particles" : kind == PreviewBackgroundKind.Object3D ? "3D geometry" : "default") + ") → " + Hex(color);
+            if (settings.background == PreviewBackgroundPreset.Custom)
+                return "Custom · " + Hex(color);
+            return settings.background + " · " + Hex(color);
+        }
+    }
+
     [Serializable] public sealed class PreviewSettings
     {
         public int imageSize = 512, uiSize = 1024, particleFrames = 7, animationFrames = 8;
         public float particleMaxSeconds = 8;
         public string rigKey = "";
+        public PreviewBackgroundPreset background = PreviewBackgroundPreset.DarkSlate;
+        public Color backgroundColor = PreviewBackgroundResolver.LegacyDarkSlate;
         public void Validate()
         {
             if (imageSize < 128 || imageSize > 1024 || uiSize < 256 || uiSize > 2048 ||
                 particleFrames < 3 || particleFrames > 12 || animationFrames < 3 || animationFrames > 12 ||
                 !(particleMaxSeconds >= 1 && particleMaxSeconds <= 15))
                 throw new ArgumentException("Preview settings outside supported bounds.");
+            if (background < PreviewBackgroundPreset.DarkSlate || background > PreviewBackgroundPreset.Auto)
+                throw new ArgumentException("Unsupported preview background preset.");
+            if (float.IsNaN(backgroundColor.r) || float.IsInfinity(backgroundColor.r) ||
+                float.IsNaN(backgroundColor.g) || float.IsInfinity(backgroundColor.g) ||
+                float.IsNaN(backgroundColor.b) || float.IsInfinity(backgroundColor.b))
+                throw new ArgumentException("Preview background color is not finite.");
+            backgroundColor = backgroundColor.a <= 0f ? PreviewBackgroundResolver.LegacyDarkSlate :
+                PreviewBackgroundResolver.Normalized(backgroundColor);
         }
     }
     [Serializable] public sealed class PreviewFrame
@@ -36,7 +102,7 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
     {
         public int schemaVersion = 1;
         public string objectKey, path, sourceHash, fingerprint, generator, profile, utc, status, evidence, message;
-        public string unityVersion, pipeline, rigKey, rigHash, targetKey;
+        public string unityVersion, pipeline, rigKey, rigHash, targetKey, background;
         public PreviewSettings settings;
         public List<PreviewFrame> frames = new List<PreviewFrame>();
     }
@@ -80,12 +146,42 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
                 (string.IsNullOrEmpty(path) ? "" : AssetDatabase.GetAssetDependencyHash(path).ToString()) + "|" +
                 QualitySettings.GetQualityLevel() + "|" + QualitySettings.activeColorSpace + "|" + SystemInfo.graphicsDeviceType;
         }
+        [Serializable] sealed class LegacyPreviewSettingsShape
+        {
+            // Exact field order and types of the pre-background PreviewSettings JSON so
+            // legacy receipts keep the same fingerprint when using the legacy default.
+            public int imageSize = 512, uiSize = 1024, particleFrames = 7, animationFrames = 8;
+            public float particleMaxSeconds = 8;
+            public string rigKey = "";
+        }
+        public static bool UsesRenderBackground(string generator) =>
+            generator == "isolated-scene-render-v3" || generator == "animation-rig-samples";
+        public static string SettingsSignature(PreviewSettings settings, string generator)
+        {
+            if (settings == null) return "";
+            var legacy = JsonUtility.ToJson(new LegacyPreviewSettingsShape {
+                imageSize = settings.imageSize, uiSize = settings.uiSize,
+                particleFrames = settings.particleFrames, animationFrames = settings.animationFrames,
+                particleMaxSeconds = settings.particleMaxSeconds, rigKey = settings.rigKey ?? ""
+            });
+            if (!UsesRenderBackground(generator)) return legacy;
+            if (settings.background == PreviewBackgroundPreset.DarkSlate) return legacy;
+            if (settings.background == PreviewBackgroundPreset.Custom)
+                return legacy + "\nbackground=Custom:" + ColorUtility.ToHtmlStringRGBA(PreviewBackgroundResolver.Normalized(settings.backgroundColor));
+            return legacy + "\nbackground=" + settings.background +
+                (settings.background == PreviewBackgroundPreset.Auto ? ":v1" : "");
+        }
+        public static bool SettingsEquivalent(PreviewSettings a, PreviewSettings b, string generator)
+        {
+            if (a == null || b == null) return a == b;
+            return SettingsSignature(a, generator) == SettingsSignature(b, generator);
+        }
         // targetKey identifies the exact rendered target inside a shared prefab/model file.
         // It is appended only when non-empty so receipts written before target support stay valid.
         public static string Fingerprint(DiscoveryRecord record, PreviewSettings settings, string generator, string rigKey, string rigHash, string targetKey = null)
             => HashString(Profile + "\n" + Application.unityVersion + "\n" + PipelineSignature() + "\n" +
                 record.objectKey + "\n" + record.path + "\n" + record.dependencyHash + "\n" +
-                generator + "\n" + JsonUtility.ToJson(settings) + "\n" + rigKey + "\n" + rigHash +
+                generator + "\n" + SettingsSignature(settings, generator) + "\n" + rigKey + "\n" + rigHash +
                 (string.IsNullOrEmpty(targetKey) ? "" : "\n" + targetKey));
         static void Write(string path, object obj)
         {

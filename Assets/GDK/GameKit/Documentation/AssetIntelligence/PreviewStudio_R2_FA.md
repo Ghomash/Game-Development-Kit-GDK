@@ -7,7 +7,7 @@
 1. از پروژه یا Git commit نسخه پشتیبان بگیرید. پوشه Assets بسته را در ریشه پروژه ادغام کنید؛ فایل‌های دارای نام یکسان در ماژول AssetIntelligenceStudio با نسخه جدید جایگزین شوند. فایل meta نسخه قبلی حفظ شده است. این بسته Release 1 را نیز شامل می‌شود؛ نصب جداگانه R1 لازم نیست.
 2. پس از Import/Compile پنجره Ghomash > GDK > Assets > Knowledge > Asset Intelligence Studio را باز کنید.
 3. در Scope پوشه‌ها را مشخص و Scan کنید. در Explorer Assetهای دقیق را انتخاب کنید. برای Sprite Sheet، Texture اصلی نمای کل شیت و Sprite sub-assets برش‌های مستقل را فراهم می‌کنند.
-4. در تب Previews تنظیمات اندازه، تعداد فریم، سقف شبیه‌سازی، تعداد دارایی‌های هم‌زمان فعال (Concurrent assets، 1 تا 6) و در صورت نیاز rig را انتخاب کنید. Generate selected را بزنید.
+4. در تب Previews تنظیمات اندازه، تعداد فریم، سقف شبیه‌سازی، پس‌زمینه پیش‌نمایش، تعداد دارایی‌های هم‌زمان فعال (Concurrent assets، 1 تا 6) و در صورت نیاز rig را انتخاب کنید. Generate selected را بزنید.
 5. برای مشاهده، روی رکورد در فهرست سمت چپ کلیک کنید و فریم‌ها را ورق بزنید. وضعیت آخرین تلاش و رسید موفق قبلی جدا هستند. اگر ورودی تغییر کند پیش‌نمایش قبلی به‌عنوان تاریخی نمایش داده می‌شود.
 6. Force regenerate کش را دور می‌زند. دکمه Cancel preview queue و پنجره Progress بین مراحل/فریم‌ها لغو می‌کنند؛ یک عملیات Unity API یا GPU در حال اجرا را نمی‌توان وسط همان فراخوانی قطع کرد. پیش‌نمایش هر دارایی به‌محض پایان همان دارایی منتشر و قابل مشاهده می‌شود.
 7. تست‌های داخل Unity: Ghomash > GDK > Assets > Knowledge > Run Discovery Smoke Check و Run Preview Smoke Check. Fixtures صرفاً داخل پوشه‌ای با GUID یکتا ایجاد می‌شوند و فایل‌های همان تست پاک می‌شوند.
@@ -56,7 +56,16 @@ Catalog فاز اول و schema نسخه 1 بدون migration حفظ می‌شو
 
 رسید موفق JSON شامل objectKey، مسیر، dependency hash، fingerprint، مدل Generator، profile، تنظیمات، Unity/pipeline، rig، timestamp، محدودیت‌ها و فهرست frame شامل زمان، ابعاد، alpha و SHA256 است. Attempt وضعیت ready/cached/failed/unsupported/cancelled را ثبت می‌کند. فایل‌های جدید فقط پس از اعتبارسنجی منتشر می‌شوند؛ در خطا یا لغو رسید موفق قبلی باقی می‌ماند. بعد از انتشار موفق، generationهای قدیمی همان کلید پاک می‌شوند. رسید نامعتبر cache hit نمی‌شود.
 
-Fingerprint وابسته به ObjectKey، path، dependency hash، تنظیمات، generator، profile، Unity version، pipeline، rig hash و targetKey (مسیر زیرشاخهٔ رندرشده داخل prefab/model) است. بررسی hash PNG قبل از cache hit و نمایش انجام می‌شود. تغییر هر تنظیم Preview فعلاً کل fingerprint را ابطال می‌کند. اگر تغییر import یا pipeline رخ دهد صف متوقف می‌شود.
+Fingerprint وابسته به ObjectKey، path، dependency hash، تنظیمات، generator، profile، Unity version، pipeline، rig hash و targetKey (مسیر زیرشاخهٔ رندرشده داخل prefab/model) است. تغییر پس‌زمینه فقط Generatorهای رندر صحنه را invalidate می‌کند و روی Sprite/Texture/Atlas/Audio اثری ندارد. بررسی hash PNG قبل از cache hit و نمایش انجام می‌شود. اگر تغییر import یا pipeline رخ دهد صف متوقف می‌شود.
+
+## پس‌زمینه Preview
+
+پس‌زمینه فقط روی Generatorهای مبتنی بر رندر صحنه اعمال می‌شود: Prefab/Model، Particle System، AnimationClip، Material/Shader/Mesh calibration و UI Canvas. Sprite، Texture، Sprite Atlas و Audio تغییری نمی‌کنند و امضای آن‌ها مستقل از پس‌زمینه است.
+
+- **Auto**: برای VFX/Particle رنگ مشکی (`#000000`) تا افکت‌های Additive و درخشش واضح‌تر دیده شوند؛ برای هندسه سه‌بعدی (MeshRenderer/SkinnedMeshRenderer) خاکستری خنثی (`#404040`)؛ برای سایر رندرها Dark Slate legacy.
+- **Black / Neutral Gray / Light Gray / Dark Slate (legacy)** و **Custom color**: انتخاب صریح رنگ ثابت برای همهٔ رندرهای صحنه.
+- رنگ واقعی و مقدار Auto در فیلد `background` رسید ذخیره می‌شود و در تب Previews زیر اطلاعات تصویر نمایش داده می‌شود.
+- سازگاری legacy: اگر `preview_settings.json` فیلد پس‌زمینه نداشته باشد، مقدار Dark Slate legacy در نظر گرفته می‌شود تا fingerprint رسیدهای قبلی تغییر نکند. تغییر پس‌زمینه، Previewهای صحنهٔ قدیمی را historical/outdated می‌کند و با Generate selected دوباره ساخته می‌شوند؛ لایه‌های Sprite/Texture/Audio از cache خوانده می‌شوند.
 
 ## قرارداد برای Release 3
 از رسید موفق استفاده کنید، اما فقط بعد از بررسی:
@@ -69,7 +78,7 @@ Fingerprint وابسته به ObjectKey، path، dependency hash، تنظیما�
 
 ## اعتبارسنجی
 - کامپایل پروژه در Unity 6000.6.4f1 بدون خطا و هشدار Console انجام شد (compilationFailed=false، consoleErrors=0).
-- Run Preview Smoke Check شامل FFT و نسبت تصویر، انتخاب دقیق Sprite در مقابل Texture مشترک، ابعاد و alpha/pixel، cache، ابطال تنظیمات، cancel، رد revision قدیمی، **رکورد فرزند ParticleSystem داخل prefab با targetKey**، **نمونه‌برداری واقعی particle**، **contact sheet برای SpriteAtlas**، **هم‌زمانی همکارانه چند دارایی**، **گزارش پیشرفت هر دارایی**، **لغو در حین کار فعال** و **تحلیل پس‌زمینه Audio** با موفقیت PASS شد.
+- Run Preview Smoke Check شامل FFT و نسبت تصویر، انتخاب دقیق Sprite در مقابل Texture مشترک، ابعاد و alpha/pixel، cache، ابطال تنظیمات، cancel، رد revision قدیمی، **رکورد فرزند ParticleSystem داخل prefab با targetKey**، **نمونه‌برداری واقعی particle**، **contact sheet برای SpriteAtlas**، **هم‌زمانی همکارانه چند دارایی**، **گزارش پیشرفت هر دارایی**، **لغو در حین کار فعال**، **تحلیل پس‌زمینه Audio** و **انتخاب پس‌زمینه Auto/Black/Gray/Custom، تثبیت رنگ پیکسل پس‌زمینه و سازگاری fingerprint legacy** با موفقیت PASS شد.
 - اصلاحات روی دارایی‌های واقعی پروژه هم بررسی شد: prefabهای Epic Toon FX (ریشه و فرزند ParticleSystem)، `Character_Passive.spriteatlas` (29 Sprite)، FBXهای `Epic Toon FX/Models` (رندر مدل سه‌بعدی) و AudioClip واقعی. در اجرای هم‌کارانه، هر 5 دارایی واقعی (سه prefab ذره‌ای، Atlas و Audio) بدون خطا آماده شدند و بیش از یک دارایی هم‌زمان فعال بود. خروجی PNG ها به‌صورت بصری بازبینی شد؛ cache موقت پس از تست بازگردانده شد.
 - محدودیت‌های باقی‌مانده: VFX Graph، اجرای Play Mode/Timeline، بازسازی Material اصلی مدل، texture نهایی pack‌شدهٔ SpriteAtlas در build، و سوگیری/کیفیت شبیه‌سازی ذرات نیازمند بازبینی انسانی هستند. موازی‌سازی واقعی رندر/GPU انجام نمی‌شود و Generatorهای تک‌برشی بین همان فراخوانی Unity قابل قطع نیستند. Preview همچنان جایگزین تست Play Mode و Quality Gate نیست.
 - تست‌های پیشنهادی بعدی: Sprite Atlas با rotation/padding متفاوت، مدل SkinnedMesh با blendShape، ParticleSystem با sub-emitter خارجی، UI با callback و shader سفارشی URP.

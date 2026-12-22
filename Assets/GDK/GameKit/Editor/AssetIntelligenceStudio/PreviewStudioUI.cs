@@ -64,6 +64,7 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
                         previewJob.Unsupported + " unsupported, " + previewJob.Failed + " failed; " +
                         (previewJob.Total-previewJob.Processed) + " not started. " + (previewJob.LastMessage ?? "");
                     previewJob = null;
+                    AfterReviewPreviewFinished();
                 }
             } catch (Exception ex) {
                 previewJob?.Dispose(); previewJob = null; EditorUtility.ClearProgressBar();
@@ -105,6 +106,27 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
             using (new EditorGUI.DisabledScope(previewJob != null))
                 previewConcurrency = EditorGUILayout.IntSlider("Concurrent assets", previewConcurrency, 1, 6);
             previewSettings.particleMaxSeconds = EditorGUILayout.Slider("Particle horizon cap (s)", previewSettings.particleMaxSeconds, 1, 15);
+            var bgLabels = new[] {
+                "Auto — VFX black / 3D neutral gray", "Black (#000000)", "Neutral Gray (#404040)",
+                "Light Gray (#B8B8B8)", "Dark Slate (legacy default)", "Custom color"
+            };
+            var bgValues = new[] {
+                PreviewBackgroundPreset.Auto, PreviewBackgroundPreset.Black, PreviewBackgroundPreset.NeutralGray,
+                PreviewBackgroundPreset.LightGray, PreviewBackgroundPreset.DarkSlate, PreviewBackgroundPreset.Custom
+            };
+            int bgIndex = Array.IndexOf(bgValues, previewSettings.background);
+            if (bgIndex < 0) bgIndex = 0;
+            EditorGUILayout.BeginHorizontal();
+            bgIndex = EditorGUILayout.Popup("Preview background", bgIndex, bgLabels);
+            previewSettings.background = bgValues[Mathf.Clamp(bgIndex, 0, bgValues.Length - 1)];
+            if (previewSettings.background == PreviewBackgroundPreset.Custom)
+            {
+                previewSettings.backgroundColor = EditorGUILayout.ColorField(new GUIContent("Custom color"),
+                    previewSettings.backgroundColor, true, false, false);
+                var custom = previewSettings.backgroundColor; custom.a = 1f; previewSettings.backgroundColor = custom;
+            }
+            EditorGUILayout.EndHorizontal();
+            EditorGUILayout.HelpBox("Background applies to scene-rendered previews: VFX/particles, 3D models/prefabs, animation rigs, material/shader/mesh calibration and UI canvas. Auto uses Black for VFX/particles, Neutral Gray for 3D geometry and legacy Dark Slate otherwise. Sprite, texture, atlas and audio previews are unchanged. Changing it makes affected scene previews outdated; regenerate them to apply.", MessageType.None);
             var rig = state.records.FirstOrDefault(r => r.objectKey == previewSettings.rigKey);
             EditorGUILayout.BeginHorizontal();
             EditorGUILayout.LabelField("Animation rig", string.IsNullOrEmpty(previewSettings.rigKey) ? "Auto: same-file model only" : rig?.name ?? "Missing rig");
@@ -216,7 +238,7 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
                 record.dependencyHash == shownReceipt.sourceHash &&
                 shownReceipt.profile == PreviewRepository.Profile && shownReceipt.unityVersion == Application.unityVersion &&
                 shownReceipt.pipeline == PreviewRepository.PipelineSignature() &&
-                shownReceipt.settings != null && JsonUtility.ToJson(shownReceipt.settings) == JsonUtility.ToJson(previewSettings) &&
+                shownReceipt.settings != null && PreviewRepository.SettingsEquivalent(shownReceipt.settings, previewSettings, shownReceipt.generator) &&
                 shownReceipt.fingerprint == PreviewRepository.Fingerprint(record, previewSettings, shownReceipt.generator, shownReceipt.rigKey, shownReceipt.rigHash, shownReceipt.targetKey) &&
                 (string.IsNullOrEmpty(shownReceipt.rigKey) || state.records.Any(r => r.objectKey == shownReceipt.rigKey && IsActive(r) && r.dependencyHash == shownReceipt.rigHash));
             if (!current) EditorGUILayout.HelpBox("Historical preview or settings changed. Regenerate to verify current inputs.", MessageType.Warning);
@@ -241,6 +263,7 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
             }
             Field("Evidence", shownReceipt.evidence); Field("Limitations", shownReceipt.message);
             Field("Generator", shownReceipt.generator); Field("Created", shownReceipt.utc);
+            if (!string.IsNullOrEmpty(shownReceipt.background)) Field("Background", shownReceipt.background);
             if (!string.IsNullOrEmpty(shownReceipt.targetKey)) Field("Rendered target", shownReceipt.targetKey);
             Field("Source identity", shownReceipt.objectKey);
             if (GUILayout.Button("Reveal PNG"))

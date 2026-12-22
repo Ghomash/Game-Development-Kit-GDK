@@ -3,10 +3,10 @@
     "objectKey": "66d71020225395449aec6df8a0a79d55:119130",
     "path": "Assets/GDK/Assets/Epic Toon FX/Prefabs 2D/Water/Flowing/WaterDrippingHeavy2D.prefab",
     "sourceHash": "930e6e5d4915a2f02e55a374660d7816",
-    "fingerprint": "a1e062150dd903bec4e3e75bf5dea0d15a583cb3519f5dda1edd9287074145d1",
+    "fingerprint": "6a07b4aed5f1632a2cf02691a07398fb35a7e9e73a553cad48730cf16b4d9701",
     "generator": "isolated-scene-render-v3",
     "profile": "gdk-studio-r2-v1.1.0",
-    "utc": "2026-12-22T00:45:22.7871316Z",
+    "utc": "2026-12-22T11:16:02.3065451Z",
     "status": "ready",
     "evidence": "Fixed-seed Edit Mode ParticleSystem simulation; sampled visible lifetime and particle bounds. Rendered inside its main prefab/model root at 'SubEmitter'.",
     "message": "Sampled horizon 5.00s (visible 0.16–0.16s); no script-driven or VFX Graph simulation. Temporal and renderer fidelity require review. REVIEW: all sampled rendered frames have very low visual contrast; output may be blank or uniform.",
@@ -15,19 +15,27 @@
     "rigKey": "",
     "rigHash": "",
     "targetKey": "SubEmitter",
+    "background": "Auto (VFX/particles) → #000000",
     "settings": {
         "imageSize": 512,
         "uiSize": 1024,
         "particleFrames": 8,
         "animationFrames": 8,
         "particleMaxSeconds": 8.0,
-        "rigKey": ""
+        "rigKey": "",
+        "background": 5,
+        "backgroundColor": {
+            "r": 0.12999999523162842,
+            "g": 0.1599999964237213,
+            "b": 0.20000000298023224,
+            "a": 1.0
+        }
     },
     "frames": [
         {
-            "file": "generation-c5b62f8a45a04f4b85839122e6c2ce8e/frame_000.png",
+            "file": "generation-6e14944a89ad46c1bc78656153568433/frame_000.png",
             "label": "Particle · front",
-            "sha256": "c1e6106904a4ddcc7f6901a9a451e5abb9d16ab577eecc9537319994c8635b79",
+            "sha256": "c11e596c1a929ab4b137183c9141a4028820916503d02d34305a793a6e6c0b90",
             "width": 512,
             "height": 512,
             "particleCount": 1,
@@ -36,9 +44,9 @@
             "alpha": false
         },
         {
-            "file": "generation-c5b62f8a45a04f4b85839122e6c2ce8e/frame_001.png",
+            "file": "generation-6e14944a89ad46c1bc78656153568433/frame_001.png",
             "label": "Particle · front",
-            "sha256": "c1e6106904a4ddcc7f6901a9a451e5abb9d16ab577eecc9537319994c8635b79",
+            "sha256": "c11e596c1a929ab4b137183c9141a4028820916503d02d34305a793a6e6c0b90",
             "width": 512,
             "height": 512,
             "particleCount": 1,
@@ -47,9 +55,9 @@
             "alpha": false
         },
         {
-            "file": "generation-c5b62f8a45a04f4b85839122e6c2ce8e/frame_002.png",
+            "file": "generation-6e14944a89ad46c1bc78656153568433/frame_002.png",
             "label": "Particle · front",
-            "sha256": "c1e6106904a4ddcc7f6901a9a451e5abb9d16ab577eecc9537319994c8635b79",
+            "sha256": "c11e596c1a929ab4b137183c9141a4028820916503d02d34305a793a6e6c0b90",
             "width": 512,
             "height": 512,
             "particleCount": 1,
@@ -58,9 +66,9 @@
             "alpha": false
         },
         {
-            "file": "generation-c5b62f8a45a04f4b85839122e6c2ce8e/frame_003.png",
+            "file": "generation-6e14944a89ad46c1bc78656153568433/frame_003.png",
             "label": "Particle · front",
-            "sha256": "c1e6106904a4ddcc7f6901a9a451e5abb9d16ab577eecc9537319994c8635b79",
+            "sha256": "c11e596c1a929ab4b137183c9141a4028820916503d02d34305a793a6e6c0b90",
             "width": 512,
             "height": 512,
             "particleCount": 1,
@@ -69,9 +77,9 @@
             "alpha": false
         },
         {
-            "file": "generation-c5b62f8a45a04f4b85839122e6c2ce8e/frame_004.png",
+            "file": "generation-6e14944a89ad46c1bc78656153568433/frame_004.png",
             "label": "Particle · front",
-            "sha256": "c1e6106904a4ddcc7f6901a9a451e5abb9d16ab577eecc9537319994c8635b79",
+            "sha256": "c11e596c1a929ab4b137183c9141a4028820916503d02d34305a793a6e6c0b90",
             "width": 512,
             "height": 512,
             "particleCount": 1,
@@ -80,9 +88,9 @@
             "alpha": false
         },
         {
-            "file": "generation-c5b62f8a45a04f4b85839122e6c2ce8e/frame_005.png",
+            "file": "generation-6e14944a89ad46c1bc78656153568433/frame_005.png",
             "label": "Particle · front",
-            "sha256": "c1e6106904a4ddcc7f6901a9a451e5abb9d16ab577eecc9537319994c8635b79",
+            "sha256": "c11e596c1a929ab4b137183c9141a4028820916503d02d34305a793a6e6c0b90",
             "width": 512,
             "height": 512,
             "particleCount": 1,
@@ -91,9 +99,9 @@
             "alpha": false
         },
         {
-            "file": "generation-c5b62f8a45a04f4b85839122e6c2ce8e/frame_006.png",
+            "file": "generation-6e14944a89ad46c1bc78656153568433/frame_006.png",
             "label": "Particle · front",
-            "sha256": "c1e6106904a4ddcc7f6901a9a451e5abb9d16ab577eecc9537319994c8635b79",
+            "sha256": "c11e596c1a929ab4b137183c9141a4028820916503d02d34305a793a6e6c0b90",
             "width": 512,
             "height": 512,
             "particleCount": 1,
@@ -102,9 +110,9 @@
             "alpha": false
         },
         {
-            "file": "generation-c5b62f8a45a04f4b85839122e6c2ce8e/frame_007.png",
+            "file": "generation-6e14944a89ad46c1bc78656153568433/frame_007.png",
             "label": "Particle · front",
-            "sha256": "c1e6106904a4ddcc7f6901a9a451e5abb9d16ab577eecc9537319994c8635b79",
+            "sha256": "c11e596c1a929ab4b137183c9141a4028820916503d02d34305a793a6e6c0b90",
             "width": 512,
             "height": 512,
             "particleCount": 1,
