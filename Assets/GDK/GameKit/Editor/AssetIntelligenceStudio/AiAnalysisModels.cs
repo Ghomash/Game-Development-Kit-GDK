@@ -63,6 +63,10 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
         public string analysisId, objectKey, assetPath, assetName, categoryFromUnity;
         public string model, endpoint, analyzedUtc, sourceDependencyHash, previewFingerprint;
         public string promptVersion, status, rawResponse, error, previewEvidenceIdentity;
+        // "ollama" (or empty for legacy records) is a local Ollama result; "agent" is a
+        // separately recorded visual analysis by the coding agent. Both are model
+        // interpretations of the same validated preview evidence, never runtime proof.
+        public string analysisSource;
         public AiModelOutput result = new AiModelOutput();
         public List<string> previewFiles = new List<string>();
     }
@@ -115,6 +119,8 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
     public static class AiAnalysisRepository
     {
         public const string PromptVersion = "gdk-asset-analysis-v1.1";
+        public const string SourceOllama = "ollama";
+        public const string SourceAgent = "agent";
         public static string FilePath => Path.Combine(Path.GetDirectoryName(DiscoveryStore.FilePath), "ai_analysis.json");
         public static string SettingsPath => Path.Combine(Path.GetDirectoryName(DiscoveryStore.FilePath), "ollama_settings.json");
         public static OllamaSettings LoadSettings()

@@ -179,7 +179,10 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
         {
             if (analysis == null || analysis.result == null || analysis.status != "analyzed") return false;
             if (analysis.objectKey != record.objectKey || analysis.assetPath != record.path) return false;
-            if (analysis.model != settings.model || analysis.endpoint != settings.endpoint) return false;
+            // Agent analyses are evidence-bound but not tied to an Ollama model name.
+            // Legacy records have no source and keep the original Ollama-only rule.
+            if (analysis.analysisSource != AiAnalysisRepository.SourceAgent &&
+                (analysis.model != settings.model || analysis.endpoint != settings.endpoint)) return false;
             if (analysis.sourceDependencyHash != record.dependencyHash || analysis.previewFingerprint != receipt.fingerprint ||
                 analysis.promptVersion != AiAnalysisRepository.PromptVersion) return false;
             var identity = Identity(receipt);
@@ -304,6 +307,7 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
                 var result = new AiAnalysisRecord {
                     analysisId = Guid.NewGuid().ToString("N"), objectKey = record.objectKey, assetPath = record.path, assetName = record.name,
                     categoryFromUnity = record.category, model = settings.model, endpoint = settings.endpoint,
+                    analysisSource = AiAnalysisRepository.SourceOllama,
                     analyzedUtc = DateTime.UtcNow.ToString("o"), sourceDependencyHash = record.dependencyHash,
                     previewFingerprint = receipt.fingerprint, promptVersion = AiAnalysisRepository.PromptVersion,
                     status = "analyzed", rawResponse = raw, result = parsed,

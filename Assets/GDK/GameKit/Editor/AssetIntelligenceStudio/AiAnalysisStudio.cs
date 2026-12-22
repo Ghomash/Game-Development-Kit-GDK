@@ -156,6 +156,7 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
             var analysis = AiAnalysisRepository.Find(aiState, aiFocus);
             EditorGUILayout.LabelField(asset == null ? aiFocus : asset.name, EditorStyles.boldLabel);
             if (analysis == null) { EditorGUILayout.HelpBox("No saved analysis for this asset. Select it in Explorer, generate its Preview, then explicitly start AI analysis.", MessageType.Info); return; }
+            EditorGUILayout.LabelField("Source: " + (analysis.analysisSource == AiAnalysisRepository.SourceAgent ? "Agent-assisted visual analysis (not local Ollama)" : "Local Ollama"), EditorStyles.miniLabel);
             EditorGUILayout.LabelField("Model: " + analysis.model, EditorStyles.miniLabel);
             EditorGUILayout.LabelField("Analysis ID: " + analysis.analysisId, EditorStyles.miniLabel);
             EditorGUILayout.LabelField("Analyzed: " + analysis.analyzedUtc, EditorStyles.miniLabel);

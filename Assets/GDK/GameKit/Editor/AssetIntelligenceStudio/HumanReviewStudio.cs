@@ -256,7 +256,7 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
                         (string.IsNullOrEmpty(reviewAnalysis.previewEvidenceIdentity) ? "Listed in legacy AI receipt" : "Sent to AI") : "Not listed in AI receipt", EditorStyles.miniLabel);
                 } else GUILayout.Label("No valid preview available.", EditorStyles.wordWrappedLabel);
                 if (reviewAnalysis != null) {
-                    GUILayout.Label("AI model: " + reviewAnalysis.model, EditorStyles.wordWrappedLabel);
+                    GUILayout.Label((reviewAnalysis.analysisSource == AiAnalysisRepository.SourceAgent ? "Agent analysis: " : "AI model: ") + reviewAnalysis.model, EditorStyles.wordWrappedLabel);
                     GUILayout.Label("Analyzed: " + reviewAnalysis.analyzedUtc, EditorStyles.wordWrappedLabel);
                     GUILayout.Label("Analysis ID: " + reviewAnalysis.analysisId, EditorStyles.wordWrappedLabel);
                 }
