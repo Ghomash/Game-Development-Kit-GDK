@@ -1,0 +1,50 @@
+{
+    "schemaVersion": 1,
+    "objectKey": "37d14ae22b5ce40d582ae779639c856c:2100000",
+    "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Particle/Materials/fx_boxlight_blur.mat",
+    "sourceHash": "0a65ccddce9757c5c525deb33cf4ab13",
+    "fingerprint": "ece3fa21c83c02a73dd0f3ebf3e8434698510c15e0fef3ac75b6ceee019730fd",
+    "generator": "isolated-scene-render-v3",
+    "profile": "gdk-studio-r2-v1.1.0",
+    "utc": "2026-12-22T07:26:21.6956235Z",
+    "status": "ready",
+    "evidence": "Default material/shader calibration on generated geometry.",
+    "message": "Not an authored runtime scene; shader keywords/time-dependent effects are not comprehensively sampled.",
+    "unityVersion": "6000.6.4f1",
+    "pipeline": "Built-in||3|Gamma|Direct3D11",
+    "rigKey": "",
+    "rigHash": "",
+    "targetKey": "",
+    "settings": {
+        "imageSize": 512,
+        "uiSize": 1024,
+        "particleFrames": 8,
+        "animationFrames": 8,
+        "particleMaxSeconds": 8.0,
+        "rigKey": ""
+    },
+    "frames": [
+        {
+            "file": "generation-ec9b99f3851143278f5ed22c31a3043d/frame_000.png",
+            "label": "Calibration sphere",
+            "sha256": "a9548e2802ef592f48dfe0e4f2b8039eec3b5b2a8c62343a83c12ae548dd77c9",
+            "width": 512,
+            "height": 512,
+            "particleCount": 0,
+            "seconds": -1.0,
+            "visualSignal": 0.12919998168945313,
+            "alpha": false
+        },
+        {
+            "file": "generation-ec9b99f3851143278f5ed22c31a3043d/frame_001.png",
+            "label": "Calibration plane",
+            "sha256": "ba42bdd76c88a8d400b8aed80ca00766600729c4e03ec94e677660e6cf0f9a40",
+            "width": 512,
+            "height": 512,
+            "particleCount": 0,
+            "seconds": -1.0,
+            "visualSignal": 0.1037139892578125,
+            "alpha": false
+        }
+    ]
+}

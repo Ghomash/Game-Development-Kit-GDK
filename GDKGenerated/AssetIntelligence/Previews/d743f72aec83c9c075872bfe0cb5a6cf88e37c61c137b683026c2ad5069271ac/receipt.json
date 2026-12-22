@@ -1,0 +1,50 @@
+{
+    "schemaVersion": 1,
+    "objectKey": "38d95e38f52f6a54b888d9fd555fa1e3:8300000",
+    "path": "Assets/GDK/Assets/Epic Toon FX/Sound/etfx_shoot_pistol03.wav",
+    "sourceHash": "75a689957ea6ad456750e9cd297f1ba2",
+    "fingerprint": "150309953df3db5177db9672250834dd137ac23ddf608f4ddd2779acea6cae87",
+    "generator": "audio-sampled-waveform-stft",
+    "profile": "gdk-studio-r2-v1.1.0",
+    "utc": "2026-12-22T07:25:46.4017389Z",
+    "status": "ready",
+    "evidence": "Sampled PCM windows across duration; Hann FFT 512, channel-average spectrum.",
+    "message": "Approximate sampled waveform/spectrogram, not audio semantics. Short transients between windows can be missed; no playback, importer changes or AI.",
+    "unityVersion": "6000.6.4f1",
+    "pipeline": "Built-in||3|Gamma|Direct3D11",
+    "rigKey": "",
+    "rigHash": "",
+    "targetKey": "",
+    "settings": {
+        "imageSize": 512,
+        "uiSize": 1024,
+        "particleFrames": 8,
+        "animationFrames": 8,
+        "particleMaxSeconds": 8.0,
+        "rigKey": ""
+    },
+    "frames": [
+        {
+            "file": "generation-a3952b2d4128450f95adcffcf1c44e7b/frame_000.png",
+            "label": "Waveform · sampled PCM window peaks",
+            "sha256": "bbe1b0369dcd92a51a03a5ced17637a373803dab9998a5c35bc0e927b87e13f5",
+            "width": 512,
+            "height": 256,
+            "particleCount": 0,
+            "seconds": -1.0,
+            "visualSignal": -1.0,
+            "alpha": false
+        },
+        {
+            "file": "generation-a3952b2d4128450f95adcffcf1c44e7b/frame_001.png",
+            "label": "Spectrogram · mono STFT, 0–24000 Hz, -80–0 dBFS approx.",
+            "sha256": "ac86d487432f3dcefe6a8df4993f305413634ab6d1fa552a0b40416c637e6e73",
+            "width": 512,
+            "height": 256,
+            "particleCount": 0,
+            "seconds": -1.0,
+            "visualSignal": -1.0,
+            "alpha": false
+        }
+    ]
+}

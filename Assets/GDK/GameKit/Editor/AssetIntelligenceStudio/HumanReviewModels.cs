@@ -130,7 +130,7 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
                 result.previewIdentity = PreviewRepository.HashString(p.fingerprint + "\n" + string.Join("\n", p.frames.Select(f => f.file + ":" + f.sha256)));
                 bool previewCurrent = result.sourceCurrent && p.path == asset.path && p.sourceHash == asset.dependencyHash &&
                     p.profile == PreviewRepository.Profile && p.unityVersion == Application.unityVersion && p.pipeline == PreviewRepository.PipelineSignature() &&
-                    p.settings != null && p.fingerprint == PreviewRepository.Fingerprint(asset, p.settings, p.generator, p.rigKey, p.rigHash);
+                    p.settings != null && p.fingerprint == PreviewRepository.Fingerprint(asset, p.settings, p.generator, p.rigKey, p.rigHash, p.targetKey);
                 if (!string.IsNullOrEmpty(p.rigKey)) {
                     var rig = state.records.FirstOrDefault(r => r.objectKey == p.rigKey && r.active && r.availability == "discovered" && DiscoveryScopePolicy.Allows(scope, r.path));
                     previewCurrent &= rig != null && rig.dependencyHash == p.rigHash && AssetDatabase.GUIDToAssetPath(rig.guid) == rig.path &&

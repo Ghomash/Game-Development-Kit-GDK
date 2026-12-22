@@ -66,7 +66,8 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
                 AiAnalysisRepository.SaveSettings(ollamaSettings);
                 aiState = AiAnalysisRepository.Load();
                 aiJob = new OllamaAnalysisJob(state, ollamaSettings, observedRevision);
-                aiMessage = "Manual AI analysis started for " + aiJob.Total + " selected assets.";
+                aiMessage = "Manual AI analysis started · " + aiJob.Total + " eligible of " + aiJob.SelectedTotal + " selected" +
+                    (aiJob.Skipped > 0 ? " · skipped " + aiJob.Skipped + " (" + aiJob.SkipSummary + ")" : "") + ".";
             } catch (Exception ex) { aiMessage = ex.Message; }
         }
         void TickAi()
@@ -78,7 +79,9 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
                 aiMessage = aiJob.LastMessage ?? aiMessage;
                 if (done) {
                     aiMessage = (aiJob.Cancelled ? "Cancelled · " : "Finished · ") + aiJob.Completed +
-                        " analyzed, " + aiJob.Failed + " failed, " + (aiJob.Total - aiJob.Processed) + " not started. " + aiMessage;
+                        " analyzed, " + aiJob.Failed + " failed, " + (aiJob.Total - aiJob.Processed) + " not started" +
+                        (aiJob.Skipped > 0 ? " · skipped " + aiJob.Skipped + " (" + aiJob.SkipSummary + ")" : "") +
+                        ". " + aiMessage;
                     aiJob.Dispose(); aiJob = null;
                     aiState = AiAnalysisRepository.Load();
                 }
@@ -93,7 +96,8 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
             if (aiJob == null) return;
             var rect = GUILayoutUtility.GetRect(0, 20, GUILayout.ExpandWidth(true));
             EditorGUI.ProgressBar(rect, (float)aiJob.Processed / Mathf.Max(1, aiJob.Total),
-                aiJob.Processed + " / " + aiJob.Total + " assets · " + (aiJob.IsWaiting ? "waiting for Ollama" : "preparing"));
+                aiJob.Processed + " / " + aiJob.Total + " eligible assets · skipped " + aiJob.Skipped + " · " +
+                (aiJob.IsWaiting ? "waiting for Ollama" : "preparing"));
             if (GUILayout.Button("Cancel AI queue")) aiJob.Cancel();
         }
         void AiAnalysisGUI()

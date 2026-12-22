@@ -36,7 +36,7 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
     {
         public int schemaVersion = 1;
         public string objectKey, path, sourceHash, fingerprint, generator, profile, utc, status, evidence, message;
-        public string unityVersion, pipeline, rigKey, rigHash;
+        public string unityVersion, pipeline, rigKey, rigHash, targetKey;
         public PreviewSettings settings;
         public List<PreviewFrame> frames = new List<PreviewFrame>();
     }
@@ -80,10 +80,13 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
                 (string.IsNullOrEmpty(path) ? "" : AssetDatabase.GetAssetDependencyHash(path).ToString()) + "|" +
                 QualitySettings.GetQualityLevel() + "|" + QualitySettings.activeColorSpace + "|" + SystemInfo.graphicsDeviceType;
         }
-        public static string Fingerprint(DiscoveryRecord record, PreviewSettings settings, string generator, string rigKey, string rigHash)
+        // targetKey identifies the exact rendered target inside a shared prefab/model file.
+        // It is appended only when non-empty so receipts written before target support stay valid.
+        public static string Fingerprint(DiscoveryRecord record, PreviewSettings settings, string generator, string rigKey, string rigHash, string targetKey = null)
             => HashString(Profile + "\n" + Application.unityVersion + "\n" + PipelineSignature() + "\n" +
                 record.objectKey + "\n" + record.path + "\n" + record.dependencyHash + "\n" +
-                generator + "\n" + JsonUtility.ToJson(settings) + "\n" + rigKey + "\n" + rigHash);
+                generator + "\n" + JsonUtility.ToJson(settings) + "\n" + rigKey + "\n" + rigHash +
+                (string.IsNullOrEmpty(targetKey) ? "" : "\n" + targetKey));
         static void Write(string path, object obj)
         {
             Directory.CreateDirectory(Path.GetDirectoryName(path));
@@ -145,14 +148,15 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
     public sealed class PreviewContext
     {
         public readonly Object asset;
+        public readonly PreviewTarget target;
         public readonly GameObject rig;
         public readonly PreviewSettings settings;
         public readonly PreviewReceipt receipt;
         readonly string dir, generation;
         readonly Action<string,float> progress;
-        public PreviewContext(Object asset, GameObject rig, PreviewSettings settings, PreviewReceipt receipt,
+        public PreviewContext(Object asset, PreviewTarget target, GameObject rig, PreviewSettings settings, PreviewReceipt receipt,
             string dir, string generation, Action<string,float> progress)
-        { this.asset = asset; this.rig = rig; this.settings = settings; this.receipt = receipt; this.dir = dir; this.generation = generation; this.progress = progress; }
+        { this.asset = asset; this.target = target; this.rig = rig; this.settings = settings; this.receipt = receipt; this.dir = dir; this.generation = generation; this.progress = progress; }
         public void Check(string label, float fraction) => progress(label, Mathf.Clamp01(fraction));
         public void Save(Texture2D tex, string label, bool alpha = false, float seconds = -1, int particleCount = 0, float visualSignal = -1)
         {
@@ -172,6 +176,13 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
         string Id { get; }
         bool CanGenerate(Object asset);
         void Generate(PreviewContext ctx);
+    }
+    // Generators that can be advanced incrementally. Each yielded item is one safe main-thread
+    // slice; the job can therefore interleave several assets without using worker threads for
+    // Unity rendering APIs.
+    public interface IIncrementalPreviewGenerator
+    {
+        IEnumerable<object> Steps(PreviewContext ctx);
     }
 }
 #endif

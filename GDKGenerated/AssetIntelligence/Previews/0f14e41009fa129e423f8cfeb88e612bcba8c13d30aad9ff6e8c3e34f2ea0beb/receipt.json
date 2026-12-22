@@ -1,0 +1,39 @@
+{
+    "schemaVersion": 1,
+    "objectKey": "88f8e30289ed6411f8c26fbb3eab3505:21300000",
+    "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Particle/Texture/fx_special_particle_yellow.png",
+    "sourceHash": "e5100a0070380a51613c8432d8ce1224",
+    "fingerprint": "f1910537ec95e6028fd83bce39e92e7349a4ccbc2e703b200746aa284a8aaa4c",
+    "generator": "sprite-uv-alpha",
+    "profile": "gdk-studio-r2-v1.1.0",
+    "utc": "2026-12-22T07:26:47.7946064Z",
+    "status": "ready",
+    "evidence": "Source sprite mesh UV and texture pixels; alpha preserved.",
+    "message": "Exact sprite sub-asset; pixels outside tight mesh are transparent. No original file or importer changed.",
+    "unityVersion": "6000.6.4f1",
+    "pipeline": "Built-in||3|Gamma|Direct3D11",
+    "rigKey": "",
+    "rigHash": "",
+    "targetKey": "",
+    "settings": {
+        "imageSize": 512,
+        "uiSize": 1024,
+        "particleFrames": 8,
+        "animationFrames": 8,
+        "particleMaxSeconds": 8.0,
+        "rigKey": ""
+    },
+    "frames": [
+        {
+            "file": "generation-c2cf107c617c4829a17f9e696ff13e77/frame_000.png",
+            "label": "Sprite · source mesh UV",
+            "sha256": "96477f86827094eb4074b2cebf95d5ad08db13b28c9f9e6b4df3f84e68661e1d",
+            "width": 128,
+            "height": 128,
+            "particleCount": 0,
+            "seconds": -1.0,
+            "visualSignal": -1.0,
+            "alpha": true
+        }
+    ]
+}

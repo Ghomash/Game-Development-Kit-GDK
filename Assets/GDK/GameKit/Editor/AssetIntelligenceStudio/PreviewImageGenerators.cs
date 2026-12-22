@@ -1,5 +1,7 @@
 #if UNITY_EDITOR
 using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEditor;
 using Object = UnityEngine.Object;
@@ -107,59 +109,98 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
         }
     }
 
-    public sealed class AudioImageGenerator : IAssetPreviewGenerator
+    public sealed class AudioImageGenerator : IAssetPreviewGenerator, IIncrementalPreviewGenerator
     {
         public string Id => "audio-sampled-waveform-stft";
         public bool CanGenerate(Object asset) => asset is AudioClip;
         public void Generate(PreviewContext ctx)
         {
+            foreach (var _ in Steps(ctx)) { }
+        }
+        public IEnumerable<object> Steps(PreviewContext ctx)
+        {
             var clip = (AudioClip)ctx.asset;
             if (clip.samples < 1 || clip.channels < 1 || clip.channels > 16 || clip.frequency < 1)
                 throw new PreviewUnsupportedException("Invalid audio metadata.");
-            if (clip.loadState != AudioDataLoadState.Loaded)
-                throw new PreviewUnsupportedException("Audio data not loaded. Preview does not modify importer or playback.");
             const int fftSize = 512;
             int width = Mathf.Min(512, ctx.settings.imageSize), height = 256;
             int actual = Mathf.Min(clip.samples, fftSize);
-            var buffer = new float[actual * clip.channels];
-            var re = new double[fftSize]; var im = new double[fftSize];
+            int channels = clip.channels;
+            // PCM reads are Unity APIs and stay on the main thread. The expensive FFT and
+            // spectrogram rasterization below are pure data work and run on the thread pool
+            // while other active previews continue rendering.
+            var windows = new float[width][];
+            for (int x = 0; x < width; x++)
+            {
+                if (x % 16 == 0) ctx.Check("Sampling audio windows", (float)x / width * .35f);
+                int start = (int)Math.Round((clip.samples - actual) * (double)x / Math.Max(1, width - 1));
+                var buffer = new float[actual * channels];
+                if (!clip.GetData(buffer, start)) throw new PreviewUnsupportedException("PCM inaccessible (e.g. compressed/streaming clip). No importer settings changed.");
+                windows[x] = buffer;
+                if (x % 16 == 15) yield return null;
+            }
+            var task = Task.Run(() => Compute(windows, width, height, channels, actual, fftSize));
+            task.ContinueWith(t => { var ignored = t.Exception; }, TaskContinuationOptions.OnlyOnFaulted);
+            while (!task.IsCompleted)
+            {
+                ctx.Check("Audio analysis", .35f);
+                yield return null;
+            }
+            var plots = task.GetAwaiter().GetResult();
+            Save(ctx, plots.wave, width, height, "Waveform · sampled PCM window peaks");
+            ctx.Check("Audio waveform", .75f);
+            yield return null;
+            Save(ctx, plots.spectrogram, width, height, "Spectrogram · mono STFT, 0–" + clip.frequency / 2 + " Hz, -80–0 dBFS approx.");
+            ctx.receipt.evidence = "Sampled PCM windows across duration; Hann FFT 512, channel-average spectrum.";
+            ctx.receipt.message = "Approximate sampled waveform/spectrogram, not audio semantics. Short transients between windows can be missed; no playback, importer changes or AI.";
+        }
+        static AudioPlots Compute(float[][] windows, int width, int height, int channels, int actual, int fftSize)
+        {
             var wave = new Color32[width * height]; var spec = new Color32[width * height];
             var bg = new Color32(18, 24, 34, 255);
             for (int i = 0; i < wave.Length; i++) wave[i] = bg;
+            var re = new double[fftSize]; var im = new double[fftSize];
             for (int x = 0; x < width; x++)
             {
-                if (x % 16 == 0) ctx.Check("Sampling audio windows", (float)x / width);
-                int start = (int)Math.Round((clip.samples - actual) * (double)x / Math.Max(1, width - 1));
-                if (!clip.GetData(buffer, start)) throw new PreviewUnsupportedException("PCM inaccessible (e.g. compressed/streaming clip). No importer settings changed.");
+                var buffer = windows[x];
                 float min = 0, max = 0;
                 Array.Clear(re, 0, re.Length); Array.Clear(im, 0, im.Length);
-                for (int i = 0; i < actual; i++) {
+                for (int i = 0; i < actual; i++)
+                {
                     double mono = 0;
-                    for (int ch = 0; ch < clip.channels; ch++) {
-                        float value = buffer[i * clip.channels + ch];
+                    for (int ch = 0; ch < channels; ch++)
+                    {
+                        float value = buffer[i * channels + ch];
                         if (float.IsNaN(value) || float.IsInfinity(value)) throw new InvalidOperationException("Invalid PCM sample.");
-                        min = Mathf.Min(min, value); max = Mathf.Max(max, value);
-                        mono += value / clip.channels;
+                        if (value < min) min = value; if (value > max) max = value;
+                        mono += value / channels;
                     }
                     re[i] = mono * (.5 - .5 * Math.Cos(2 * Math.PI * i / (fftSize - 1)));
                 }
-                int lo = Mathf.Clamp(Mathf.RoundToInt((min + 1) * (height - 1) * .5f), 0, height - 1);
-                int hi = Mathf.Clamp(Mathf.RoundToInt((max + 1) * (height - 1) * .5f), 0, height - 1);
+                int lo = Clamp((int)Math.Round((min + 1) * (height - 1) * .5), 0, height - 1);
+                int hi = Clamp((int)Math.Round((max + 1) * (height - 1) * .5), 0, height - 1);
                 wave[(height / 2) * width + x] = new Color32(70, 90, 100, 255);
                 for (int y = lo; y <= hi; y++) wave[y * width + x] = new Color32(89, 215, 178, 255);
                 Spectrum(re, im);
-                for (int y = 0; y < height; y++) {
+                for (int y = 0; y < height; y++)
+                {
                     int bin = y;
                     double amp = 2 * Math.Sqrt(re[bin] * re[bin] + im[bin] * im[bin]) / fftSize;
-                    float db = (float)(20 * Math.Log10(Math.Max(1e-8, amp)));
-                    float v = Mathf.Clamp01((db + 80) / 80);
-                    spec[y * width + x] = Color.Lerp(new Color(.04f, .05f, .12f), new Color(1f, .78f, .2f), v);
+                    double db = 20 * Math.Log10(Math.Max(1e-8, amp));
+                    double v = Clamp01((db + 80) / 80);
+                    spec[y * width + x] = new Color32(
+                        (byte)Math.Round((.04 + (1 - .04) * v) * 255),
+                        (byte)Math.Round((.05 + (.78 - .05) * v) * 255),
+                        (byte)Math.Round((.12 + (.2 - .12) * v) * 255), 255);
                 }
             }
-            Save(ctx, wave, width, height, "Waveform · sampled PCM window peaks");
-            Save(ctx, spec, width, height, "Spectrogram · mono STFT, 0–" + clip.frequency / 2 + " Hz, -80–0 dBFS approx.");
-            ctx.receipt.evidence = "Sampled PCM windows across duration; Hann FFT 512, channel-average spectrum.";
-            ctx.receipt.message = "Approximate sampled waveform/spectrogram, not audio semantics. Short transients between windows can be missed; no playback, importer changes or AI.";
+            return new AudioPlots { wave = wave, spectrogram = spec };
+        }
+        static int Clamp(int value, int min, int max) => value < min ? min : value > max ? max : value;
+        static double Clamp01(double value) => value < 0 ? 0 : value > 1 ? 1 : value;
+        sealed class AudioPlots
+        {
+            public Color32[] wave, spectrogram;
         }
         static void Save(PreviewContext ctx, Color32[] data, int w, int h, string label)
         {

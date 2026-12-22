@@ -137,7 +137,19 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
         }
         public static void Save(AiAnalysisState value) => Write(FilePath, value);
         public static AiAnalysisRecord Find(AiAnalysisState value, string key) => value.records.Where(r => r.objectKey == key).OrderByDescending(r => r.analyzedUtc, StringComparer.Ordinal).FirstOrDefault();
-        public static void Put(AiAnalysisState value, AiAnalysisRecord record)
+        public static Dictionary<string, AiAnalysisRecord> LatestByKey(AiAnalysisState value)
+        {
+            var result = new Dictionary<string, AiAnalysisRecord>();
+            foreach (var record in value.records)
+            {
+                if (record == null) continue;
+                if (!result.TryGetValue(record.objectKey, out var current) ||
+                    string.CompareOrdinal(record.analyzedUtc, current.analyzedUtc) > 0)
+                    result[record.objectKey] = record;
+            }
+            return result;
+        }
+        static void AppendRecord(AiAnalysisState value, AiAnalysisRecord record)
         {
             if (string.IsNullOrEmpty(record.analysisId)) record.analysisId = Guid.NewGuid().ToString("N");
             value.records.Add(record);
@@ -145,12 +157,26 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
             var obsolete = value.records.Where(r => r.objectKey == record.objectKey)
                 .OrderByDescending(r => r.analyzedUtc, StringComparer.Ordinal).Skip(10).ToArray();
             foreach (var old in obsolete) value.records.Remove(old);
+        }
+        static void AppendAttempt(AiAnalysisState value, string key, string status, string model, string message)
+        {
+            value.attempts.Add(new AiAnalysisAttempt { objectKey = key, utc = DateTime.UtcNow.ToString("o"), status = status, model = model, message = message });
+            if (value.attempts.Count > 2000) value.attempts.RemoveRange(0, value.attempts.Count - 2000);
+        }
+        public static void Put(AiAnalysisState value, AiAnalysisRecord record)
+        {
+            AppendRecord(value, record);
+            Save(value);
+        }
+        public static void PutAndAttempt(AiAnalysisState value, AiAnalysisRecord record, string status, string model, string message)
+        {
+            AppendRecord(value, record);
+            AppendAttempt(value, record.objectKey, status, model, message);
             Save(value);
         }
         public static void Attempt(AiAnalysisState value, string key, string status, string model, string message)
         {
-            value.attempts.Add(new AiAnalysisAttempt { objectKey = key, utc = DateTime.UtcNow.ToString("o"), status = status, model = model, message = message });
-            if (value.attempts.Count > 2000) value.attempts.RemoveRange(0, value.attempts.Count - 2000);
+            AppendAttempt(value, key, status, model, message);
             Save(value);
         }
         static void Write(string path, object obj)

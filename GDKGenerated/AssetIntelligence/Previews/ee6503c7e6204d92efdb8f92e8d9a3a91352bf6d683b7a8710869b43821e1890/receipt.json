@@ -1,0 +1,116 @@
+{
+    "schemaVersion": 1,
+    "objectKey": "70c86803749c1ba46872b9f38746446e:112384",
+    "path": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Muzzleflash/BulletFatMuzzle/BulletFatMuzzleBlue.prefab",
+    "sourceHash": "71eef3de3bb180d1bacf5136668bde86",
+    "fingerprint": "67989bdd05d3539168181040a993f8fee95c6b1ed29696091cf0d0f6d4c00977",
+    "generator": "isolated-scene-render-v3",
+    "profile": "gdk-studio-r2-v1.1.0",
+    "utc": "2026-12-22T03:40:16.8553526Z",
+    "status": "ready",
+    "evidence": "Fixed-seed Edit Mode ParticleSystem simulation; sampled visible lifetime and particle bounds. Rendered inside its main prefab/model root at 'Ring'.",
+    "message": "Sampled horizon 1.10s (visible 0.03–0.10s); no script-driven or VFX Graph simulation. Temporal and renderer fidelity require review.",
+    "unityVersion": "6000.6.4f1",
+    "pipeline": "Built-in||3|Gamma|Direct3D11",
+    "rigKey": "",
+    "rigHash": "",
+    "targetKey": "Ring",
+    "settings": {
+        "imageSize": 512,
+        "uiSize": 1024,
+        "particleFrames": 8,
+        "animationFrames": 8,
+        "particleMaxSeconds": 8.0,
+        "rigKey": ""
+    },
+    "frames": [
+        {
+            "file": "generation-07179372faf04666882f16c6b46d7c1c/frame_000.png",
+            "label": "Particle · front",
+            "sha256": "4d569b5b440b3c18d7b8cf479800c62a0f24cbae2c934cefcc9e119f2836e856",
+            "width": 512,
+            "height": 512,
+            "particleCount": 1,
+            "seconds": 0.03437500074505806,
+            "visualSignal": 0.16713714599609375,
+            "alpha": false
+        },
+        {
+            "file": "generation-07179372faf04666882f16c6b46d7c1c/frame_001.png",
+            "label": "Particle · front",
+            "sha256": "24831c5aad23c69628c6ca92a85a7313c757e543d5ed0a674d9d12efd853511a",
+            "width": 512,
+            "height": 512,
+            "particleCount": 1,
+            "seconds": 0.04419643059372902,
+            "visualSignal": 0.1679840087890625,
+            "alpha": false
+        },
+        {
+            "file": "generation-07179372faf04666882f16c6b46d7c1c/frame_002.png",
+            "label": "Particle · front",
+            "sha256": "e2e9e81b505833c967c828f2acc534785a3f948c7cfc181bd79a8ccc3c5f1984",
+            "width": 512,
+            "height": 512,
+            "particleCount": 1,
+            "seconds": 0.05401786044239998,
+            "visualSignal": 0.1422882080078125,
+            "alpha": false
+        },
+        {
+            "file": "generation-07179372faf04666882f16c6b46d7c1c/frame_003.png",
+            "label": "Particle · front",
+            "sha256": "2d20a7d80ec992601e3d7856fcbc2cc063fec56d3787297b2673b8f0a02a03c7",
+            "width": 512,
+            "height": 512,
+            "particleCount": 1,
+            "seconds": 0.06383928656578064,
+            "visualSignal": 0.0971832275390625,
+            "alpha": false
+        },
+        {
+            "file": "generation-07179372faf04666882f16c6b46d7c1c/frame_004.png",
+            "label": "Particle · front",
+            "sha256": "1b97d1e9fdd5515176598307ae0436afe6e238ab810d3961acbb55e3211c21b5",
+            "width": 512,
+            "height": 512,
+            "particleCount": 1,
+            "seconds": 0.0736607164144516,
+            "visualSignal": 0.0699005126953125,
+            "alpha": false
+        },
+        {
+            "file": "generation-07179372faf04666882f16c6b46d7c1c/frame_005.png",
+            "label": "Particle · front",
+            "sha256": "177fa4f53bb2d9769093d017cfa8a57f5e2a911407ff812a650f37296aa51284",
+            "width": 512,
+            "height": 512,
+            "particleCount": 1,
+            "seconds": 0.08348214626312256,
+            "visualSignal": 0.023468017578125,
+            "alpha": false
+        },
+        {
+            "file": "generation-07179372faf04666882f16c6b46d7c1c/frame_006.png",
+            "label": "Particle · front",
+            "sha256": "70da631f4cea19cd20a55082af0525cf7c4cde2ddd9e0b58273c5d3f8834318e",
+            "width": 512,
+            "height": 512,
+            "particleCount": 1,
+            "seconds": 0.09330357611179352,
+            "visualSignal": 0.0,
+            "alpha": false
+        },
+        {
+            "file": "generation-07179372faf04666882f16c6b46d7c1c/frame_007.png",
+            "label": "Particle · front",
+            "sha256": "4da6b5dced73f2c83dc1fe7df74998a7e38399bfc1c1902f658dbd27629dded2",
+            "width": 512,
+            "height": 512,
+            "particleCount": 1,
+            "seconds": 0.10312500596046448,
+            "visualSignal": 0.0,
+            "alpha": false
+        }
+    ]
+}

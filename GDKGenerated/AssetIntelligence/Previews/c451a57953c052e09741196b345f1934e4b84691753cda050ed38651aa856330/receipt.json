@@ -1,0 +1,50 @@
+{
+    "schemaVersion": 1,
+    "objectKey": "28941e20d7b024318bc3fc8e0a7988ee:2100000",
+    "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Particle/Materials/fx_special_particle_red_blended.mat",
+    "sourceHash": "1768226ef5cbb7825331fefe7b30c1ed",
+    "fingerprint": "e2cd578937f7b5b745873ec3b85c731c7e62384fe34478d1cc34a160d73042a0",
+    "generator": "isolated-scene-render-v3",
+    "profile": "gdk-studio-r2-v1.1.0",
+    "utc": "2026-12-22T07:26:33.6227150Z",
+    "status": "ready",
+    "evidence": "Default material/shader calibration on generated geometry.",
+    "message": "Not an authored runtime scene; shader keywords/time-dependent effects are not comprehensively sampled.",
+    "unityVersion": "6000.6.4f1",
+    "pipeline": "Built-in||3|Gamma|Direct3D11",
+    "rigKey": "",
+    "rigHash": "",
+    "targetKey": "",
+    "settings": {
+        "imageSize": 512,
+        "uiSize": 1024,
+        "particleFrames": 8,
+        "animationFrames": 8,
+        "particleMaxSeconds": 8.0,
+        "rigKey": ""
+    },
+    "frames": [
+        {
+            "file": "generation-bc46b34ae2d54d68a3adae176263fc64/frame_000.png",
+            "label": "Calibration sphere",
+            "sha256": "4f6c6321f972d907d713640aecede26a9241a67a301f60821ade182c2380c1fa",
+            "width": 512,
+            "height": 512,
+            "particleCount": 0,
+            "seconds": -1.0,
+            "visualSignal": 0.18132400512695313,
+            "alpha": false
+        },
+        {
+            "file": "generation-bc46b34ae2d54d68a3adae176263fc64/frame_001.png",
+            "label": "Calibration plane",
+            "sha256": "53c932b5fe186207fce3a2a44337932f3ad575bef476919afb7af47e0081f502",
+            "width": 512,
+            "height": 512,
+            "particleCount": 0,
+            "seconds": -1.0,
+            "visualSignal": 0.19886016845703125,
+            "alpha": false
+        }
+    ]
+}

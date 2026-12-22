@@ -13,11 +13,14 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
         PreviewSettings previewSettings = new PreviewSettings();
         PreviewJob previewJob;
         bool forcePreview, previewSelectedOnly = true;
-        string previewFilter = "", previewFocus = "", previewViewError = "";
+        int previewConcurrency = 3;
+        string previewFilter = "", previewFocus = "", previewViewError = "", previewSupportNote = "";
+        readonly System.Collections.Generic.List<PreviewJob.SessionProgress> previewProgress = new System.Collections.Generic.List<PreviewJob.SessionProgress>();
         int previewPage, frameIndex;
         Vector2 previewListScroll, previewDetailScroll;
-        PreviewReceipt shownReceipt;
-        PreviewAttempt shownAttempt;
+        [NonSerialized] PreviewReceipt shownReceipt;
+        [NonSerialized] PreviewAttempt shownAttempt;
+        [NonSerialized] string previewLoadedKey;
         Texture2D shownImage;
         void InitPreviews()
         {
@@ -26,7 +29,7 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
         }
         void ClosePreviews()
         {
-            previewJob?.Cancel(); previewJob = null;
+            previewJob?.Dispose(); previewJob = null;
             EditorUtility.ClearProgressBar();
             ClearImage();
         }
@@ -41,8 +44,8 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
             try {
                 previewSettings.Validate();
                 PreviewRepository.SaveSettings(previewSettings);
-                previewJob = new PreviewJob(state, previewSettings, forcePreview, observedRevision);
-                message = "Generating previews for " + previewJob.Total + " explicitly selected objects.";
+                previewJob = new PreviewJob(state, previewSettings, forcePreview, observedRevision, previewConcurrency);
+                message = "Generating previews for " + previewJob.Total + " explicitly selected objects (" + previewConcurrency + " concurrently active).";
             } catch (Exception ex) { message = ex.Message; }
         }
         void TickPreviews()
@@ -63,7 +66,7 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
                     previewJob = null;
                 }
             } catch (Exception ex) {
-                previewJob = null; EditorUtility.ClearProgressBar();
+                previewJob?.Dispose(); previewJob = null; EditorUtility.ClearProgressBar();
                 message = "Preview queue stopped: " + ex.Message;
             }
             Repaint();
@@ -71,9 +74,20 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
         void PreviewProgressGUI()
         {
             if (previewJob == null) return;
+            previewJob.CopyActiveProgress(previewProgress);
+            float activeProgress = 0;
+            foreach (var item in previewProgress) activeProgress += Mathf.Clamp01(item.fraction);
+            float overall = Mathf.Clamp01((previewJob.Processed + activeProgress) / Mathf.Max(1, previewJob.Total));
             var rect = GUILayoutUtility.GetRect(0, 20, GUILayout.ExpandWidth(true));
-            EditorGUI.ProgressBar(rect, (float)previewJob.Processed / Mathf.Max(1, previewJob.Total),
-                previewJob.Processed + " / " + previewJob.Total + " selected objects");
+            EditorGUI.ProgressBar(rect, overall,
+                previewJob.Processed + " / " + previewJob.Total + " completed · " + previewJob.Active + " active · " +
+                previewJob.Pending + " queued");
+            foreach (var item in previewProgress)
+            {
+                var row = GUILayoutUtility.GetRect(0, 18, GUILayout.ExpandWidth(true));
+                EditorGUI.ProgressBar(row, item.fraction,
+                    item.name + " · " + item.label + " · " + Mathf.RoundToInt(item.fraction * 100) + "%");
+            }
             if (GUILayout.Button("Cancel preview queue")) previewJob.Cancel();
         }
         void PreviewGUI()
@@ -88,6 +102,8 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
             previewSettings.particleFrames = EditorGUILayout.IntSlider("Particle frames", previewSettings.particleFrames, 3, 12);
             previewSettings.animationFrames = EditorGUILayout.IntSlider("Animation frames", previewSettings.animationFrames, 3, 12);
             EditorGUILayout.EndHorizontal();
+            using (new EditorGUI.DisabledScope(previewJob != null))
+                previewConcurrency = EditorGUILayout.IntSlider("Concurrent assets", previewConcurrency, 1, 6);
             previewSettings.particleMaxSeconds = EditorGUILayout.Slider("Particle horizon cap (s)", previewSettings.particleMaxSeconds, 1, 15);
             var rig = state.records.FirstOrDefault(r => r.objectKey == previewSettings.rigKey);
             EditorGUILayout.BeginHorizontal();
@@ -145,22 +161,33 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
         }
         void LoadPreview(string key)
         {
-            ClearImage(); shownReceipt = null; shownAttempt = null; previewViewError = "";
+            ClearImage(); shownReceipt = null; shownAttempt = null; previewViewError = ""; previewSupportNote = "";
+            previewFocus = key; previewLoadedKey = key;
             try {
                 shownAttempt = PreviewRepository.LoadAttempt(key);
                 shownReceipt = PreviewRepository.Load(key);
                 if (shownReceipt != null) {
                     frameIndex = Mathf.Clamp(frameIndex, 0, shownReceipt.frames.Count - 1);
                     LoadFrame();
-                }
+                } else previewSupportNote = ExplainSupport(key);
             } catch (Exception ex) { previewViewError = ex.Message; }
+        }
+        string ExplainSupport(string key)
+        {
+            var record = state.records.FirstOrDefault(r => r.objectKey == key);
+            if (record == null) return "";
+            try { return PreviewSupport.Explain(record, DiscoveryScanner.Resolve(record)) ?? ""; }
+            catch (Exception ex) { return ex.GetType().Name + ": " + ex.Message; }
         }
         void LoadFrame()
         {
             ClearImage(); previewViewError = "";
             try {
+                if (shownReceipt == null || shownReceipt.frames == null || shownReceipt.frames.Count == 0)
+                { previewViewError = "Saved preview receipt has no frames; regenerate the preview."; return; }
+                frameIndex = Mathf.Clamp(frameIndex, 0, shownReceipt.frames.Count - 1);
                 var frame = shownReceipt.frames[frameIndex];
-                var path = PreviewRepository.FramePath(previewFocus, frame);
+                var path = PreviewRepository.FramePath(shownReceipt.objectKey, frame);
                 if (PreviewRepository.HashFile(path) != frame.sha256) throw new InvalidDataException("Preview PNG checksum mismatch.");
                 var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
                 try {
@@ -173,19 +200,24 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
         void DrawPreview()
         {
             if (string.IsNullOrEmpty(previewFocus)) { EditorGUILayout.HelpBox("Choose an object to inspect its preview.", MessageType.Info); return; }
+            if (previewLoadedKey != previewFocus) LoadPreview(previewFocus);
             var record = state.records.FirstOrDefault(r => r.objectKey == previewFocus);
             EditorGUILayout.LabelField(record?.name ?? previewFocus, EditorStyles.boldLabel);
             if (GUILayout.Button("Reload preview from disk")) LoadPreview(previewFocus);
             if (shownAttempt != null) EditorGUILayout.HelpBox(shownAttempt.status + " · " + shownAttempt.message,
                 shownAttempt.status == "failed" || shownAttempt.status == "unsupported" ? MessageType.Warning : MessageType.Info);
+            if (shownReceipt == null && !string.IsNullOrEmpty(previewSupportNote))
+                EditorGUILayout.HelpBox("Preflight: " + previewSupportNote, MessageType.Info);
             if (!string.IsNullOrEmpty(previewViewError)) EditorGUILayout.HelpBox(previewViewError, MessageType.Error);
             if (shownReceipt == null) { EditorGUILayout.LabelField("No published preview."); return; }
+            if (shownReceipt.frames == null || shownReceipt.frames.Count == 0)
+            { EditorGUILayout.HelpBox("Saved preview receipt has no frames; regenerate the preview.", MessageType.Warning); return; }
             bool current = record != null && IsActive(record) && record.path == shownReceipt.path &&
                 record.dependencyHash == shownReceipt.sourceHash &&
                 shownReceipt.profile == PreviewRepository.Profile && shownReceipt.unityVersion == Application.unityVersion &&
                 shownReceipt.pipeline == PreviewRepository.PipelineSignature() &&
                 shownReceipt.settings != null && JsonUtility.ToJson(shownReceipt.settings) == JsonUtility.ToJson(previewSettings) &&
-                shownReceipt.fingerprint == PreviewRepository.Fingerprint(record, previewSettings, shownReceipt.generator, shownReceipt.rigKey, shownReceipt.rigHash) &&
+                shownReceipt.fingerprint == PreviewRepository.Fingerprint(record, previewSettings, shownReceipt.generator, shownReceipt.rigKey, shownReceipt.rigHash, shownReceipt.targetKey) &&
                 (string.IsNullOrEmpty(shownReceipt.rigKey) || state.records.Any(r => r.objectKey == shownReceipt.rigKey && IsActive(r) && r.dependencyHash == shownReceipt.rigHash));
             if (!current) EditorGUILayout.HelpBox("Historical preview or settings changed. Regenerate to verify current inputs.", MessageType.Warning);
             EditorGUILayout.BeginHorizontal();
@@ -198,6 +230,7 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
             using (new EditorGUI.DisabledScope(frameIndex+1 >= shownReceipt.frames.Count))
                 if (GUILayout.Button("›", GUILayout.Width(36))) { frameIndex++; LoadFrame(); }
             EditorGUILayout.EndHorizontal();
+            frameIndex = Mathf.Clamp(frameIndex, 0, shownReceipt.frames.Count - 1);
             var frame = shownReceipt.frames[frameIndex];
             EditorGUILayout.LabelField(frame.label + " · " + frame.width + "×" + frame.height +
                 (frame.seconds < 0 ? "" : " · " + frame.seconds.ToString("0.00") + "s"), EditorStyles.wordWrappedLabel);
@@ -208,9 +241,10 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
             }
             Field("Evidence", shownReceipt.evidence); Field("Limitations", shownReceipt.message);
             Field("Generator", shownReceipt.generator); Field("Created", shownReceipt.utc);
+            if (!string.IsNullOrEmpty(shownReceipt.targetKey)) Field("Rendered target", shownReceipt.targetKey);
             Field("Source identity", shownReceipt.objectKey);
             if (GUILayout.Button("Reveal PNG"))
-                try { EditorUtility.RevealInFinder(PreviewRepository.FramePath(previewFocus, frame)); }
+                try { EditorUtility.RevealInFinder(PreviewRepository.FramePath(shownReceipt.objectKey, frame)); }
                 catch (Exception ex) { message = ex.Message; }
         }
     }

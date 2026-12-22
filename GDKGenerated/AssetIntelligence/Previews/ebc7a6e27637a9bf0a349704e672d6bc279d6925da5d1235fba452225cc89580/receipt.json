@@ -1,0 +1,50 @@
+{
+    "schemaVersion": 1,
+    "objectKey": "d61cf8cbd344c407f8a59abf4c6192cf:2100000",
+    "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Particle/Materials/fx_star_white.mat",
+    "sourceHash": "fb324461da68cb71bc10ab1e28b84824",
+    "fingerprint": "94da8391bf86846040f38290565a86986a2c66f7f4422a405a1942976e80af40",
+    "generator": "isolated-scene-render-v3",
+    "profile": "gdk-studio-r2-v1.1.0",
+    "utc": "2026-12-22T07:26:41.4079084Z",
+    "status": "ready",
+    "evidence": "Default material/shader calibration on generated geometry.",
+    "message": "Not an authored runtime scene; shader keywords/time-dependent effects are not comprehensively sampled.",
+    "unityVersion": "6000.6.4f1",
+    "pipeline": "Built-in||3|Gamma|Direct3D11",
+    "rigKey": "",
+    "rigHash": "",
+    "targetKey": "",
+    "settings": {
+        "imageSize": 512,
+        "uiSize": 1024,
+        "particleFrames": 8,
+        "animationFrames": 8,
+        "particleMaxSeconds": 8.0,
+        "rigKey": ""
+    },
+    "frames": [
+        {
+            "file": "generation-14cbb94a3ec4464d8120c32dafe19808/frame_000.png",
+            "label": "Calibration sphere",
+            "sha256": "a485a406df548b92f410855f1888f3e456601df325b3dbd413822e4ab14ae99e",
+            "width": 512,
+            "height": 512,
+            "particleCount": 0,
+            "seconds": -1.0,
+            "visualSignal": 0.23738479614257813,
+            "alpha": false
+        },
+        {
+            "file": "generation-14cbb94a3ec4464d8120c32dafe19808/frame_001.png",
+            "label": "Calibration plane",
+            "sha256": "c00f1793278ab5bca2f7fab7b3546631e6c56094f0b3d548b8cd8e1d00ef787c",
+            "width": 512,
+            "height": 512,
+            "particleCount": 0,
+            "seconds": -1.0,
+            "visualSignal": 0.30609130859375,
+            "alpha": false
+        }
+    ]
+}

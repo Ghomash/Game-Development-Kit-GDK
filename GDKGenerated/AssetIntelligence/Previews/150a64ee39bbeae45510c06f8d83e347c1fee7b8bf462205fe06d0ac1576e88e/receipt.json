@@ -1,0 +1,39 @@
+{
+    "schemaVersion": 1,
+    "objectKey": "3b3510c1053ff4f53a25096d82d82979:21300000",
+    "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Character_Passive/character_detail_sample.png",
+    "sourceHash": "52ec0cfed362e6a33f6186fed37f4221",
+    "fingerprint": "ee5c0f3f3e2ffcb8a8c921324b57f70bce48f6a02e72c028826146ab3087bd55",
+    "generator": "sprite-uv-alpha",
+    "profile": "gdk-studio-r2-v1.1.0",
+    "utc": "2026-12-22T07:27:41.5321925Z",
+    "status": "ready",
+    "evidence": "Source sprite mesh UV and texture pixels; alpha preserved.",
+    "message": "Exact sprite sub-asset; pixels outside tight mesh are transparent. No original file or importer changed.",
+    "unityVersion": "6000.6.4f1",
+    "pipeline": "Built-in||3|Gamma|Direct3D11",
+    "rigKey": "",
+    "rigHash": "",
+    "targetKey": "",
+    "settings": {
+        "imageSize": 512,
+        "uiSize": 1024,
+        "particleFrames": 8,
+        "animationFrames": 8,
+        "particleMaxSeconds": 8.0,
+        "rigKey": ""
+    },
+    "frames": [
+        {
+            "file": "generation-3d5441564e4e45f38e63c81448f5161a/frame_000.png",
+            "label": "Sprite · source mesh UV",
+            "sha256": "c740be35ce3ba5e15a49c48c977c50c273a51b280076ebd52f5753ac7a723641",
+            "width": 404,
+            "height": 512,
+            "particleCount": 0,
+            "seconds": -1.0,
+            "visualSignal": -1.0,
+            "alpha": true
+        }
+    ]
+}

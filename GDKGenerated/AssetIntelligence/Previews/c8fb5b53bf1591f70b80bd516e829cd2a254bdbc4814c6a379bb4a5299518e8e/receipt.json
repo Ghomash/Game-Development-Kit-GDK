@@ -1,0 +1,39 @@
+{
+    "schemaVersion": 1,
+    "objectKey": "a55e47f19f24646acaab15c6d059fc57:21300000",
+    "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Character_Passive/rune_bg.png",
+    "sourceHash": "568417609b902063ae8b3d8634e00419",
+    "fingerprint": "625bce326f72b0431f2f4e73e9b5b920af00fe2a72282d2359a9b40cabe6a42b",
+    "generator": "sprite-uv-alpha",
+    "profile": "gdk-studio-r2-v1.1.0",
+    "utc": "2026-12-22T07:27:42.6606787Z",
+    "status": "ready",
+    "evidence": "Source sprite mesh UV and texture pixels; alpha preserved.",
+    "message": "Exact sprite sub-asset; pixels outside tight mesh are transparent. No original file or importer changed.",
+    "unityVersion": "6000.6.4f1",
+    "pipeline": "Built-in||3|Gamma|Direct3D11",
+    "rigKey": "",
+    "rigHash": "",
+    "targetKey": "",
+    "settings": {
+        "imageSize": 512,
+        "uiSize": 1024,
+        "particleFrames": 8,
+        "animationFrames": 8,
+        "particleMaxSeconds": 8.0,
+        "rigKey": ""
+    },
+    "frames": [
+        {
+            "file": "generation-d53bc754f98e46068547dd1d55b778fc/frame_000.png",
+            "label": "Sprite · source mesh UV",
+            "sha256": "dd0b83fa3949a40506eb593fee08529ddfe8ea11b599b270db0fb4bb854aee1f",
+            "width": 36,
+            "height": 36,
+            "particleCount": 0,
+            "seconds": -1.0,
+            "visualSignal": -1.0,
+            "alpha": true
+        }
+    ]
+}

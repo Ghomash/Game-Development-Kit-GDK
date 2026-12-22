@@ -1,0 +1,50 @@
+{
+    "schemaVersion": 1,
+    "objectKey": "865e88b4b32e7c44298c5cffdb7a80af:8300000",
+    "path": "Assets/GDK/Assets/Epic Toon FX/Sound/etfx_shoot_rocket.wav",
+    "sourceHash": "b47be34efceac49ff2e177a81dde195c",
+    "fingerprint": "8f04c2abea08180e38c0d585530a4bed8eb348ab3945bdf856b2716407cd3ce9",
+    "generator": "audio-sampled-waveform-stft",
+    "profile": "gdk-studio-r2-v1.1.0",
+    "utc": "2026-12-22T07:25:48.4368143Z",
+    "status": "ready",
+    "evidence": "Sampled PCM windows across duration; Hann FFT 512, channel-average spectrum.",
+    "message": "Approximate sampled waveform/spectrogram, not audio semantics. Short transients between windows can be missed; no playback, importer changes or AI.",
+    "unityVersion": "6000.6.4f1",
+    "pipeline": "Built-in||3|Gamma|Direct3D11",
+    "rigKey": "",
+    "rigHash": "",
+    "targetKey": "",
+    "settings": {
+        "imageSize": 512,
+        "uiSize": 1024,
+        "particleFrames": 8,
+        "animationFrames": 8,
+        "particleMaxSeconds": 8.0,
+        "rigKey": ""
+    },
+    "frames": [
+        {
+            "file": "generation-3cec62166c224ecfbe209bfcbc00acdb/frame_000.png",
+            "label": "Waveform · sampled PCM window peaks",
+            "sha256": "0827baa2897fdba36a10184415f899c6dab8ac47ead87dac38eb8271824192d1",
+            "width": 512,
+            "height": 256,
+            "particleCount": 0,
+            "seconds": -1.0,
+            "visualSignal": -1.0,
+            "alpha": false
+        },
+        {
+            "file": "generation-3cec62166c224ecfbe209bfcbc00acdb/frame_001.png",
+            "label": "Spectrogram · mono STFT, 0–24000 Hz, -80–0 dBFS approx.",
+            "sha256": "603873b355c4c780408e4a74248c761d4cf8bc9ce3af5bf999a9289606775598",
+            "width": 512,
+            "height": 256,
+            "particleCount": 0,
+            "seconds": -1.0,
+            "visualSignal": -1.0,
+            "alpha": false
+        }
+    ]
+}

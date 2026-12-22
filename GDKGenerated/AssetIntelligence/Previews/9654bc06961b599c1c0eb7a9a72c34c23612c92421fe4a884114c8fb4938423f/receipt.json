@@ -1,0 +1,39 @@
+{
+    "schemaVersion": 1,
+    "objectKey": "3995cf4c7018a4adebff3e20e6ac2a91:4343727234628468602",
+    "path": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Play.spriteatlas",
+    "sourceHash": "d07a2bbd1df47663b9f412aafa96e911",
+    "fingerprint": "217a255a648942ba52bbb4e43588f6fafa16422570bd92273791fec8181eca9a",
+    "generator": "sprite-atlas-contact-sheet",
+    "profile": "gdk-studio-r2-v1.1.0",
+    "utc": "2026-12-22T07:30:17.6863981Z",
+    "status": "ready",
+    "evidence": "Editor-side SpriteAtlas packable membership; each tile uses the exact source sprite mesh and texture.",
+    "message": "Contact sheet of 64 of 96 packed sprites (max 64). The packed atlas texture, rotation and padding are produced at build time and are not sampled here.",
+    "unityVersion": "6000.6.4f1",
+    "pipeline": "Built-in||3|Gamma|Direct3D11",
+    "rigKey": "",
+    "rigHash": "",
+    "targetKey": "",
+    "settings": {
+        "imageSize": 512,
+        "uiSize": 1024,
+        "particleFrames": 8,
+        "animationFrames": 8,
+        "particleMaxSeconds": 8.0,
+        "rigKey": ""
+    },
+    "frames": [
+        {
+            "file": "generation-96dbb7920c024698bc73615b640c73ad/frame_000.png",
+            "label": "Sprite atlas · 64 packed sprites",
+            "sha256": "5702e36f0779ad72edb04a3b4159c6362fdf4526c21fe69f4bcf808be7dc0fb9",
+            "width": 1024,
+            "height": 1024,
+            "particleCount": 0,
+            "seconds": -1.0,
+            "visualSignal": -1.0,
+            "alpha": true
+        }
+    ]
+}

@@ -14,6 +14,21 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
         static void Require(bool condition, string message)
         { if (!condition) throw new InvalidOperationException(message); }
 
+        // Deterministic burst fixture: one-shot particles emitted at t=0 with a short lifetime,
+        // the same shape as the real VFX prefabs that failed before target-aware previews.
+        static void ConfigureBurst(ParticleSystem system, Color color)
+        {
+            system.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            var main = system.main;
+            main.duration = 1f; main.loop = false; main.startLifetime = .8f; main.startSpeed = .8f;
+            main.startSize = .4f; main.maxParticles = 64;
+            main.startColor = new ParticleSystem.MinMaxGradient(color);
+            var emission = system.emission; emission.enabled = true; emission.rateOverTime = 0f;
+            emission.SetBursts(new[] { new ParticleSystem.Burst(0f, (short)24) });
+            var shape = system.shape; shape.enabled = true;
+            shape.shapeType = ParticleSystemShapeType.Sphere; shape.radius = .15f;
+        }
+
         [MenuItem("Ghomash/GDK/Assets/Knowledge/Run Preview Smoke Check")]
         public static void Run()
         {
@@ -52,6 +67,53 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
                 importer.filterMode = FilterMode.Point;
                 importer.SaveAndReimport();
 
+                var spriteAsset = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().First();
+
+                // Nested particle prefab fixture (root system + child system).
+                string prefabPath = root + "/particle.prefab";
+                var particleShader = Shader.Find("Sprites/Default") ?? Shader.Find("Standard");
+                Require(particleShader != null, "No available shader for particle fixture.");
+                var particleMaterial = new Material(particleShader);
+                AssetDatabase.CreateAsset(particleMaterial, root + "/particle.mat");
+                var particleRoot = new GameObject("ParticleRootFixture");
+                try {
+                    ConfigureBurst(particleRoot.AddComponent<ParticleSystem>(), new Color(.3f, 1f, .4f, 1f));
+                    particleRoot.GetComponent<ParticleSystemRenderer>().sharedMaterial = particleMaterial;
+                    var child = new GameObject("ChildBurst");
+                    child.transform.SetParent(particleRoot.transform, false);
+                    child.transform.localPosition = new Vector3(.6f, 0, 0);
+                    ConfigureBurst(child.AddComponent<ParticleSystem>(), new Color(1f, .4f, .3f, 1f));
+                    child.GetComponent<ParticleSystemRenderer>().sharedMaterial = particleMaterial;
+                    Require(PrefabUtility.SaveAsPrefabAsset(particleRoot, prefabPath) != null, "Particle prefab fixture save failed.");
+                } finally { Object.DestroyImmediate(particleRoot); }
+
+                // SpriteAtlas fixture packing the sprite above.
+                string atlasPath = root + "/fixture.spriteatlas";
+                var atlasAsset = new UnityEngine.U2D.SpriteAtlas();
+                AssetDatabase.CreateAsset(atlasAsset, atlasPath);
+                UnityEditor.U2D.SpriteAtlasExtensions.Add(atlasAsset, new Object[] { spriteAsset });
+                EditorUtility.SetDirty(atlasAsset);
+                AssetDatabase.SaveAssets();
+
+                // Short PCM WAV fixture for the background audio analysis path.
+                string wavPath = root + "/beep.wav";
+                int sampleRate = 8000, sampleCount = 800;
+                using (var stream = new MemoryStream())
+                using (var writer = new BinaryWriter(stream))
+                {
+                    int dataBytes = sampleCount * 2;
+                    writer.Write(System.Text.Encoding.ASCII.GetBytes("RIFF")); writer.Write(36 + dataBytes);
+                    writer.Write(System.Text.Encoding.ASCII.GetBytes("WAVEfmt ")); writer.Write(16);
+                    writer.Write((short)1); writer.Write((short)1); writer.Write(sampleRate);
+                    writer.Write(sampleRate * 2); writer.Write((short)2); writer.Write((short)16);
+                    writer.Write(System.Text.Encoding.ASCII.GetBytes("data")); writer.Write(dataBytes);
+                    for (int i = 0; i < sampleCount; i++)
+                        writer.Write((short)(Math.Sin(2 * Math.PI * 440 * i / sampleRate) * 8000));
+                    writer.Flush();
+                    File.WriteAllBytes(wavPath, stream.ToArray());
+                }
+                AssetDatabase.ImportAsset(wavPath, ImportAssetOptions.ForceSynchronousImport);
+
                 var state = new DiscoveryState();
                 state.scopes[0].includes.Add(root);
                 var scanner = new DiscoveryScanner(state, true);
@@ -84,13 +146,83 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
                 var changed = new PreviewJob(state, settings, false, GdkLocalAssetImportNotice.Revision);
                 while (!changed.Step()) { }
                 Require(changed.Ready == 1 && PreviewRepository.Load(sprite.objectKey).fingerprint != receipt.fingerprint, "Settings did not invalidate cache.");
+
+                var childRecord = state.records.Single(r => r.active && r.path == prefabPath && r.name == "ChildBurst");
+                var atlasRecord = state.records.Single(r => r.active && r.path == atlasPath && r.category == "Sprite Atlas");
+                var audioRecord = state.records.Single(r => r.active && r.path == wavPath && r.unityType == "UnityEngine.AudioClip");
+                cacheKeys.Add(childRecord.objectKey); cacheKeys.Add(atlasRecord.objectKey); cacheKeys.Add(audioRecord.objectKey);
+                var extraState = DiscoveryStore.Copy(state);
+                extraState.selectedKeys.Clear();
+                extraState.selectedKeys.Add(childRecord.objectKey);
+                extraState.selectedKeys.Add(atlasRecord.objectKey);
+                var extra = new PreviewJob(extraState, settings, true, GdkLocalAssetImportNotice.Revision);
+                while (!extra.Step()) { }
+                Require(extra.Ready == 2 && extra.Unsupported == 0 && extra.Failed == 0,
+                    "Prefab/atlas preview failed (ready=" + extra.Ready + ", unsupported=" + extra.Unsupported +
+                    ", failed=" + extra.Failed + "): " + extra.LastMessage);
+                var childReceipt = PreviewRepository.Load(childRecord.objectKey);
+                Require(childReceipt != null && PreviewRepository.ValidFrames(childReceipt), "Child prefab receipt invalid.");
+                Require(childReceipt.targetKey == "ChildBurst", "Child prefab target mismatch: " + childReceipt.targetKey);
+                Require(childReceipt.frames.Any(f => f.particleCount > 0), "Particle frames contain no particles.");
+                var atlasReceipt = PreviewRepository.Load(atlasRecord.objectKey);
+                Require(atlasReceipt != null && PreviewRepository.ValidFrames(atlasReceipt) && atlasReceipt.frames.Count == 1,
+                    "Atlas receipt invalid.");
+                Require(atlasReceipt.generator == "sprite-atlas-contact-sheet", "Atlas generator mismatch.");
+
+                var parallelState = DiscoveryStore.Copy(state);
+                parallelState.selectedKeys.Clear();
+                parallelState.selectedKeys.Add(sprite.objectKey);
+                parallelState.selectedKeys.Add(texture.objectKey);
+                parallelState.selectedKeys.Add(childRecord.objectKey);
+                parallelState.selectedKeys.Add(atlasRecord.objectKey);
+                parallelState.selectedKeys.Add(audioRecord.objectKey);
+                var parallel = new PreviewJob(parallelState, settings, true, GdkLocalAssetImportNotice.Revision, 3);
+                Require(!parallel.Step() && parallel.Active > 1, "Cooperative concurrency did not keep several assets active.");
+                var liveProgress = new System.Collections.Generic.List<PreviewJob.SessionProgress>();
+                parallel.CopyActiveProgress(liveProgress);
+                Require(liveProgress.Count == parallel.Active &&
+                    liveProgress.All(p => !string.IsNullOrEmpty(p.name) && !string.IsNullOrEmpty(p.label)),
+                    "Active per-asset progress was not reported.");
+                bool interleaved = false;
+                while (!parallel.Step()) {
+                    if (parallel.Processed > 0 && parallel.Processed < parallel.Total &&
+                        parallel.Active > 0 && parallel.Pending > 0)
+                        interleaved = true;
+                }
+                Require(interleaved, "Cooperative queue did not publish/complete work before other assets finished.");
+                Require(parallel.Ready == 5 && parallel.Unsupported == 0 && parallel.Failed == 0,
+                    "Cooperative batch failed (ready=" + parallel.Ready + ", unsupported=" + parallel.Unsupported +
+                    ", failed=" + parallel.Failed + "): " + parallel.LastMessage);
+                var audioReceipt = PreviewRepository.Load(audioRecord.objectKey);
+                Require(audioReceipt != null && PreviewRepository.ValidFrames(audioReceipt) && audioReceipt.frames.Count == 2,
+                    "Audio preview invalid: " + (audioReceipt == null ? "no receipt" : audioReceipt.frames.Count + " frames"));
+
+                // Cancel while several sessions are still active: partial output must be discarded
+                // while every previously published receipt remains intact.
+                var cancelActive = new PreviewJob(parallelState, settings, true, GdkLocalAssetImportNotice.Revision, 3);
+                cancelActive.Step();
+                Require(cancelActive.Active > 0, "No active sessions to cancel.");
+                cancelActive.Cancel();
+                Require(cancelActive.Step() && cancelActive.Cancelled && cancelActive.Active == 0,
+                    "Active cooperative cancellation did not stop and drain the queue.");
+                Require(cancelActive.Processed > 0 && cancelActive.Processed < cancelActive.Total,
+                    "Active cancellation did not leave unstarted/remaining assets (processed=" + cancelActive.Processed + ").");
+                foreach (var key in parallelState.selectedKeys) {
+                    var kept = PreviewRepository.Load(key);
+                    Require(PreviewRepository.ValidFrames(kept), "Cancellation removed or damaged a published preview.");
+                    var generation = kept.frames[0].file.Split('/')[0];
+                    var generationDirs = Directory.GetDirectories(PreviewRepository.AssetFolder(key), "generation-*");
+                    Require(generationDirs.Length == 1 && Path.GetFileName(generationDirs[0]) == generation,
+                        "Cancellation left partial generation output for " + kept.path);
+                }
+
                 var moved = root + "/renamed.png";
                 Require(AssetDatabase.MoveAsset(path, moved) == "", "Fixture move failed.");
                 bool staleRejected = false;
                 try { new PreviewJob(state, settings, false, GdkLocalAssetImportNotice.Revision - 1); }
                 catch (InvalidOperationException) { staleRejected = true; }
                 Require(staleRejected, "Stale editor revision accepted.");
-                Debug.Log("GDK Preview smoke check PASS: FFT, aspect, exact Sprite selection, alpha, cache, settings invalidation, cancel, stale revision.");
+                Debug.Log("GDK Preview smoke check PASS: FFT, aspect, exact Sprite selection, alpha, cache, settings invalidation, cancel, stale revision, nested particle prefab target, particle sampling, SpriteAtlas contact sheet, cooperative concurrency, per-asset progress, active cancellation, background audio analysis.");
             } finally {
                 foreach (var key in cacheKeys) {
                     var dir = PreviewRepository.AssetFolder(key);
