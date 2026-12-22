@@ -36869,6 +36869,2632 @@
                 "generation-d719bc2e01274365bc722cc31512f3e0/frame_005.png",
                 "generation-d719bc2e01274365bc722cc31512f3e0/frame_007.png"
             ]
+        },
+        {
+            "analysisId": "c73373cd1f1d452f937fe3926770ba8b",
+            "objectKey": "50c0d8c73dfeed248826c384c274984d:184706",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeExplosion/NukeExplosionGreen.prefab",
+            "assetName": "Sphere",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:05:31.5447175Z",
+            "sourceDependencyHash": "a0c32e1a54ae71aa13d839940f263f51",
+            "previewFingerprint": "993a3dd3ce25100017a831ec1a3ff279d454de6d180dfbe82b134f2b1426a1f4",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A green, glowing spherical particle effect, likely representing an explosion, shown in four sequential frames against a dark background.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"explosion\",\n    \"green\",\n    \"sphere\",\n    \"particle\",\n    \"combat\"\n  ],\n  \"labels\": [\n    \"NukeExplosionGreen\"\n  ],\n  \"graphicStyle\": \"Isolated Scene Render\",\n  \"potentialUsage\": [\n    \"Combat explosion effect\",\n    \"Environmental destruction effect\",\n    \"Power-up or ability visual cue\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"green\",\n      \"dark gray\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Circular\",\n    \"composition\": \"Central object with radial gradient\",\n    \"motionDescription\": \"Slight luminous variation across frames, suggesting a pulsing or expanding glow\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.92\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "48cf8bb8e083c02533d32adba70f4b5fe7c83aec1afdbc07057786ed0e50ae9b",
+            "result": {
+                "caption": "A green, glowing spherical particle effect, likely representing an explosion, shown in four sequential frames against a dark background.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "explosion",
+                    "green",
+                    "sphere",
+                    "particle",
+                    "combat"
+                ],
+                "labels": [
+                    "NukeExplosionGreen"
+                ],
+                "graphicStyle": "Isolated Scene Render",
+                "potentialUsage": [
+                    "Combat explosion effect",
+                    "Environmental destruction effect",
+                    "Power-up or ability visual cue"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "green",
+                        "dark gray"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Circular",
+                    "composition": "Central object with radial gradient",
+                    "motionDescription": "Slight luminous variation across frames, suggesting a pulsing or expanding glow"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9200000166893005
+                }
+            },
+            "previewFiles": [
+                "generation-5d4f16696f4e47178942da93ead9a13a/frame_000.png",
+                "generation-5d4f16696f4e47178942da93ead9a13a/frame_002.png",
+                "generation-5d4f16696f4e47178942da93ead9a13a/frame_005.png",
+                "generation-5d4f16696f4e47178942da93ead9a13a/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "6f72d08abee74d4f9fbaa1ca8e4ea320",
+            "objectKey": "50c0d8c73dfeed248826c384c274984d:199098",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeExplosion/NukeExplosionGreen.prefab",
+            "assetName": "FireBall",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:05:50.7528100Z",
+            "sourceDependencyHash": "a0c32e1a54ae71aa13d839940f263f51",
+            "previewFingerprint": "e0eaa20432e2c3c625863f5ffac5ebd70b19fefa3c160b457afd3272cff4872f",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A green particle explosion effect that begins as a single white blob and expands into multiple glowing green spheres.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"explosion\",\n    \"green\",\n    \"particle\",\n    \"combat\",\n    \"nuke\"\n  ],\n  \"labels\": [\n    \"FireBall\"\n  ],\n  \"graphicStyle\": \"2D Isometric\",\n  \"potentialUsage\": [\n    \"Combat explosion effect\",\n    \"Special attack visual\",\n    \"Power-up detonation\",\n    \"Environmental destruction effect\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"green\",\n      \"white\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Organic\",\n    \"composition\": \"Central focus with radial expansion\",\n    \"motionDescription\": \"Starts as a single white blob, then expands into multiple green spheres of varying sizes.\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.92\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "9c5c6a500657b1c1d319b27570790a6021463b1f4426571aeeb454d89cdd2a00",
+            "result": {
+                "caption": "A green particle explosion effect that begins as a single white blob and expands into multiple glowing green spheres.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "explosion",
+                    "green",
+                    "particle",
+                    "combat",
+                    "nuke"
+                ],
+                "labels": [
+                    "FireBall"
+                ],
+                "graphicStyle": "2D Isometric",
+                "potentialUsage": [
+                    "Combat explosion effect",
+                    "Special attack visual",
+                    "Power-up detonation",
+                    "Environmental destruction effect"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "green",
+                        "white"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Organic",
+                    "composition": "Central focus with radial expansion",
+                    "motionDescription": "Starts as a single white blob, then expands into multiple green spheres of varying sizes."
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9200000166893005
+                }
+            },
+            "previewFiles": [
+                "generation-b107a094be3f42ab80e7629177fc292a/frame_000.png",
+                "generation-b107a094be3f42ab80e7629177fc292a/frame_002.png",
+                "generation-b107a094be3f42ab80e7629177fc292a/frame_005.png",
+                "generation-b107a094be3f42ab80e7629177fc292a/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "bef89093de754bb29808ab21c2cd6790",
+            "objectKey": "c217f262fea9e90468154f70d667707c:123788",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeExplosion/NukeExplosionPink.prefab",
+            "assetName": "Nova",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:06:06.0858676Z",
+            "sourceDependencyHash": "714626d7b1919ee5b3e74b300bfb3770",
+            "previewFingerprint": "ddcc20853ed012e2846ec3453bd63f480dd38b4a0a5b7c5bf233297b1a9901de",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A single-frame preview of a pink explosion particle effect, likely from a combat explosion prefab.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosions\",\n  \"tags\": [\n    \"explosion\",\n    \"combat\",\n    \"particle\",\n    \"pink\"\n  ],\n  \"labels\": [],\n  \"graphicStyle\": \"isolated scene render\",\n  \"potentialUsage\": [\n    \"Combat explosion effect in a game\",\n    \"Visual feedback for player actions\",\n    \"Environmental destruction effect\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"pink\"\n    ],\n    \"visualComplexity\": \"low\",\n    \"shapeLanguage\": \"abstract\",\n    \"composition\": \"isolated particle effect\",\n    \"motionDescription\": \"No motion visible in preview; static frame\"\n  },\n  \"uncertainties\": [\n    \"No motion or animation sequence is visible in the preview frames, so the temporal evolution of the effect cannot be described.\"\n  ],\n  \"confidence\": {\n    \"category\": 0.95,\n    \"style\": 0.9,\n    \"subject\": 0.8,\n    \"usage\": 0.85\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "323a1e113a2372027e35f53d3138c93ec5a0be6f3837a7ebbca6c5d10ba5fc7d",
+            "result": {
+                "caption": "A single-frame preview of a pink explosion particle effect, likely from a combat explosion prefab.",
+                "category": "VFX",
+                "subcategory": "Explosions",
+                "tags": [
+                    "explosion",
+                    "combat",
+                    "particle",
+                    "pink"
+                ],
+                "labels": [],
+                "graphicStyle": "isolated scene render",
+                "potentialUsage": [
+                    "Combat explosion effect in a game",
+                    "Visual feedback for player actions",
+                    "Environmental destruction effect"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "pink"
+                    ],
+                    "visualComplexity": "low",
+                    "shapeLanguage": "abstract",
+                    "composition": "isolated particle effect",
+                    "motionDescription": "No motion visible in preview; static frame"
+                },
+                "uncertainties": [
+                    "No motion or animation sequence is visible in the preview frames, so the temporal evolution of the effect cannot be described."
+                ],
+                "confidence": {
+                    "category": 0.949999988079071,
+                    "style": 0.8999999761581421,
+                    "subject": 0.800000011920929,
+                    "usage": 0.8500000238418579
+                }
+            },
+            "previewFiles": [
+                "generation-14c9d6b30b124b56bd5a277a0eaeac55/frame_000.png",
+                "generation-14c9d6b30b124b56bd5a277a0eaeac55/frame_002.png",
+                "generation-14c9d6b30b124b56bd5a277a0eaeac55/frame_005.png",
+                "generation-14c9d6b30b124b56bd5a277a0eaeac55/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "c38fbf2b758e4bdeb97ed024cd89490c",
+            "objectKey": "c217f262fea9e90468154f70d667707c:126642",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeExplosion/NukeExplosionPink.prefab",
+            "assetName": "SmokeClouds",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:06:25.4556523Z",
+            "sourceDependencyHash": "714626d7b1919ee5b3e74b300bfb3770",
+            "previewFingerprint": "9460c53b7dcb3d11d7bce30da1c613e97dff4760b258a367069f673f09134220",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A pink smoke cloud explosion effect that dissipates over time, starting as a dense cluster and fading into scattered particles.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"smoke\",\n    \"explosion\",\n    \"pink\",\n    \"particle\",\n    \"combat\"\n  ],\n  \"labels\": [\n    \"SmokeClouds\"\n  ],\n  \"graphicStyle\": \"2D Particle System\",\n  \"potentialUsage\": [\n    \"Nuke explosion effect in combat scenes\",\n    \"Environmental destruction FX\",\n    \"Power-up or ability activation visual\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"pink\",\n      \"dark gray\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Organic\",\n    \"composition\": \"Centralized, then dispersed\",\n    \"motionDescription\": \"Expands and dissipates from a central mass into individual particles\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.93\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "c6453fc4183c26ce4b4cfe4fc54f5861539d9b5c55d5058188bd8386d8cf4311",
+            "result": {
+                "caption": "A pink smoke cloud explosion effect that dissipates over time, starting as a dense cluster and fading into scattered particles.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "smoke",
+                    "explosion",
+                    "pink",
+                    "particle",
+                    "combat"
+                ],
+                "labels": [
+                    "SmokeClouds"
+                ],
+                "graphicStyle": "2D Particle System",
+                "potentialUsage": [
+                    "Nuke explosion effect in combat scenes",
+                    "Environmental destruction FX",
+                    "Power-up or ability activation visual"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "pink",
+                        "dark gray"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Organic",
+                    "composition": "Centralized, then dispersed",
+                    "motionDescription": "Expands and dissipates from a central mass into individual particles"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9300000071525574
+                }
+            },
+            "previewFiles": [
+                "generation-9bd80aeb9e2a495d8faad1044b7867d5/frame_000.png",
+                "generation-9bd80aeb9e2a495d8faad1044b7867d5/frame_002.png",
+                "generation-9bd80aeb9e2a495d8faad1044b7867d5/frame_005.png",
+                "generation-9bd80aeb9e2a495d8faad1044b7867d5/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "6b15ac6e6b3e46309cd6fad524f32a2d",
+            "objectKey": "c217f262fea9e90468154f70d667707c:147140",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeExplosion/NukeExplosionPink.prefab",
+            "assetName": "Sparks",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:06:46.0861010Z",
+            "sourceDependencyHash": "714626d7b1919ee5b3e74b300bfb3770",
+            "previewFingerprint": "adbffbc463fc3fdd4055d759f905668e0232e9138a7db78bfdc4907588b87c0f",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A pink particle explosion effect, resembling a nuke detonation, with particles spreading outward from a central point.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosions\",\n  \"tags\": [\n    \"explosion\",\n    \"nuke\",\n    \"pink\",\n    \"particle\",\n    \"combat\"\n  ],\n  \"labels\": [\n    \"Sparks\"\n  ],\n  \"graphicStyle\": \"Particle System\",\n  \"potentialUsage\": [\n    \"Combat explosion effects\",\n    \"Power-up activation\",\n    \"Special ability visual cue\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"pink\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Radial burst\",\n    \"composition\": \"Central point with outward spreading particles\",\n    \"motionDescription\": \"Particles emerge from a central point and radiate outward in a radial pattern, fading over time.\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.92\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "c7c86bcfa1a964b2a4a7bbaa6564d1ac42fd25553d6c97a9074080b99198ff79",
+            "result": {
+                "caption": "A pink particle explosion effect, resembling a nuke detonation, with particles spreading outward from a central point.",
+                "category": "VFX",
+                "subcategory": "Explosions",
+                "tags": [
+                    "explosion",
+                    "nuke",
+                    "pink",
+                    "particle",
+                    "combat"
+                ],
+                "labels": [
+                    "Sparks"
+                ],
+                "graphicStyle": "Particle System",
+                "potentialUsage": [
+                    "Combat explosion effects",
+                    "Power-up activation",
+                    "Special ability visual cue"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "pink"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Radial burst",
+                    "composition": "Central point with outward spreading particles",
+                    "motionDescription": "Particles emerge from a central point and radiate outward in a radial pattern, fading over time."
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9200000166893005
+                }
+            },
+            "previewFiles": [
+                "generation-e9a1ee6438ad481ab332138907769a49/frame_000.png",
+                "generation-e9a1ee6438ad481ab332138907769a49/frame_002.png",
+                "generation-e9a1ee6438ad481ab332138907769a49/frame_005.png",
+                "generation-e9a1ee6438ad481ab332138907769a49/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "fbb7be6421ed4abc9c8017ad7bf00da9",
+            "objectKey": "c217f262fea9e90468154f70d667707c:160086",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeExplosion/NukeExplosionPink.prefab",
+            "assetName": "NukeExplosionPink",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:07:07.3571918Z",
+            "sourceDependencyHash": "714626d7b1919ee5b3e74b300bfb3770",
+            "previewFingerprint": "bd533c27716347161cb3cb29117a13e4def4bdc80d1444b93fe980dfd566d195",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A pink nuke explosion particle effect with a bright core and radiating sparks, followed by a dissipating cloud of particles.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"nuke\",\n    \"explosion\",\n    \"pink\",\n    \"particle\",\n    \"combat\",\n    \"vfx\"\n  ],\n  \"labels\": [\n    \"particle system\",\n    \"explosion effect\"\n  ],\n  \"graphicStyle\": \"Toon FX\",\n  \"potentialUsage\": [\n    \"Combat explosion effect\",\n    \"Power-up activation\",\n    \"Boss attack\",\n    \"Environmental destruction\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"pink\",\n      \"purple\",\n      \"white\"\n    ],\n    \"visualComplexity\": \"High\",\n    \"shapeLanguage\": \"Organic\",\n    \"composition\": \"Centralized\",\n    \"motionDescription\": \"Explosion begins as a bright core with sparks, then disperses into a cloud of particles.\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.92\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "de7b315c4172f833f4fbfbbd312c398e529e36247decf08cfb43caf47273be9d",
+            "result": {
+                "caption": "A pink nuke explosion particle effect with a bright core and radiating sparks, followed by a dissipating cloud of particles.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "nuke",
+                    "explosion",
+                    "pink",
+                    "particle",
+                    "combat",
+                    "vfx"
+                ],
+                "labels": [
+                    "particle system",
+                    "explosion effect"
+                ],
+                "graphicStyle": "Toon FX",
+                "potentialUsage": [
+                    "Combat explosion effect",
+                    "Power-up activation",
+                    "Boss attack",
+                    "Environmental destruction"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "pink",
+                        "purple",
+                        "white"
+                    ],
+                    "visualComplexity": "High",
+                    "shapeLanguage": "Organic",
+                    "composition": "Centralized",
+                    "motionDescription": "Explosion begins as a bright core with sparks, then disperses into a cloud of particles."
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9200000166893005
+                }
+            },
+            "previewFiles": [
+                "generation-83aab64af9094a2fb48bc78e294e3ca0/frame_000.png",
+                "generation-83aab64af9094a2fb48bc78e294e3ca0/frame_002.png",
+                "generation-83aab64af9094a2fb48bc78e294e3ca0/frame_005.png",
+                "generation-83aab64af9094a2fb48bc78e294e3ca0/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "25a771c9a866493086887cfb46925095",
+            "objectKey": "c217f262fea9e90468154f70d667707c:161436",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeExplosion/NukeExplosionPink.prefab",
+            "assetName": "FireBall",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:07:26.6811286Z",
+            "sourceDependencyHash": "714626d7b1919ee5b3e74b300bfb3770",
+            "previewFingerprint": "d35ad549789c30d71c747baf9511c945754a16aeafdcbb992a18a6781dd8539c",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A pink explosion particle effect that begins as a single white sphere and expands into a cluster of pink and white particles.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"explosion\",\n    \"particle\",\n    \"pink\",\n    \"nuclear\",\n    \"combat\"\n  ],\n  \"labels\": [\n    \"FireBall\"\n  ],\n  \"graphicStyle\": \"2D Isometric\",\n  \"potentialUsage\": [\n    \"Combat explosion effect\",\n    \"Special attack visual\",\n    \"Power-up activation\",\n    \"Environmental destruction\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"pink\",\n      \"white\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Organic\",\n    \"composition\": \"Centralized\",\n    \"motionDescription\": \"Expands outward from a single white sphere into a cluster of pink and white particles.\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.95,\n    \"usage\": 0.9\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "fdccc4db0e01c00874540121d1d25b84b15055669721a2f1271a294b45df73a9",
+            "result": {
+                "caption": "A pink explosion particle effect that begins as a single white sphere and expands into a cluster of pink and white particles.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "explosion",
+                    "particle",
+                    "pink",
+                    "nuclear",
+                    "combat"
+                ],
+                "labels": [
+                    "FireBall"
+                ],
+                "graphicStyle": "2D Isometric",
+                "potentialUsage": [
+                    "Combat explosion effect",
+                    "Special attack visual",
+                    "Power-up activation",
+                    "Environmental destruction"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "pink",
+                        "white"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Organic",
+                    "composition": "Centralized",
+                    "motionDescription": "Expands outward from a single white sphere into a cluster of pink and white particles."
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.949999988079071,
+                    "usage": 0.8999999761581421
+                }
+            },
+            "previewFiles": [
+                "generation-4270ec9cba574a3f8915056d75193efe/frame_000.png",
+                "generation-4270ec9cba574a3f8915056d75193efe/frame_002.png",
+                "generation-4270ec9cba574a3f8915056d75193efe/frame_005.png",
+                "generation-4270ec9cba574a3f8915056d75193efe/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "be96d73f93784222b08270a40b8629e2",
+            "objectKey": "c217f262fea9e90468154f70d667707c:191778",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeExplosion/NukeExplosionPink.prefab",
+            "assetName": "Sphere",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:07:48.8408803Z",
+            "sourceDependencyHash": "714626d7b1919ee5b3e74b300bfb3770",
+            "previewFingerprint": "9daa145fa8f99077201b734c82ca94c2ed58e6bf6cf7769ec03c7b7f4b76281d",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A purple gradient sphere, likely a particle effect, shown in four sequential frames against a dark background.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"explosion\",\n    \"particle\",\n    \"sphere\",\n    \"vfx\",\n    \"nukexplosion\"\n  ],\n  \"labels\": [\n    \"Sphere\"\n  ],\n  \"graphicStyle\": \"Gradient sphere with radial color transition\",\n  \"potentialUsage\": [\n    \"As a visual effect for nuke explosions in combat scenes\",\n    \"As a particle system emitter for environmental effects\",\n    \"As a placeholder or base asset for custom particle effects\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"purple\",\n      \"dark gray\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Circular\",\n    \"composition\": \"Central object with radial gradient against uniform background\",\n    \"motionDescription\": \"No visible motion or change across frames; static visual\"\n  },\n  \"uncertainties\": [\n    \"The asset is a prefab with particle system components, but the preview frames show only the visual output without revealing the underlying particle behavior or system configuration.\"\n  ],\n  \"confidence\": {\n    \"category\": 0.95,\n    \"style\": 0.9,\n    \"subject\": 0.85,\n    \"usage\": 0.8\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "180e5331cce8f47d79dd32efc0bad7bf7f320c2029a1b170b569991f35a66849",
+            "result": {
+                "caption": "A purple gradient sphere, likely a particle effect, shown in four sequential frames against a dark background.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "explosion",
+                    "particle",
+                    "sphere",
+                    "vfx",
+                    "nukexplosion"
+                ],
+                "labels": [
+                    "Sphere"
+                ],
+                "graphicStyle": "Gradient sphere with radial color transition",
+                "potentialUsage": [
+                    "As a visual effect for nuke explosions in combat scenes",
+                    "As a particle system emitter for environmental effects",
+                    "As a placeholder or base asset for custom particle effects"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "purple",
+                        "dark gray"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Circular",
+                    "composition": "Central object with radial gradient against uniform background",
+                    "motionDescription": "No visible motion or change across frames; static visual"
+                },
+                "uncertainties": [
+                    "The asset is a prefab with particle system components, but the preview frames show only the visual output without revealing the underlying particle behavior or system configuration."
+                ],
+                "confidence": {
+                    "category": 0.949999988079071,
+                    "style": 0.8999999761581421,
+                    "subject": 0.8500000238418579,
+                    "usage": 0.800000011920929
+                }
+            },
+            "previewFiles": [
+                "generation-e0f2c029db53470abf00d835d6ffbdf6/frame_000.png",
+                "generation-e0f2c029db53470abf00d835d6ffbdf6/frame_002.png",
+                "generation-e0f2c029db53470abf00d835d6ffbdf6/frame_005.png",
+                "generation-e0f2c029db53470abf00d835d6ffbdf6/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "5a977166240c45ea8ac4d8e21141022b",
+            "objectKey": "6d8229e80027fc54195fba9200a99df5:120410",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionBlue.prefab",
+            "assetName": "SmokeClouds",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:08:08.1545991Z",
+            "sourceDependencyHash": "cb422f4b2d83b1defb19197b86a90d63",
+            "previewFingerprint": "e77dffbccab0c5ddb223a44ab4941ca1fc063f92e6371e89ab64eb80a1035d59",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A blue smoke cloud particle effect that dissipates over time, shown in four sequential frames.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"smoke\",\n    \"explosion\",\n    \"blue\",\n    \"particle\",\n    \"combat\"\n  ],\n  \"labels\": [\n    \"SmokeClouds\"\n  ],\n  \"graphicStyle\": \"2D Isometric\",\n  \"potentialUsage\": [\n    \"Nuke explosion effect\",\n    \"Combat explosion VFX\",\n    \"Environmental particle effect\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"blue\",\n      \"dark gray\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Organic\",\n    \"composition\": \"Centralized\",\n    \"motionDescription\": \"The cloud appears, expands slightly, then dissipates into smaller particles.\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.92\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "30c5ac6aad0c58cea0f411eb04c965ad204bc8df4e5f63bf86c30f32cd001355",
+            "result": {
+                "caption": "A blue smoke cloud particle effect that dissipates over time, shown in four sequential frames.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "smoke",
+                    "explosion",
+                    "blue",
+                    "particle",
+                    "combat"
+                ],
+                "labels": [
+                    "SmokeClouds"
+                ],
+                "graphicStyle": "2D Isometric",
+                "potentialUsage": [
+                    "Nuke explosion effect",
+                    "Combat explosion VFX",
+                    "Environmental particle effect"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "blue",
+                        "dark gray"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Organic",
+                    "composition": "Centralized",
+                    "motionDescription": "The cloud appears, expands slightly, then dissipates into smaller particles."
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9200000166893005
+                }
+            },
+            "previewFiles": [
+                "generation-f8afdad5fa0745349da36ebf6963b791/frame_000.png",
+                "generation-f8afdad5fa0745349da36ebf6963b791/frame_002.png",
+                "generation-f8afdad5fa0745349da36ebf6963b791/frame_005.png",
+                "generation-f8afdad5fa0745349da36ebf6963b791/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "ea9011d200ae483e827441c142dfb50c",
+            "objectKey": "6d8229e80027fc54195fba9200a99df5:122846",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionBlue.prefab",
+            "assetName": "Nova",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:08:25.0518816Z",
+            "sourceDependencyHash": "cb422f4b2d83b1defb19197b86a90d63",
+            "previewFingerprint": "d87c0969418e06be2bc99da7583d6e47a970e1968d7af12515f8001bde628e29",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A vertical blue explosion particle effect rendered in a Unity scene.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosions\",\n  \"tags\": [\n    \"explosion\",\n    \"vertical\",\n    \"blue\",\n    \"particle\",\n    \"combat\"\n  ],\n  \"labels\": [\n    \"NukeVerticalExplosionBlue.prefab\"\n  ],\n  \"graphicStyle\": \"Particle System\",\n  \"potentialUsage\": [\n    \"Combat explosion effect\",\n    \"Environmental destruction\",\n    \"Power-up or ability visual cue\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"blue\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Abstract\",\n    \"composition\": \"Single particle effect\",\n    \"motionDescription\": \"Particles appear and spread vertically from a single point\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.98,\n    \"subject\": 0.98,\n    \"usage\": 0.98\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "d5b1db991d0e9f8d37d29d713ff1eaeb9129dbdab737ab89f8a90bc08eb78eb8",
+            "result": {
+                "caption": "A vertical blue explosion particle effect rendered in a Unity scene.",
+                "category": "VFX",
+                "subcategory": "Explosions",
+                "tags": [
+                    "explosion",
+                    "vertical",
+                    "blue",
+                    "particle",
+                    "combat"
+                ],
+                "labels": [
+                    "NukeVerticalExplosionBlue.prefab"
+                ],
+                "graphicStyle": "Particle System",
+                "potentialUsage": [
+                    "Combat explosion effect",
+                    "Environmental destruction",
+                    "Power-up or ability visual cue"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "blue"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Abstract",
+                    "composition": "Single particle effect",
+                    "motionDescription": "Particles appear and spread vertically from a single point"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.9800000190734863,
+                    "subject": 0.9800000190734863,
+                    "usage": 0.9800000190734863
+                }
+            },
+            "previewFiles": [
+                "generation-e660f2ac63a34bf592da5c625c1c20ee/frame_000.png",
+                "generation-e660f2ac63a34bf592da5c625c1c20ee/frame_002.png",
+                "generation-e660f2ac63a34bf592da5c625c1c20ee/frame_005.png",
+                "generation-e660f2ac63a34bf592da5c625c1c20ee/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "893e8b99fa3242f8acad66c09bc75c21",
+            "objectKey": "6d8229e80027fc54195fba9200a99df5:125026",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionBlue.prefab",
+            "assetName": "Sparks",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:08:46.2316190Z",
+            "sourceDependencyHash": "cb422f4b2d83b1defb19197b86a90d63",
+            "previewFingerprint": "2b8fe372260d50402f52d665c338b74e1fca20b8778dd14f62710cf5cb84346c",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A blue particle explosion effect that begins as a cluster of glowing particles and disperses into a scattered field of smaller, fainter particles over time.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"explosion\",\n    \"particle\",\n    \"blue\",\n    \"vertical\",\n    \"combat\",\n    \"nuke\"\n  ],\n  \"labels\": [\n    \"ParticleSystem\",\n    \"VFX\",\n    \"Combat\",\n    \"Explosion\"\n  ],\n  \"graphicStyle\": \"isolated scene render\",\n  \"potentialUsage\": [\n    \"Combat explosion effect for a nuke or large-scale attack\",\n    \"Environmental destruction effect\",\n    \"Special ability visual cue\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"blue\",\n      \"dark gray\"\n    ],\n    \"visualComplexity\": \"low\",\n    \"shapeLanguage\": \"organic\",\n    \"composition\": \"centralized burst\",\n    \"motionDescription\": \"Particles emerge from a central point, expand outward, and disperse into a scattered field\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.92\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "cfd8bb90287a93226dd39b2c3520866747d71f97d12fdbc6ac6e9870207cae8f",
+            "result": {
+                "caption": "A blue particle explosion effect that begins as a cluster of glowing particles and disperses into a scattered field of smaller, fainter particles over time.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "explosion",
+                    "particle",
+                    "blue",
+                    "vertical",
+                    "combat",
+                    "nuke"
+                ],
+                "labels": [
+                    "ParticleSystem",
+                    "VFX",
+                    "Combat",
+                    "Explosion"
+                ],
+                "graphicStyle": "isolated scene render",
+                "potentialUsage": [
+                    "Combat explosion effect for a nuke or large-scale attack",
+                    "Environmental destruction effect",
+                    "Special ability visual cue"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "blue",
+                        "dark gray"
+                    ],
+                    "visualComplexity": "low",
+                    "shapeLanguage": "organic",
+                    "composition": "centralized burst",
+                    "motionDescription": "Particles emerge from a central point, expand outward, and disperse into a scattered field"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9200000166893005
+                }
+            },
+            "previewFiles": [
+                "generation-464844c06f04476f90170e9a79b8e6c6/frame_000.png",
+                "generation-464844c06f04476f90170e9a79b8e6c6/frame_002.png",
+                "generation-464844c06f04476f90170e9a79b8e6c6/frame_005.png",
+                "generation-464844c06f04476f90170e9a79b8e6c6/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "d3ca1562f3f04771a0925d7af1db7388",
+            "objectKey": "6d8229e80027fc54195fba9200a99df5:128538",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionBlue.prefab",
+            "assetName": "SmokeEnd",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:09:06.1896623Z",
+            "sourceDependencyHash": "cb422f4b2d83b1defb19197b86a90d63",
+            "previewFingerprint": "135de40b34165d53a2692df42c8d66b6a574baaad75bc9d2d1d0790664eb9c7c",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A blue smoke explosion effect that dissipates over time, starting as a dense cluster and fading into scattered particles.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"smoke\",\n    \"explosion\",\n    \"blue\",\n    \"dissipation\",\n    \"particle\",\n    \"combat\"\n  ],\n  \"labels\": [\n    \"SmokeEnd\"\n  ],\n  \"graphicStyle\": \"2D particle cluster animation\",\n  \"potentialUsage\": [\n    \"Combat explosion effect\",\n    \"Environmental destruction effect\",\n    \"Special attack visual cue\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"blue\",\n      \"dark gray\"\n    ],\n    \"visualComplexity\": \"low\",\n    \"shapeLanguage\": \"organic cluster\",\n    \"composition\": \"centralized cluster fading outward\",\n    \"motionDescription\": \"Particles start as a dense, central cluster and gradually disperse into individual particles, fading in opacity.\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.92\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "c1bab0e2d67a7e2011f19df79a4b99802fb422407a2803e07d417e0b091ec827",
+            "result": {
+                "caption": "A blue smoke explosion effect that dissipates over time, starting as a dense cluster and fading into scattered particles.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "smoke",
+                    "explosion",
+                    "blue",
+                    "dissipation",
+                    "particle",
+                    "combat"
+                ],
+                "labels": [
+                    "SmokeEnd"
+                ],
+                "graphicStyle": "2D particle cluster animation",
+                "potentialUsage": [
+                    "Combat explosion effect",
+                    "Environmental destruction effect",
+                    "Special attack visual cue"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "blue",
+                        "dark gray"
+                    ],
+                    "visualComplexity": "low",
+                    "shapeLanguage": "organic cluster",
+                    "composition": "centralized cluster fading outward",
+                    "motionDescription": "Particles start as a dense, central cluster and gradually disperse into individual particles, fading in opacity."
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9200000166893005
+                }
+            },
+            "previewFiles": [
+                "generation-bcb89df65b7b455ca1a8fb3732e45e2b/frame_000.png",
+                "generation-bcb89df65b7b455ca1a8fb3732e45e2b/frame_002.png",
+                "generation-bcb89df65b7b455ca1a8fb3732e45e2b/frame_005.png",
+                "generation-bcb89df65b7b455ca1a8fb3732e45e2b/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "9bf4047306f8420181a1da187560d629",
+            "objectKey": "6d8229e80027fc54195fba9200a99df5:134878",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionBlue.prefab",
+            "assetName": "NukeVerticalExplosionBlue",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:09:26.7323196Z",
+            "sourceDependencyHash": "cb422f4b2d83b1defb19197b86a90d63",
+            "previewFingerprint": "02b095c0f94969e076d30dd72e989503ed65a107f4b5c563cd592efebfda0a53",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A blue nuke explosion particle effect with a glowing cloud and rain-like particles, followed by scattered blue particles and fading debris.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"nuke\",\n    \"explosion\",\n    \"blue\",\n    \"particle\",\n    \"combat\",\n    \"toon\"\n  ],\n  \"labels\": [\n    \"Particle System\",\n    \"VFX\",\n    \"Audio\"\n  ],\n  \"graphicStyle\": \"Toon FX\",\n  \"potentialUsage\": [\n    \"Combat explosion effect\",\n    \"Environmental destruction\",\n    \"Power-up activation\",\n    \"Boss battle effect\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"blue\",\n      \"white\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Abstract\",\n    \"composition\": \"Central focus with radial spread\",\n    \"motionDescription\": \"Starts as a glowing blue cloud with rain particles, then disperses into scattered blue particles and fading debris\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.95,\n    \"style\": 0.9,\n    \"subject\": 0.9,\n    \"usage\": 0.85\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "fff76c9c86e3c732baa86a51000e00aacab511d7704130ec303e114935ec4f5c",
+            "result": {
+                "caption": "A blue nuke explosion particle effect with a glowing cloud and rain-like particles, followed by scattered blue particles and fading debris.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "nuke",
+                    "explosion",
+                    "blue",
+                    "particle",
+                    "combat",
+                    "toon"
+                ],
+                "labels": [
+                    "Particle System",
+                    "VFX",
+                    "Audio"
+                ],
+                "graphicStyle": "Toon FX",
+                "potentialUsage": [
+                    "Combat explosion effect",
+                    "Environmental destruction",
+                    "Power-up activation",
+                    "Boss battle effect"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "blue",
+                        "white"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Abstract",
+                    "composition": "Central focus with radial spread",
+                    "motionDescription": "Starts as a glowing blue cloud with rain particles, then disperses into scattered blue particles and fading debris"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.949999988079071,
+                    "style": 0.8999999761581421,
+                    "subject": 0.8999999761581421,
+                    "usage": 0.8500000238418579
+                }
+            },
+            "previewFiles": [
+                "generation-abbd3ff32d904e819acab99c3d5922f7/frame_000.png",
+                "generation-abbd3ff32d904e819acab99c3d5922f7/frame_002.png",
+                "generation-abbd3ff32d904e819acab99c3d5922f7/frame_005.png",
+                "generation-abbd3ff32d904e819acab99c3d5922f7/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "6db343cb524d48ac9bd05f18afdb0c7a",
+            "objectKey": "6d8229e80027fc54195fba9200a99df5:137708",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionBlue.prefab",
+            "assetName": "Sphere",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:09:45.6616654Z",
+            "sourceDependencyHash": "cb422f4b2d83b1defb19197b86a90d63",
+            "previewFingerprint": "a08508be2683d6b787e31c2068bddf056b92f3634bfcf0ee3670001dbf797793",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A blue spherical particle explosion effect, shown in four sequential frames showing a fade-in and fade-out transition.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"explosion\",\n    \"particle\",\n    \"blue\",\n    \"sphere\",\n    \"vertical\"\n  ],\n  \"labels\": [\n    \"NukeVerticalExplosionBlue\"\n  ],\n  \"graphicStyle\": \"Isolated Scene Render\",\n  \"potentialUsage\": [\n    \"Combat explosion effect\",\n    \"Environmental destruction effect\",\n    \"Power-up or ability visual cue\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"blue\",\n      \"dark blue\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Circular\",\n    \"composition\": \"Centralized, isolated object\",\n    \"motionDescription\": \"Fades in and out over time\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.92\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "4e5e89ee8bf60df3317d10917fb7d4f6cc86234c456c030a90a1bfe1845884eb",
+            "result": {
+                "caption": "A blue spherical particle explosion effect, shown in four sequential frames showing a fade-in and fade-out transition.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "explosion",
+                    "particle",
+                    "blue",
+                    "sphere",
+                    "vertical"
+                ],
+                "labels": [
+                    "NukeVerticalExplosionBlue"
+                ],
+                "graphicStyle": "Isolated Scene Render",
+                "potentialUsage": [
+                    "Combat explosion effect",
+                    "Environmental destruction effect",
+                    "Power-up or ability visual cue"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "blue",
+                        "dark blue"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Circular",
+                    "composition": "Centralized, isolated object",
+                    "motionDescription": "Fades in and out over time"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9200000166893005
+                }
+            },
+            "previewFiles": [
+                "generation-52499e6a6367488f9248a04f470a806a/frame_000.png",
+                "generation-52499e6a6367488f9248a04f470a806a/frame_002.png",
+                "generation-52499e6a6367488f9248a04f470a806a/frame_005.png",
+                "generation-52499e6a6367488f9248a04f470a806a/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "f30a171fa9064ca282b8d4f6fd9ff095",
+            "objectKey": "6d8229e80027fc54195fba9200a99df5:156784",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionBlue.prefab",
+            "assetName": "FireBall",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:10:05.5172428Z",
+            "sourceDependencyHash": "cb422f4b2d83b1defb19197b86a90d63",
+            "previewFingerprint": "2e79f6435def72ee01d7ba1e09b879a52d7d621d146ec2e65049c811d56a4809",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A blue particle explosion effect that evolves from a single white sphere to a cloud of blue particles, then disperses into scattered particles.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"explosion\",\n    \"particle\",\n    \"blue\",\n    \"nuclear\",\n    \"combat\"\n  ],\n  \"labels\": [\n    \"FireBall\"\n  ],\n  \"graphicStyle\": \"2D Isolated Scene Render\",\n  \"potentialUsage\": [\n    \"Combat explosion effect\",\n    \"Special attack visual\",\n    \"Power-up activation\",\n    \"Environmental destruction effect\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"blue\",\n      \"white\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Organic\",\n    \"composition\": \"Central focus with radial expansion\",\n    \"motionDescription\": \"Starts as a single white sphere, expands into a cloud of blue particles, then disperses into individual particles\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.92\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "7e3e47e8ee67a93f48f159886f4f8baa8ecff0b2f179c6d43952275b263a95da",
+            "result": {
+                "caption": "A blue particle explosion effect that evolves from a single white sphere to a cloud of blue particles, then disperses into scattered particles.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "explosion",
+                    "particle",
+                    "blue",
+                    "nuclear",
+                    "combat"
+                ],
+                "labels": [
+                    "FireBall"
+                ],
+                "graphicStyle": "2D Isolated Scene Render",
+                "potentialUsage": [
+                    "Combat explosion effect",
+                    "Special attack visual",
+                    "Power-up activation",
+                    "Environmental destruction effect"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "blue",
+                        "white"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Organic",
+                    "composition": "Central focus with radial expansion",
+                    "motionDescription": "Starts as a single white sphere, expands into a cloud of blue particles, then disperses into individual particles"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9200000166893005
+                }
+            },
+            "previewFiles": [
+                "generation-27afd2e9481044168731c949f60c19a9/frame_000.png",
+                "generation-27afd2e9481044168731c949f60c19a9/frame_002.png",
+                "generation-27afd2e9481044168731c949f60c19a9/frame_005.png",
+                "generation-27afd2e9481044168731c949f60c19a9/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "bc22748232924c1eb5dffa561af7ecd9",
+            "objectKey": "6d8229e80027fc54195fba9200a99df5:165946",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionBlue.prefab",
+            "assetName": "VerticalFire",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:10:26.8553360Z",
+            "sourceDependencyHash": "cb422f4b2d83b1defb19197b86a90d63",
+            "previewFingerprint": "69ee01edb8adf82955b5212a0c9d8eadd377d21cc0681f3a1ee3a7ec1da7993f",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A vertical explosion particle effect rendered in a dark scene, showing progression from a single point of origin to a spreading, glowing particle cloud.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"vertical\",\n    \"explosion\",\n    \"particle\",\n    \"blue\",\n    \"nuke\"\n  ],\n  \"labels\": [\n    \"ParticleSystem\",\n    \"VFX\"\n  ],\n  \"graphicStyle\": \"isolated scene render\",\n  \"potentialUsage\": [\n    \"Combat explosion effect\",\n    \"Environmental destruction\",\n    \"Power-up or ability visual cue\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"dark blue\",\n      \"white\"\n    ],\n    \"visualComplexity\": \"low\",\n    \"shapeLanguage\": \"organic\",\n    \"composition\": \"central focus, isolated\",\n    \"motionDescription\": \"Particles expand outward from a central point in a vertical direction, increasing in density and brightness over time.\"\n  },\n  \"uncertainties\": [\n    \"No visual evidence of the asset's actual dimensions or scale.\"\n  ],\n  \"confidence\": {\n    \"category\": 0.95,\n    \"style\": 0.9,\n    \"subject\": 0.85,\n    \"usage\": 0.8\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "0381dbfe25c5567e446443573f4e6391e89fb0e9c5769456c970ec91ba4ee048",
+            "result": {
+                "caption": "A vertical explosion particle effect rendered in a dark scene, showing progression from a single point of origin to a spreading, glowing particle cloud.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "vertical",
+                    "explosion",
+                    "particle",
+                    "blue",
+                    "nuke"
+                ],
+                "labels": [
+                    "ParticleSystem",
+                    "VFX"
+                ],
+                "graphicStyle": "isolated scene render",
+                "potentialUsage": [
+                    "Combat explosion effect",
+                    "Environmental destruction",
+                    "Power-up or ability visual cue"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "dark blue",
+                        "white"
+                    ],
+                    "visualComplexity": "low",
+                    "shapeLanguage": "organic",
+                    "composition": "central focus, isolated",
+                    "motionDescription": "Particles expand outward from a central point in a vertical direction, increasing in density and brightness over time."
+                },
+                "uncertainties": [
+                    "No visual evidence of the asset's actual dimensions or scale."
+                ],
+                "confidence": {
+                    "category": 0.949999988079071,
+                    "style": 0.8999999761581421,
+                    "subject": 0.8500000238418579,
+                    "usage": 0.800000011920929
+                }
+            },
+            "previewFiles": [
+                "generation-2294e05bbbfb4911978dcf698a3ad2ef/frame_000.png",
+                "generation-2294e05bbbfb4911978dcf698a3ad2ef/frame_002.png",
+                "generation-2294e05bbbfb4911978dcf698a3ad2ef/frame_005.png",
+                "generation-2294e05bbbfb4911978dcf698a3ad2ef/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "932412d0dd564a31af9972df0fd53a44",
+            "objectKey": "9f03f372adf02874cb666857a9f97abd:105840",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionFire.prefab",
+            "assetName": "Sphere",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:10:47.3144118Z",
+            "sourceDependencyHash": "db19ab76f8e31fcaa4d9b9d55627e619",
+            "previewFingerprint": "c926e8a6389c09c84d489a9c716e42d8264e266ebf0f50d052e4fa6ca28412a4",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A vertical explosion fire effect rendered as a glowing orange sphere against a dark background, showing a gradual fade over time.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"explosion\",\n    \"fire\",\n    \"vertical\",\n    \"nuke\",\n    \"particle\",\n    \"effect\"\n  ],\n  \"labels\": [\n    \"Sphere\",\n    \"NukeVerticalExplosionFire\"\n  ],\n  \"graphicStyle\": \"Isolated Scene Render\",\n  \"potentialUsage\": [\n    \"Combat explosion effect\",\n    \"Environmental destruction VFX\",\n    \"Power-up or ability visual cue\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"orange\",\n      \"dark gray\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Circular\",\n    \"composition\": \"Centralized, isolated object\",\n    \"motionDescription\": \"The sphere's glow fades from bright orange to dark brown over the sequence, indicating a decaying particle effect.\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.92\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "c2570a99d249de72d29e5f1fff8200bfc2873246ee5a4ef34f6baedbe8f5eb73",
+            "result": {
+                "caption": "A vertical explosion fire effect rendered as a glowing orange sphere against a dark background, showing a gradual fade over time.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "explosion",
+                    "fire",
+                    "vertical",
+                    "nuke",
+                    "particle",
+                    "effect"
+                ],
+                "labels": [
+                    "Sphere",
+                    "NukeVerticalExplosionFire"
+                ],
+                "graphicStyle": "Isolated Scene Render",
+                "potentialUsage": [
+                    "Combat explosion effect",
+                    "Environmental destruction VFX",
+                    "Power-up or ability visual cue"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "orange",
+                        "dark gray"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Circular",
+                    "composition": "Centralized, isolated object",
+                    "motionDescription": "The sphere's glow fades from bright orange to dark brown over the sequence, indicating a decaying particle effect."
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9200000166893005
+                }
+            },
+            "previewFiles": [
+                "generation-270b2df41d6b46109e9e2a9a51626727/frame_000.png",
+                "generation-270b2df41d6b46109e9e2a9a51626727/frame_002.png",
+                "generation-270b2df41d6b46109e9e2a9a51626727/frame_005.png",
+                "generation-270b2df41d6b46109e9e2a9a51626727/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "6a422813cd074221adc8ef6ef76824a2",
+            "objectKey": "9f03f372adf02874cb666857a9f97abd:112626",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionFire.prefab",
+            "assetName": "Sparks",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:11:06.5445286Z",
+            "sourceDependencyHash": "db19ab76f8e31fcaa4d9b9d55627e619",
+            "previewFingerprint": "714b2cc727df84ac0b7c7d31301624810aa322ade69d2b3a07135d9685ba1a51",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A vertical explosion particle effect with glowing, elongated sparks dispersing outward from a central point.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"sparks\",\n    \"explosion\",\n    \"vertical\",\n    \"fire\",\n    \"combat\"\n  ],\n  \"labels\": [\n    \"ParticleSystem\"\n  ],\n  \"graphicStyle\": \"isolated scene render\",\n  \"potentialUsage\": [\n    \"Combat explosion effects\",\n    \"Nuke or large-scale destruction\",\n    \"Environmental destruction events\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"dark gray\",\n      \"white\",\n      \"orange\"\n    ],\n    \"visualComplexity\": \"low\",\n    \"shapeLanguage\": \"organic\",\n    \"composition\": \"centralized burst\",\n    \"motionDescription\": \"Particles emerge from a central point and radiate outward in a vertical direction, fading over time.\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.92\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "177e6791efbc33934d66ea4ad34779760e2540d49d304b42875848bc70318d1a",
+            "result": {
+                "caption": "A vertical explosion particle effect with glowing, elongated sparks dispersing outward from a central point.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "sparks",
+                    "explosion",
+                    "vertical",
+                    "fire",
+                    "combat"
+                ],
+                "labels": [
+                    "ParticleSystem"
+                ],
+                "graphicStyle": "isolated scene render",
+                "potentialUsage": [
+                    "Combat explosion effects",
+                    "Nuke or large-scale destruction",
+                    "Environmental destruction events"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "dark gray",
+                        "white",
+                        "orange"
+                    ],
+                    "visualComplexity": "low",
+                    "shapeLanguage": "organic",
+                    "composition": "centralized burst",
+                    "motionDescription": "Particles emerge from a central point and radiate outward in a vertical direction, fading over time."
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9200000166893005
+                }
+            },
+            "previewFiles": [
+                "generation-3fa1727202be4b74a2fb34ebbda35f2c/frame_000.png",
+                "generation-3fa1727202be4b74a2fb34ebbda35f2c/frame_002.png",
+                "generation-3fa1727202be4b74a2fb34ebbda35f2c/frame_005.png",
+                "generation-3fa1727202be4b74a2fb34ebbda35f2c/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "dab170c379d748448df00a96c2db0747",
+            "objectKey": "9f03f372adf02874cb666857a9f97abd:117760",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionFire.prefab",
+            "assetName": "FireBall",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:11:26.7677153Z",
+            "sourceDependencyHash": "db19ab76f8e31fcaa4d9b9d55627e619",
+            "previewFingerprint": "3b8f03195b14f4b06872233db82dd0041460575beb079f9ad7315b5c34735e02",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A vertical explosion effect with a white cloud and yellow/orange particle bursts, evolving from a single cloud to scattered particles.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"explosion\",\n    \"particle\",\n    \"fireball\",\n    \"nuke\",\n    \"vertical\"\n  ],\n  \"labels\": [\n    \"FireBall\"\n  ],\n  \"graphicStyle\": \"Toon FX\",\n  \"potentialUsage\": [\n    \"Combat explosion effect\",\n    \"Power-up activation\",\n    \"Boss battle visual\",\n    \"Environmental destruction\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"white\",\n      \"yellow\",\n      \"orange\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Organic\",\n    \"composition\": \"Central focus with radial expansion\",\n    \"motionDescription\": \"Starts as a single white cloud, then emits yellow and orange particles that scatter outward.\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.92\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "95693e255a853fefce91efed5f38ca108b01d8a610793b515ff213a60901c0d5",
+            "result": {
+                "caption": "A vertical explosion effect with a white cloud and yellow/orange particle bursts, evolving from a single cloud to scattered particles.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "explosion",
+                    "particle",
+                    "fireball",
+                    "nuke",
+                    "vertical"
+                ],
+                "labels": [
+                    "FireBall"
+                ],
+                "graphicStyle": "Toon FX",
+                "potentialUsage": [
+                    "Combat explosion effect",
+                    "Power-up activation",
+                    "Boss battle visual",
+                    "Environmental destruction"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "white",
+                        "yellow",
+                        "orange"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Organic",
+                    "composition": "Central focus with radial expansion",
+                    "motionDescription": "Starts as a single white cloud, then emits yellow and orange particles that scatter outward."
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9200000166893005
+                }
+            },
+            "previewFiles": [
+                "generation-c3a303d13f724e0c9233815f695777f3/frame_000.png",
+                "generation-c3a303d13f724e0c9233815f695777f3/frame_002.png",
+                "generation-c3a303d13f724e0c9233815f695777f3/frame_005.png",
+                "generation-c3a303d13f724e0c9233815f695777f3/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "d22730865cc548ffbdbfa53394a7637d",
+            "objectKey": "9f03f372adf02874cb666857a9f97abd:121192",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionFire.prefab",
+            "assetName": "SmokeClouds",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:11:49.3757597Z",
+            "sourceDependencyHash": "db19ab76f8e31fcaa4d9b9d55627e619",
+            "previewFingerprint": "ba910c26f546964de5fa1b42781fd876d5066f4e2a6cb3438e397a1fbba2bbcb",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A vertical explosion smoke effect that starts as a bright orange cloud and dissipates into dark grey particles over time.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"smoke\",\n    \"explosion\",\n    \"fire\",\n    \"particle\",\n    \"combat\",\n    \"nuke\"\n  ],\n  \"labels\": [\n    \"SmokeClouds\"\n  ],\n  \"graphicStyle\": \"2D cartoon style particle effect\",\n  \"potentialUsage\": [\n    \"Combat explosion effects\",\n    \"Nuke or large-scale destruction\",\n    \"Environmental destruction\",\n    \"Particle system for visual feedback\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"orange\",\n      \"dark grey\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Organic, cloud-like\",\n    \"composition\": \"Centralized, horizontal spread\",\n    \"motionDescription\": \"Expands from a single point, then disperses into smaller particles\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.92\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "b23be3a281e451fe89ae8a9a8065b02734ef9aad395957b0b8d38e986c3d5b7f",
+            "result": {
+                "caption": "A vertical explosion smoke effect that starts as a bright orange cloud and dissipates into dark grey particles over time.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "smoke",
+                    "explosion",
+                    "fire",
+                    "particle",
+                    "combat",
+                    "nuke"
+                ],
+                "labels": [
+                    "SmokeClouds"
+                ],
+                "graphicStyle": "2D cartoon style particle effect",
+                "potentialUsage": [
+                    "Combat explosion effects",
+                    "Nuke or large-scale destruction",
+                    "Environmental destruction",
+                    "Particle system for visual feedback"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "orange",
+                        "dark grey"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Organic, cloud-like",
+                    "composition": "Centralized, horizontal spread",
+                    "motionDescription": "Expands from a single point, then disperses into smaller particles"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9200000166893005
+                }
+            },
+            "previewFiles": [
+                "generation-9a7158c6da884c31aa94e153bf4f9763/frame_000.png",
+                "generation-9a7158c6da884c31aa94e153bf4f9763/frame_002.png",
+                "generation-9a7158c6da884c31aa94e153bf4f9763/frame_005.png",
+                "generation-9a7158c6da884c31aa94e153bf4f9763/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "3d18ed533e4c4e428efea1b22979a47e",
+            "objectKey": "9f03f372adf02874cb666857a9f97abd:143876",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionFire.prefab",
+            "assetName": "Nova",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:12:08.1325411Z",
+            "sourceDependencyHash": "db19ab76f8e31fcaa4d9b9d55627e619",
+            "previewFingerprint": "48b8e930a90a26e0e9217f881736f8ac6b28ffd9572500f0dd860da511a7cbd4",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A vertical explosion particle effect rendered in a dark scene, showing progression from initial burst to fading particles.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"explosion\",\n    \"vertical\",\n    \"particle\",\n    \"fire\",\n    \"combat\",\n    \"nuke\"\n  ],\n  \"labels\": [\n    \"ParticleSystem\",\n    \"VFX\",\n    \"Combat\",\n    \"Explosion\"\n  ],\n  \"graphicStyle\": \"isolated scene render\",\n  \"potentialUsage\": [\n    \"Combat explosion effect in action scenes\",\n    \"Environmental destruction sequence\",\n    \"Power-up or boss attack visual cue\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"dark gray\",\n      \"black\"\n    ],\n    \"visualComplexity\": \"low\",\n    \"shapeLanguage\": \"abstract\",\n    \"composition\": \"single object, isolated\",\n    \"motionDescription\": \"Particles appear and dissipate over time\"\n  },\n  \"uncertainties\": [\n    \"No visual evidence of color or material details beyond the dark scene\"\n  ],\n  \"confidence\": {\n    \"category\": 0.95,\n    \"style\": 0.9,\n    \"subject\": 0.85,\n    \"usage\": 0.8\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "dbde644a4971901152e476b30fe5c3b83de197775f743d7fac0e415e9952af63",
+            "result": {
+                "caption": "A vertical explosion particle effect rendered in a dark scene, showing progression from initial burst to fading particles.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "explosion",
+                    "vertical",
+                    "particle",
+                    "fire",
+                    "combat",
+                    "nuke"
+                ],
+                "labels": [
+                    "ParticleSystem",
+                    "VFX",
+                    "Combat",
+                    "Explosion"
+                ],
+                "graphicStyle": "isolated scene render",
+                "potentialUsage": [
+                    "Combat explosion effect in action scenes",
+                    "Environmental destruction sequence",
+                    "Power-up or boss attack visual cue"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "dark gray",
+                        "black"
+                    ],
+                    "visualComplexity": "low",
+                    "shapeLanguage": "abstract",
+                    "composition": "single object, isolated",
+                    "motionDescription": "Particles appear and dissipate over time"
+                },
+                "uncertainties": [
+                    "No visual evidence of color or material details beyond the dark scene"
+                ],
+                "confidence": {
+                    "category": 0.949999988079071,
+                    "style": 0.8999999761581421,
+                    "subject": 0.8500000238418579,
+                    "usage": 0.800000011920929
+                }
+            },
+            "previewFiles": [
+                "generation-9e5ed137c5e9458d9513ae9c5c3589ba/frame_000.png",
+                "generation-9e5ed137c5e9458d9513ae9c5c3589ba/frame_002.png",
+                "generation-9e5ed137c5e9458d9513ae9c5c3589ba/frame_005.png",
+                "generation-9e5ed137c5e9458d9513ae9c5c3589ba/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "d22e624c308446108a40ef7da78f4a25",
+            "objectKey": "9f03f372adf02874cb666857a9f97abd:150222",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionFire.prefab",
+            "assetName": "NukeVerticalExplosionFire",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:12:27.6658534Z",
+            "sourceDependencyHash": "db19ab76f8e31fcaa4d9b9d55627e619",
+            "previewFingerprint": "77ee2db1c31b2aa69bbe561b9e8ebc8bbf4e4f506f99cb95b47d78779d3c1092",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A vertical explosion fire effect with a bright orange core and trailing sparks, shown in a sequence of frames.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"explosion\",\n    \"fire\",\n    \"vertical\",\n    \"particle\",\n    \"combat\"\n  ],\n  \"labels\": [\n    \"NukeVerticalExplosionFire\"\n  ],\n  \"graphicStyle\": \"Toon FX\",\n  \"potentialUsage\": [\n    \"Combat explosion effects\",\n    \"Environmental destruction\",\n    \"Power-up or ability visual effects\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"orange\",\n      \"yellow\",\n      \"white\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Circular burst with radial motion\",\n    \"composition\": \"Central explosion with outward spreading particles\",\n    \"motionDescription\": \"Explosion begins as a bright core, then emits sparks and particles outward in a vertical direction\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.92\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "47a93090e7b3e4c7469806e61e382d6f113859444fba6b532ac5598a02f84d0d",
+            "result": {
+                "caption": "A vertical explosion fire effect with a bright orange core and trailing sparks, shown in a sequence of frames.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "explosion",
+                    "fire",
+                    "vertical",
+                    "particle",
+                    "combat"
+                ],
+                "labels": [
+                    "NukeVerticalExplosionFire"
+                ],
+                "graphicStyle": "Toon FX",
+                "potentialUsage": [
+                    "Combat explosion effects",
+                    "Environmental destruction",
+                    "Power-up or ability visual effects"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "orange",
+                        "yellow",
+                        "white"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Circular burst with radial motion",
+                    "composition": "Central explosion with outward spreading particles",
+                    "motionDescription": "Explosion begins as a bright core, then emits sparks and particles outward in a vertical direction"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9200000166893005
+                }
+            },
+            "previewFiles": [
+                "generation-cbcd7d405fe446c1b144b1c99e3a78c3/frame_000.png",
+                "generation-cbcd7d405fe446c1b144b1c99e3a78c3/frame_002.png",
+                "generation-cbcd7d405fe446c1b144b1c99e3a78c3/frame_005.png",
+                "generation-cbcd7d405fe446c1b144b1c99e3a78c3/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "ae753510537b418695b1311e2f5d0393",
+            "objectKey": "9f03f372adf02874cb666857a9f97abd:154056",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionFire.prefab",
+            "assetName": "SmokeEnd",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:12:47.6593922Z",
+            "sourceDependencyHash": "db19ab76f8e31fcaa4d9b9d55627e619",
+            "previewFingerprint": "124e8c5ec90b3c02a71bca50a9f5414e083ba9e09ffef8b53325fb156d998b1a",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A vertical explosion particle effect that begins as a bright orange cloud and dissipates into smaller, darker particles over time.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"explosion\",\n    \"smoke\",\n    \"fire\",\n    \"nuke\",\n    \"vertical\"\n  ],\n  \"labels\": [\n    \"ParticleSystem\"\n  ],\n  \"graphicStyle\": \"2D Isometric\",\n  \"potentialUsage\": [\n    \"Combat explosion effects\",\n    \"Nuke detonation\",\n    \"Environmental destruction\",\n    \"Power-up activation\",\n    \"Boss battle effects\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"orange\",\n      \"dark gray\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Organic\",\n    \"composition\": \"Centralized\",\n    \"motionDescription\": \"The effect starts as a dense, bright orange cloud and gradually disperses into smaller, darker particles that fade away.\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.93\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "56916e0b2610fc39b6725db64e52e66332d8e49a0f23a0af5a82dc0abc79051b",
+            "result": {
+                "caption": "A vertical explosion particle effect that begins as a bright orange cloud and dissipates into smaller, darker particles over time.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "explosion",
+                    "smoke",
+                    "fire",
+                    "nuke",
+                    "vertical"
+                ],
+                "labels": [
+                    "ParticleSystem"
+                ],
+                "graphicStyle": "2D Isometric",
+                "potentialUsage": [
+                    "Combat explosion effects",
+                    "Nuke detonation",
+                    "Environmental destruction",
+                    "Power-up activation",
+                    "Boss battle effects"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "orange",
+                        "dark gray"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Organic",
+                    "composition": "Centralized",
+                    "motionDescription": "The effect starts as a dense, bright orange cloud and gradually disperses into smaller, darker particles that fade away."
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9300000071525574
+                }
+            },
+            "previewFiles": [
+                "generation-48a08854dbf74b89bf1953416894ed2a/frame_000.png",
+                "generation-48a08854dbf74b89bf1953416894ed2a/frame_002.png",
+                "generation-48a08854dbf74b89bf1953416894ed2a/frame_005.png",
+                "generation-48a08854dbf74b89bf1953416894ed2a/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "27b43e70e804491aaccf96b05140024b",
+            "objectKey": "9f03f372adf02874cb666857a9f97abd:180828",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionFire.prefab",
+            "assetName": "VerticalFire",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:13:09.5069588Z",
+            "sourceDependencyHash": "db19ab76f8e31fcaa4d9b9d55627e619",
+            "previewFingerprint": "5b0eb3589735a23f0e60ab35e28173043a721ff58cf0853cbf37d5ab76e5ac01",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A vertical explosion fire effect rendered in a dark scene, showing particles rising from a central point.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"vertical\",\n    \"fire\",\n    \"explosion\",\n    \"particle\",\n    \"combat\"\n  ],\n  \"labels\": [\n    \"ParticleSystem\"\n  ],\n  \"graphicStyle\": \"isolated scene render\",\n  \"potentialUsage\": [\n    \"Combat explosion effects\",\n    \"Nuke vertical explosion\",\n    \"Environmental destruction\",\n    \"Boss battle effects\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"dark gray\",\n      \"white\"\n    ],\n    \"visualComplexity\": \"low\",\n    \"shapeLanguage\": \"vertical\",\n    \"composition\": \"central point with rising particles\",\n    \"motionDescription\": \"Particles rise vertically from a central point, appearing in a sequence of frames.\"\n  },\n  \"uncertainties\": [\n    \"No visual evidence of the underlying game mechanic or interaction with other objects.\"\n  ],\n  \"confidence\": {\n    \"category\": 0.95,\n    \"style\": 0.9,\n    \"subject\": 0.85,\n    \"usage\": 0.8\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "dd1a3e0cad1ce8130430cdf741c703edb66a0cafd079ebd054bb3d641ad7debb",
+            "result": {
+                "caption": "A vertical explosion fire effect rendered in a dark scene, showing particles rising from a central point.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "vertical",
+                    "fire",
+                    "explosion",
+                    "particle",
+                    "combat"
+                ],
+                "labels": [
+                    "ParticleSystem"
+                ],
+                "graphicStyle": "isolated scene render",
+                "potentialUsage": [
+                    "Combat explosion effects",
+                    "Nuke vertical explosion",
+                    "Environmental destruction",
+                    "Boss battle effects"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "dark gray",
+                        "white"
+                    ],
+                    "visualComplexity": "low",
+                    "shapeLanguage": "vertical",
+                    "composition": "central point with rising particles",
+                    "motionDescription": "Particles rise vertically from a central point, appearing in a sequence of frames."
+                },
+                "uncertainties": [
+                    "No visual evidence of the underlying game mechanic or interaction with other objects."
+                ],
+                "confidence": {
+                    "category": 0.949999988079071,
+                    "style": 0.8999999761581421,
+                    "subject": 0.8500000238418579,
+                    "usage": 0.800000011920929
+                }
+            },
+            "previewFiles": [
+                "generation-6aa2b6d3f66942dc90e2c1723f7b3b88/frame_000.png",
+                "generation-6aa2b6d3f66942dc90e2c1723f7b3b88/frame_002.png",
+                "generation-6aa2b6d3f66942dc90e2c1723f7b3b88/frame_005.png",
+                "generation-6aa2b6d3f66942dc90e2c1723f7b3b88/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "9a66d9756946457cae0cfbde25144d2c",
+            "objectKey": "3a6bd25b5a08b114d8b5d315a2e9376a:116918",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionGreen.prefab",
+            "assetName": "FireBall",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:13:28.4887053Z",
+            "sourceDependencyHash": "eba87fd3ec2ce500addb162768ec8e4e",
+            "previewFingerprint": "5e3794130b4780a5d59edf0b83faf2faf0bf4116fa9377bf0ecaba935b0f1e09",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A green particle explosion effect that begins as a single white cloud and expands into numerous green particles.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"explosion\",\n    \"green\",\n    \"particle\",\n    \"combat\",\n    \"nuke\"\n  ],\n  \"labels\": [\n    \"FireBall\"\n  ],\n  \"graphicStyle\": \"2D Isometric\",\n  \"potentialUsage\": [\n    \"Combat explosion effect\",\n    \"Special attack visual\",\n    \"Environmental destruction effect\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"green\",\n      \"white\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Organic\",\n    \"composition\": \"Central focus with radial expansion\",\n    \"motionDescription\": \"Expands from a single white cloud into a field of green particles\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.95,\n    \"usage\": 0.9\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "2a34555e6ab23035f9adbcee1b01adf60332450f4d75f14b231ebfcf6918acf5",
+            "result": {
+                "caption": "A green particle explosion effect that begins as a single white cloud and expands into numerous green particles.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "explosion",
+                    "green",
+                    "particle",
+                    "combat",
+                    "nuke"
+                ],
+                "labels": [
+                    "FireBall"
+                ],
+                "graphicStyle": "2D Isometric",
+                "potentialUsage": [
+                    "Combat explosion effect",
+                    "Special attack visual",
+                    "Environmental destruction effect"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "green",
+                        "white"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Organic",
+                    "composition": "Central focus with radial expansion",
+                    "motionDescription": "Expands from a single white cloud into a field of green particles"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.949999988079071,
+                    "usage": 0.8999999761581421
+                }
+            },
+            "previewFiles": [
+                "generation-ca7fabf9ad154d9587a0a3764a65c460/frame_000.png",
+                "generation-ca7fabf9ad154d9587a0a3764a65c460/frame_002.png",
+                "generation-ca7fabf9ad154d9587a0a3764a65c460/frame_005.png",
+                "generation-ca7fabf9ad154d9587a0a3764a65c460/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "6e15ee1c35894f3daa7096d0cc9fac66",
+            "objectKey": "3a6bd25b5a08b114d8b5d315a2e9376a:119652",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionGreen.prefab",
+            "assetName": "Sparks",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:13:47.5109573Z",
+            "sourceDependencyHash": "eba87fd3ec2ce500addb162768ec8e4e",
+            "previewFingerprint": "c27d5b413cbb6ac33688621e589eaeba5ed50724221baa640a46391cf44a82c1",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A green particle explosion effect that begins with a cluster of glowing particles and disperses over time, fading into a dark background.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"explosion\",\n    \"green\",\n    \"particle\",\n    \"combat\",\n    \"nuke\"\n  ],\n  \"labels\": [\n    \"ParticleSystem\"\n  ],\n  \"graphicStyle\": \"isolated scene render\",\n  \"potentialUsage\": [\n    \"Combat explosion effect\",\n    \"Special attack visual\",\n    \"Environmental destruction effect\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"green\",\n      \"dark gray\"\n    ],\n    \"visualComplexity\": \"low\",\n    \"shapeLanguage\": \"organic\",\n    \"composition\": \"centralized\",\n    \"motionDescription\": \"Particles emerge from a central point, spread outward, and fade away\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.93\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "f940a00af20ee0d14044cad7cc19a69aaeba16c7294cc404a1f11e1a2c43a0ac",
+            "result": {
+                "caption": "A green particle explosion effect that begins with a cluster of glowing particles and disperses over time, fading into a dark background.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "explosion",
+                    "green",
+                    "particle",
+                    "combat",
+                    "nuke"
+                ],
+                "labels": [
+                    "ParticleSystem"
+                ],
+                "graphicStyle": "isolated scene render",
+                "potentialUsage": [
+                    "Combat explosion effect",
+                    "Special attack visual",
+                    "Environmental destruction effect"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "green",
+                        "dark gray"
+                    ],
+                    "visualComplexity": "low",
+                    "shapeLanguage": "organic",
+                    "composition": "centralized",
+                    "motionDescription": "Particles emerge from a central point, spread outward, and fade away"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9300000071525574
+                }
+            },
+            "previewFiles": [
+                "generation-36de653e8b8b41dbbe844e70812453f5/frame_000.png",
+                "generation-36de653e8b8b41dbbe844e70812453f5/frame_002.png",
+                "generation-36de653e8b8b41dbbe844e70812453f5/frame_005.png",
+                "generation-36de653e8b8b41dbbe844e70812453f5/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "b9e9a6af341542589cd2c4d72ad291f1",
+            "objectKey": "3a6bd25b5a08b114d8b5d315a2e9376a:143262",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionGreen.prefab",
+            "assetName": "Sphere",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:14:08.1402831Z",
+            "sourceDependencyHash": "eba87fd3ec2ce500addb162768ec8e4e",
+            "previewFingerprint": "a75b57a040b9016c0624a5500cb8b6dcb308a5adbbc8ecfc4360d9492057317f",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A green, glowing spherical particle effect that fades in intensity over time, appearing as a vertical explosion.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"explosion\",\n    \"green\",\n    \"vertical\",\n    \"particle\",\n    \"glow\"\n  ],\n  \"labels\": [\n    \"Sphere\",\n    \"NukeVerticalExplosionGreen\"\n  ],\n  \"graphicStyle\": \"Glowing Particle Effect\",\n  \"potentialUsage\": [\n    \"Visual effect for a vertical nuke explosion in combat scenes\",\n    \"Background effect for environmental destruction\",\n    \"Particle effect for a green energy blast\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"green\",\n      \"dark gray\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Circular\",\n    \"composition\": \"Centralized, isolated object with radial gradient\",\n    \"motionDescription\": \"The green glow intensifies and then fades over the four frames, suggesting a brief burst of energy.\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.92\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "9d2d24800fe82942200e364c13a2db31349e695d9cbca9c2cf2ee9656f373b94",
+            "result": {
+                "caption": "A green, glowing spherical particle effect that fades in intensity over time, appearing as a vertical explosion.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "explosion",
+                    "green",
+                    "vertical",
+                    "particle",
+                    "glow"
+                ],
+                "labels": [
+                    "Sphere",
+                    "NukeVerticalExplosionGreen"
+                ],
+                "graphicStyle": "Glowing Particle Effect",
+                "potentialUsage": [
+                    "Visual effect for a vertical nuke explosion in combat scenes",
+                    "Background effect for environmental destruction",
+                    "Particle effect for a green energy blast"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "green",
+                        "dark gray"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Circular",
+                    "composition": "Centralized, isolated object with radial gradient",
+                    "motionDescription": "The green glow intensifies and then fades over the four frames, suggesting a brief burst of energy."
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9200000166893005
+                }
+            },
+            "previewFiles": [
+                "generation-91b962b7567a4fc2ad32dfa9a89d7055/frame_000.png",
+                "generation-91b962b7567a4fc2ad32dfa9a89d7055/frame_002.png",
+                "generation-91b962b7567a4fc2ad32dfa9a89d7055/frame_005.png",
+                "generation-91b962b7567a4fc2ad32dfa9a89d7055/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "187e5cbf1f104fd0a7a74bc4cbe25308",
+            "objectKey": "3a6bd25b5a08b114d8b5d315a2e9376a:161610",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionGreen.prefab",
+            "assetName": "VerticalFire",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:14:24.9168206Z",
+            "sourceDependencyHash": "eba87fd3ec2ce500addb162768ec8e4e",
+            "previewFingerprint": "1326db39c336cb1535c59fc2ca5df952e6f0905f6012592992341984e019b2bf",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A vertical explosion particle effect rendered in a dark scene, showing a brief burst of particles at the center.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosions\",\n  \"tags\": [\n    \"vertical\",\n    \"explosion\",\n    \"particle\",\n    \"green\",\n    \"nuke\"\n  ],\n  \"labels\": [\n    \"ParticleSystem\"\n  ],\n  \"graphicStyle\": \"isolated scene render\",\n  \"potentialUsage\": [\n    \"Combat explosion effect\",\n    \"Environmental destruction\",\n    \"Power-up or ability visual cue\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"dark gray\",\n      \"green\"\n    ],\n    \"visualComplexity\": \"low\",\n    \"shapeLanguage\": \"abstract\",\n    \"composition\": \"central focus, isolated\",\n    \"motionDescription\": \"brief particle burst at center, no sustained motion\"\n  },\n  \"uncertainties\": [\n    \"No visual evidence of the asset's actual geometry or material properties beyond the particle effect.\"\n  ],\n  \"confidence\": {\n    \"category\": 0.95,\n    \"style\": 0.85,\n    \"subject\": 0.7,\n    \"usage\": 0.8\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "1b833d1cfe55f183e23ef892f42984e00d7d8ab83e4e9e66efbb948973a1577a",
+            "result": {
+                "caption": "A vertical explosion particle effect rendered in a dark scene, showing a brief burst of particles at the center.",
+                "category": "VFX",
+                "subcategory": "Explosions",
+                "tags": [
+                    "vertical",
+                    "explosion",
+                    "particle",
+                    "green",
+                    "nuke"
+                ],
+                "labels": [
+                    "ParticleSystem"
+                ],
+                "graphicStyle": "isolated scene render",
+                "potentialUsage": [
+                    "Combat explosion effect",
+                    "Environmental destruction",
+                    "Power-up or ability visual cue"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "dark gray",
+                        "green"
+                    ],
+                    "visualComplexity": "low",
+                    "shapeLanguage": "abstract",
+                    "composition": "central focus, isolated",
+                    "motionDescription": "brief particle burst at center, no sustained motion"
+                },
+                "uncertainties": [
+                    "No visual evidence of the asset's actual geometry or material properties beyond the particle effect."
+                ],
+                "confidence": {
+                    "category": 0.949999988079071,
+                    "style": 0.8500000238418579,
+                    "subject": 0.699999988079071,
+                    "usage": 0.800000011920929
+                }
+            },
+            "previewFiles": [
+                "generation-f46f68e5e0c34286848f90dcbc7f40b0/frame_000.png",
+                "generation-f46f68e5e0c34286848f90dcbc7f40b0/frame_002.png",
+                "generation-f46f68e5e0c34286848f90dcbc7f40b0/frame_005.png",
+                "generation-f46f68e5e0c34286848f90dcbc7f40b0/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "92d168c9fdc04941be6e44f07d415cc1",
+            "objectKey": "3a6bd25b5a08b114d8b5d315a2e9376a:192954",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionGreen.prefab",
+            "assetName": "SmokeEnd",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:14:44.0564962Z",
+            "sourceDependencyHash": "eba87fd3ec2ce500addb162768ec8e4e",
+            "previewFingerprint": "0ca979f444ba25a66bfbc84b7e3ef21d93ef9e60b1293c35b5ca9c8c005a4810",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A green particle explosion effect that dissipates over time, starting as a dense cluster and fading into scattered particles.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"explosion\",\n    \"green\",\n    \"particle\",\n    \"smoke\",\n    \"effect\"\n  ],\n  \"labels\": [\n    \"SmokeEnd\"\n  ],\n  \"graphicStyle\": \"Particle System\",\n  \"potentialUsage\": [\n    \"Combat explosion effects\",\n    \"Environmental destruction\",\n    \"Special ability visual feedback\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"green\",\n      \"dark gray\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Organic\",\n    \"composition\": \"Centralized cluster dispersing outward\",\n    \"motionDescription\": \"Particles start as a dense, bright green cluster and gradually fade into smaller, darker particles that spread out and dissipate\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.92\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "6b1d7300a3c1f8786f7bc2160b3bf2299c4ec785b8cf0e5c5deeab12300e2dc6",
+            "result": {
+                "caption": "A green particle explosion effect that dissipates over time, starting as a dense cluster and fading into scattered particles.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "explosion",
+                    "green",
+                    "particle",
+                    "smoke",
+                    "effect"
+                ],
+                "labels": [
+                    "SmokeEnd"
+                ],
+                "graphicStyle": "Particle System",
+                "potentialUsage": [
+                    "Combat explosion effects",
+                    "Environmental destruction",
+                    "Special ability visual feedback"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "green",
+                        "dark gray"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Organic",
+                    "composition": "Centralized cluster dispersing outward",
+                    "motionDescription": "Particles start as a dense, bright green cluster and gradually fade into smaller, darker particles that spread out and dissipate"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9200000166893005
+                }
+            },
+            "previewFiles": [
+                "generation-a33de81e9f814adebf4888b202ca63b7/frame_000.png",
+                "generation-a33de81e9f814adebf4888b202ca63b7/frame_002.png",
+                "generation-a33de81e9f814adebf4888b202ca63b7/frame_005.png",
+                "generation-a33de81e9f814adebf4888b202ca63b7/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "673c0b91f37b49489b3be3e33b870b30",
+            "objectKey": "3a6bd25b5a08b114d8b5d315a2e9376a:195330",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionGreen.prefab",
+            "assetName": "Nova",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:15:02.7339630Z",
+            "sourceDependencyHash": "eba87fd3ec2ce500addb162768ec8e4e",
+            "previewFingerprint": "6415ab08238706e12f1eb621282216631e44295ad9fc90228254cd927e2d9c71",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A vertical explosion particle effect rendered in a dark scene, showing progression from initial burst to fading particles.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"explosion\",\n    \"vertical\",\n    \"particle\",\n    \"green\",\n    \"combat\"\n  ],\n  \"labels\": [\n    \"ParticleSystem\",\n    \"VFX\",\n    \"Combat\",\n    \"Explosion\"\n  ],\n  \"graphicStyle\": \"isolated-scene-render\",\n  \"potentialUsage\": [\n    \"Combat explosion effect\",\n    \"Environmental destruction\",\n    \"Power-up or ability visual cue\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"dark gray\",\n      \"green\"\n    ],\n    \"visualComplexity\": \"low\",\n    \"shapeLanguage\": \"organic\",\n    \"composition\": \"single object, isolated\",\n    \"motionDescription\": \"Particles emerge from a central point, expand outward, and dissipate over time\"\n  },\n  \"uncertainties\": [\n    \"No visual evidence of the asset's actual dimensions or scale.\"\n  ],\n  \"confidence\": {\n    \"category\": 0.95,\n    \"style\": 0.9,\n    \"subject\": 0.85,\n    \"usage\": 0.8\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "3293c71bf6a1fa66ecd1501566d9d10d41d429818ad2a481479bedc0f1a4dd74",
+            "result": {
+                "caption": "A vertical explosion particle effect rendered in a dark scene, showing progression from initial burst to fading particles.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "explosion",
+                    "vertical",
+                    "particle",
+                    "green",
+                    "combat"
+                ],
+                "labels": [
+                    "ParticleSystem",
+                    "VFX",
+                    "Combat",
+                    "Explosion"
+                ],
+                "graphicStyle": "isolated-scene-render",
+                "potentialUsage": [
+                    "Combat explosion effect",
+                    "Environmental destruction",
+                    "Power-up or ability visual cue"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "dark gray",
+                        "green"
+                    ],
+                    "visualComplexity": "low",
+                    "shapeLanguage": "organic",
+                    "composition": "single object, isolated",
+                    "motionDescription": "Particles emerge from a central point, expand outward, and dissipate over time"
+                },
+                "uncertainties": [
+                    "No visual evidence of the asset's actual dimensions or scale."
+                ],
+                "confidence": {
+                    "category": 0.949999988079071,
+                    "style": 0.8999999761581421,
+                    "subject": 0.8500000238418579,
+                    "usage": 0.800000011920929
+                }
+            },
+            "previewFiles": [
+                "generation-8ac825cb97ca45d6a8d0e48695335a82/frame_000.png",
+                "generation-8ac825cb97ca45d6a8d0e48695335a82/frame_002.png",
+                "generation-8ac825cb97ca45d6a8d0e48695335a82/frame_005.png",
+                "generation-8ac825cb97ca45d6a8d0e48695335a82/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "812cbe271b22465f961d03aa5bf90463",
+            "objectKey": "3a6bd25b5a08b114d8b5d315a2e9376a:196278",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionGreen.prefab",
+            "assetName": "SmokeClouds",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:15:21.8656852Z",
+            "sourceDependencyHash": "eba87fd3ec2ce500addb162768ec8e4e",
+            "previewFingerprint": "7c42871ec35c5c56bf3dd69b0a971cef8fe83b17dfab32010b91624dfee3846f",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A green smoke cloud particle effect that expands and dissipates over time, starting as a dense cluster and fading into scattered particles.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"smoke\",\n    \"green\",\n    \"explosion\",\n    \"particle\",\n    \"combat\"\n  ],\n  \"labels\": [\n    \"SmokeClouds\"\n  ],\n  \"graphicStyle\": \"2D particle effect with circular shapes\",\n  \"potentialUsage\": [\n    \"Nuke explosion effect\",\n    \"Combat explosion visual\",\n    \"Environmental destruction effect\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"green\",\n      \"dark gray\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Organic, clustered particles\",\n    \"composition\": \"Centralized, horizontal spread\",\n    \"motionDescription\": \"Expands outward and then dissipates into smaller particles\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.92\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "a83564f8e24ec7df0ad3711c9557b6802f543ec8466a2acb79f00ac1128df804",
+            "result": {
+                "caption": "A green smoke cloud particle effect that expands and dissipates over time, starting as a dense cluster and fading into scattered particles.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "smoke",
+                    "green",
+                    "explosion",
+                    "particle",
+                    "combat"
+                ],
+                "labels": [
+                    "SmokeClouds"
+                ],
+                "graphicStyle": "2D particle effect with circular shapes",
+                "potentialUsage": [
+                    "Nuke explosion effect",
+                    "Combat explosion visual",
+                    "Environmental destruction effect"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "green",
+                        "dark gray"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Organic, clustered particles",
+                    "composition": "Centralized, horizontal spread",
+                    "motionDescription": "Expands outward and then dissipates into smaller particles"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9200000166893005
+                }
+            },
+            "previewFiles": [
+                "generation-63113940047e452daab6d029cd5aa3bf/frame_000.png",
+                "generation-63113940047e452daab6d029cd5aa3bf/frame_002.png",
+                "generation-63113940047e452daab6d029cd5aa3bf/frame_005.png",
+                "generation-63113940047e452daab6d029cd5aa3bf/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "5ac47ffb184a445cb1fecdc72cf8f154",
+            "objectKey": "3a6bd25b5a08b114d8b5d315a2e9376a:196474",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionGreen.prefab",
+            "assetName": "NukeVerticalExplosionGreen",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:15:43.2469515Z",
+            "sourceDependencyHash": "eba87fd3ec2ce500addb162768ec8e4e",
+            "previewFingerprint": "e9c1d490d1578d1312ebf30952347faf516392a2c2b7a44a1f22ed2755197ea1",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A green vertical explosion particle effect with a central white cloud burst, shown in a single frame at its peak intensity.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"green\",\n    \"explosion\",\n    \"vertical\",\n    \"particle\",\n    \"combat\",\n    \"toon\"\n  ],\n  \"labels\": [\n    \"NukeVerticalExplosionGreen\"\n  ],\n  \"graphicStyle\": \"Toon FX\",\n  \"potentialUsage\": [\n    \"Combat explosion effect\",\n    \"Environmental destruction\",\n    \"Power-up activation\",\n    \"Boss battle visual\",\n    \"Special attack particle effect\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"green\",\n      \"white\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Circular burst with radial particles\",\n    \"composition\": \"Central white cloud on green circular background with glowing aura\",\n    \"motionDescription\": \"Static preview image; no motion visible in frame\"\n  },\n  \"uncertainties\": [\n    \"No motion is visible in the provided frames; cannot infer temporal evolution or particle behavior from static images.\"\n  ],\n  \"confidence\": {\n    \"category\": 0.95,\n    \"style\": 0.9,\n    \"subject\": 0.85,\n    \"usage\": 0.8\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "38285cf04622d9fb3b518f7a8411a35ca10bcfc0de0aa0b295c0adaa41780257",
+            "result": {
+                "caption": "A green vertical explosion particle effect with a central white cloud burst, shown in a single frame at its peak intensity.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "green",
+                    "explosion",
+                    "vertical",
+                    "particle",
+                    "combat",
+                    "toon"
+                ],
+                "labels": [
+                    "NukeVerticalExplosionGreen"
+                ],
+                "graphicStyle": "Toon FX",
+                "potentialUsage": [
+                    "Combat explosion effect",
+                    "Environmental destruction",
+                    "Power-up activation",
+                    "Boss battle visual",
+                    "Special attack particle effect"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "green",
+                        "white"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Circular burst with radial particles",
+                    "composition": "Central white cloud on green circular background with glowing aura",
+                    "motionDescription": "Static preview image; no motion visible in frame"
+                },
+                "uncertainties": [
+                    "No motion is visible in the provided frames; cannot infer temporal evolution or particle behavior from static images."
+                ],
+                "confidence": {
+                    "category": 0.949999988079071,
+                    "style": 0.8999999761581421,
+                    "subject": 0.8500000238418579,
+                    "usage": 0.800000011920929
+                }
+            },
+            "previewFiles": [
+                "generation-13b78eeccef04e2f905f5d9b383024a8/frame_000.png",
+                "generation-13b78eeccef04e2f905f5d9b383024a8/frame_002.png",
+                "generation-13b78eeccef04e2f905f5d9b383024a8/frame_005.png",
+                "generation-13b78eeccef04e2f905f5d9b383024a8/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "6401d3bbd7ee45f888f2d549a9699409",
+            "objectKey": "ba31194ef34f22e49a0a0b1f178dc13c:120316",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionPink.prefab",
+            "assetName": "NukeVerticalExplosionPink",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:16:02.4759872Z",
+            "sourceDependencyHash": "5590d10d017c512bb32d8c41049cf32c",
+            "previewFingerprint": "25ad2e45475b76e2c5fa857c9cca0459f718415ff34020b19fec4849bb6b87d6",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A vertical pink explosion particle effect, starting as a bright central burst and dispersing into scattered particles.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"pink\",\n    \"vertical\",\n    \"explosion\",\n    \"particle\",\n    \"combat\"\n  ],\n  \"labels\": [\n    \"particle system\",\n    \"explosion effect\"\n  ],\n  \"graphicStyle\": \"Toon FX\",\n  \"potentialUsage\": [\n    \"Combat explosion\",\n    \"Power-up effect\",\n    \"Special attack visual\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"pink\",\n      \"white\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Abstract\",\n    \"composition\": \"Central focus with radial dispersion\",\n    \"motionDescription\": \"Explosion begins as a bright central burst, then particles scatter outward\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.92\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "b5667fdb7d229222ec91b304a6aed806b98c2334e872a6bf0df4d60f922ad217",
+            "result": {
+                "caption": "A vertical pink explosion particle effect, starting as a bright central burst and dispersing into scattered particles.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "pink",
+                    "vertical",
+                    "explosion",
+                    "particle",
+                    "combat"
+                ],
+                "labels": [
+                    "particle system",
+                    "explosion effect"
+                ],
+                "graphicStyle": "Toon FX",
+                "potentialUsage": [
+                    "Combat explosion",
+                    "Power-up effect",
+                    "Special attack visual"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "pink",
+                        "white"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Abstract",
+                    "composition": "Central focus with radial dispersion",
+                    "motionDescription": "Explosion begins as a bright central burst, then particles scatter outward"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9200000166893005
+                }
+            },
+            "previewFiles": [
+                "generation-da12b62523ea4c05884e6725566d76b2/frame_000.png",
+                "generation-da12b62523ea4c05884e6725566d76b2/frame_002.png",
+                "generation-da12b62523ea4c05884e6725566d76b2/frame_005.png",
+                "generation-da12b62523ea4c05884e6725566d76b2/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "fbfc81a43a0641c5b38370e1dfe296bc",
+            "objectKey": "ba31194ef34f22e49a0a0b1f178dc13c:126132",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionPink.prefab",
+            "assetName": "SmokeClouds",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:16:21.8250018Z",
+            "sourceDependencyHash": "5590d10d017c512bb32d8c41049cf32c",
+            "previewFingerprint": "69b4006133de5da24780afcc590c9d8ec92a0d9f132e0388337f123d3390a9d2",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A pink smoke cloud particle effect that dissipates over time, starting as a dense cluster and fading into smaller, scattered particles.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"smoke\",\n    \"explosion\",\n    \"pink\",\n    \"particle\",\n    \"dissipation\"\n  ],\n  \"labels\": [\n    \"SmokeClouds\"\n  ],\n  \"graphicStyle\": \"2D cartoon particle effect\",\n  \"potentialUsage\": [\n    \"Nuke explosion effect\",\n    \"Combat explosion VFX\",\n    \"Environmental destruction particle\",\n    \"Boss battle explosion\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"pink\",\n      \"dark gray\"\n    ],\n    \"visualComplexity\": \"low\",\n    \"shapeLanguage\": \"organic, blobby\",\n    \"composition\": \"centralized, horizontal band\",\n    \"motionDescription\": \"expansion and dispersion\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.92\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "05315f1ea0b6bf0d07637028816a0a45e56520eba545ec0f45720e3449e027f1",
+            "result": {
+                "caption": "A pink smoke cloud particle effect that dissipates over time, starting as a dense cluster and fading into smaller, scattered particles.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "smoke",
+                    "explosion",
+                    "pink",
+                    "particle",
+                    "dissipation"
+                ],
+                "labels": [
+                    "SmokeClouds"
+                ],
+                "graphicStyle": "2D cartoon particle effect",
+                "potentialUsage": [
+                    "Nuke explosion effect",
+                    "Combat explosion VFX",
+                    "Environmental destruction particle",
+                    "Boss battle explosion"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "pink",
+                        "dark gray"
+                    ],
+                    "visualComplexity": "low",
+                    "shapeLanguage": "organic, blobby",
+                    "composition": "centralized, horizontal band",
+                    "motionDescription": "expansion and dispersion"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9200000166893005
+                }
+            },
+            "previewFiles": [
+                "generation-ecef235127cc43abada3fbcc92a40257/frame_000.png",
+                "generation-ecef235127cc43abada3fbcc92a40257/frame_002.png",
+                "generation-ecef235127cc43abada3fbcc92a40257/frame_005.png",
+                "generation-ecef235127cc43abada3fbcc92a40257/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "9be13fff1813401a976133a2fa747348",
+            "objectKey": "ba31194ef34f22e49a0a0b1f178dc13c:129598",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionPink.prefab",
+            "assetName": "Sphere",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:16:41.7691646Z",
+            "sourceDependencyHash": "5590d10d017c512bb32d8c41049cf32c",
+            "previewFingerprint": "cadfd4c8a7f71f7010ac129fc9dea3e4bf2c096921c868e04239c6868c33e672",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A vertical explosion effect rendered as a glowing purple sphere with a gradient, shown in four sequential frames.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"explosion\",\n    \"vertical\",\n    \"purple\",\n    \"glow\",\n    \"particle\",\n    \"effect\"\n  ],\n  \"labels\": [\n    \"Sphere\"\n  ],\n  \"graphicStyle\": \"Glowing gradient sphere\",\n  \"potentialUsage\": [\n    \"Combat explosion effect\",\n    \"Environmental destruction effect\",\n    \"Power-up or ability visual cue\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"purple\",\n      \"dark gray\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Circular\",\n    \"composition\": \"Centered sphere against dark background\",\n    \"motionDescription\": \"The sphere gradually dims from bright purple to dark purple over time, indicating a fading explosion effect.\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.95,\n    \"style\": 0.9,\n    \"subject\": 0.9,\n    \"usage\": 0.8\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "4c23855613fdad56e1aafd0b435796fb877515a04bbe5457b82455894fb759f5",
+            "result": {
+                "caption": "A vertical explosion effect rendered as a glowing purple sphere with a gradient, shown in four sequential frames.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "explosion",
+                    "vertical",
+                    "purple",
+                    "glow",
+                    "particle",
+                    "effect"
+                ],
+                "labels": [
+                    "Sphere"
+                ],
+                "graphicStyle": "Glowing gradient sphere",
+                "potentialUsage": [
+                    "Combat explosion effect",
+                    "Environmental destruction effect",
+                    "Power-up or ability visual cue"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "purple",
+                        "dark gray"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Circular",
+                    "composition": "Centered sphere against dark background",
+                    "motionDescription": "The sphere gradually dims from bright purple to dark purple over time, indicating a fading explosion effect."
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.949999988079071,
+                    "style": 0.8999999761581421,
+                    "subject": 0.8999999761581421,
+                    "usage": 0.800000011920929
+                }
+            },
+            "previewFiles": [
+                "generation-424009849f62472a833d5de562843c41/frame_000.png",
+                "generation-424009849f62472a833d5de562843c41/frame_002.png",
+                "generation-424009849f62472a833d5de562843c41/frame_005.png",
+                "generation-424009849f62472a833d5de562843c41/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "901629acc0fe40038f8adece9cf78f83",
+            "objectKey": "ba31194ef34f22e49a0a0b1f178dc13c:141426",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionPink.prefab",
+            "assetName": "VerticalFire",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:17:03.8395969Z",
+            "sourceDependencyHash": "5590d10d017c512bb32d8c41049cf32c",
+            "previewFingerprint": "5f67e2b3d447e8c96ff75b2945529ed2712e572482368499b42eee8eed6c89fc",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A vertical explosion particle effect rendered in a dark scene, showing a brief sequence of particles rising from the bottom.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"vertical\",\n    \"explosion\",\n    \"particle\",\n    \"pink\",\n    \"nuke\"\n  ],\n  \"labels\": [\n    \"ParticleSystem\"\n  ],\n  \"graphicStyle\": \"isolated scene render\",\n  \"potentialUsage\": [\n    \"Combat explosion effect\",\n    \"Environmental destruction\",\n    \"Power-up or ability visual cue\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"dark gray\",\n      \"pink\"\n    ],\n    \"visualComplexity\": \"low\",\n    \"shapeLanguage\": \"abstract\",\n    \"composition\": \"single point source, upward trajectory\",\n    \"motionDescription\": \"Particles rise vertically from a single origin point, appearing briefly in the center of the frame\"\n  },\n  \"uncertainties\": [\n    \"No visual evidence of the asset's actual dimensions or scale\",\n    \"No visual evidence of the asset's interaction with the game world or other objects\",\n    \"No visual evidence of the asset's animation or particle behavior beyond the provided frames\"\n  ],\n  \"confidence\": {\n    \"category\": 0.95,\n    \"style\": 0.85,\n    \"subject\": 0.7,\n    \"usage\": 0.8\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "4209e625d8bc8aa4e3001c3e2ab328167ccbe7b36c97a6b32edd5fc71e725f08",
+            "result": {
+                "caption": "A vertical explosion particle effect rendered in a dark scene, showing a brief sequence of particles rising from the bottom.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "vertical",
+                    "explosion",
+                    "particle",
+                    "pink",
+                    "nuke"
+                ],
+                "labels": [
+                    "ParticleSystem"
+                ],
+                "graphicStyle": "isolated scene render",
+                "potentialUsage": [
+                    "Combat explosion effect",
+                    "Environmental destruction",
+                    "Power-up or ability visual cue"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "dark gray",
+                        "pink"
+                    ],
+                    "visualComplexity": "low",
+                    "shapeLanguage": "abstract",
+                    "composition": "single point source, upward trajectory",
+                    "motionDescription": "Particles rise vertically from a single origin point, appearing briefly in the center of the frame"
+                },
+                "uncertainties": [
+                    "No visual evidence of the asset's actual dimensions or scale",
+                    "No visual evidence of the asset's interaction with the game world or other objects",
+                    "No visual evidence of the asset's animation or particle behavior beyond the provided frames"
+                ],
+                "confidence": {
+                    "category": 0.949999988079071,
+                    "style": 0.8500000238418579,
+                    "subject": 0.699999988079071,
+                    "usage": 0.800000011920929
+                }
+            },
+            "previewFiles": [
+                "generation-75e36c8132494977b509458db8b0b01a/frame_000.png",
+                "generation-75e36c8132494977b509458db8b0b01a/frame_002.png",
+                "generation-75e36c8132494977b509458db8b0b01a/frame_005.png",
+                "generation-75e36c8132494977b509458db8b0b01a/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "a2bb5254a1c1488d9351f7c90b349737",
+            "objectKey": "ba31194ef34f22e49a0a0b1f178dc13c:150998",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionPink.prefab",
+            "assetName": "Sparks",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:17:22.7597820Z",
+            "sourceDependencyHash": "5590d10d017c512bb32d8c41049cf32c",
+            "previewFingerprint": "a2cb26d10194515c098c8a065f60c42f98b8b8fea2083f965d5c66294d299af8",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A pink particle explosion effect that begins as a cluster of glowing particles and disperses across the screen over time.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"explosion\",\n    \"particle\",\n    \"pink\",\n    \"combat\",\n    \"nuke\"\n  ],\n  \"labels\": [\n    \"particle system\",\n    \"explosion effect\"\n  ],\n  \"graphicStyle\": \"isolated scene render\",\n  \"potentialUsage\": [\n    \"combat explosion effect\",\n    \"power-up activation\",\n    \"special ability visual cue\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"pink\",\n      \"dark gray\"\n    ],\n    \"visualComplexity\": \"low\",\n    \"shapeLanguage\": \"abstract\",\n    \"composition\": \"centralized\",\n    \"motionDescription\": \"particles emerge from a central point and spread outward across the screen\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.92\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "757035adbebd3f3799ae750c516d7cb2978fed53c883ac533d4e32cfd0f5e572",
+            "result": {
+                "caption": "A pink particle explosion effect that begins as a cluster of glowing particles and disperses across the screen over time.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "explosion",
+                    "particle",
+                    "pink",
+                    "combat",
+                    "nuke"
+                ],
+                "labels": [
+                    "particle system",
+                    "explosion effect"
+                ],
+                "graphicStyle": "isolated scene render",
+                "potentialUsage": [
+                    "combat explosion effect",
+                    "power-up activation",
+                    "special ability visual cue"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "pink",
+                        "dark gray"
+                    ],
+                    "visualComplexity": "low",
+                    "shapeLanguage": "abstract",
+                    "composition": "centralized",
+                    "motionDescription": "particles emerge from a central point and spread outward across the screen"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9200000166893005
+                }
+            },
+            "previewFiles": [
+                "generation-6a8d986b2ca748a2a2cabd5e923181ad/frame_000.png",
+                "generation-6a8d986b2ca748a2a2cabd5e923181ad/frame_002.png",
+                "generation-6a8d986b2ca748a2a2cabd5e923181ad/frame_005.png",
+                "generation-6a8d986b2ca748a2a2cabd5e923181ad/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "5619891644054afc854c30174611cf24",
+            "objectKey": "ba31194ef34f22e49a0a0b1f178dc13c:158710",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionPink.prefab",
+            "assetName": "FireBall",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:17:43.0892988Z",
+            "sourceDependencyHash": "5590d10d017c512bb32d8c41049cf32c",
+            "previewFingerprint": "3b0319336706b020630364b8a4c1114c667c86b90ecba1a18f8a777c44c364cf",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A pink particle explosion effect that expands from a central white cloud shape, with varying sizes and intensities of pink particles.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"explosion\",\n    \"particle\",\n    \"pink\",\n    \"vfx\",\n    \"combat\"\n  ],\n  \"labels\": [\n    \"FireBall\"\n  ],\n  \"graphicStyle\": \"2D Isolated Scene Render\",\n  \"potentialUsage\": [\n    \"Combat explosion effect\",\n    \"Special attack visual\",\n    \"Power-up activation\",\n    \"Enemy destruction\",\n    \"Environmental destruction effect\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"pink\",\n      \"white\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Organic\",\n    \"composition\": \"Central cloud with radiating particles\",\n    \"motionDescription\": \"Expands outward from a central white cloud with pink particles\"\n  },\n  \"uncertainties\": [\n    \"No metadata about particle system parameters or animation duration\"\n  ],\n  \"confidence\": {\n    \"category\": 0.95,\n    \"style\": 0.9,\n    \"subject\": 0.85,\n    \"usage\": 0.8\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "185f95149e4b0feba3564317490b7e970bd21350e229a3f009d3513058c3f7d7",
+            "result": {
+                "caption": "A pink particle explosion effect that expands from a central white cloud shape, with varying sizes and intensities of pink particles.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "explosion",
+                    "particle",
+                    "pink",
+                    "vfx",
+                    "combat"
+                ],
+                "labels": [
+                    "FireBall"
+                ],
+                "graphicStyle": "2D Isolated Scene Render",
+                "potentialUsage": [
+                    "Combat explosion effect",
+                    "Special attack visual",
+                    "Power-up activation",
+                    "Enemy destruction",
+                    "Environmental destruction effect"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "pink",
+                        "white"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Organic",
+                    "composition": "Central cloud with radiating particles",
+                    "motionDescription": "Expands outward from a central white cloud with pink particles"
+                },
+                "uncertainties": [
+                    "No metadata about particle system parameters or animation duration"
+                ],
+                "confidence": {
+                    "category": 0.949999988079071,
+                    "style": 0.8999999761581421,
+                    "subject": 0.8500000238418579,
+                    "usage": 0.800000011920929
+                }
+            },
+            "previewFiles": [
+                "generation-28910e82b3ee473792eac7c452a07e19/frame_000.png",
+                "generation-28910e82b3ee473792eac7c452a07e19/frame_002.png",
+                "generation-28910e82b3ee473792eac7c452a07e19/frame_005.png",
+                "generation-28910e82b3ee473792eac7c452a07e19/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "304fc8cec092415fa374f64465759592",
+            "objectKey": "ba31194ef34f22e49a0a0b1f178dc13c:185148",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionPink.prefab",
+            "assetName": "SmokeEnd",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:18:06.3274089Z",
+            "sourceDependencyHash": "5590d10d017c512bb32d8c41049cf32c",
+            "previewFingerprint": "a26f09ccc798cdaadc2dc1a871a7d79e623508035c98dcfab11d660621c8db28",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A pink smoke explosion effect that dissipates over time, starting as a dense cluster and fading into scattered particles.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"smoke\",\n    \"explosion\",\n    \"pink\",\n    \"particle\",\n    \"combat\",\n    \"nuke\"\n  ],\n  \"labels\": [\n    \"ParticleSystem\",\n    \"VFX\"\n  ],\n  \"graphicStyle\": \"2D Isometric\",\n  \"potentialUsage\": [\n    \"Combat explosion effect\",\n    \"Special attack visual\",\n    \"Environmental destruction\",\n    \"Power-up activation\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"pink\",\n      \"dark gray\"\n    ],\n    \"visualComplexity\": \"Low\",\n    \"shapeLanguage\": \"Organic\",\n    \"composition\": \"Centralized cluster fading outward\",\n    \"motionDescription\": \"Particles start as a dense, bright pink cluster and gradually disperse into smaller, darker particles across the frame.\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.92\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "be3d90f02c37f14d587c753423edfaeed124cbfe9a45140bbf8a48655d2bd0bf",
+            "result": {
+                "caption": "A pink smoke explosion effect that dissipates over time, starting as a dense cluster and fading into scattered particles.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "smoke",
+                    "explosion",
+                    "pink",
+                    "particle",
+                    "combat",
+                    "nuke"
+                ],
+                "labels": [
+                    "ParticleSystem",
+                    "VFX"
+                ],
+                "graphicStyle": "2D Isometric",
+                "potentialUsage": [
+                    "Combat explosion effect",
+                    "Special attack visual",
+                    "Environmental destruction",
+                    "Power-up activation"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "pink",
+                        "dark gray"
+                    ],
+                    "visualComplexity": "Low",
+                    "shapeLanguage": "Organic",
+                    "composition": "Centralized cluster fading outward",
+                    "motionDescription": "Particles start as a dense, bright pink cluster and gradually disperse into smaller, darker particles across the frame."
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9200000166893005
+                }
+            },
+            "previewFiles": [
+                "generation-fd50d2e9267146979e490617ca207eba/frame_000.png",
+                "generation-fd50d2e9267146979e490617ca207eba/frame_002.png",
+                "generation-fd50d2e9267146979e490617ca207eba/frame_005.png",
+                "generation-fd50d2e9267146979e490617ca207eba/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "9b1814a45965471ebe23da13ad03e81f",
+            "objectKey": "ba31194ef34f22e49a0a0b1f178dc13c:196546",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/NukeVerticalExplosion/NukeVerticalExplosionPink.prefab",
+            "assetName": "Nova",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:18:22.7996211Z",
+            "sourceDependencyHash": "5590d10d017c512bb32d8c41049cf32c",
+            "previewFingerprint": "1c766ee4d220a3457f3df4b8d38f52fbd637374d0677aa0795b3bb884100c7bc",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A vertical explosion particle effect rendered in a dark scene, showing progression from initial burst to fading particles.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"explosion\",\n    \"vertical\",\n    \"particle\",\n    \"nuclear\",\n    \"combat\",\n    \"effect\"\n  ],\n  \"labels\": [],\n  \"graphicStyle\": \"isolated scene render\",\n  \"potentialUsage\": [\n    \"Combat explosion effect in action scenes\",\n    \"Environmental destruction sequence\",\n    \"Power-up or ability visual cue\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [],\n    \"visualComplexity\": \"low\",\n    \"shapeLanguage\": \"abstract\",\n    \"composition\": \"single object, isolated\",\n    \"motionDescription\": \"Particles emerge and dissipate over time\"\n  },\n  \"uncertainties\": [\n    \"No color information available from preview images\"\n  ],\n  \"confidence\": {\n    \"category\": 0.95,\n    \"style\": 0.9,\n    \"subject\": 0.85,\n    \"usage\": 0.8\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "e98a4e43e67830d84d28fef727d94bcaea5bf38eeb661e377132730b5471f53a",
+            "result": {
+                "caption": "A vertical explosion particle effect rendered in a dark scene, showing progression from initial burst to fading particles.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "explosion",
+                    "vertical",
+                    "particle",
+                    "nuclear",
+                    "combat",
+                    "effect"
+                ],
+                "labels": [],
+                "graphicStyle": "isolated scene render",
+                "potentialUsage": [
+                    "Combat explosion effect in action scenes",
+                    "Environmental destruction sequence",
+                    "Power-up or ability visual cue"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [],
+                    "visualComplexity": "low",
+                    "shapeLanguage": "abstract",
+                    "composition": "single object, isolated",
+                    "motionDescription": "Particles emerge and dissipate over time"
+                },
+                "uncertainties": [
+                    "No color information available from preview images"
+                ],
+                "confidence": {
+                    "category": 0.949999988079071,
+                    "style": 0.8999999761581421,
+                    "subject": 0.8500000238418579,
+                    "usage": 0.800000011920929
+                }
+            },
+            "previewFiles": [
+                "generation-b096dfabf9cb49fbbd6eeee07c242d5f/frame_000.png",
+                "generation-b096dfabf9cb49fbbd6eeee07c242d5f/frame_002.png",
+                "generation-b096dfabf9cb49fbbd6eeee07c242d5f/frame_005.png",
+                "generation-b096dfabf9cb49fbbd6eeee07c242d5f/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "7d5f33dcc7be48068ad31dcb16dd1bf8",
+            "objectKey": "4dbaeaca9d7e967419f27723f2718287:105468",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/RoundExplosion/ExplosionRoundBlue.prefab",
+            "assetName": "CloudBurst",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:18:41.2260635Z",
+            "sourceDependencyHash": "12af3edd798c639af17394f3db94a7ff",
+            "previewFingerprint": "79877399730d156a4cfc91edbf1d859bcc8a197c62dbb5ae08920723ca135f42",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A blue cloud explosion effect that expands and disperses over time.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"explosion\",\n    \"cloud\",\n    \"blue\",\n    \"round\",\n    \"particle\"\n  ],\n  \"labels\": [\n    \"CloudBurst\"\n  ],\n  \"graphicStyle\": \"2D particle cloud\",\n  \"potentialUsage\": [\n    \"Combat explosion effects\",\n    \"Environmental destruction\",\n    \"Power-up activation\",\n    \"Special ability visual cue\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"blue\"\n    ],\n    \"visualComplexity\": \"low\",\n    \"shapeLanguage\": \"organic cloud\",\n    \"composition\": \"centralized, expanding cloud of particles\",\n    \"motionDescription\": \"Expands outward from a central point, then disperses into smaller particles\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.92\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "b8dfa8e5c7154afcf632c24369e45b6e15b838c776d81468ca337422bee281a0",
+            "result": {
+                "caption": "A blue cloud explosion effect that expands and disperses over time.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "explosion",
+                    "cloud",
+                    "blue",
+                    "round",
+                    "particle"
+                ],
+                "labels": [
+                    "CloudBurst"
+                ],
+                "graphicStyle": "2D particle cloud",
+                "potentialUsage": [
+                    "Combat explosion effects",
+                    "Environmental destruction",
+                    "Power-up activation",
+                    "Special ability visual cue"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "blue"
+                    ],
+                    "visualComplexity": "low",
+                    "shapeLanguage": "organic cloud",
+                    "composition": "centralized, expanding cloud of particles",
+                    "motionDescription": "Expands outward from a central point, then disperses into smaller particles"
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9200000166893005
+                }
+            },
+            "previewFiles": [
+                "generation-982c3fd5c4e842b1a39e8be8c8ec1832/frame_000.png",
+                "generation-982c3fd5c4e842b1a39e8be8c8ec1832/frame_002.png",
+                "generation-982c3fd5c4e842b1a39e8be8c8ec1832/frame_005.png",
+                "generation-982c3fd5c4e842b1a39e8be8c8ec1832/frame_007.png"
+            ]
+        },
+        {
+            "analysisId": "a85ab8f756c149508a84cc84e5201b2e",
+            "objectKey": "4dbaeaca9d7e967419f27723f2718287:121806",
+            "assetPath": "Assets/GDK/Assets/Epic Toon FX/Prefabs/Combat/Explosions/RoundExplosion/ExplosionRoundBlue.prefab",
+            "assetName": "ExplosionRoundBlue",
+            "categoryFromUnity": "Prefab",
+            "model": "qwen3-vl:4b-instruct",
+            "endpoint": "http://127.0.0.1:11434",
+            "analyzedUtc": "2026-12-22T12:19:01.2996560Z",
+            "sourceDependencyHash": "12af3edd798c639af17394f3db94a7ff",
+            "previewFingerprint": "f4ab93804771ec3980cff382a806c8a3ba6e0d63c7b839de99de1d9ec07ad68b",
+            "promptVersion": "gdk-asset-analysis-v1.1",
+            "status": "analyzed",
+            "rawResponse": "{\n  \"caption\": \"A blue round explosion effect with glowing particles and motion trails, shown in a sequence of four frames.\",\n  \"category\": \"VFX\",\n  \"subcategory\": \"Explosion\",\n  \"tags\": [\n    \"round\",\n    \"blue\",\n    \"explosion\",\n    \"particle\",\n    \"vfx\"\n  ],\n  \"labels\": [\n    \"explosion\",\n    \"particle system\"\n  ],\n  \"graphicStyle\": \"stylized\",\n  \"potentialUsage\": [\n    \"combat explosion\",\n    \"power-up effect\",\n    \"environmental destruction\",\n    \"weapon impact\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"blue\",\n      \"dark gray\"\n    ],\n    \"visualComplexity\": \"medium\",\n    \"shapeLanguage\": \"organic\",\n    \"composition\": \"central focus\",\n    \"motionDescription\": \"Explosion begins as a compact, glowing blue sphere with motion trails, then expands into a cloud of particles and debris, fading out.\"\n  },\n  \"uncertainties\": [],\n  \"confidence\": {\n    \"category\": 0.98,\n    \"style\": 0.95,\n    \"subject\": 0.97,\n    \"usage\": 0.93\n  }\n}",
+            "error": "",
+            "previewEvidenceIdentity": "1bf0e688a88910cde191d9001ef3432516827339a8902003d2cc5958128e3dae",
+            "result": {
+                "caption": "A blue round explosion effect with glowing particles and motion trails, shown in a sequence of four frames.",
+                "category": "VFX",
+                "subcategory": "Explosion",
+                "tags": [
+                    "round",
+                    "blue",
+                    "explosion",
+                    "particle",
+                    "vfx"
+                ],
+                "labels": [
+                    "explosion",
+                    "particle system"
+                ],
+                "graphicStyle": "stylized",
+                "potentialUsage": [
+                    "combat explosion",
+                    "power-up effect",
+                    "environmental destruction",
+                    "weapon impact"
+                ],
+                "visualAttributes": {
+                    "dominantColors": [
+                        "blue",
+                        "dark gray"
+                    ],
+                    "visualComplexity": "medium",
+                    "shapeLanguage": "organic",
+                    "composition": "central focus",
+                    "motionDescription": "Explosion begins as a compact, glowing blue sphere with motion trails, then expands into a cloud of particles and debris, fading out."
+                },
+                "uncertainties": [],
+                "confidence": {
+                    "category": 0.9800000190734863,
+                    "style": 0.949999988079071,
+                    "subject": 0.9700000286102295,
+                    "usage": 0.9300000071525574
+                }
+            },
+            "previewFiles": [
+                "generation-4eb9dad003f946229451daed948b3440/frame_000.png",
+                "generation-4eb9dad003f946229451daed948b3440/frame_002.png",
+                "generation-4eb9dad003f946229451daed948b3440/frame_005.png",
+                "generation-4eb9dad003f946229451daed948b3440/frame_007.png"
+            ]
         }
     ],
     "attempts": [
@@ -41012,6 +43638,300 @@
         {
             "objectKey": "50c0d8c73dfeed248826c384c274984d:181326",
             "utc": "2026-12-22T12:05:10.7421139Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "50c0d8c73dfeed248826c384c274984d:184706",
+            "utc": "2026-12-22T12:05:31.5447175Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "50c0d8c73dfeed248826c384c274984d:199098",
+            "utc": "2026-12-22T12:05:50.7528100Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "c217f262fea9e90468154f70d667707c:123788",
+            "utc": "2026-12-22T12:06:06.0870304Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "c217f262fea9e90468154f70d667707c:126642",
+            "utc": "2026-12-22T12:06:25.4556523Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "c217f262fea9e90468154f70d667707c:147140",
+            "utc": "2026-12-22T12:06:46.0861010Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "c217f262fea9e90468154f70d667707c:160086",
+            "utc": "2026-12-22T12:07:07.3571918Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "c217f262fea9e90468154f70d667707c:161436",
+            "utc": "2026-12-22T12:07:26.6811286Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "c217f262fea9e90468154f70d667707c:191778",
+            "utc": "2026-12-22T12:07:48.8408803Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "6d8229e80027fc54195fba9200a99df5:120410",
+            "utc": "2026-12-22T12:08:08.1545991Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "6d8229e80027fc54195fba9200a99df5:122846",
+            "utc": "2026-12-22T12:08:25.0518816Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "6d8229e80027fc54195fba9200a99df5:125026",
+            "utc": "2026-12-22T12:08:46.2316190Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "6d8229e80027fc54195fba9200a99df5:128538",
+            "utc": "2026-12-22T12:09:06.1906631Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "6d8229e80027fc54195fba9200a99df5:134878",
+            "utc": "2026-12-22T12:09:26.7323196Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "6d8229e80027fc54195fba9200a99df5:137708",
+            "utc": "2026-12-22T12:09:45.6616654Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "6d8229e80027fc54195fba9200a99df5:156784",
+            "utc": "2026-12-22T12:10:05.5172428Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "6d8229e80027fc54195fba9200a99df5:165946",
+            "utc": "2026-12-22T12:10:26.8553360Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "9f03f372adf02874cb666857a9f97abd:105840",
+            "utc": "2026-12-22T12:10:47.3144118Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "9f03f372adf02874cb666857a9f97abd:112626",
+            "utc": "2026-12-22T12:11:06.5445286Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "9f03f372adf02874cb666857a9f97abd:117760",
+            "utc": "2026-12-22T12:11:26.7677153Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "9f03f372adf02874cb666857a9f97abd:121192",
+            "utc": "2026-12-22T12:11:49.3757597Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "9f03f372adf02874cb666857a9f97abd:143876",
+            "utc": "2026-12-22T12:12:08.1325411Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "9f03f372adf02874cb666857a9f97abd:150222",
+            "utc": "2026-12-22T12:12:27.6678629Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "9f03f372adf02874cb666857a9f97abd:154056",
+            "utc": "2026-12-22T12:12:47.6593922Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "9f03f372adf02874cb666857a9f97abd:180828",
+            "utc": "2026-12-22T12:13:09.5069588Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "3a6bd25b5a08b114d8b5d315a2e9376a:116918",
+            "utc": "2026-12-22T12:13:28.4887053Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "3a6bd25b5a08b114d8b5d315a2e9376a:119652",
+            "utc": "2026-12-22T12:13:47.5109573Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "3a6bd25b5a08b114d8b5d315a2e9376a:143262",
+            "utc": "2026-12-22T12:14:08.1402831Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "3a6bd25b5a08b114d8b5d315a2e9376a:161610",
+            "utc": "2026-12-22T12:14:24.9168206Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "3a6bd25b5a08b114d8b5d315a2e9376a:192954",
+            "utc": "2026-12-22T12:14:44.0564962Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "3a6bd25b5a08b114d8b5d315a2e9376a:195330",
+            "utc": "2026-12-22T12:15:02.7339630Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "3a6bd25b5a08b114d8b5d315a2e9376a:196278",
+            "utc": "2026-12-22T12:15:21.8656852Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "3a6bd25b5a08b114d8b5d315a2e9376a:196474",
+            "utc": "2026-12-22T12:15:43.2469515Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "ba31194ef34f22e49a0a0b1f178dc13c:120316",
+            "utc": "2026-12-22T12:16:02.4759872Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "ba31194ef34f22e49a0a0b1f178dc13c:126132",
+            "utc": "2026-12-22T12:16:21.8250018Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "ba31194ef34f22e49a0a0b1f178dc13c:129598",
+            "utc": "2026-12-22T12:16:41.7691646Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "ba31194ef34f22e49a0a0b1f178dc13c:141426",
+            "utc": "2026-12-22T12:17:03.8395969Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "ba31194ef34f22e49a0a0b1f178dc13c:150998",
+            "utc": "2026-12-22T12:17:22.7597820Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "ba31194ef34f22e49a0a0b1f178dc13c:158710",
+            "utc": "2026-12-22T12:17:43.0892988Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "ba31194ef34f22e49a0a0b1f178dc13c:185148",
+            "utc": "2026-12-22T12:18:06.3274089Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "ba31194ef34f22e49a0a0b1f178dc13c:196546",
+            "utc": "2026-12-22T12:18:22.7996211Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "4dbaeaca9d7e967419f27723f2718287:105468",
+            "utc": "2026-12-22T12:18:41.2260635Z",
+            "status": "completed",
+            "model": "qwen3-vl:4b-instruct",
+            "message": "Analysis saved."
+        },
+        {
+            "objectKey": "4dbaeaca9d7e967419f27723f2718287:121806",
+            "utc": "2026-12-22T12:19:01.2996560Z",
             "status": "completed",
             "model": "qwen3-vl:4b-instruct",
             "message": "Analysis saved."
