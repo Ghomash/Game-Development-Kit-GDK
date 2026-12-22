@@ -181296,6 +181296,450 @@
       "previewFiles": [
         "generation-64df48de0ed04b458738e29c5a0b0d60/frame_000.png"
       ]
+    },
+    {
+      "analysisId": "a5d006644b7246f4a43ac61c69079d4b",
+      "objectKey": "fdc50b669b6d94f47b470dd60a16ea6d:2800000",
+      "assetPath": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Preview/LockScreen.png",
+      "assetName": "LockScreen",
+      "categoryFromUnity": "Texture",
+      "model": "opencode-deepseek-v4.1-flash-free",
+      "endpoint": "",
+      "analyzedUtc": "2026-12-22T22:48:25.898991Z",
+      "sourceDependencyHash": "47dd6453a0b19654bd41d8897e9f2202",
+      "previewFingerprint": "0638ac37fac186975d48884bf90f057417189e8b6ea27c1f4993fc5ad6e70020",
+      "promptVersion": "gdk-asset-analysis-v1.1",
+      "status": "analyzed",
+      "rawResponse": "{\n  \"caption\": \"A phone lock-screen mockup with blue wave bands, the player character, a large 17:21 clock, wifi and battery icons and a Hold screen to unlock prompt.\",\n  \"category\": \"UI Screen\",\n  \"subcategory\": \"Screen Mockup\",\n  \"tags\": [\n    \"lock screen\",\n    \"mockup\",\n    \"clock\",\n    \"waves\",\n    \"character\",\n    \"ui\"\n  ],\n  \"labels\": [\n    \"LockScreen\"\n  ],\n  \"graphicStyle\": \"casual mobile game UI, glossy cartoon vector with dark outline\",\n  \"potentialUsage\": [\n    \"Lock screen reference\",\n    \"Mobile UI mockup\",\n    \"Splash layout\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"blue\",\n      \"white\",\n      \"red\"\n    ],\n    \"visualComplexity\": \"medium\",\n    \"shapeLanguage\": \"full-screen layout\",\n    \"composition\": \"centered element on a transparent background\",\n    \"motionDescription\": \"static\"\n  },\n  \"uncertainties\": [\n    \"Single preview frame; runtime animation, interaction and layout behaviour were not tested.\"\n  ],\n  \"confidence\": {\n    \"category\": 0.93,\n    \"style\": 0.9,\n    \"subject\": 0.92,\n    \"usage\": 0.85\n  }\n}",
+      "error": "",
+      "previewEvidenceIdentity": "f2fec2b382dc5df15a65a59569fc85c1e29595c061a8c898bc5ff19bf8243497",
+      "analysisSource": "agent",
+      "result": {
+        "caption": "A phone lock-screen mockup with blue wave bands, the player character, a large 17:21 clock, wifi and battery icons and a Hold screen to unlock prompt.",
+        "category": "UI Screen",
+        "subcategory": "Screen Mockup",
+        "tags": [
+          "lock screen",
+          "mockup",
+          "clock",
+          "waves",
+          "character",
+          "ui"
+        ],
+        "labels": [
+          "LockScreen"
+        ],
+        "graphicStyle": "casual mobile game UI, glossy cartoon vector with dark outline",
+        "potentialUsage": [
+          "Lock screen reference",
+          "Mobile UI mockup",
+          "Splash layout"
+        ],
+        "visualAttributes": {
+          "dominantColors": [
+            "blue",
+            "white",
+            "red"
+          ],
+          "visualComplexity": "medium",
+          "shapeLanguage": "full-screen layout",
+          "composition": "centered element on a transparent background",
+          "motionDescription": "static"
+        },
+        "uncertainties": [
+          "Single preview frame; runtime animation, interaction and layout behaviour were not tested."
+        ],
+        "confidence": {
+          "category": 0.93,
+          "style": 0.9,
+          "subject": 0.92,
+          "usage": 0.85
+        }
+      },
+      "previewFiles": [
+        "generation-cd006be07c2c4488bf2b5f608c55c3d4/frame_000.png"
+      ]
+    },
+    {
+      "analysisId": "36d4909deb5f4e9fb4910414886202ac",
+      "objectKey": "797bb6239061a4518b30773c0364f8e3:2800000",
+      "assetPath": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Preview/PlayBattleVS.png",
+      "assetName": "PlayBattleVS",
+      "categoryFromUnity": "Texture",
+      "model": "opencode-deepseek-v4.1-flash-free",
+      "endpoint": "",
+      "analyzedUtc": "2026-12-22T22:48:25.900991Z",
+      "sourceDependencyHash": "a773ac25c3c71ce7964acf44c44e1b4c",
+      "previewFingerprint": "cece618c3c73b292748e2a75a9f5ea7bafdd2144a5ffa2e8aa51aad32d1e6d4b",
+      "promptVersion": "gdk-asset-analysis-v1.1",
+      "status": "analyzed",
+      "rawResponse": "{\n  \"caption\": \"A versus screen split into green and blue halves with a large VS 1:1 emblem and two character portraits labeled Page:1 Lv 1 and Multiperson Lv 1.\",\n  \"category\": \"UI Screen\",\n  \"subcategory\": \"Screen Mockup\",\n  \"tags\": [\n    \"versus\",\n    \"battle\",\n    \"characters\",\n    \"mockup\",\n    \"vs\",\n    \"ui\"\n  ],\n  \"labels\": [\n    \"PlayBattleVS\"\n  ],\n  \"graphicStyle\": \"casual mobile game UI, glossy cartoon vector with dark outline\",\n  \"potentialUsage\": [\n    \"Versus intro reference\",\n    \"Match start screen\",\n    \"Battle UI mockup\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"green\",\n      \"blue\",\n      \"white\",\n      \"orange\"\n    ],\n    \"visualComplexity\": \"high\",\n    \"shapeLanguage\": \"full-screen layout\",\n    \"composition\": \"centered element on a transparent background\",\n    \"motionDescription\": \"static\"\n  },\n  \"uncertainties\": [\n    \"Single preview frame; runtime animation, interaction and layout behaviour were not tested.\"\n  ],\n  \"confidence\": {\n    \"category\": 0.93,\n    \"style\": 0.9,\n    \"subject\": 0.92,\n    \"usage\": 0.85\n  }\n}",
+      "error": "",
+      "previewEvidenceIdentity": "2afa8e2636e19f215ae7e53a5ed5465cfa846fd8b85962495f8d337f117acf9a",
+      "analysisSource": "agent",
+      "result": {
+        "caption": "A versus screen split into green and blue halves with a large VS 1:1 emblem and two character portraits labeled Page:1 Lv 1 and Multiperson Lv 1.",
+        "category": "UI Screen",
+        "subcategory": "Screen Mockup",
+        "tags": [
+          "versus",
+          "battle",
+          "characters",
+          "mockup",
+          "vs",
+          "ui"
+        ],
+        "labels": [
+          "PlayBattleVS"
+        ],
+        "graphicStyle": "casual mobile game UI, glossy cartoon vector with dark outline",
+        "potentialUsage": [
+          "Versus intro reference",
+          "Match start screen",
+          "Battle UI mockup"
+        ],
+        "visualAttributes": {
+          "dominantColors": [
+            "green",
+            "blue",
+            "white",
+            "orange"
+          ],
+          "visualComplexity": "high",
+          "shapeLanguage": "full-screen layout",
+          "composition": "centered element on a transparent background",
+          "motionDescription": "static"
+        },
+        "uncertainties": [
+          "Single preview frame; runtime animation, interaction and layout behaviour were not tested."
+        ],
+        "confidence": {
+          "category": 0.93,
+          "style": 0.9,
+          "subject": 0.92,
+          "usage": 0.85
+        }
+      },
+      "previewFiles": [
+        "generation-fca5d36c426c45238a707f8c7c44498c/frame_000.png"
+      ]
+    },
+    {
+      "analysisId": "a4ac97979d744342ad02160eb12a29c1",
+      "objectKey": "dd1bab5834e92402aab2617df104352a:2800000",
+      "assetPath": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Preview/PlayPause.png",
+      "assetName": "PlayPause",
+      "categoryFromUnity": "Texture",
+      "model": "opencode-deepseek-v4.1-flash-free",
+      "endpoint": "",
+      "analyzedUtc": "2026-12-22T22:48:25.902991Z",
+      "sourceDependencyHash": "20a1d01705cd9eba586c43cae10af0b2",
+      "previewFingerprint": "d910646dcc777530ffc77517242e3b7ce2b9953888ae14a407ccdb022b7bb440",
+      "promptVersion": "gdk-asset-analysis-v1.1",
+      "status": "analyzed",
+      "rawResponse": "{\n  \"caption\": \"A pause overlay with the title PAUSE, the subtitle Whispering Woods 1-1 and Resume, Settings and Give up buttons over a dimmed battlefield.\",\n  \"category\": \"UI Screen\",\n  \"subcategory\": \"Screen Mockup\",\n  \"tags\": [\n    \"pause\",\n    \"overlay\",\n    \"buttons\",\n    \"mockup\",\n    \"menu\",\n    \"ui\"\n  ],\n  \"labels\": [\n    \"PlayPause\"\n  ],\n  \"graphicStyle\": \"casual mobile game UI, glossy cartoon vector with dark outline\",\n  \"potentialUsage\": [\n    \"Pause menu reference\",\n    \"Game overlay\",\n    \"Menu mockup\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"dark blue\",\n      \"yellow\",\n      \"white\"\n    ],\n    \"visualComplexity\": \"medium\",\n    \"shapeLanguage\": \"full-screen layout\",\n    \"composition\": \"centered element on a transparent background\",\n    \"motionDescription\": \"static\"\n  },\n  \"uncertainties\": [\n    \"Single preview frame; runtime animation, interaction and layout behaviour were not tested.\"\n  ],\n  \"confidence\": {\n    \"category\": 0.93,\n    \"style\": 0.9,\n    \"subject\": 0.92,\n    \"usage\": 0.85\n  }\n}",
+      "error": "",
+      "previewEvidenceIdentity": "359edf84ea38352163e9649a5f43717ffd78a4e163201806603c8c9b054acd6e",
+      "analysisSource": "agent",
+      "result": {
+        "caption": "A pause overlay with the title PAUSE, the subtitle Whispering Woods 1-1 and Resume, Settings and Give up buttons over a dimmed battlefield.",
+        "category": "UI Screen",
+        "subcategory": "Screen Mockup",
+        "tags": [
+          "pause",
+          "overlay",
+          "buttons",
+          "mockup",
+          "menu",
+          "ui"
+        ],
+        "labels": [
+          "PlayPause"
+        ],
+        "graphicStyle": "casual mobile game UI, glossy cartoon vector with dark outline",
+        "potentialUsage": [
+          "Pause menu reference",
+          "Game overlay",
+          "Menu mockup"
+        ],
+        "visualAttributes": {
+          "dominantColors": [
+            "dark blue",
+            "yellow",
+            "white"
+          ],
+          "visualComplexity": "medium",
+          "shapeLanguage": "full-screen layout",
+          "composition": "centered element on a transparent background",
+          "motionDescription": "static"
+        },
+        "uncertainties": [
+          "Single preview frame; runtime animation, interaction and layout behaviour were not tested."
+        ],
+        "confidence": {
+          "category": 0.93,
+          "style": 0.9,
+          "subject": 0.92,
+          "usage": 0.85
+        }
+      },
+      "previewFiles": [
+        "generation-3b27226fceb3495985b83c6749c9de1d/frame_000.png"
+      ]
+    },
+    {
+      "analysisId": "9f16f835420f441a8de44e01d8c6b5e9",
+      "objectKey": "10152c78e8059493dbf76dbda4bb7f51:2800000",
+      "assetPath": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Preview/PlayType2.png",
+      "assetName": "PlayType2",
+      "categoryFromUnity": "Texture",
+      "model": "opencode-deepseek-v4.1-flash-free",
+      "endpoint": "",
+      "analyzedUtc": "2026-12-22T22:48:25.904991Z",
+      "sourceDependencyHash": "fe6bb63320b099e7090f892c3af52a71",
+      "previewFingerprint": "02422507e7825fd8244a96a361b62b0c7fce0fa2d30ce634bb5c53e9b35b5c99",
+      "promptVersion": "gdk-asset-analysis-v1.1",
+      "status": "analyzed",
+      "rawResponse": "{\n  \"caption\": \"A gameplay HUD screenshot from a top-down angle with several cartoon characters fighting, a joystick, skill buttons and a top bar with counters.\",\n  \"category\": \"UI Screen\",\n  \"subcategory\": \"Screen Mockup\",\n  \"tags\": [\n    \"gameplay\",\n    \"hud\",\n    \"combat\",\n    \"joystick\",\n    \"skills\",\n    \"ui\"\n  ],\n  \"labels\": [\n    \"PlayType2\"\n  ],\n  \"graphicStyle\": \"casual mobile game UI, glossy cartoon vector with dark outline\",\n  \"potentialUsage\": [\n    \"In-game HUD reference\",\n    \"Combat layout\",\n    \"Play screen mockup\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"green\",\n      \"yellow\",\n      \"red\",\n      \"blue\"\n    ],\n    \"visualComplexity\": \"high\",\n    \"shapeLanguage\": \"full-screen layout\",\n    \"composition\": \"centered element on a transparent background\",\n    \"motionDescription\": \"static\"\n  },\n  \"uncertainties\": [\n    \"Single preview frame; runtime animation, interaction and layout behaviour were not tested.\"\n  ],\n  \"confidence\": {\n    \"category\": 0.93,\n    \"style\": 0.9,\n    \"subject\": 0.92,\n    \"usage\": 0.85\n  }\n}",
+      "error": "",
+      "previewEvidenceIdentity": "2a34adba4d811cb7c7326f2eed1d0afe21a55bd6200929323882971738a2b2a7",
+      "analysisSource": "agent",
+      "result": {
+        "caption": "A gameplay HUD screenshot from a top-down angle with several cartoon characters fighting, a joystick, skill buttons and a top bar with counters.",
+        "category": "UI Screen",
+        "subcategory": "Screen Mockup",
+        "tags": [
+          "gameplay",
+          "hud",
+          "combat",
+          "joystick",
+          "skills",
+          "ui"
+        ],
+        "labels": [
+          "PlayType2"
+        ],
+        "graphicStyle": "casual mobile game UI, glossy cartoon vector with dark outline",
+        "potentialUsage": [
+          "In-game HUD reference",
+          "Combat layout",
+          "Play screen mockup"
+        ],
+        "visualAttributes": {
+          "dominantColors": [
+            "green",
+            "yellow",
+            "red",
+            "blue"
+          ],
+          "visualComplexity": "high",
+          "shapeLanguage": "full-screen layout",
+          "composition": "centered element on a transparent background",
+          "motionDescription": "static"
+        },
+        "uncertainties": [
+          "Single preview frame; runtime animation, interaction and layout behaviour were not tested."
+        ],
+        "confidence": {
+          "category": 0.93,
+          "style": 0.9,
+          "subject": 0.92,
+          "usage": 0.85
+        }
+      },
+      "previewFiles": [
+        "generation-4f1a10cec73d42448d9713b0c2416786/frame_000.png"
+      ]
+    },
+    {
+      "analysisId": "b36f0dfd28c642ee97897ab6e2de98f0",
+      "objectKey": "37992aed153f5402bafaa322238c9dfa:2800000",
+      "assetPath": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Preview/PopupName.png",
+      "assetName": "PopupName",
+      "categoryFromUnity": "Texture",
+      "model": "opencode-deepseek-v4.1-flash-free",
+      "endpoint": "",
+      "analyzedUtc": "2026-12-22T22:48:25.906991Z",
+      "sourceDependencyHash": "bfacbdb18f01a736775e9883a2c66a1c",
+      "previewFingerprint": "3969e6b172347cdf40e7ce8872d448dce099a96b818feed04321977473b1a7b0",
+      "promptVersion": "gdk-asset-analysis-v1.1",
+      "status": "analyzed",
+      "rawResponse": "{\n  \"caption\": \"A Change Name popup with a text field containing Play, an OK button and a toast reading The name is already used, over the dimmed lobby.\",\n  \"category\": \"UI Screen\",\n  \"subcategory\": \"Screen Mockup\",\n  \"tags\": [\n    \"popup\",\n    \"change name\",\n    \"input\",\n    \"toast\",\n    \"validation\",\n    \"ui\"\n  ],\n  \"labels\": [\n    \"PopupName\"\n  ],\n  \"graphicStyle\": \"casual mobile game UI, glossy cartoon vector with dark outline\",\n  \"potentialUsage\": [\n    \"Rename popup reference\",\n    \"Name validation UI\",\n    \"Dialog mockup\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"blue\",\n      \"white\",\n      \"purple\"\n    ],\n    \"visualComplexity\": \"medium\",\n    \"shapeLanguage\": \"full-screen layout\",\n    \"composition\": \"centered element on a transparent background\",\n    \"motionDescription\": \"static\"\n  },\n  \"uncertainties\": [\n    \"Single preview frame; runtime animation, interaction and layout behaviour were not tested.\"\n  ],\n  \"confidence\": {\n    \"category\": 0.93,\n    \"style\": 0.9,\n    \"subject\": 0.92,\n    \"usage\": 0.85\n  }\n}",
+      "error": "",
+      "previewEvidenceIdentity": "b7a0b9373a440da2558c1a90e883ac0ed4bf06ec7c9c6a4387ced394a4e9092f",
+      "analysisSource": "agent",
+      "result": {
+        "caption": "A Change Name popup with a text field containing Play, an OK button and a toast reading The name is already used, over the dimmed lobby.",
+        "category": "UI Screen",
+        "subcategory": "Screen Mockup",
+        "tags": [
+          "popup",
+          "change name",
+          "input",
+          "toast",
+          "validation",
+          "ui"
+        ],
+        "labels": [
+          "PopupName"
+        ],
+        "graphicStyle": "casual mobile game UI, glossy cartoon vector with dark outline",
+        "potentialUsage": [
+          "Rename popup reference",
+          "Name validation UI",
+          "Dialog mockup"
+        ],
+        "visualAttributes": {
+          "dominantColors": [
+            "blue",
+            "white",
+            "purple"
+          ],
+          "visualComplexity": "medium",
+          "shapeLanguage": "full-screen layout",
+          "composition": "centered element on a transparent background",
+          "motionDescription": "static"
+        },
+        "uncertainties": [
+          "Single preview frame; runtime animation, interaction and layout behaviour were not tested."
+        ],
+        "confidence": {
+          "category": 0.93,
+          "style": 0.9,
+          "subject": 0.92,
+          "usage": 0.85
+        }
+      },
+      "previewFiles": [
+        "generation-ddd4f17c02c74dc5ab58309b89178e68/frame_000.png"
+      ]
+    },
+    {
+      "analysisId": "fb98c4167a7c41f49b53cef77d70d37a",
+      "objectKey": "b367987edc6cd41ada86fbcf1912a187:21300000",
+      "assetPath": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Pass/_backup/_0002_pass_prg_bar.png",
+      "assetName": "_0002_pass_prg_bar",
+      "categoryFromUnity": "Sprite",
+      "model": "opencode-deepseek-v4.1-flash-free",
+      "endpoint": "",
+      "analyzedUtc": "2026-12-22T23:02:08.068089Z",
+      "sourceDependencyHash": "a10003f0edf138559a82b84382a6af02",
+      "previewFingerprint": "4a0499cd8588418cf2036a01bc794a06c283193ed9546b83a8b46333d933e446",
+      "promptVersion": "gdk-asset-analysis-v1.1",
+      "status": "analyzed",
+      "rawResponse": "{\n  \"caption\": \"A yellow-orange rounded progress bar with a lighter wavy highlight along its top edge.\",\n  \"category\": \"UI Element\",\n  \"subcategory\": \"Progress Bar\",\n  \"tags\": [\n    \"progress bar\",\n    \"fill\",\n    \"yellow\",\n    \"orange\",\n    \"pass\",\n    \"ui\"\n  ],\n  \"labels\": [\n    \"_0002_pass_prg_bar\"\n  ],\n  \"graphicStyle\": \"casual mobile game UI, glossy cartoon vector with dark outline\",\n  \"potentialUsage\": [\n    \"Pass progress fill\",\n    \"Reward meter\",\n    \"Bar graphic\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"yellow\",\n      \"orange\"\n    ],\n    \"visualComplexity\": \"low\",\n    \"shapeLanguage\": \"rounded bar\",\n    \"composition\": \"centered element on a transparent background\",\n    \"motionDescription\": \"static\"\n  },\n  \"uncertainties\": [\n    \"Single preview frame; runtime animation, interaction and layout behaviour were not tested.\"\n  ],\n  \"confidence\": {\n    \"category\": 0.93,\n    \"style\": 0.9,\n    \"subject\": 0.92,\n    \"usage\": 0.85\n  }\n}",
+      "error": "",
+      "previewEvidenceIdentity": "63fa0d70dfb1826048fca13a936d722b27f705e22a8659308b6a36c6c868f555",
+      "analysisSource": "agent",
+      "result": {
+        "caption": "A yellow-orange rounded progress bar with a lighter wavy highlight along its top edge.",
+        "category": "UI Element",
+        "subcategory": "Progress Bar",
+        "tags": [
+          "progress bar",
+          "fill",
+          "yellow",
+          "orange",
+          "pass",
+          "ui"
+        ],
+        "labels": [
+          "_0002_pass_prg_bar"
+        ],
+        "graphicStyle": "casual mobile game UI, glossy cartoon vector with dark outline",
+        "potentialUsage": [
+          "Pass progress fill",
+          "Reward meter",
+          "Bar graphic"
+        ],
+        "visualAttributes": {
+          "dominantColors": [
+            "yellow",
+            "orange"
+          ],
+          "visualComplexity": "low",
+          "shapeLanguage": "rounded bar",
+          "composition": "centered element on a transparent background",
+          "motionDescription": "static"
+        },
+        "uncertainties": [
+          "Single preview frame; runtime animation, interaction and layout behaviour were not tested."
+        ],
+        "confidence": {
+          "category": 0.93,
+          "style": 0.9,
+          "subject": 0.92,
+          "usage": 0.85
+        }
+      },
+      "previewFiles": [
+        "generation-3bca9c8543984815bff84dd01fafb35b/frame_000.png"
+      ]
+    },
+    {
+      "analysisId": "ff2002d199ea4c1b816b5e767c18bcbe",
+      "objectKey": "b367987edc6cd41ada86fbcf1912a187:2800000",
+      "assetPath": "Assets/GDK/Assets/GUI Kit Casual Game/ResourcesData/Sprite/Pass/_backup/_0002_pass_prg_bar.png",
+      "assetName": "_0002_pass_prg_bar",
+      "categoryFromUnity": "Texture",
+      "model": "opencode-deepseek-v4.1-flash-free",
+      "endpoint": "",
+      "analyzedUtc": "2026-12-22T23:02:08.071089Z",
+      "sourceDependencyHash": "a10003f0edf138559a82b84382a6af02",
+      "previewFingerprint": "04e11311be551b77a9e3b947b62bfdb1208eeb7397ddd9642d9d26b5de4ef33e",
+      "promptVersion": "gdk-asset-analysis-v1.1",
+      "status": "analyzed",
+      "rawResponse": "{\n  \"caption\": \"Texture2D source image showing a yellow-orange rounded progress bar with a lighter wavy highlight along its top edge.\",\n  \"category\": \"UI Element\",\n  \"subcategory\": \"Progress Bar\",\n  \"tags\": [\n    \"progress bar\",\n    \"fill\",\n    \"yellow\",\n    \"orange\",\n    \"pass\",\n    \"ui\",\n    \"texture\",\n    \"texture2d\"\n  ],\n  \"labels\": [\n    \"_0002_pass_prg_bar\"\n  ],\n  \"graphicStyle\": \"casual mobile game UI, glossy cartoon vector with dark outline\",\n  \"potentialUsage\": [\n    \"Pass progress fill\",\n    \"Reward meter\",\n    \"Bar graphic\",\n    \"Source texture for 2D sprites\"\n  ],\n  \"visualAttributes\": {\n    \"dominantColors\": [\n      \"yellow\",\n      \"orange\"\n    ],\n    \"visualComplexity\": \"low\",\n    \"shapeLanguage\": \"rounded bar\",\n    \"composition\": \"centered element on a transparent background\",\n    \"motionDescription\": \"static\"\n  },\n  \"uncertainties\": [\n    \"Single texture preview; compression, import settings and runtime usage were not tested.\"\n  ],\n  \"confidence\": {\n    \"category\": 0.93,\n    \"style\": 0.9,\n    \"subject\": 0.92,\n    \"usage\": 0.85\n  }\n}",
+      "error": "",
+      "previewEvidenceIdentity": "1e3efb8d3b320940f2505747489ae05e2638382a1959ef4ef060d32451b7dc29",
+      "analysisSource": "agent",
+      "result": {
+        "caption": "Texture2D source image showing a yellow-orange rounded progress bar with a lighter wavy highlight along its top edge.",
+        "category": "UI Element",
+        "subcategory": "Progress Bar",
+        "tags": [
+          "progress bar",
+          "fill",
+          "yellow",
+          "orange",
+          "pass",
+          "ui",
+          "texture",
+          "texture2d"
+        ],
+        "labels": [
+          "_0002_pass_prg_bar"
+        ],
+        "graphicStyle": "casual mobile game UI, glossy cartoon vector with dark outline",
+        "potentialUsage": [
+          "Pass progress fill",
+          "Reward meter",
+          "Bar graphic",
+          "Source texture for 2D sprites"
+        ],
+        "visualAttributes": {
+          "dominantColors": [
+            "yellow",
+            "orange"
+          ],
+          "visualComplexity": "low",
+          "shapeLanguage": "rounded bar",
+          "composition": "centered element on a transparent background",
+          "motionDescription": "static"
+        },
+        "uncertainties": [
+          "Single texture preview; compression, import settings and runtime usage were not tested."
+        ],
+        "confidence": {
+          "category": 0.93,
+          "style": 0.9,
+          "subject": 0.92,
+          "usage": 0.85
+        }
+      },
+      "previewFiles": [
+        "generation-d161565b95a84770b4843ce746d8239a/frame_000.png"
+      ]
     }
   ],
   "attempts": [
@@ -201255,6 +201699,55 @@
       "status": "completed",
       "model": "opencode-deepseek-v4.1-flash-free",
       "message": "Agent visual analysis saved from the checksum-valid preview; not a local Ollama request."
+    },
+    {
+      "objectKey": "fdc50b669b6d94f47b470dd60a16ea6d:2800000",
+      "utc": "2026-12-22T22:48:25.898991Z",
+      "status": "completed",
+      "model": "opencode-deepseek-v4.1-flash-free",
+      "message": "Agent visual analysis saved from the checksum-valid preview; not a local Ollama request."
+    },
+    {
+      "objectKey": "797bb6239061a4518b30773c0364f8e3:2800000",
+      "utc": "2026-12-22T22:48:25.900991Z",
+      "status": "completed",
+      "model": "opencode-deepseek-v4.1-flash-free",
+      "message": "Agent visual analysis saved from the checksum-valid preview; not a local Ollama request."
+    },
+    {
+      "objectKey": "dd1bab5834e92402aab2617df104352a:2800000",
+      "utc": "2026-12-22T22:48:25.902991Z",
+      "status": "completed",
+      "model": "opencode-deepseek-v4.1-flash-free",
+      "message": "Agent visual analysis saved from the checksum-valid preview; not a local Ollama request."
+    },
+    {
+      "objectKey": "10152c78e8059493dbf76dbda4bb7f51:2800000",
+      "utc": "2026-12-22T22:48:25.904991Z",
+      "status": "completed",
+      "model": "opencode-deepseek-v4.1-flash-free",
+      "message": "Agent visual analysis saved from the checksum-valid preview; not a local Ollama request."
+    },
+    {
+      "objectKey": "37992aed153f5402bafaa322238c9dfa:2800000",
+      "utc": "2026-12-22T22:48:25.906991Z",
+      "status": "completed",
+      "model": "opencode-deepseek-v4.1-flash-free",
+      "message": "Agent visual analysis saved from the checksum-valid preview; not a local Ollama request."
+    },
+    {
+      "objectKey": "b367987edc6cd41ada86fbcf1912a187:21300000",
+      "utc": "2026-12-22T23:02:08.068089Z",
+      "status": "completed",
+      "model": "opencode-deepseek-v4.1-flash-free",
+      "message": "Agent visual analysis saved from the checksum-valid preview; not a local Ollama request."
+    },
+    {
+      "objectKey": "b367987edc6cd41ada86fbcf1912a187:2800000",
+      "utc": "2026-12-22T23:02:08.071089Z",
+      "status": "completed",
+      "model": "opencode-deepseek-v4.1-flash-free",
+      "message": "Agent visual analysis saved from the checksum-valid Texture2D preview of the same source image; not a local Ollama request."
     }
   ]
 }
