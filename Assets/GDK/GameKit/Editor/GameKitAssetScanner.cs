@@ -190,7 +190,21 @@ namespace Ghomash.GameKit.Editor
             return Inspect(path, asset, cached != null && cached.referencedByProject);
         }
 
-        private static AssetMetadata Inspect(string path, UnityEngine.Object asset, bool referenced)
+        /// <summary>Inspect all import objects in one asset file without rebuilding the shared catalog.</summary>
+        public static IReadOnlyList<AssetMetadata> InspectFileObjects(string path)
+        {
+            if (string.IsNullOrEmpty(path) || !IsProjectAsset(path) || AssetDatabase.IsValidFolder(path))
+                return Array.Empty<AssetMetadata>();
+
+            AssetCatalog catalog = AssetDatabase.LoadAssetAtPath<AssetCatalog>(CatalogPath);
+            return AssetDatabase.LoadAllAssetsAtPath(path)
+                .Where(asset => asset != null)
+                .Select(asset => Inspect(path, asset, catalog != null &&
+                    catalog.entries.Exists(entry => entry != null && entry.asset == asset && entry.referencedByProject), createPreview: false))
+                .ToArray();
+        }
+
+        private static AssetMetadata Inspect(string path, UnityEngine.Object asset, bool referenced, bool createPreview = true)
         {
             string lower = path.ToLowerInvariant();
             AssetMetadata m = new AssetMetadata();
@@ -239,8 +253,9 @@ namespace Ghomash.GameKit.Editor
                 m.previewDimensions.Add(sprite.rect.width + "x" + sprite.rect.height);
             }
             Texture texture = asset as Texture;
-            if (texture != null) { m.previewDimensions.Add(texture.width + "x" + texture.height); m.thumbnailPath = CreateThumbnail(m, asset); }
-            else if (asset is GameObject || asset is Sprite) m.thumbnailPath = CreateThumbnail(m, asset);
+            if (texture != null) m.previewDimensions.Add(texture.width + "x" + texture.height);
+            if (createPreview && NeedsPreview(asset))
+                m.thumbnailPath = CreateThumbnail(m, asset);
             if (asset is AudioClip audio)
             {
                 m.audioSeconds = audio.length;
@@ -348,6 +363,7 @@ namespace Ghomash.GameKit.Editor
             string absolute = ToAbsolute(output);
             if (!File.Exists(absolute) || !File.ReadAllBytes(absolute).SequenceEqual(bytes))
             {
+                EnsureFolder(ThumbnailRoot);
                 File.WriteAllBytes(absolute, bytes);
                 AssetDatabase.ImportAsset(output);
             }

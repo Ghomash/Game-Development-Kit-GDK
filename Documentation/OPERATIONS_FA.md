@@ -1,12 +1,15 @@
 # راهنمای واحد عملیات GDK
 
 ## Editor
+- Reusable UI typography lives in Assets/GDK/Assets/Shared Fonts. Use the Noto Serif Bold and Nunito Regular SDF assets with RTLTextMeshPro. Their shared Persian fallback also lives in that folder.
 - Start Here lists context export, asset indexing, template discovery, scene bootstrap and validation. Search on Start Here covers the full Workbench. Asset Intelligence Studio smoke checks are under QA & Validation > Assets > Studio.
 - Open Workbench در Ghomash > GDK، Asset Library، Template Library و دسته‌های موضوعی را باز می‌کند. دکمه Run صرفاً dispatch است؛ گزارش خود ابزار را بررسی کنید.
 - Assets > Index > Scan All Assets (GameKitAssetScanner) کاتالوگ را می‌سازد. Build Asset Manifest گزارش را صادر می‌کند. پس از تغییر دارایی ابتدا اسکن تازه انجام دهید. از Build Asset Catalog قدیمی استفاده نکنید؛ حذف شده چون زیر-دارایی‌ها را کامل ثبت نمی‌کرد.
 - شناسه دقیق GUID:localFileID، scope، kind و اثرانگشت محتوا را برای بررسی و جست‌وجو استفاده کنید. بازبینی‌های دستی در Assets/GameKit/AI/AssetReviews.json نگهداری می‌شوند؛ با تغییر fingerprint بازبینی stale می‌شود.
 - Workbench V1 در مخزن موجود است. مسیر منوها در MENU_MAP.md است؛ در صورت نیاز python Tools/EditorWorkbench/migrate_menus.py plan اجرا و فقط بعد از بررسی apply کنید. Restore نیازمند backup همان مهاجرت است.
 - Asset Inventory 3: python Tools/gdk_inventory_compat.py --project "<Unity project>" --check. اصلاح فقط اگر نسخه و الگوی مورد انتظار تطبیق دارد. سازگاری و preview در Unity را تست کنید.
+
+For read-only investigation of one asset file, use GameKitAssetScanner.InspectFileObjects(assetPath). It reports the main object and imported sub-assets with exact object keys and leaves the shared catalog and previews alone. InspectAsset(objectKey) selects a specific object when an exact identity is already known.
 
 ## Visual Intelligence
 - مستندات مسیر Assets/GDK/Documentation/PackageDocs/VisualIntelligence/README.md و LocalAssetEngineV3.md. Local Asset Analyzer: انتخاب scope پوشه، preview، تنظیم Ollama محلی، تحلیل و سپس Asset Knowledge Dashboard. اطلاعات مدل استنباطی‌اند؛ بررسی فنی و نقش با Gateway ضروری است.
