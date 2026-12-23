@@ -9,7 +9,7 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
     public static class AssetRetrievalSmokeCheck
     {
         static void Assert(bool value, string message) { if (!value) throw new InvalidOperationException(message); }
-        [MenuItem("Ghomash/GDK/Assets/Knowledge/Run Asset Retrieval Smoke Check")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Assets/Studio/Run Asset Retrieval Smoke Check")]
         public static void Run()
         {
             var a = new DiscoveryRecord { objectKey="g:1", guid="g", localId="1", path="Assets/Test/GoldCoin.png", name="GoldCoin", category="Sprite", dependencyHash="h" };

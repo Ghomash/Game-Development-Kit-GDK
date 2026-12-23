@@ -14,7 +14,7 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
         {
             if (!condition) throw new InvalidOperationException(message);
         }
-        [MenuItem("Ghomash/GDK/Assets/Knowledge/Run Discovery Smoke Check")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Assets/Studio/Run Discovery Smoke Check")]
         public static void Run()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)

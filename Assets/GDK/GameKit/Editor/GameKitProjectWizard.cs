@@ -14,7 +14,7 @@ namespace Ghomash.GameKit.Editor
         private const string Audio = Root + "/Audio/Cues";
         private const string Feedback = Root + "/Feedback/Cues";
 
-        [MenuItem("Ghomash/GDK/Game Builder/Create Project Template")]
+        [MenuItem("Ghomash/GDK/Samples & Demos/Create Project Template")]
         public static void CreateProjectTemplate()
         {
             EnsureFolders();
@@ -98,7 +98,6 @@ namespace Ghomash.GameKit.Editor
             root.AddComponent<GameKitBootstrap>();
             root.AddComponent<SaveSystem>();
             root.AddComponent<AutoSaveSystem>();
-            root.AddComponent<GameKitDebugOverlay>();
             root.AddComponent<GameKitDiagnostics>();
             root.AddComponent<PlayerProfileSystem>();
             CurrencySystem currency = root.AddComponent<CurrencySystem>();

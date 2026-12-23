@@ -10,7 +10,7 @@
 4. در تب Previews تنظیمات اندازه، تعداد فریم، سقف شبیه‌سازی، پس‌زمینه پیش‌نمایش، تعداد دارایی‌های هم‌زمان فعال (Concurrent assets، 1 تا 6) و در صورت نیاز rig را انتخاب کنید. Generate selected را بزنید.
 5. برای مشاهده، روی رکورد در فهرست سمت چپ کلیک کنید و فریم‌ها را ورق بزنید. وضعیت آخرین تلاش و رسید موفق قبلی جدا هستند. اگر ورودی تغییر کند پیش‌نمایش قبلی به‌عنوان تاریخی نمایش داده می‌شود.
 6. Force regenerate کش را دور می‌زند. دکمه Cancel preview queue و پنجره Progress بین مراحل/فریم‌ها لغو می‌کنند؛ یک عملیات Unity API یا GPU در حال اجرا را نمی‌توان وسط همان فراخوانی قطع کرد. پیش‌نمایش هر دارایی به‌محض پایان همان دارایی منتشر و قابل مشاهده می‌شود.
-7. تست‌های داخل Unity: Ghomash > GDK > Assets > Knowledge > Run Discovery Smoke Check و Run Preview Smoke Check. Fixtures صرفاً داخل پوشه‌ای با GUID یکتا ایجاد می‌شوند و فایل‌های همان تست پاک می‌شوند.
+7. تست‌های داخل Unity: Ghomash > GDK > QA & Validation > Assets > Studio > Run Discovery Smoke Check و Run Preview Smoke Check. Fixtures صرفاً داخل پوشه‌ای با GUID یکتا ایجاد می‌شوند و فایل‌های همان تست پاک می‌شوند.
 
 ## دامنه Generatorها
 

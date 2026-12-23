@@ -36,7 +36,7 @@ ROUTES={
 "AI/Export Project Context":"AI & Automation/Export Project Context",
 "AI/Export Template Manifest":"AI & Automation/Export Template Manifest",
 "Create Bootstrap in Scene":"Game Builder/Create Bootstrap in Scene",
-"Create Project Template":"Game Builder/Create Project Template",
+"Create Project Template":"Samples & Demos/Create Project Template",
 "Setup Stages 8-14 Assets":"Gameplay Systems/Setup Core System Assets",
 "Feedback/Create Standard Feel Presets":"Visual Design/Feedback/Create Standard Feel Presets",
 "Progression/Validate Mission Catalog":"QA & Validation/Gameplay/Validate Mission Catalog",

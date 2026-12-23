@@ -10,7 +10,7 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
     public static class HumanReviewSmokeCheck
     {
         static void Assert(bool value, string message) { if (!value) throw new InvalidOperationException(message); }
-        [MenuItem("Ghomash/GDK/Assets/Knowledge/Run Human Review Smoke Check")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Assets/Studio/Run Human Review Smoke Check")]
         public static void Run()
         {
             var root = Path.Combine(Path.GetTempPath(), "gdk-review-test-" + Guid.NewGuid().ToString("N"));

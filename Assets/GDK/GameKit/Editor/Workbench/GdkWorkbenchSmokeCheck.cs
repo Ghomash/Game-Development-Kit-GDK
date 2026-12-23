@@ -15,6 +15,9 @@ namespace Ghomash.GameKit.Editor.Workbench
             if(commands.Count==0)throw new InvalidOperationException("No GDK menu commands discovered.");
             if(!commands.Any(c=>c.path=="Ghomash/GDK/Assets/Knowledge/Precomputed Asset Browser"))
                 throw new InvalidOperationException("Precomputed browser registration not discovered.");
+            string[] missingWorkflowPaths = GdkWorkbench.WorkflowPaths.Where(path => !commands.Any(command => command.path == path)).ToArray();
+            if (missingWorkflowPaths.Length > 0)
+                throw new InvalidOperationException("Missing workflow tools: " + string.Join(", ", missingWorkflowPaths));
             if(commands.GroupBy(c=>c.path).Any(g=>g.Count()>1))throw new InvalidOperationException("Duplicate discovered menu paths.");
             Debug.Log("[GDK Workbench] Discovery check passed. "+commands.Count+" command(s), "+commands.Count(c=>c.legacy)+" legacy route(s). No production tool was dispatched.");
         }

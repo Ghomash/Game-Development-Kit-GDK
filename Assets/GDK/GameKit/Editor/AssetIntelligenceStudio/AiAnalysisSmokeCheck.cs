@@ -7,7 +7,7 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
 {
     public static class AiAnalysisSmokeCheck
     {
-        [MenuItem("Ghomash/GDK/Assets/Knowledge/Run AI Analysis Smoke Check")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Assets/Studio/Run AI Analysis Smoke Check")]
         public static void Run()
         {
             var settings = new OllamaSettings();

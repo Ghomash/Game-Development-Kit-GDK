@@ -1,6 +1,7 @@
 # راهنمای واحد عملیات GDK
 
 ## Editor
+- Start Here lists context export, asset indexing, template discovery, scene bootstrap and validation. Search on Start Here covers the full Workbench. Asset Intelligence Studio smoke checks are under QA & Validation > Assets > Studio.
 - Open Workbench در Ghomash > GDK، Asset Library، Template Library و دسته‌های موضوعی را باز می‌کند. دکمه Run صرفاً dispatch است؛ گزارش خود ابزار را بررسی کنید.
 - Assets > Index > Scan All Assets (GameKitAssetScanner) کاتالوگ را می‌سازد. Build Asset Manifest گزارش را صادر می‌کند. پس از تغییر دارایی ابتدا اسکن تازه انجام دهید. از Build Asset Catalog قدیمی استفاده نکنید؛ حذف شده چون زیر-دارایی‌ها را کامل ثبت نمی‌کرد.
 - شناسه دقیق GUID:localFileID، scope، kind و اثرانگشت محتوا را برای بررسی و جست‌وجو استفاده کنید. بازبینی‌های دستی در Assets/GameKit/AI/AssetReviews.json نگهداری می‌شوند؛ با تغییر fingerprint بازبینی stale می‌شود.

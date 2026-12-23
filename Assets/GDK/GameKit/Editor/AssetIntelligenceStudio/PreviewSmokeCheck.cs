@@ -29,7 +29,7 @@ namespace Ghomash.GameKit.Editor.AssetIntelligenceStudio
             shape.shapeType = ParticleSystemShapeType.Sphere; shape.radius = .15f;
         }
 
-        [MenuItem("Ghomash/GDK/Assets/Knowledge/Run Preview Smoke Check")]
+        [MenuItem("Ghomash/GDK/QA & Validation/Assets/Studio/Run Preview Smoke Check")]
         public static void Run()
         {
             Require(!EditorApplication.isPlayingOrWillChangePlaymode, "Run in Edit Mode.");

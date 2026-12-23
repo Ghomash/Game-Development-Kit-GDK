@@ -263,7 +263,7 @@ GDK/
 
 ## امکانات نسخه‌ی ۰٫۳ برای شروع سریع پروژه
 
-- منوی `Ghomash/GDK/Game Builder/Create Project Template` ساختار پوشه‌ها، Assetهای پایه و Prefab ریشه‌ی GameKit را خودکار می‌سازد.
+- منوی `Ghomash/GDK/Samples & Demos/Create Project Template` ساختار پوشه‌ها، Assetهای پایه و Prefab ریشه‌ی GameKit را خودکار می‌سازد.
 - منوی `Ghomash/GDK/QA & Validation/Project/Validate Project` شناسه‌های تکراری، Feedbackهای ناقص و پیکربندی مرکزی را بررسی می‌کند.
 - `AutoSaveSystem` هنگام خروج، رفتن برنامه به Background و در بازه‌ی زمانی مشخص Save می‌گیرد.
 - `GameKitDebugOverlay` در Buildهای توسعه با کلید `F1` برای افزودن ارز و انرژی، Save/Load و بررسی FPS در دسترس است.

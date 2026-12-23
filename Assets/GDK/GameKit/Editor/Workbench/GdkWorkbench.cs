@@ -24,10 +24,23 @@ namespace Ghomash.GameKit.Editor.Workbench
             public string path, canonical, category, title, description, risk, source;
             public bool legacy;
         }
-        static readonly string[] Categories = {"All Tools","Favorites","Recent","Assets","Visual Design","Game Builder","Templates","Gameplay Systems","QA & Validation","Build & Release","AI & Automation","Samples & Demos","Other Tools","Data & Reports"};
+        const string StartHere = "Start Here";
+        internal static readonly string[] WorkflowPaths =
+        {
+            NewRoot + "AI & Automation/Export Project Context",
+            NewRoot + "Assets/Index/Scan All Assets",
+            NewRoot + "Assets/Index/Build Asset Manifest",
+            NewRoot + "Assets/Knowledge/Asset Intelligence Studio",
+            NewRoot + "Templates/Create Standard Template Library",
+            NewRoot + "AI & Automation/Export Template Manifest",
+            NewRoot + "Templates/Browse Template Library",
+            NewRoot + "Game Builder/Create Bootstrap in Scene",
+            NewRoot + "QA & Validation/Project/Validate Active Scene"
+        };
+        static readonly string[] Categories = {StartHere,"All Tools","Favorites","Recent","AI & Automation","Assets","Templates","Game Builder","Gameplay Systems","Visual Design","QA & Validation","Build & Release","Samples & Demos","Other Tools","Data & Reports"};
         readonly List<Command> all = new List<Command>(), shown = new List<Command>();
         Preferences prefs;
-        string category = "All Tools", query = "", status = "Select a tool to see its purpose.";
+        string category = StartHere, query = "", status = "Select a tool to see its purpose.";
         Command selected;
         ListView list;
         VisualElement navigation, detail, content;
@@ -114,7 +127,7 @@ namespace Ghomash.GameKit.Editor.Workbench
             var body=new VisualElement();body.style.flexDirection=FlexDirection.Row;Grow(body);root.Add(body);
             var navScroll=new ScrollView();navScroll.style.width=174;navScroll.style.flexShrink=0;navigation=Box(Panel,8);navScroll.Add(navigation);body.Add(navScroll);
             content=Box(Surface,12);Grow(content);body.Add(content);
-            heading=Text("All Tools",18,true);content.Add(heading);
+            heading=Text(category,18,true);content.Add(heading);
             search=new TextField();search.label="Search";search.value=query;search.style.marginTop=8;search.style.marginBottom=7;
             search.RegisterValueChangedCallback(e=>{query=e.newValue;Filter();});content.Add(search);
             count=Text("",11);count.style.color=Muted;content.Add(count);
@@ -141,7 +154,7 @@ namespace Ghomash.GameKit.Editor.Workbench
             foreach(var c in Categories)
             {
                 string section=c;
-                int n=c=="All Tools"?all.Count:c=="Favorites"?all.Count(x=>prefs.favorites.Contains(x.canonical)):c=="Recent"?all.Count(x=>prefs.recent.Contains(x.canonical)):all.Count(x=>x.category==c);
+                int n=c==StartHere?all.Count(x=>WorkflowPaths.Contains(x.path)):c=="All Tools"?all.Count:c=="Favorites"?all.Count(x=>prefs.favorites.Contains(x.canonical)):c=="Recent"?all.Count(x=>prefs.recent.Contains(x.canonical)):all.Count(x=>x.category==c);
                 string label=c=="Data & Reports"?c:c+"  "+n;
                 var button=Btn(label,()=>SelectCategory(section));button.style.unityTextAlign=TextAnchor.MiddleLeft;button.style.height=32;
                 if(category==c){button.style.backgroundColor=Accent;button.style.color=Color.white;}navigation.Add(button);
@@ -156,13 +169,19 @@ namespace Ghomash.GameKit.Editor.Workbench
             var old=content.Q<ScrollView>("reports");if(old!=null)old.RemoveFromHierarchy();
             if(reports){count.text="File presence only — not validation or freshness proof.";DrawReports();selected=null;DrawDetail();return;}
             string[] terms=(query??"").Split(new[]{' ','\t'},StringSplitOptions.RemoveEmptyEntries);
-            var pool=all.Where(c=>category=="All Tools"||category=="Favorites"&&prefs.favorites.Contains(c.canonical)||category=="Recent"&&prefs.recent.Contains(c.canonical)||c.category==category);
+            IEnumerable<Command> pool = category == StartHere && terms.Length == 0
+                ? WorkflowPaths.SelectMany(path => all.Where(command => command.path == path))
+                : all.Where(c => category == StartHere || category == "All Tools"
+                    || category == "Favorites" && prefs.favorites.Contains(c.canonical)
+                    || category == "Recent" && prefs.recent.Contains(c.canonical) || c.category == category);
             if(category=="Recent")pool=pool.OrderBy(c=>prefs.recent.IndexOf(c.canonical));
             shown.Clear();shown.AddRange(pool.Where(c=>terms.All(t=>((c.title+" "+c.description+" "+c.canonical+" "+c.path+" "+c.source).IndexOf(t,StringComparison.OrdinalIgnoreCase)>=0))));
             string previous=selected?.canonical;list.itemsSource=shown;list.Rebuild();int idx=shown.FindIndex(c=>c.canonical==previous);
             if(idx<0)idx=shown.Count>0?0:-1;
             if(idx>=0){selected=shown[idx];list.SetSelectionWithoutNotify(new[]{idx});}else{selected=null;list.ClearSelection();}
-            count.text=shown.Count+" tools  •  "+all.Count(c=>c.legacy)+" legacy routes detected";
+            count.text = category == StartHere && terms.Length == 0
+                ? "Inspect the project, find assets, choose a template, and validate the scene."
+                : shown.Count + " tools";
             DrawDetail();
         }
         void DrawDetail()

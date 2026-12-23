@@ -38,7 +38,7 @@
 |---|---|
 | `Ghomash/GameKit/AI/Create Starter Feature Recipe` | `Ghomash/GDK/Game Builder/Create Starter Feature Recipe` |
 | `Ghomash/GameKit/Create Bootstrap in Scene` | `Ghomash/GDK/Game Builder/Create Bootstrap in Scene` |
-| `Ghomash/GameKit/Create Project Template` | `Ghomash/GDK/Game Builder/Create Project Template` |
+| `Ghomash/GameKit/Create Project Template` | `Ghomash/GDK/Samples & Demos/Create Project Template` |
 
 ## Gameplay Systems
 

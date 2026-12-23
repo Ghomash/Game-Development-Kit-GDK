@@ -17,7 +17,7 @@
 ## منوهای قابل استفاده
 
 - `Ghomash/GameKit/Create Bootstrap in Scene`
-- `Ghomash/GameKit/Create Project Template`
+- `Ghomash/GDK/Samples & Demos/Create Project Template`
 - `Ghomash/GameKit/Validate Project`
 - منوهای Build Profile برای `Create Profile`، `Apply Selected Profile` و `Build Selected Profile`
 

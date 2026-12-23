@@ -3,6 +3,15 @@
 نسخه Unity مبنا: **6000.6.4f1** (Build target: Android، URP).
 پروژه در مسیر: `D:\Unity Workspace\Game Development Kit (GDK)`.
 
+## AI game development workflow
+
+1. Open **Ghomash > GDK > Open Workbench > Start Here**. Export Project Context to see available services and assets. Generate the Standard Template Library if it is missing, then export the Template Manifest to inspect its contracts.
+2. Scan assets and build the Asset Manifest when the catalog is missing or stale. Use Asset Intelligence Studio to search and inspect candidates. Preserve the exact GUID and local file ID and verify the candidate fits the target role.
+3. Start with **Game Builder > Create Bootstrap in Scene** when the game needs GameKit services. Add only the services required by the feature. Put game rules, level content and presentation in the game's own code and assets. The comprehensive project template lives under **Samples & Demos**.
+4. Validate the active scene and run the relevant checks under **QA & Validation**. Report the exact scene or prefab path, what was exercised in Unity and the result. Add actual game scenes to the build when the game is ready for that step.
+
+With Unity open, the Asset Intelligence Studio agent gateway exposes read-only discovery tools. After starting its listener in the Studio, run `python Tools/GDK/agent_gateway.py capabilities` and `python Tools/GDK/agent_gateway.py search "gold coin"` from the project directory. For template planning, builders and validation in a batch Editor, use the separate request workflow in Documentation/OPERATIONS_FA.md.
+
 ---
 
 ## ۱. GDK چیست و چه مسئله‌ای را حل می‌کند؟
